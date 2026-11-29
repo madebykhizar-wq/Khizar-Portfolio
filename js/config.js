@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
     favicon192: "assets/favicon-192.png",
     faviconSmall: "assets/favicon-32.png",
     appleTouchIcon: "assets/favicon-180.png",
-    siteTitle: "Khizar Hayat | Made by Khizar — Brand Identity & Packaging Designer"
+    siteTitle: "Khizar Hayat | Lead Brand Identity & Packaging Designer"
   },
 
   // ===========================================================
@@ -78,15 +78,15 @@ window.SITE_CONFIG = {
   personal: {
     name: "Khizar Hayat",
     firstName: "Khizar",
-    title: "Brand Identity & Packaging Designer",
+    title: "Lead Brand Identity & Packaging Designer",
     location: "Gujranwala, Pakistan",
     workingWith: "Pakistan & Worldwide · US · UK · Middle East",
     focus: "Consumer goods, FMCG & growing brands",
-    availabilityNote: "Freelance & select studio retainers",
-    availabilityBadge: "Available for Projects & Retainers",
-    shortBio: "I design strategic brand identities, logo systems, and packaging that help consumer products look established and perform on the shelf.",
-    teaserBio: "an independent brand identity and packaging designer helping product businesses and founders build coherent, shelf-ready visual systems.",
-    longBioIntro: "a brand identity and packaging designer based in Gujranwala, Pakistan, collaborating with founders and consumer brands worldwide.",
+    availabilityNote: "Open to lead-level roles, collaborations & select projects",
+    availabilityBadge: "Open to Lead Roles & Select Projects",
+    shortBio: "I lead the development of strategic brand identities and packaging systems that help consumer products earn attention, build recognition, and scale consistently.",
+    teaserBio: "a lead-level brand identity and packaging designer shaping coherent visual systems for consumer brands, from strategy through production.",
+    longBioIntro: "a lead-level brand identity and packaging designer based in Gujranwala, Pakistan, partnering with teams and consumer brands worldwide.",
     longBioExtra: "I help consumer brands, FMCG businesses, and startups build strategic visual systems — from positioning and typography to shelf-ready packaging dielines and production handoff.",
     closingLine: "If your brand or product packaging needs clarity and shelf standout, that's where we start.",
     email: "madebykhizar@gmail.com",
@@ -125,21 +125,21 @@ window.SITE_CONFIG = {
   // PRIMARY CTA
   // ===========================================================
   cta: {
-    text: "Start a Project",
+    text: "Discuss a Project",
     link: "#contact"
   },
 
   // Text shown on the small nav button (top right of every page)
-  navCtaText: "Start a Project",
+  navCtaText: "Let’s Talk",
 
   // ===========================================================
   // HERO SECTION (homepage)
   // ===========================================================
   hero: {
     headline: "Brand Identity &amp; <span class=\"hero-packaging-for\">Packaging for</span><br><em>Consumer Brands.</em>",
-    description: "I build <strong>distinctive brand identities and packaging</strong> that turn consumer brands into market leaders.",
-    credibility: "Brand Identity · FMCG & Product Packaging · Visual Systems",
-    badge: "Available for new projects & retainers",
+    description: "I lead <strong>brand identity and packaging systems</strong> from strategic direction to production-ready execution — helping teams build brands with clarity, consistency, and shelf impact.",
+    credibility: "6+ Years Experience · 450+ Product Packaging Lines · Brand Systems & FMCG",
+    badge: "Open to Lead Roles & Select Projects",
     chips: [
       { icon: "target", label: "Brand Identity" },
       { icon: "package", label: "Packaging Systems" },
@@ -152,7 +152,7 @@ window.SITE_CONFIG = {
   // ===========================================================
   stats: [
     { value: "6+",   label: "Years Experience" },
-    { value: "450+", label: "Packaging Designs" },
+    { value: "450+", label: "Product Packaging Lines" },
     { value: "25+",  label: "Brand Identities" },
     { value: "3",    label: "Regions Served" }
   ],
