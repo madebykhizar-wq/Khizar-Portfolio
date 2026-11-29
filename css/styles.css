@@ -3010,3 +3010,112 @@ html[data-theme="dark"] body[data-page="home"] .hero-chip{color:#e8f1eb;}
 }
 
 body[data-page="home"] .hero-actions .hero-work-cta::after{content:"↗";margin-left:8px;font-size:19px;line-height:1;}
+
+
+/* HERO SERVICES — match supplied reference image */
+body[data-page="home"] .hero-chips{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  width:min(100%,760px);
+  margin:0 auto;
+  gap:0;
+}
+body[data-page="home"] .hero-chip{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:154px;
+  padding:0 12px 8px;
+  gap:2px;
+  color:#080d0a;
+  font-size:clamp(16px,3.65vw,27px);
+  font-weight:750;
+  line-height:1.12;
+  letter-spacing:-.035em;
+  text-align:center;
+  white-space:normal;
+}
+body[data-page="home"] .hero-chip+.hero-chip{border-left:0;}
+body[data-page="home"] .hero-chip+.hero-chip::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:30px;
+  bottom:22px;
+  width:1.5px;
+  background:rgba(89,117,103,.34);
+}
+body[data-page="home"] .hero-chip .chip-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:82px;
+  height:72px;
+  flex:0 0 72px;
+  margin:0 auto 1px;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,244,233,.88));
+  color:#07934f;
+  box-shadow:0 8px 18px rgba(20,105,62,.10),inset 0 1px 0 rgba(255,255,255,.98);
+}
+body[data-page="home"] .hero-chip .chip-icon svg{
+  display:block;
+  width:52px;
+  height:52px;
+  stroke-width:1.9;
+}
+html[data-theme="dark"] body[data-page="home"] .hero-chip{color:#f3f8f4;}
+html[data-theme="dark"] body[data-page="home"] .hero-chip .chip-icon{
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.07));
+  border-color:rgba(255,255,255,.18);
+  color:#4bd18a;
+}
+html[data-theme="dark"] body[data-page="home"] .hero-chip+.hero-chip::before{
+  background:rgba(225,245,233,.26);
+}
+@media(max-width:860px){
+  body[data-page="home"] .hero-chips{width:100%;}
+  body[data-page="home"] .hero-chip{
+    min-height:124px;
+    padding:0 6px 6px;
+    gap:3px;
+    font-size:clamp(14px,3.7vw,19px);
+    line-height:1.12;
+  }
+  body[data-page="home"] .hero-chip .chip-icon{
+    width:64px;
+    height:58px;
+    flex-basis:58px;
+    border-radius:21px;
+  }
+  body[data-page="home"] .hero-chip .chip-icon svg{
+    width:42px;
+    height:42px;
+  }
+  body[data-page="home"] .hero-chip+.hero-chip::before{
+    top:24px;
+    bottom:18px;
+  }
+}
+@media(max-width:380px){
+  body[data-page="home"] .hero-chip{
+    min-height:108px;
+    padding-inline:3px;
+    font-size:13px;
+  }
+  body[data-page="home"] .hero-chip .chip-icon{
+    width:54px;
+    height:50px;
+    flex-basis:50px;
+    border-radius:18px;
+  }
+  body[data-page="home"] .hero-chip .chip-icon svg{
+    width:36px;
+    height:36px;
+  }
+}
