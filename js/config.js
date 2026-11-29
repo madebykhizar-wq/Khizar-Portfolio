@@ -136,7 +136,7 @@ window.SITE_CONFIG = {
   // HERO SECTION (homepage)
   // ===========================================================
   hero: {
-    headline: "Brand Identity &amp; <span class=\"hero-packaging-for\">Packaging for</span><br><em>Consumer Brands.</em>",
+    headline: "Brand Identity &amp; Packaging<br><em>Built to Scale.</em>",
     description: "I lead <strong>brand identity and packaging systems</strong> from strategic direction to production-ready execution — helping teams build brands with clarity, consistency, and shelf impact.",
     credibility: "6+ Years Experience · 450+ Product Packaging Lines · Brand Systems & FMCG",
     badge: "Open to Lead Roles & Select Projects",
