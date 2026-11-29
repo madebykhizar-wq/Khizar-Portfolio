@@ -2909,3 +2909,317 @@ html[data-theme="dark"] body[data-page="home"] .hero-trust {
   body[data-page="home"] .hero-side p { font-size: 14px; line-height: 1.4; }
   body[data-page="home"] .hero-credibility { margin-top: 3px; }
 }
+
+
+/* =========================================================
+   MADE BY KHIZAR — centered glass hero refinement
+   Header branding intentionally remains left-aligned.
+   Hero content is centered; panel height is content-driven
+   so short and narrow screens never clip the lower content.
+   ========================================================= */
+body[data-page="home"] .hero {
+  min-height: 0;
+  padding: 24px 0 44px;
+  overflow: clip;
+}
+
+body[data-page="home"] .hero > .wrap {
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: clamp(12px, 2.2vw, 24px);
+}
+
+body[data-page="home"] .hero-panel {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0 auto;
+  padding: clamp(34px, 5vw, 64px) clamp(18px, 5vw, 64px);
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: clamp(24px, 3vw, 36px);
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 22px 70px rgba(11,48,30,.09),
+              inset 0 1px 0 rgba(255,255,255,.96);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+  overflow: hidden;
+}
+
+body[data-page="home"] .hero-panel > * {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+body[data-page="home"] .hero-trust {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 26px;
+  padding: 10px 18px;
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+}
+
+body[data-page="home"] .hero-trust::after { content: none; }
+body[data-page="home"] .hero-trust-sep,
+body[data-page="home"] .hero-trust-time { display: none; }
+
+body[data-page="home"] .hero-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  max-width: 700px;
+  margin: 0 auto 28px;
+}
+
+body[data-page="home"] .hero-chip {
+  min-width: 0;
+  justify-content: center;
+  padding: 11px 8px;
+  gap: 8px;
+  white-space: normal;
+  text-align: center;
+  font-size: 13px;
+}
+
+body[data-page="home"] .hero-grid {
+  width: 100%;
+  max-width: 920px;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+body[data-page="home"] .hero h1 {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  font-size: clamp(36px, 5.2vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+body[data-page="home"] .hero h1 .hero-packaging-for,
+body[data-page="home"] .hero h1 em {
+  white-space: normal;
+}
+
+body[data-page="home"] .hero-bottom {
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+body[data-page="home"] .hero-side {
+  width: 100%;
+  max-width: 650px;
+  align-items: center;
+  margin-inline: auto;
+}
+
+body[data-page="home"] .hero-side p {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  font-size: clamp(16px, 1.7vw, 20px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+body[data-page="home"] .hero-actions {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  margin: 2px auto 0;
+}
+
+body[data-page="home"] .hero-actions .hero-project-cta,
+body[data-page="home"] .hero-actions .hero-work-cta {
+  min-width: 0;
+  min-height: 56px;
+  flex: 1 1 0;
+  justify-content: center;
+  text-align: center;
+}
+
+body[data-page="home"] .hero-actions .hero-project-cta {
+  padding: 7px 10px 7px 18px;
+  gap: 10px;
+  font-size: 15px;
+}
+
+body[data-page="home"] .hero-actions .hero-project-cta .arrow-circle {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+
+body[data-page="home"] .hero-actions .hero-work-cta {
+  padding: 10px 14px;
+  border: 1px solid rgba(30,122,76,.38);
+  border-radius: 999px;
+  background: rgba(255,255,255,.28);
+  box-shadow: none;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+body[data-page="home"] .hero-actions .hero-work-cta::after { content: none; }
+
+body[data-page="home"] .hero-credibility {
+  width: 100%;
+  max-width: 620px;
+  margin: 4px auto 0;
+  padding-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Keep the actual site header conventional: brand left, menu/actions right. */
+body[data-page="home"] header nav.wrap {
+  justify-content: space-between;
+}
+body[data-page="home"] header .logo {
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Mobile: natural page flow, no forced viewport-height card or clipped content. */
+@media (max-width: 600px) {
+  body[data-page="home"] .hero {
+    min-height: 0;
+    padding: 98px 0 24px;
+  }
+
+  body[data-page="home"] .hero > .wrap {
+    padding-inline: 12px;
+  }
+
+  body[data-page="home"] .hero-panel {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+    padding: 28px 16px 22px;
+    border-radius: 26px;
+  }
+
+  body[data-page="home"] .hero-trust {
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 22px;
+    padding: 9px 13px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  body[data-page="home"] .hero-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 24px;
+  }
+
+  body[data-page="home"] .hero-chip {
+    min-height: 66px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 4px;
+    font-size: clamp(10px, 2.8vw, 12px);
+    line-height: 1.25;
+  }
+
+  body[data-page="home"] .hero-chip .chip-icon,
+  body[data-page="home"] .hero-chip .chip-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  body[data-page="home"] .hero-grid { gap: 16px; }
+
+  body[data-page="home"] .hero h1 {
+    max-width: 100%;
+    font-size: clamp(32px, 8.6vw, 42px);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+  }
+
+  body[data-page="home"] .hero-bottom { gap: 16px; }
+
+  body[data-page="home"] .hero-side p {
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  body[data-page="home"] .hero-actions {
+    max-width: 340px;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+
+  body[data-page="home"] .hero-actions .hero-project-cta,
+  body[data-page="home"] .hero-actions .hero-work-cta {
+    width: 100%;
+    max-width: 100%;
+    min-height: 54px;
+    flex: none;
+    justify-content: center;
+    border-radius: 999px;
+    font-size: 15px;
+  }
+
+  body[data-page="home"] .hero-actions .hero-project-cta {
+    padding: 6px 8px 6px 18px;
+  }
+
+  body[data-page="home"] .hero-actions .hero-project-cta .arrow-circle {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  body[data-page="home"] .hero-actions .hero-work-cta {
+    padding: 10px 16px;
+  }
+
+  body[data-page="home"] .hero-credibility {
+    max-width: 32ch;
+    margin-top: 4px;
+    padding-top: 13px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  body[data-page="home"] .hero > .wrap { padding-inline: 9px; }
+  body[data-page="home"] .hero-panel { padding-inline: 12px; }
+  body[data-page="home"] .hero h1 { font-size: clamp(29px, 8.4vw, 34px); }
+  body[data-page="home"] .hero-chip { font-size: 10px; }
+}
+
+/* Compact-height phones: preserve readable type and allow normal scrolling. */
+@media (max-height: 700px) and (max-width: 600px) {
+  body[data-page="home"] .hero-panel {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+}
