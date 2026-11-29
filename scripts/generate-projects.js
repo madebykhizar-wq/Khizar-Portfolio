@@ -131,7 +131,7 @@ function generateProjectHtml(p) {
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../css/styles.css">
 <style>
   .project-page {
@@ -247,7 +247,7 @@ function generateProjectHtml(p) {
     margin: 0;
   }
   .project-cta-card p {
-    color: #686B72;
+    color: #b5c2ba;
     font-size: 17px;
     max-width: 600px;
     margin: 0;
