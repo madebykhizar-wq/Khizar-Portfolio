@@ -4,6 +4,16 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- page fade-in (avoids a flash of unstyled/empty content) ---------- */
   requestAnimationFrame(() => document.body.classList.add('page-ready'));
 
+  /* ---------- homepage glass-shell navigation state ---------- */
+  const homepageHeader = document.querySelector('body[data-page="home"] header');
+  if (homepageHeader) {
+    const syncHomepageHeader = () => {
+      homepageHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+    };
+    syncHomepageHeader();
+    window.addEventListener('scroll', syncHomepageHeader, { passive: true });
+  }
+
   /* ---------- mobile nav toggle ---------- */
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
