@@ -141,9 +141,9 @@ window.SITE_CONFIG = {
     credibility: "Brand Identity · FMCG & Product Packaging · Visual Systems",
     badge: "Available for new projects & retainers",
     chips: [
-      { icon: "target", label: "Brand Identity" },
+      { icon: "diamond", label: "Brand Identity" },
       { icon: "package", label: "Packaging" },
-      { icon: "star",    label: "Visual Systems" }
+      { icon: "monitor", label: "Visual Systems" }
     ]
   },
 
