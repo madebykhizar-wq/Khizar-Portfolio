@@ -3008,3 +3008,5 @@ html[data-theme="dark"] body[data-page="home"] .hero-chip{color:#e8f1eb;}
 @media (max-height:700px) and (max-width:860px){
  body[data-page="home"] .hero-panel{min-height:0;height:auto;}
 }
+
+body[data-page="home"] .hero-actions .hero-work-cta::after{content:"↗";margin-left:8px;font-size:19px;line-height:1;}

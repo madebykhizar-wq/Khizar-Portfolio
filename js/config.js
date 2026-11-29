@@ -139,7 +139,7 @@ window.SITE_CONFIG = {
     headline: "Brand Identity &amp; <span class=\"hero-packaging-for\">Packaging for</span><br><em>Consumer Brands.</em>",
     description: "I build <strong>distinctive brand identities and packaging</strong> that turn consumer brands into market leaders.",
     credibility: "Brand Identity · FMCG & Product Packaging · Visual Systems",
-    badge: "Available for new projects & retainers",
+    badge: "Open for projects & retainers",
     chips: [
       { icon: "diamond", label: "Brand Identity" },
       { icon: "package", label: "Packaging" },
