@@ -69,11 +69,11 @@
 <style>
   /* --- Dedicated Packaging Intelligence Styles --- */
   :root {
-    --pi-accent: #828282;
-    --pi-accent-glow: rgba(130, 130, 130, 0.25);
-    --pi-card-bg: rgba(22, 22, 22, 0.7);
-    --pi-border: rgba(130, 130, 130, 0.22);
-    --pi-border-hover: rgba(130, 130, 130, 0.45);
+    --pi-accent: #28a064;
+    --pi-accent-glow: rgba(40, 160, 100, 0.25);
+    --pi-card-bg: rgba(18, 23, 20, 0.7);
+    --pi-border: rgba(40, 160, 100, 0.22);
+    --pi-border-hover: rgba(40, 160, 100, 0.45);
   }
 
   .pi-container {
@@ -91,7 +91,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(130, 130, 130, 0.12);
+    background: rgba(40, 160, 100, 0.12);
     border: 1px solid var(--pi-border);
     color: var(--pi-accent);
     padding: 6px 14px;
@@ -237,7 +237,7 @@
   }
 
   .pi-chip.selected {
-    background: rgba(130, 130, 130, 0.2);
+    background: rgba(40, 160, 100, 0.2);
     border-color: var(--pi-accent);
     color: #fff;
     font-weight: 600;
@@ -259,14 +259,14 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-shadow: 0 8px 24px rgba(130, 130, 130, 0.3);
+    box-shadow: 0 8px 24px rgba(40, 160, 100, 0.3);
     margin-top: 24px;
   }
 
   .pi-btn-submit:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(130, 130, 130, 0.45);
-    background: #9c9c9c;
+    box-shadow: 0 12px 32px rgba(40, 160, 100, 0.45);
+    background: #2ec078;
   }
 
   .pi-btn-submit:disabled {
@@ -288,7 +288,7 @@
   .pi-spinner {
     width: 48px;
     height: 48px;
-    border: 3px solid rgba(130, 130, 130, 0.2);
+    border: 3px solid rgba(40, 160, 100, 0.2);
     border-top-color: var(--pi-accent);
     border-radius: 50%;
     animation: piSpin 0.9s linear infinite;
@@ -323,7 +323,7 @@
   }
 
   .pi-result-header {
-    background: linear-gradient(135deg, rgba(130, 130, 130, 0.15) 0%, rgba(22, 22, 22, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(40, 160, 100, 0.15) 0%, rgba(18, 23, 20, 0.9) 100%);
     border: 1px solid var(--pi-border);
     border-radius: 16px 16px 0 0;
     padding: 36px 32px;
@@ -454,11 +454,11 @@
     background: var(--pi-accent);
     border-color: var(--pi-accent);
     color: #fff;
-    box-shadow: 0 4px 18px rgba(130, 130, 130,0.3);
+    box-shadow: 0 4px 18px rgba(40,160,100,0.3);
   }
 
   .pi-btn-action.primary-cta:hover {
-    background: #9c9c9c;
+    background: #2ec078;
     transform: translateY(-2px);
   }
 </style>
@@ -841,10 +841,10 @@
       <div class="pi-hierarchy-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <strong style="color:#fff;font-size:15px;">Level ${h.level}: ${escapeHtml(h.element)}</strong>
-          <span style="font-size:11px;background:rgba(130, 130, 130,0.2);color:var(--pi-accent);padding:2px 8px;border-radius:4px;font-weight:600;">Priority ${h.level}</span>
+          <span style="font-size:11px;background:rgba(40,160,100,0.2);color:var(--pi-accent);padding:2px 8px;border-radius:4px;font-weight:600;">Priority ${h.level}</span>
         </div>
         <p style="font-size:13.5px;color:var(--text-soft);margin:4px 0 2px;">${escapeHtml(h.purpose)}</p>
-        <small style="color:#acacac;font-size:12px;"><strong>Execution:</strong> ${escapeHtml(h.visual_treatment)}</small>
+        <small style="color:#a0b0a8;font-size:12px;"><strong>Execution:</strong> ${escapeHtml(h.visual_treatment)}</small>
       </div>
     `).join('');
 
