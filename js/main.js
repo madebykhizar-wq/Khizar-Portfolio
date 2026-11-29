@@ -14,31 +14,68 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', syncHomepageHeader, { passive: true });
   }
 
-  /* ---------- mobile nav toggle ---------- */
+  /* ---------- accessible mobile navigation ---------- */
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
+
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
+    const mobileNavQuery = window.matchMedia('(max-width: 860px)');
+    const isMobileNav = () => mobileNavQuery.matches;
+
+    const setNavOpen = (open) => {
+      navLinks.classList.toggle('open', open);
       navToggle.classList.toggle('active', open);
       navToggle.setAttribute('aria-expanded', String(open));
-      applySiteLanguage(activeLanguage);
-    });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.classList.remove('active');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }));
+      navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 
-    // Close mobile nav on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        navLinks.classList.remove('open');
-        navToggle.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
+      const hidden = !open && isMobileNav();
+      navLinks.setAttribute('aria-hidden', String(hidden));
+      navLinks.inert = hidden;
+      document.body.classList.toggle('mobile-menu-open', open && isMobileNav());
+    };
+
+    // Start closed on phones; keep desktop navigation available to assistive tech.
+    setNavOpen(false);
+
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') !== 'true';
+      setNavOpen(open);
+    });
+
+    // Any navigation link closes the panel before following its destination.
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setNavOpen(false);
+    });
+
+    // Tap outside the dropdown to close it.
+    document.addEventListener('click', (event) => {
+      if (
+        navToggle.getAttribute('aria-expanded') === 'true' &&
+        !navToggle.contains(event.target) &&
+        !navLinks.contains(event.target)
+      ) {
+        setNavOpen(false);
+      }
+    });
+
+    // Escape closes the panel and returns focus to the toggle.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setNavOpen(false);
         navToggle.focus();
       }
     });
+
+    // Never leave the mobile dropdown open after switching to desktop width.
+    window.addEventListener('resize', () => {
+      if (!isMobileNav() && navToggle.getAttribute('aria-expanded') === 'true') {
+        setNavOpen(false);
+      } else if (!isMobileNav()) {
+        navLinks.inert = false;
+        navLinks.setAttribute('aria-hidden', 'false');
+        document.body.classList.remove('mobile-menu-open');
+      }
+    }, { passive: true });
   }
 
   /* ---------- scroll-reveal animations ---------- */
