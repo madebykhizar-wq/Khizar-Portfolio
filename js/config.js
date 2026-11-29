@@ -142,8 +142,8 @@ window.SITE_CONFIG = {
     badge: "Available for new projects & retainers",
     chips: [
       { icon: "target", label: "Brand Identity" },
-      { icon: "package", label: "Packaging Systems" },
-      { icon: "star",    label: "Design Systems" }
+      { icon: "package", label: "Packaging" },
+      { icon: "star",    label: "Visual Systems" }
     ]
   },
 
