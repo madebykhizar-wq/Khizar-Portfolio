@@ -65,10 +65,10 @@ collections:
                         required: false
                         fields:
                           - { name: alignment, label: Text alignment, widget: select, options: [left, center, right], default: left }
-                          - { name: fontFamily, label: Font family, widget: select, options: ["Inter", "Bricolage Grotesque", "Playfair Display"], default: Inter }
+                          - { name: fontFamily, label: Font family, widget: select, options: ["Inter", "Inter", "Inter"], default: Inter }
                           - { name: fontSize, label: Text size in pixels, widget: number, value_type: int, min: 16, max: 32, default: 18 }
                           - { name: bold, label: Bold text, widget: boolean, default: false }
-                          - { name: color, label: Text color, widget: string, default: "#b5c2ba" }
+                          - { name: color, label: Text color, widget: string, default: "#686B72" }
                           - { name: backgroundColor, label: Section background hex color, widget: string, required: false }
                           - { name: columns, label: Images per row, widget: select, options: [1, 2, 3], default: 1 }
                           - { name: imageFit, label: Image fit, widget: select, options: [contain, cover], default: contain }
