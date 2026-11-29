@@ -3688,3 +3688,299 @@ body[data-page="home"] .hero-chip .chip-icon svg{
   body[data-page="home"] .hero-proof-item { font-size: 10px; }
   body[data-page="home"] .filter-chip { padding: 6px 9px; font-size: 10.25px; }
 }
+
+
+/* =========================================================
+   MOBILE MENU + HERO FIT REFINEMENT — 2026-11-29
+   Anchored mobile dropdown; compact service marks and joined CTAs.
+   ========================================================= */
+@media (max-width: 860px) {
+  body[data-page="home"] header {
+    z-index: 1000;
+  }
+  body[data-page="home"] header nav.wrap {
+    position: relative;
+    overflow: visible;
+  }
+  body[data-page="home"] header .navtoggle {
+    position: relative;
+    z-index: 1002;
+  }
+
+  /* A dropdown anchored to the actual nav height avoids fixed-position
+     containing-block issues caused by the header's backdrop-filter. */
+  body[data-page="home"] .navlinks {
+    position: absolute;
+    inset: auto 12px auto 12px;
+    top: calc(100% + 9px);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    width: auto;
+    height: auto;
+    max-height: calc(100dvh - 92px);
+    margin: 0;
+    padding: 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 22px;
+    background: rgba(249,252,249,.97);
+    box-shadow: 0 18px 50px rgba(9,45,28,.18), inset 0 1px 0 rgba(255,255,255,.96);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+    transform: translateY(-8px) scale(.985);
+    transform-origin: top right;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity .2s ease,
+      transform .24s cubic-bezier(.2,.7,.2,1),
+      visibility 0s linear .24s;
+  }
+  body[data-page="home"] .navlinks.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity .2s ease,
+      transform .24s cubic-bezier(.2,.7,.2,1),
+      visibility 0s;
+  }
+  body[data-page="home"] .nav-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    box-shadow: none;
+  }
+  body[data-page="home"] .nav-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 12px;
+    color: #34483c;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    background: transparent;
+  }
+  body[data-page="home"] .nav-menu a.active {
+    color: #087849;
+    background: rgba(8,120,73,.09);
+    box-shadow: none;
+  }
+  body[data-page="home"] .nav-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+  body[data-page="home"] .nav-tools-pill {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    height: 44px;
+    padding-inline: 14px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.72);
+    border-color: rgba(20,83,51,.12);
+  }
+  body[data-page="home"] .nav-actions .nav-cta-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  body.mobile-menu-open { overflow: hidden; }
+
+  /* Bring the glass hero card flush to the available device width. */
+  body[data-page="home"] .hero > .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 10px;
+    box-sizing: border-box;
+  }
+  body[data-page="home"] .hero-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    margin-inline: auto;
+    box-sizing: border-box;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  /* Service marks: let the labels lead; reduce icon tiles by roughly half
+     against the original oversized hero treatment. */
+  body[data-page="home"] .hero-chips {
+    width: min(100%, 440px);
+    max-width: 100%;
+    gap: 8px;
+  }
+  body[data-page="home"] .hero-chip {
+    min-width: 0;
+    padding-inline: 0;
+    gap: 3px;
+    font-size: 11.5px;
+    line-height: 1.16;
+    font-weight: 650;
+  }
+  body[data-page="home"] .hero-chip .chip-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    margin-bottom: 2px;
+    border-radius: 9px;
+    box-shadow: 0 3px 8px rgba(20,105,62,.07), inset 0 1px 0 rgba(255,255,255,.96);
+  }
+  body[data-page="home"] .hero-chip .chip-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.8;
+  }
+  body[data-page="home"] .hero-chip + .hero-chip::before {
+    top: 6px;
+    bottom: 6px;
+  }
+
+  /* Both calls to action now sit in one joined, quiet capsule. */
+  body[data-page="home"] .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: stretch;
+    width: min(100%, 460px);
+    max-width: 100%;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 4px;
+    border: 1px solid rgba(8,120,73,.18);
+    border-radius: 999px;
+    background: rgba(255,255,255,.48);
+    box-shadow: 0 8px 22px rgba(16,76,45,.07), inset 0 1px 0 rgba(255,255,255,.88);
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta,
+  body[data-page="home"] .hero-actions .hero-work-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta {
+    gap: 7px;
+    padding: 4px 8px 4px 12px;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta .arrow-circle {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta .arrow {
+    font-size: 16px;
+  }
+  body[data-page="home"] .hero-actions .hero-work-cta {
+    padding: 6px 7px;
+    border: 0;
+    background: transparent;
+    color: #075b3a;
+  }
+  body[data-page="home"] .hero-actions .hero-work-cta::after {
+    margin-left: 4px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="home"] header .navlinks {
+    inset: auto 10px auto 10px;
+    top: calc(100% + 8px);
+    max-height: calc(100dvh - 84px);
+    padding: 12px;
+    border-radius: 19px;
+  }
+  body[data-page="home"] .hero > .wrap { padding-inline: 9px; }
+  body[data-page="home"] .hero-panel {
+    padding: 20px 13px 16px;
+    border-radius: 20px;
+  }
+  body[data-page="home"] .hero-chips { gap: 6px; }
+  body[data-page="home"] .hero-chip {
+    font-size: 10.75px;
+    letter-spacing: -.015em;
+  }
+  body[data-page="home"] .hero-chip .chip-icon {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+    border-radius: 8px;
+  }
+  body[data-page="home"] .hero-chip .chip-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+  body[data-page="home"] .hero-actions {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: 3px;
+    padding: 3px;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta,
+  body[data-page="home"] .hero-actions .hero-work-cta {
+    min-height: 43px;
+    font-size: 12.25px;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta {
+    gap: 5px;
+    padding-inline: 8px 6px;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta .arrow-circle {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+  body[data-page="home"] .hero-actions .hero-project-cta .arrow { font-size: 14px; }
+  body[data-page="home"] .hero-actions .hero-work-cta::after { font-size: 14px; }
+}
+
+@media (max-width: 380px) {
+  body[data-page="home"] .hero > .wrap { padding-inline: 8px; }
+  body[data-page="home"] .hero-panel { padding-inline: 11px; }
+  body[data-page="home"] .hero-chip { font-size: 10px; }
+  body[data-page="home"] .hero-chip .chip-icon {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+  body[data-page="home"] .hero-chip .chip-icon svg { width: 14px; height: 14px; }
+  body[data-page="home"] .hero-actions .hero-project-cta,
+  body[data-page="home"] .hero-actions .hero-work-cta { font-size: 11.5px; }
+}
