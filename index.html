@@ -343,26 +343,24 @@ body.has-intro{overflow:hidden!important;opacity:1!important;}
 <main>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" aria-labelledby="home-hero-title">
     <div class="wrap">
       <div class="hero-panel" id="hero-content">
-        <div class="hero-trust">
-          <span class="pulse"></span>
+        <div class="hero-trust" aria-label="Project availability">
+          <span class="pulse" aria-hidden="true"></span>
           <span class="hero-trust-text">Available for new projects &amp; retainers</span>
-          <span class="hero-trust-sep" aria-hidden="true">·</span>
-          <span class="hero-trust-time" id="pktLiveClock" aria-label="Current Pakistan Time"></span>
         </div>
-        <div class="hero-chips" id="hero-chips">
-          <span class="hero-chip"><span class="chip-dot"></span>Brand Identity</span>
-          <span class="hero-chip"><span class="chip-dot"></span>Packaging</span>
-          <span class="hero-chip"><span class="chip-dot"></span>Visual Systems</span>
-        </div>
+
         <div class="hero-grid">
-          <h1>Brand Identity &amp; <span class="hero-packaging-for">Packaging for</span><br><em>Consumer Brands.</em></h1>
+          <h1 id="home-hero-title">Brand Identity &amp; <span class="hero-packaging-for">Packaging for</span><br><em>Consumer Brands.</em></h1>
+
           <div class="hero-bottom">
             <div class="hero-side">
               <p class="hero-description">I build <strong>distinctive brand identities and packaging</strong> that turn consumer brands into market leaders.</p>
             </div>
+
+            <div class="hero-chips" id="hero-chips" aria-label="Core services"></div>
+
             <div class="hero-actions">
               <a href="#contact" class="btn solid hero-cta hero-project-cta">
                 <span class="btn-text">Start a Project</span>
@@ -372,7 +370,24 @@ body.has-intro{overflow:hidden!important;opacity:1!important;}
                 <span class="btn-text">View Selected Work</span>
               </a>
             </div>
-            <p class="hero-credibility">Brand Identity · FMCG &amp; Product Packaging · Visual Systems</p>
+
+            <div class="hero-proof" role="group" aria-label="Experience and project credentials">
+              <div class="hero-proof-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m3 8 9-5 9 5-9 5-9-5Z"></path>
+                  <path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path>
+                </svg>
+                <span><strong>450+</strong> Packaging Lines</span>
+              </div>
+              <span class="hero-proof-divider" aria-hidden="true"></span>
+              <div class="hero-proof-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M7 3v4m10-4v4M3 10h18"></path>
+                </svg>
+                <span><strong>6+ Years</strong> of Experience</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
