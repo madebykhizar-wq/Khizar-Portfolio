@@ -38,10 +38,10 @@
         videos: Array.isArray(section.videos) ? section.videos.filter(isValidUrlOrPath) : [],
         layout: {
           alignment: ["left", "center", "right"].includes(layout.alignment) ? layout.alignment : "left",
-          fontFamily: ["Inter"].includes(layout.fontFamily) ? layout.fontFamily : "Inter",
+          fontFamily: ["Inter", "Bricolage Grotesque", "Playfair Display"].includes(layout.fontFamily) ? layout.fontFamily : "Inter",
           fontSize: [16, 18, 20, 24, 32].includes(Number(layout.fontSize)) ? Number(layout.fontSize) : 18,
           bold: Boolean(layout.bold),
-          color: validColor(layout.color) || "#686B72",
+          color: validColor(layout.color) || "#b5c2ba",
           backgroundColor: validColor(layout.backgroundColor),
           columns: [1, 2, 3].includes(columns) ? columns : 1,
           imageFit: ["contain", "cover"].includes(layout.imageFit) ? layout.imageFit : "contain",
