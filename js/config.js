@@ -41,35 +41,27 @@ window.SITE_CONFIG = {
   },
 
   // ===========================================================
-  // COLORS — every color on the site comes from here.
-  // Changing a value updates the whole site immediately (light
-  // mode). Dark mode remaps these same roles — see the
-  // html[data-theme="dark"] block in css/styles.css.
-  //
-  // Brand system: white / near-black text ~60% (base), muted
-  // green ~20-25% (CTAs, links, active states, badge dot),
-  // pale green tint used sparingly for hover/highlight fills.
+  // COLORS — shared monochrome editorial palette.
   // ===========================================================
   colors: {
-    primary:   "#1E7A4C", // muted green — primary CTAs, buttons, cursor, links, active states
-    secondary: "#1E7A4C", // same muted green — single-accent palette
-    accent:    "#1E7A4C", // same muted green — badge dot / pulse / active-state accents
-    background:"#FFFFFF", // white — main page background (light mode)
-    backgroundAlt: "#F4F6F5", // pale green-grey — alternating section background (FAQ/about)
-    text:      "#12100D", // near-black — headings & primary text
-    textSoft:  "#6B7069", // muted secondary/caption text
-    dark:      "#0B1F17"  // near-black green-tinted charcoal — footer / CTA band / dark sections
+    primary: "#17181B",
+    secondary: "#8A8D94",
+    accent: "#C4C7CD",
+    background: "#FFFFFF",
+    backgroundAlt: "#F4F4F5",
+    text: "#151518",
+    textSoft: "#686B72",
+    dark: "#09090B"
   },
 
   // ===========================================================
-  // TYPOGRAPHY
+  // TYPOGRAPHY — Inter is used consistently site-wide.
   // ===========================================================
   typography: {
-    headingFont: "'Bricolage Grotesque', sans-serif",
+    headingFont: "'Inter', sans-serif",
     bodyFont: "'Inter', sans-serif",
-    // kept as an alias to bodyFont; Playfair Display is used for process-section accents.
     monoFont: "'Inter', sans-serif",
-    googleFontsUrl: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap"
+    googleFontsUrl: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
   },
 
   // ===========================================================
