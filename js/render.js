@@ -538,11 +538,11 @@
         : [];
       const layout = section.layout && typeof section.layout === "object" ? section.layout : {};
       const alignment = ["left", "center", "right"].includes(layout.alignment) ? layout.alignment : "left";
-      const fontFamily = ["Inter"].includes(layout.fontFamily)
+      const fontFamily = ["Inter", "Bricolage Grotesque", "Playfair Display"].includes(layout.fontFamily)
         ? layout.fontFamily
         : "Inter";
       const fontSize = [16, 18, 20, 24, 32].includes(Number(layout.fontSize)) ? Number(layout.fontSize) : 18;
-      const textColor = typeof layout.color === "string" && /^#[\da-f]{6}$/i.test(layout.color) ? layout.color : "#686B72";
+      const textColor = typeof layout.color === "string" && /^#[\da-f]{6}$/i.test(layout.color) ? layout.color : "#b5c2ba";
       const backgroundColor = typeof layout.backgroundColor === "string" &&
         /^#[\da-f]{6}$/i.test(layout.backgroundColor) ? layout.backgroundColor : "transparent";
       const columns = [1, 2, 3].includes(Number(layout.columns)) ? Number(layout.columns) : 1;
