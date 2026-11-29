@@ -144,7 +144,7 @@
           <span class="logo-subtitle">${esc(brandSubtitle)}</span>
         </span>
       </a>
-      <button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="navtoggle" id="navToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
         <span class="navtoggle-bar"></span>
         <span class="navtoggle-bar"></span>
         <span class="navtoggle-bar"></span>
