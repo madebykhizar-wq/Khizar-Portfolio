@@ -3984,3 +3984,21 @@ body[data-page="home"] .hero-chip .chip-icon svg{
   body[data-page="home"] .hero-actions .hero-project-cta,
   body[data-page="home"] .hero-actions .hero-work-cta { font-size: 11.5px; }
 }
+
+
+/* Mobile header: keep the brand mark visually balanced with the wordmark. */
+@media (max-width: 600px) {
+  body[data-page="home"] header .logo-img {
+    width: 52px;
+    height: auto;
+    max-height: 37px;
+    flex: 0 0 52px;
+  }
+}
+@media (max-width: 380px) {
+  body[data-page="home"] header .logo-img {
+    width: 46px;
+    max-height: 33px;
+    flex-basis: 46px;
+  }
+}
