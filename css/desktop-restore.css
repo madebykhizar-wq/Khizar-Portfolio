@@ -1,0 +1,21 @@
+/* Desktop-only restoration of the pre-change monochrome editorial palette.
+   Mobile keeps the current green palette, typography, and responsive layout. */
+@media (min-width: 861px) {
+  body[data-page="home"] {
+    --white: #FFFFFF;
+    --paper: #F4F4F5;
+    --ink: #151518;
+    --ink-2: #09090B;
+    --text-soft: #686B72;
+    --accent: #17181B;
+    --accent-2: #8A8D94;
+    --highlight: #C4C7CD;
+    --accent-text: #17181B;
+    --color-accent: #C4C7CD;
+    --color-accent-light: #F4F4F5;
+  }
+
+  body[data-page="home"] :is(h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select, label, li, span, strong, small, summary, .eyebrow, .btn, .nav-menu a, .nav-cta-pill, .logo-title, .logo-subtitle, .hero-chip, .brand-marquee-heading, .brand-chip-wordmark, .brand-chip-sub, .services-pill, .section-head, .work-overlay, .service-row, .process-step, .contact-label, .faq-question, .footer-policies) {
+    font-family: 'Inter', sans-serif !important;
+  }
+}
