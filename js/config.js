@@ -144,6 +144,13 @@ window.SITE_CONFIG = {
       { icon: "diamond", label: "Brand Identity" },
       { icon: "package", label: "Packaging" },
       { icon: "monitor", label: "Visual Systems" }
+    ],
+    // Desktop hero keeps the earlier (pre–Nov 29) badge and service chips.
+    desktopBadge: "Available for new projects & retainers",
+    desktopChips: [
+      { icon: "target", label: "Brand Identity" },
+      { icon: "package", label: "Packaging Systems" },
+      { icon: "star",    label: "Design Systems" }
     ]
   },
 

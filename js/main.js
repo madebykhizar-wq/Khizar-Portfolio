@@ -735,8 +735,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const playHeroAnimation = () => {
       if (window._heroAnimationPlayed) return;
       window._heroAnimationPlayed = true;
-      const heading = document.querySelector('.hero h1');
-      if (heading) {
+      const heading = document.querySelectorAll('.hero h1');
+      if (heading.length) {
         gsap.timeline({
           defaults: { ease: 'power3.out', force3D: true },
           onComplete: () => {

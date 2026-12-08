@@ -209,11 +209,12 @@
 
   /* ---------- hero (home only) ---------- */
   function renderHero() {
-    const el = $("#hero-content");
-    if (!el) return;
+    document.querySelectorAll("[data-hero-variant]").forEach(el => renderHeroVariant(el, el.dataset.heroVariant === "desktop"));
+  }
 
+  function renderHeroVariant(el, isDesktop) {
     const trustText = el.querySelector(".hero-trust-text");
-    if (trustText) trustText.textContent = cfg.hero.badge || "";
+    if (trustText) trustText.textContent = (isDesktop && cfg.hero.desktopBadge) || cfg.hero.badge || "";
 
     const clockEl = el.querySelector("#pktLiveClock");
     if (clockEl) {
@@ -267,12 +268,15 @@
     }
 
     const HERO_ICONS = {
+      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.63 5.63l2.83 2.83M15.54 15.54l2.83 2.83M18.37 5.63l-2.83 2.83M5.63 18.37l2.83-2.83"/></svg>`,
+      target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>`,
       diamond: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10l4-6Z"/><path d="M2 10h20M9 4l3 17 3-17M6 4l3 6m6 0 3-6"/></svg>`,
       package: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>`,
       monitor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>`
     };
-    const chips = (cfg.hero.chips || []).map(c => ({ icon: HERO_ICONS[c.icon] || "", label: c.label }));
-    const chipsEl = $("#hero-chips");
+    const chipSource = (isDesktop && cfg.hero.desktopChips) || cfg.hero.chips || [];
+    const chips = chipSource.map(c => ({ icon: HERO_ICONS[c.icon] || "", label: c.label }));
+    const chipsEl = el.querySelector(".hero-chips");
     if (chipsEl) {
       chipsEl.innerHTML = chips.map(c => `
         <div class="hero-chip"><span class="chip-icon">${c.icon}</span><span>${esc(c.label)}</span></div>`).join("");

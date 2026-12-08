@@ -2385,6 +2385,9 @@ body.has-intro {
 }
 
 
+/* ===== Mobile-only (≤860px): newer homepage/mobile styles added from Nov 29 onward.
+   Desktop (≥861px) intentionally uses the earlier design restored from the Oct 20 version. ===== */
+@media (max-width: 860px) {
 
 
 
@@ -4002,3 +4005,9 @@ body[data-page="home"] .hero-chip .chip-icon svg{
     flex-basis: 46px;
   }
 }
+
+} /* end mobile-only block */
+
+/* Hero variants: earlier hero on desktop, current hero on mobile. */
+@media (min-width: 861px) { .hero--mobile { display: none !important; } }
+@media (max-width: 860px) { .hero--desktop { display: none !important; } }
