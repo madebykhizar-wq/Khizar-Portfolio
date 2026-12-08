@@ -34,9 +34,9 @@ function generateProjectHtml(p) {
   const title = `${p.title} — Brand & Packaging Case Study | Made by Khizar`;
   const rawDesc = p.description || p.caseStudy?.intro || `Explore the ${p.title} brand identity and design case study by Khizar Hayat (Made by Khizar).`;
   const description = rawDesc.replace(/\s+/g, ' ').trim().slice(0, 160);
-  const canonicalUrl = `https://madebykhizar.com/projects/${slug}.html`;
-  const previewImage = p.cover || p.thumbnail || 'https://madebykhizar.com/assets/my-photo.jpg';
-  const fullPreviewImage = previewImage.startsWith('http') ? previewImage : `https://madebykhizar.com/${previewImage.replace(/^\/+/, '')}`;
+  const canonicalUrl = `https://www.madebykhizar.com/projects/${slug}.html`;
+  const previewImage = p.cover || p.thumbnail || 'https://www.madebykhizar.com/assets/my-photo.jpg';
+  const fullPreviewImage = previewImage.startsWith('http') ? previewImage : `https://www.madebykhizar.com/${previewImage.replace(/^\/+/, '')}`;
   const services = Array.isArray(p.services) ? p.services : [p.tag || 'Brand Identity'];
   const year = p.year || '2026';
   const client = p.client || p.title;
@@ -66,15 +66,15 @@ function generateProjectHtml(p) {
         "keywords": services.join(", "),
         "creator": {
           "@type": "Person",
-          "@id": "https://madebykhizar.com/#person",
+          "@id": "https://www.madebykhizar.com/#person",
           "name": "Khizar Hayat",
-          "url": "https://madebykhizar.com/"
+          "url": "https://www.madebykhizar.com/"
         },
         "publisher": {
           "@type": "ProfessionalService",
-          "@id": "https://madebykhizar.com/#business",
+          "@id": "https://www.madebykhizar.com/#business",
           "name": "Made by Khizar",
-          "url": "https://madebykhizar.com/"
+          "url": "https://www.madebykhizar.com/"
         }
       },
       {
@@ -85,13 +85,13 @@ function generateProjectHtml(p) {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://madebykhizar.com/"
+            "item": "https://www.madebykhizar.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Selected Work",
-            "item": "https://madebykhizar.com/work.html"
+            "item": "https://www.madebykhizar.com/work.html"
           },
           {
             "@type": "ListItem",

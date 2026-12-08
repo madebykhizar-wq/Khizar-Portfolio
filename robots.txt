@@ -1,26 +1,37 @@
+# Made by Khizar — robots.txt
+# Note: a crawler obeys only the most specific group that names it, so every
+# group repeats the private-path rules.
+
+# All crawlers (search engines and AI assistants)
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Allow: /
 
-# Search Engine Crawlers
+# Search engines
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
-# AI Search Discovery & Answer Engine Crawlers (ChatGPT Search, Perplexity, Apple)
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
+User-agent: DuckDuckBot
 User-agent: Applebot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
-User-agent: Claude-Web
+# AI search & answer engines (AEO / GEO visibility)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
-Sitemap: https://madebykhizar.com/sitemap.xml
+Sitemap: https://www.madebykhizar.com/sitemap.xml

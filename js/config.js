@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
     favicon192: "assets/favicon-192.png",
     faviconSmall: "assets/favicon-32.png",
     appleTouchIcon: "assets/favicon-180.png",
-    siteTitle: "Khizar Hayat | Made by Khizar — Brand Identity & Packaging Designer"
+    siteTitle: "Packaging & Brand Identity Designer in Pakistan | Made by Khizar"
   },
 
   // ===========================================================
@@ -93,7 +93,7 @@ window.SITE_CONFIG = {
     phone: "+923420255825",
     whatsapp: "+923420255825",
     website: "madebykhizar.com",
-    photo: "assets/my-photo.png",
+    photo: "assets/my-photo.webp",
     photoSectionHeading: "The designer behind the work.",
     photoSectionHighlight: "behind the work.",
     photoSectionBioHighlight: "6+ years",
@@ -331,20 +331,20 @@ window.SITE_CONFIG = {
     ogImage: "",
     pages: {
       home: {
-        title: "Khizar Hayat | Made by Khizar — Brand Identity & Packaging Designer",
-        description: "Khizar Hayat (Made by Khizar) is a brand identity and packaging designer helping startups and product businesses build clear, memorable brands."
+        title: "Packaging & Brand Identity Designer in Pakistan | Made by Khizar",
+        description: "Khizar Hayat (Made by Khizar) designs FMCG packaging, labels and brand identities for consumer brands in Pakistan, UAE, UK & US. 6+ years, 450+ packaging lines."
       },
       about: {
-        title: "About Khizar Hayat | Made by Khizar — Brand & Packaging Designer",
-        description: "Learn about Khizar Hayat (Made by Khizar), a brand identity and packaging designer based in Gujranwala, Pakistan, working with founders internationally."
+        title: "About Khizar Hayat — Packaging & Brand Designer, Pakistan | Made by Khizar",
+        description: "Khizar Hayat is a packaging and brand identity designer from Gujranwala, Pakistan, with 6+ years' experience and 450+ packaging designs for consumer brands."
       },
       services: {
-        title: "Brand & Packaging Design Services | Made by Khizar",
-        description: "Explore brand identity, logo systems, packaging design, guidelines and brand collateral services by Khizar Hayat (Made by Khizar)."
+        title: "Packaging Design & Brand Identity Services | Made by Khizar",
+        description: "FMCG packaging design, label & dieline artwork, logo and brand identity systems, and brand guidelines for consumer brands. Clear scope, print-ready files."
       },
       work: {
-        title: "Selected Work | Made by Khizar — Brand & Packaging Portfolio",
-        description: "Browse selected brand identity, logo systems and packaging design projects by Khizar Hayat (Made by Khizar)."
+        title: "Packaging & Branding Portfolio — Case Studies | Made by Khizar",
+        description: "Case studies in FMCG packaging, label design, logo systems and brand identity by Khizar Hayat (Made by Khizar) for consumer brands worldwide."
       }
     }
   },

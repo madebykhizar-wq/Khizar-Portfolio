@@ -735,7 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const playHeroAnimation = () => {
       if (window._heroAnimationPlayed) return;
       window._heroAnimationPlayed = true;
-      const heading = document.querySelectorAll('.hero h1');
+      const heading = document.querySelectorAll('.hero h1, .hero .hero-title');
       if (heading.length) {
         gsap.timeline({
           defaults: { ease: 'power3.out', force3D: true },
@@ -750,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
           .from('.hero-trust', { y: 12, opacity: 0, duration: 0.35, clearProps: 'all' })
           .from('.hero-chip', { y: 12, opacity: 0, duration: 0.3, stagger: 0.05, clearProps: 'all' }, '-=0.15')
           .from(heading, { y: 32, opacity: 0, duration: 0.6, clearProps: 'all' }, '-=0.15')
-          .from('.hero h1 em', { y: 14, opacity: 0, duration: 0.5, clearProps: 'all' }, '-=0.35')
+          .from('.hero h1 em, .hero .hero-title em', { y: 14, opacity: 0, duration: 0.5, clearProps: 'all' }, '-=0.35')
           .from('.hero-side p', { y: 14, opacity: 0, duration: 0.45, clearProps: 'all' }, '-=0.2')
           .from('.hero-cta', { y: 16, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'all' }, '-=0.15')
           .from('.hero-credibility', { y: 10, opacity: 0, duration: 0.35, clearProps: 'all' }, '-=0.15');

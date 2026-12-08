@@ -223,7 +223,7 @@
       } catch (e) {}
     }
 
-    const titleEl = el.querySelector(".hero-master-title") || el.querySelector("h1");
+    const titleEl = el.querySelector(".hero-master-title") || el.querySelector(".hero-title") || el.querySelector("h1");
     if (titleEl && cfg.hero.headline) {
       titleEl.innerHTML = cfg.hero.headline;
     }
@@ -608,7 +608,7 @@
           .map(item => item.candidate);
     relatedGrid.innerHTML = related.map(candidate => `
       <button type="button" class="cs-related-card" data-related-project="${esc(String(candidate.id || candidate.title))}">
-        <img src="${esc(safeUrl(candidate.thumbnail))}" alt="" loading="lazy">
+        <img src="${esc(safeUrl(candidate.thumbnail))}" alt="${esc(candidate.title)} project thumbnail" loading="lazy">
         <span class="cs-related-card-copy">
           <span>${esc(candidate.category || candidate.tag || "Project")}</span>
           <strong>${esc(candidate.title)}</strong>

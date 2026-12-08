@@ -35,6 +35,24 @@
 
     // Respect user's reduced-motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Show the greeting only once per browser session: repeat page views load
+    // instantly (better LCP / Core Web Vitals and less waiting for visitors).
+    let seenThisSession = false;
+    try {
+      seenThisSession = sessionStorage.getItem('mbk-intro-seen') === '1';
+      sessionStorage.setItem('mbk-intro-seen', '1');
+    } catch (e) {}
+
+    if (seenThisSession) {
+      preloader.classList.add('intro-complete');
+      preloader.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('has-intro');
+      isFinished = true;
+      document.dispatchEvent(new CustomEvent('intro-reveal-start'));
+      return;
+    }
+
     if (prefersReducedMotion) {
       finishIntro();
       return;

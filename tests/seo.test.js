@@ -18,7 +18,7 @@ test('robots.txt exists, allows search and AI search crawlers, and references si
   assert.ok(content.includes('Disallow: /api/'), 'Must disallow private API routes');
   assert.ok(content.includes('OAI-SearchBot'), 'Must include OAI-SearchBot directive for ChatGPT search');
   assert.ok(content.includes('PerplexityBot'), 'Must include PerplexityBot directive');
-  assert.ok(content.includes('Sitemap: https://madebykhizar.com/sitemap.xml'), 'Must declare sitemap location');
+  assert.ok(content.includes('Sitemap: https://www.madebykhizar.com/sitemap.xml'), 'Must declare sitemap location');
 });
 
 test('llms.txt exists and contains authoritative studio and services summary', () => {
@@ -41,13 +41,13 @@ test('sitemap.xml exists, is valid XML, and includes all canonical pages & proje
 
   assert.ok(content.startsWith('<?xml'), 'Must start with XML declaration');
   assert.ok(content.includes('<urlset'), 'Must contain urlset root tag');
-  assert.ok(content.includes('https://madebykhizar.com/'), 'Must contain home URL');
-  assert.ok(content.includes('https://madebykhizar.com/services.html'), 'Must contain services URL');
-  assert.ok(content.includes('https://madebykhizar.com/work.html'), 'Must contain work URL');
-  assert.ok(content.includes('https://madebykhizar.com/about.html'), 'Must contain about URL');
-  assert.ok(content.includes('https://madebykhizar.com/packaging-intelligence.html'), 'Must contain packaging intelligence URL');
-  assert.ok(content.includes('https://madebykhizar.com/projects/synvora.html'), 'Must contain synvora project URL');
-  assert.ok(content.includes('https://madebykhizar.com/projects/bioxy.html'), 'Must contain bioxy project URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/'), 'Must contain home URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/services.html'), 'Must contain services URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/work.html'), 'Must contain work URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/about.html'), 'Must contain about URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/packaging-intelligence.html'), 'Must contain packaging intelligence URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/projects/synvora.html'), 'Must contain synvora project URL');
+  assert.ok(content.includes('https://www.madebykhizar.com/projects/bioxy.html'), 'Must contain bioxy project URL');
   assert.ok(!content.includes('/admin/'), 'Sitemap must never include admin URLs');
   assert.ok(!content.includes('/api/'), 'Sitemap must never include api URLs');
 });
@@ -80,7 +80,7 @@ for (const pageRel of pagesToTest) {
 
     // Canonical link check
     const canonicalMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
-    assert.ok(canonicalMatch && canonicalMatch[1].startsWith('https://madebykhizar.com/'), `${pageRel} must have canonical link to https://madebykhizar.com/`);
+    assert.ok(canonicalMatch && canonicalMatch[1].startsWith('https://www.madebykhizar.com/'), `${pageRel} must have canonical link to https://www.madebykhizar.com/`);
 
     // Open Graph checks
     assert.ok(html.includes('og:title'), `${pageRel} must have og:title`);
