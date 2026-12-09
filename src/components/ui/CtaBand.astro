@@ -4,7 +4,7 @@ import { SITE } from '../../data/site';
 interface Props { title?: string; text?: string; }
 const {
   title = 'Have a brand worth <em>building properly?</em>',
-  text = 'Tell us where the business is going. You will get a clear, honest reply from Khizar — usually within one working day — with next steps or the right person to talk to.',
+  text = 'Tell us where the business is going. Khizar replies personally, usually within one working day.',
 } = Astro.props;
 ---
 <section class="cta section--night" aria-labelledby="cta-title">
@@ -15,7 +15,7 @@ const {
       <p class="lead" data-reveal>{text}</p>
       <div class="btn-row" data-reveal style="--i:1">
         <a href="/contact" class="btn btn--accent" data-cta="cta_band_start">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
-        <a href={SITE.whatsappMessage} class="btn btn--ghost" target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp Khizar</a>
+        <a href={SITE.whatsappMessage} class="btn btn--ghost" target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp<span class="cta__long"> Khizar</span></a>
       </div>
     </div>
     <svg class="cta__reg" viewBox="0 0 200 200" aria-hidden="true">
@@ -40,9 +40,12 @@ const {
     .cta__title, .cta__side { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
-    .cta__grid { gap: var(--s-4); }
-    .cta__title { font-size: var(--fs-h2); }
-    .cta__side { gap: var(--s-4); font-size: 0.92rem; }
-    .cta__reg { width: 10rem; right: -3rem; top: -3rem; }
+    .cta { padding-block: 2.25rem; }
+    .cta__grid { gap: var(--s-3); }
+    .cta__title { font-size: clamp(1.5rem, 1.1rem + 2.4vw, 1.9rem); }
+    .cta__side { gap: var(--s-4); }
+    .cta__side .lead { font-size: 0.9rem; }
+    .cta__side .btn-row { flex-wrap: nowrap; }
+    .cta__long, .cta__reg { display: none; }
   }
 </style>
