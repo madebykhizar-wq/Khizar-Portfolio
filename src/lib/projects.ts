@@ -43,6 +43,8 @@ export interface Project {
   thumb: Media;
   gallery: Media[];
   behance?: string;
+  /** Featured in the Studio export or in the work entry. */
+  featured: boolean;
 }
 
 const localImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/projects/**/*.{jpg,jpeg,png,webp}', {
@@ -80,6 +82,7 @@ export async function getProjects(): Promise<Project[]> {
       thumb: resolveMedia(r.thumbnail || r.cover || images[0] || ''),
       gallery: [...new Set(images)].map(resolveMedia),
       behance: r.behanceLink || undefined,
+      featured: Boolean(entry.data.featured || r.featured),
     });
   }
   return projects.sort((a, b) => a.entry.data.order - b.entry.data.order);

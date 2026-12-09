@@ -4,6 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Media from '../../components/ui/Media.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
+import CropFrame from '../../components/brand/CropFrame.astro';
+import Register from '../../components/brand/Register.astro';
+import RegMark from '../../components/brand/RegMark.astro';
 import { caseStudies, resolveMedia, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
@@ -51,13 +54,18 @@ const creativeWork = {
   publisher: { '@id': ORG_ID },
   keywords: services.map((s) => s.name).join(', '),
 };
+const brief = d.brief ?? d.challenge;
 const story = [
   { k: 'Context', v: d.context },
-  { k: 'Challenge', v: d.challenge },
+  ...(d.brief ? [{ k: 'Challenge', v: d.challenge }] : []),
   { k: 'Strategy', v: d.strategy },
   { k: 'Creative direction', v: d.direction },
   { k: 'Execution', v: d.execution },
 ].filter((s) => s.v);
+// Credits: MBK's own role is known; anything else must come from the entry.
+const credits = d.credits.length ? d.credits : [{ role: 'Strategy, design & art direction', name: 'Khizar Hayat, Made By Khizar' }];
+const industryNames = industries.map((i) => i.name);
+const nextData = next.entry.data;
 ---
 <BaseLayout title={title} description={description} image={coverAbs} schema={[webPage(path, title, description), creativeWork, breadcrumbs(crumbs)]}>
   <article>
@@ -68,25 +76,43 @@ const story = [
           <p class="label cs-hero__eyebrow" data-reveal>
             {d.divisions.map((k) => <span class="div-chip" data-division={k}>{getDivision(k).name}</span>)}
           </p>
-          <h1 class="cs-hero__title display" data-reveal-lines>{project.title}</h1>
+          <h1 class="cs-hero__title display"><Register>{project.title}</Register></h1>
           <p class="lead cs-hero__sum" data-reveal style="--i:2">{d.summary}</p>
-          <dl class="spec cs-hero__spec" data-reveal style="--i:3">
-            <dt>Client</dt><dd>{project.client}</dd>
-            <dt>Sector</dt><dd>{d.sector}</dd>
-            <dt>Engagement</dt><dd>{d.engagement}</dd>
-            <dt>Year</dt><dd>{project.year}</dd>
-          </dl>
         </div>
+        <dl class="cs-meta" data-reveal style="--i:3">
+          <div><dt>Client</dt><dd>{project.client}</dd></div>
+          <div><dt>Industry</dt><dd>{industryNames.length ? industryNames.join(', ') : d.sector}</dd></div>
+          {d.city && <div><dt>City</dt><dd>{d.city}</dd></div>}
+          <div><dt>Year</dt><dd>{project.year}</dd></div>
+          <div class="cs-meta__services"><dt>Services</dt><dd>
+            <ul role="list" class="chips">{services.map((sv) => <li><a class="chip" href={`/services/${sv.slug}`}>{sv.name}</a></li>)}</ul>
+          </dd></div>
+        </dl>
       </div>
     </header>
 
     <figure class="cs-cover">
       <div class="container">
-        <div class="cs-cover__frame crop"><div class="cs-cover__img" data-reveal="image">
-          <Media media={project.cover} alt={`${project.title} — key visual`} eager sizes="(min-width: 1440px) 1340px, 100vw" widths={[640, 960, 1280, 1600, 2000]} />
-        </div></div>
+        <CropFrame class="cs-cover__frame">
+          <div class="cs-cover__img" data-reveal="image">
+            {d.coverVideo ? (
+              <video src={d.coverVideo} poster={project.cover.src} muted loop playsinline autoplay preload="metadata" aria-label={`${project.title}: cover film`}></video>
+            ) : (
+              <Media media={project.cover} alt={`${project.title}: key visual`} eager sizes="(min-width: 1440px) 1340px, 100vw" widths={[640, 960, 1280, 1600, 2000]} />
+            )}
+          </div>
+        </CropFrame>
       </div>
     </figure>
+
+    {brief && (
+      <section class="section cs-brief" aria-labelledby="brief-h">
+        <div class="container cs-row">
+          <h2 id="brief-h" class="label cs-row__k"><RegMark size={14} /> The brief</h2>
+          <p class="cs-brief__v" data-reveal>{brief}</p>
+        </div>
+      </section>
+    )}
 
     {(story.length > 0 || d.objectives.length > 0) && (
       <section class="section cs-story" aria-label="Project story">
@@ -147,59 +173,109 @@ const story = [
       </section>
     )}
 
-    <section class="section" aria-labelledby="deliv-h">
-      <div class="container cs-close">
-        {d.deliverables.length > 0 && (
-          <div>
-            <h2 id="deliv-h" class="label label--muted">Deliverables</h2>
-            <ul role="list" class="cs-deliv">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
-          </div>
-        )}
-        {d.outcomes.length > 0 && (
-          <div>
-            <h2 class="label label--muted">Verified outcomes</h2>
-            <ul role="list" class="cs-deliv">{d.outcomes.map((x) => <li>{x}</li>)}</ul>
-          </div>
-        )}
-        <div>
-          <h2 class="label label--muted">Related services</h2>
-          <ul role="list" class="cs-links">
-            {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
-            {industries.map((s) => <li><a class="link" href={`/industries/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
-          </ul>
-          {project.behance && <p class="cs-behance"><a class="btn btn--ghost" href={project.behance} target="_blank" rel="noopener">Full presentation on Behance <ArrowUpRight class="icon" aria-hidden="true" /></a></p>}
+    <section class="section cs-did" aria-labelledby="deliv-h">
+      <div class="container cs-row">
+        <h2 id="deliv-h" class="label cs-row__k"><RegMark size={14} /> What we did</h2>
+        <div class="cs-did__body">
+          {d.deliverables.length > 0 && <ul role="list" class="chips chips--lg">{d.deliverables.map((x) => <li><span class="chip">{x}</span></li>)}</ul>}
+          {project.behance && <p class="cs-behance"><a class="link" href={project.behance} target="_blank" rel="noopener">Full presentation on Behance <ArrowUpRight class="icon" aria-hidden="true" /></a></p>}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper2 cs-outcome" aria-labelledby="out-h">
+      <div class="container cs-row">
+        <h2 id="out-h" class="label cs-row__k"><RegMark size={14} /> Outcome</h2>
+        <div class="cs-outcome__body">
+          {d.results.length > 0 && (
+            <dl class="cs-results">
+              {d.results.map((r) => (
+                <div class="cs-result">
+                  <dt class="cs-result__v">{r.value}{r.demo && <span class="demo-badge">Demo</span>}</dt>
+                  <dd class="muted">{r.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {d.outcomes.length > 0 && <ul role="list" class="cs-list">{d.outcomes.map((x) => <li>{x}</li>)}</ul>}
+          {d.results.length === 0 && d.outcomes.length === 0 && (
+            <p class="cs-pending"><span class="demo-badge">Demo</span> Results for this project are not published yet. We only show numbers the client has confirmed, so this space stays empty until then.</p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cs-credits" aria-labelledby="cred-h">
+      <div class="container cs-row">
+        <h2 id="cred-h" class="label cs-row__k"><RegMark size={14} /> Credits</h2>
+        <div class="cs-credits__body">
+          <dl class="spec">{credits.map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}</dl>
+          {(services.length > 0 || industries.length > 0) && (
+            <ul role="list" class="cs-links">
+              {services.map((sv) => <li><a class="link" href={`/services/${sv.slug}`}>{sv.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+              {industries.map((sv) => <li><a class="link" href={`/industries/${sv.slug}`}>{sv.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+            </ul>
+          )}
         </div>
       </div>
     </section>
 
     <nav class="cs-next" aria-label="Next case study">
-      <a href={`/work/${next.slug}`} class="container cs-next__link">
-        <span class="label label--muted">Next case study</span>
-        <span class="cs-next__title">{next.title} <ArrowRight class="icon icon--lg" aria-hidden="true" /></span>
+      <a href={`/work/${next.slug}`} class="cs-next__link">
+        <span class="container cs-next__text">
+          <span class="label cs-next__k">Next project <ArrowRight class="icon cs-next__down" aria-hidden="true" /></span>
+          <span class="cs-next__title">{next.title}</span>
+          <span class="cs-next__meta label">{nextData.sector} · {next.year}</span>
+        </span>
+        <span class="cs-next__peek" aria-hidden="true">
+          <Media media={next.cover} alt="" sizes="100vw" widths={[640, 1280, 1920]} />
+        </span>
       </a>
     </nav>
+
+    <aside class="cs-sticky" data-cs-sticky aria-label="Start a project" hidden>
+      <span class="cs-sticky__q">Want this for your brand?</span>
+      <a class="btn btn--accent" href="/contact" data-cta="case_sticky_start">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+    </aside>
   </article>
   <CtaBand title="Want work like this <em>for your brand?</em>" />
 </BaseLayout>
 
 <style>
-  .cs-hero { padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(2rem, 1rem + 3vw, 4rem); }
+  .cs-hero { padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--s-7); }
   .cs-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: end; }
   .cs-hero__eyebrow { grid-column: 1 / -1; display: flex; gap: 1.25rem; flex-wrap: wrap; }
   .cs-hero__title { grid-column: 1 / -1; }
-  .cs-hero__sum { grid-column: 1 / span 6; }
-  .cs-hero__spec { grid-column: 8 / -1; }
-  .cs-cover__frame { aspect-ratio: 16 / 9; background: var(--paper-3); }
+  .cs-hero__sum { grid-column: 1 / span 7; }
+
+  /* Meta row: Client · Industry · City · Year · Services */
+  .cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr); gap: var(--s-4) var(--col-gap); margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .cs-meta > div { display: grid; gap: var(--s-2); align-content: start; }
+  .cs-meta dt { font-family: var(--font-mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); }
+  .cs-meta dd { margin: 0; font-size: var(--fs-small); }
+  .cs-meta__services { grid-column: -2 / -1; }
+
+  .cs-cover { margin: 0; }
+  :global(.cs-cover__frame) { aspect-ratio: 16 / 9; background: var(--paper-3); }
   .cs-cover__img { width: 100%; height: 100%; overflow: hidden; }
-  .cs-cover__img :global(img), .cs-cover__img :global(picture) { width: 100%; height: 100%; display: block; }
+  .cs-cover__img :global(img), .cs-cover__img :global(picture), .cs-cover__img video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  /* Editorial row: label in columns 1–3, content in 5–12 */
+  .cs-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--col-gap); }
+  .cs-row__k { grid-column: 1 / span 3; display: inline-flex; align-items: center; gap: 0.6rem; align-self: start; color: var(--vermilion-ink); }
+  .cs-row > :not(.cs-row__k) { grid-column: 5 / -1; }
+  .cs-brief__v { font-family: var(--font-display); font-size: var(--fs-heading); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: pretty; }
+
+  .cs-story { padding-top: 0; }
   .cs-story__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .cs-story__aside { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
   .cs-obj ol { margin-top: var(--s-3); display: grid; }
   .cs-obj li { display: grid; grid-template-columns: 2.25rem 1fr; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
-  .cs-story__main { grid-column: 6 / -1; display: grid; gap: var(--s-7); }
+  .cs-story__main { grid-column: 5 / -1; display: grid; gap: var(--s-7); }
   .cs-chapter { display: grid; gap: var(--s-3); }
   .cs-chapter__k { color: var(--vermilion-ink); }
   .cs-chapter__v { font-family: var(--font-display); font-size: var(--fs-subhead); line-height: 1.45; letter-spacing: -0.012em; font-weight: 600; }
+
   .cs-gal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); padding-block: var(--s-7); border-top: 1px solid var(--night-line); }
   .cs-gal:first-child { border-top: 0; padding-top: 0; }
   .cs-gal__text { grid-column: 1 / span 4; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
@@ -211,25 +287,82 @@ const story = [
   .cs-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .cs-more__img { aspect-ratio: 4 / 3; background: var(--paper-3); overflow: hidden; }
   .cs-more__img :global(img) { width: 100%; height: 100%; }
-  .cs-close { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
-  .cs-deliv, .cs-links { margin-top: var(--s-4); display: grid; }
-  .cs-deliv li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-  .cs-links { gap: 0.75rem; }
-  .cs-behance { margin-top: var(--s-6); }
-  .cs-next { border-top: 1px solid var(--line); }
-  .cs-next__link { display: grid; gap: var(--s-3); padding-block: clamp(3rem, 2rem + 4vw, 6rem); text-decoration: none; }
-  .cs-next__title { font-family: var(--font-display); font-size: var(--fs-heading); letter-spacing: -0.04em; line-height: 1; display: inline-flex; align-items: center; gap: 1rem; transition: color var(--dur-2); }
-  .cs-next__title :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
-  .cs-next__link:hover .cs-next__title { color: var(--vermilion-ink); }
-  .cs-next__link:hover .cs-next__title :global(.icon) { transform: translateX(0.3em); }
+
+  .cs-did__body, .cs-outcome__body, .cs-credits__body { display: grid; gap: var(--s-6); align-content: start; }
+  .cs-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s-5) var(--col-gap); }
+  .cs-result { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+  .cs-result__v { font-family: var(--font-display); font-size: var(--fs-heading); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  .cs-result dd { margin: 0; }
+  .cs-list { display: grid; }
+  .cs-list li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .cs-pending { max-width: 46ch; color: var(--stone); }
+  .cs-pending .demo-badge { margin-inline: 0 0.5em; }
+  .cs-links { display: grid; gap: 0.75rem; }
+  .cs-behance { margin: 0; }
+
+  /* Next project: full-width, the next cover peeks in from below */
+  .cs-next { overflow: hidden; border-top: 1px solid var(--line); }
+  .cs-next__link { position: relative; display: block; text-decoration: none; color: inherit; }
+  .cs-next__text { position: relative; z-index: 1; display: grid; gap: var(--s-3); padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--s-6); }
+  .cs-next__k { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--stone); }
+  .cs-next__down { transform: rotate(90deg); transition: transform var(--dur-2) var(--ease-out); }
+  .cs-next__title { font-family: var(--font-display); font-size: var(--fs-display); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; transition: color var(--dur-2); }
+  .cs-next__meta { color: var(--stone); }
+  .cs-next__peek { display: block; height: clamp(7rem, 4rem + 10vw, 14rem); overflow: hidden; margin-inline: var(--gutter); border-radius: var(--radius) var(--radius) 0 0; background: var(--paper-3); }
+  .cs-next__peek :global(img), .cs-next__peek :global(picture) { width: 100%; height: 160%; display: block; object-fit: cover; object-position: top; transition: transform var(--dur-4) var(--ease-out); }
+  .cs-next__link:hover .cs-next__title, .cs-next__link:focus-visible .cs-next__title { color: var(--vermilion-ink); }
+  .cs-next__link:hover .cs-next__down { transform: rotate(90deg) translateX(0.3em); }
+  .cs-next__link:hover .cs-next__peek :global(img) { transform: translateY(-12%); }
+
+  /* Sticky mini-CTA: after half the page, hidden again near the end */
+  .cs-sticky {
+    position: fixed; z-index: 40; right: var(--gutter); bottom: max(var(--s-4), env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: var(--s-4); padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+    background: var(--ink); color: var(--paper); border: 1px solid rgb(255 255 255 / 0.14); border-radius: var(--radius-pill); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    transform: translateY(150%); opacity: 0; transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2);
+  }
+  .cs-sticky.is-on { transform: none; opacity: 1; }
+  .cs-sticky__q { font-size: var(--fs-small); }
+  .cs-sticky :global(.btn) { min-height: 2.5rem; }
+
   @media (max-width: 960px) {
-    .cs-hero__sum, .cs-hero__spec, .cs-story__aside, .cs-story__main, .cs-gal__text, .cs-gal__imgs { grid-column: 1 / -1; }
+    .cs-hero__sum, .cs-story__aside, .cs-story__main, .cs-gal__text, .cs-gal__imgs { grid-column: 1 / -1; }
     .cs-story__aside, .cs-gal__text { position: static; }
-    .cs-close { grid-template-columns: 1fr; }
+    .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cs-meta__services { grid-column: 1 / -1; }
+    .cs-row__k, .cs-row > :not(.cs-row__k) { grid-column: 1 / -1; }
     .cs-more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .cs-brief__v { font-size: var(--fs-subhead); line-height: 1.35; }
+    .cs-next__title { font-size: var(--fs-heading); }
+    .cs-sticky { left: var(--gutter); justify-content: space-between; }
   }
   @media (max-width: 520px) {
     .cs-gal__imgs { grid-template-columns: 1fr; }
     .cs-more { grid-template-columns: 1fr; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-sticky, .cs-next__peek :global(img) { transition: none; }
+  }
 </style>
+
+<script>
+  // Sticky mini-CTA: on after 50% of the article, off once the CTA band or footer shows.
+  const bar = document.querySelector<HTMLElement>('[data-cs-sticky]');
+  const article = document.querySelector<HTMLElement>('article');
+  if (bar && article) {
+    bar.hidden = false;
+    const end = document.querySelector('.cs-next');
+    let endInView = false;
+    if (end) new IntersectionObserver(([e]) => { endInView = e.isIntersecting || e.boundingClientRect.top < 0; update(); }).observe(end);
+    function update() {
+      const box = article!.getBoundingClientRect();
+      const half = -box.top > box.height * 0.5 - window.innerHeight;
+      bar!.classList.toggle('is-on', half && !endInView);
+      bar!.inert = !(half && !endInView);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

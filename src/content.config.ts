@@ -28,7 +28,19 @@ const work = defineCollection({
     execution: z.string().optional(),
     deliverables: z.array(z.string()).default([]),
     palette: z.array(z.object({ name: z.string(), hex: z.string() })).default([]),
+    /** Verified, client-approved outcomes only. Never invented. */
     outcomes: z.array(z.string()).default([]),
+    // Phase 2 case-study fields. All optional: anything missing renders as a
+    // clearly labelled DEMO placeholder or is left out, never guessed.
+    /** The brief in two or three sentences. Falls back to `challenge`. */
+    brief: z.string().optional(),
+    city: z.string().optional(),
+    /** Optional looping cover video (muted, no audio). Poster = cover image. */
+    coverVideo: z.string().optional(),
+    featured: z.boolean().default(false),
+    /** Headline results. `demo: true` (default) shows a DEMO badge until the client confirms. */
+    results: z.array(z.object({ value: z.string(), label: z.string(), demo: z.boolean().default(true) })).default([]),
+    credits: z.array(z.object({ role: z.string(), name: z.string() })).default([]),
   }),
 });
 
