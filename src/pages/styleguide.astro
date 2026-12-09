@@ -1,0 +1,218 @@
+---
+/**
+ * MBK design system reference (Phase 1 foundation). Not linked from the nav,
+ * not in the sitemap, and marked noindex.
+ */
+import { ArrowUpRight, MessageCircle } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Pictogram from '../components/ui/Pictogram.astro';
+import Register from '../components/brand/Register.astro';
+import RegMark from '../components/brand/RegMark.astro';
+import CropFrame from '../components/brand/CropFrame.astro';
+import Dieline from '../components/brand/Dieline.astro';
+import ColourBar from '../components/brand/ColourBar.astro';
+import { BRAND_GLYPHS } from '../data/brand';
+
+const colours = [
+  { name: 'paper', hex: '#f3eee5', role: 'Main canvas (~55%)' },
+  { name: 'night', hex: '#12110f', role: 'Hero, statements, footer (~25%)' },
+  { name: 'ink', hex: '#16130f', role: 'Text on paper' },
+  { name: 'stone', hex: '#686155', role: 'Secondary text (5.4:1 on paper)' },
+  { name: 'vermilion', hex: '#e4472a', role: 'Action colour only: CTAs, active state. Brand division' },
+  { name: 'cobalt', hex: '#3049d1', role: 'Website & Digital division, diagram data' },
+  { name: 'ochre', hex: '#d59a2b', role: 'Content & Growth division, highlights' },
+];
+const type = [
+  { token: 'display', px: '40 → 72', use: 'Hero, page and case study titles', sample: 'Building brands.' },
+  { token: 'heading', px: '28 → 40', use: 'Section titles', sample: 'Selected work' },
+  { token: 'subhead', px: '18 → 22', use: 'Card titles, leads, statements', sample: 'Packaging that wins the shelf' },
+  { token: 'body', px: '15 → 16', use: 'Running text', sample: 'Brand, packaging, websites and content for established businesses, built to win buyers.' },
+  { token: 'small', px: '13 → 14', use: 'Meta, chips, footer links', sample: 'Gujranwala, Pakistan · 2025 · Packaging' },
+  { token: 'label', px: '11 → 12', use: 'Eyebrows, table heads (uppercase)', sample: 'Founder-led creative studio' },
+];
+const space = [
+  ['s-1', 4], ['s-2', 8], ['s-3', 12], ['s-4', 16], ['s-5', 24], ['s-6', 32], ['s-7', 48], ['s-8', 80],
+] as const;
+const motion = [
+  ['--dur-1', '150ms', 'Hover colour, press'],
+  ['--dur-2', '300ms', 'Small UI, chips, menu items'],
+  ['--dur-3', '600ms', 'Reveals, image moves'],
+  ['--dur-4', '900ms', 'Hero intro, long sequences'],
+  ['--ease-out', 'expo out', 'Everything entering'],
+  ['--ease-in-out', 'expo in-out', 'Covers and page transitions'],
+];
+---
+<BaseLayout title="Design system | Made By Khizar" description="MBK design system reference." noindex>
+  <section class="section sg-hero">
+    <div class="container">
+      <p class="label label--muted sg-eyebrow"><ColourBar /> Design system · Phase 1</p>
+      <h1 class="display sg-title"><Register>From press sheet to screen.</Register></h1>
+      <p class="sg-lead">The foundation for every MBK page: tokens, type, brand marks, icons and motion. Source: <code>src/styles/tokens.css</code>, <code>src/components/brand/</code>, <code>docs/DESIGN_STRATEGY.md</code>.</p>
+    </div>
+  </section>
+
+  <!-- Colour -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead slug="Colour" index="01" title="Vermilion means <em>act.</em>" intro="Cobalt and ochre are division codes and diagram colours, never decoration." />
+      <ul class="sg-colours" role="list">
+        {colours.map((c) => (
+          <li>
+            <span class="sg-colours__chip" style={`background: var(--${c.name})`}></span>
+            <strong>{c.name}</strong>
+            <span class="sg-meta">{c.hex}</span>
+            <span class="sg-meta">{c.role}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="sg-meta sg-gap">Division codes: <span class="div-chip" data-division="brand">Brand & Creative</span> &nbsp; <span class="div-chip" data-division="digital">Website & Digital</span> &nbsp; <span class="div-chip" data-division="growth">Content & Growth</span></p>
+    </div>
+  </section>
+
+  <!-- Type -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead slug="Typography" index="02" title="Six sizes. <em>No exceptions.</em>" intro="Outfit for display and labels, Inter for text. Hierarchy comes from scale jumps, not extra weights or colours." />
+      <ol class="sg-type" role="list">
+        {type.map((t) => (
+          <li>
+            <div class="sg-type__meta"><span class="label">{t.token}</span><span class="sg-meta">{t.px}px · {t.use}</span></div>
+            <p class={`sg-type__sample sg-type__sample--${t.token}`}>{t.sample}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Space -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead slug="Spacing" index="03" title="A 4px rhythm, <em>eight steps.</em>" intro="Sections use --section: 48px on phones, 80px on desktop." />
+      <ul class="sg-space" role="list">
+        {space.map(([t, px]) => (
+          <li><span class="sg-space__bar" style={`width: var(--${t})`}></span><span class="sg-meta">--{t} · {px}px</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead slug="Actions" index="04" title="One primary action <em>per view.</em>" />
+      <div class="sg-row">
+        <a class="btn btn--accent" href="#" data-magnetic>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        <a class="btn btn--ghost" href="#">See our work</a>
+        <a class="btn btn--ghost" href="#"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp</a>
+        <a class="link" href="#">Text link <ArrowUpRight class="icon" aria-hidden="true" /></a>
+      </div>
+      <ul class="tags sg-gap" role="list"><li>Brand identity</li><li>Packaging</li><li>Websites</li><li>SEO</li></ul>
+    </div>
+  </section>
+
+  <!-- Icons -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead slug="Icons" index="05" title="The MBK glyph set." intro="24px grid, 1.5 stroke, round caps, no fills. Dashed strokes are dielines and folds. Lucide covers utility icons only." />
+      <ul class="sg-icons" role="list" data-draw-root>
+        {BRAND_GLYPHS.map((g) => (
+          <li><Pictogram name={g} size="lg" /><span class="sg-meta">{g}</span></li>
+        ))}
+      </ul>
+      <div class="sg-row sg-gap sg-sizes" aria-label="Icon sizes">
+        <Pictogram name="registration" size="sm" draw={false} /><span class="sg-meta">16</span>
+        <Pictogram name="registration" size="md" draw={false} /><span class="sg-meta">20</span>
+        <Pictogram name="registration" size="lg" draw={false} /><span class="sg-meta">28</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand primitives -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead slug="Brand marks" index="06" title="Production marks, <em>used sparingly.</em>" intro="One signature per page. These frame and divide; they never decorate empty space." />
+      <div class="sg-prims">
+        <figure>
+          <CropFrame><div class="sg-media">Case study cover</div></CropFrame>
+          <figcaption class="sg-meta">CropFrame: trim marks draw in around any image or video.</figcaption>
+        </figure>
+        <figure>
+          <div class="sg-row"><RegMark size={40} spin /><RegMark size={24} /><RegMark size={16} /></div>
+          <figcaption class="sg-meta">RegMark: section markers and accents. Spins a quarter turn on hover.</figcaption>
+          <div class="sg-row sg-gap"><ColourBar size="md" tints /></div>
+          <figcaption class="sg-meta">ColourBar: the four plates, with tint steps.</figcaption>
+        </figure>
+      </div>
+      <div class="sg-gap"><Dieline label="Fold here" /></div>
+      <p class="sg-meta sg-gap">Dieline: a divider drawn like a score line on a packaging net.</p>
+    </div>
+  </section>
+
+  <!-- Motion -->
+  <section class="section section--tight section--night on-night">
+    <div class="container">
+      <SectionHead slug="Motion" index="07" title="Into <em>register.</em>" intro="The signature motion: colour plates converge on the ink. Only transform, opacity and clip-path animate. With reduced motion, everything is simply visible." />
+      <p class="sg-demo display"><Register>Creating digital growth.</Register></p>
+      <p class="sg-demo-row">
+        <a href="#" class="sg-hoverlink"><Register hover>Hover me: plates slip out of register</Register></a>
+      </p>
+      <table class="sg-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
+        <tbody>{motion.map(([t, v, u]) => <tr><td><code>{t}</code></td><td>{v}</td><td>{u}</td></tr>)}</tbody>
+      </table>
+      <p class="sg-meta sg-gap">Page transitions: the press wipe. Click any nav link to see the new page pulled up over the old one.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sg-hero { padding-top: var(--s-7); }
+  .sg-eyebrow { display: flex; align-items: center; gap: var(--s-3); }
+  .sg-title { margin-block: var(--s-4); }
+  .sg-lead { max-width: 60ch; color: var(--stone); font-size: var(--fs-subhead); }
+  .sg-lead code, .sg-table code { font-size: var(--fs-small); }
+  .sg-meta { font-size: var(--fs-small); color: var(--stone); }
+  .on-night .sg-meta { color: var(--on-night-soft); }
+  .sg-gap { margin-top: var(--s-6); }
+  .sg-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+
+  .sg-colours { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-5); }
+  .sg-colours li { display: grid; gap: 0.2rem; font-size: var(--fs-small); }
+  .sg-colours__chip { height: 5rem; border-radius: var(--radius-m); border: 1px solid var(--line); margin-bottom: var(--s-2); }
+
+  .sg-type { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .sg-type li { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: var(--s-5); align-items: baseline; padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+  .sg-type__meta { display: grid; gap: 0.25rem; }
+  .sg-type__sample { margin: 0; }
+  .sg-type__sample--display { font: 700 var(--fs-display)/1 var(--font-display); letter-spacing: -0.045em; }
+  .sg-type__sample--heading { font: 600 var(--fs-heading)/1.05 var(--font-display); letter-spacing: -0.03em; }
+  .sg-type__sample--subhead { font: 600 var(--fs-subhead)/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .sg-type__sample--body { font-size: var(--fs-body); max-width: 60ch; }
+  .sg-type__sample--small { font-size: var(--fs-small); color: var(--stone); }
+  .sg-type__sample--label { font: 500 var(--fs-label) var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .sg-space { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
+  .sg-space li { display: flex; align-items: center; gap: var(--s-4); }
+  .sg-space__bar { display: block; height: 12px; background: var(--vermilion); }
+
+  .sg-icons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: var(--s-3); }
+  .sg-icons li { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-5) var(--s-3); border: 1px solid var(--line); border-radius: var(--radius-m); color: var(--ink); }
+  .sg-sizes { color: var(--ink); }
+
+  .sg-prims { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-7); align-items: start; }
+  .sg-prims figure { margin: 0; display: grid; gap: var(--s-4); }
+  .sg-media { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--paper-2); color: var(--stone); font-size: var(--fs-small); }
+
+  .sg-demo { margin-block: var(--s-6) var(--s-4); }
+  .sg-demo-row { margin-bottom: var(--s-6); }
+  .sg-hoverlink { color: var(--on-night); text-decoration: none; font: 600 var(--fs-subhead) var(--font-display); }
+  .sg-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  .sg-table th, .sg-table td { text-align: left; padding: var(--s-3) var(--s-2); border-bottom: 1px solid var(--night-line); }
+  .sg-table th { font: 500 var(--fs-label) var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; color: var(--on-night-soft); }
+
+  @media (max-width: 760px) {
+    .sg-type li { grid-template-columns: 1fr; gap: var(--s-2); }
+    .sg-prims { grid-template-columns: 1fr; }
+  }
+</style>

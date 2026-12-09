@@ -31,11 +31,11 @@ const d = project.entry.data;
   .pcard__img :global(img) { transition: transform 1.2s var(--ease-out); }
   .pcard__link:hover .pcard__media :global(img), .pcard__link:focus-visible .pcard__media :global(img) { transform: scale(1.05); }
   .pcard__meta { display: grid; gap: 0.5rem; }
-  .pcard__title { font-size: var(--fs-h3); }
-  .pcard--lg .pcard__title { font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
-  .pcard__sum { color: var(--stone); max-width: 52ch; font-size: 0.92rem; }
+  .pcard__title { font-size: var(--fs-subhead); }
+  .pcard--lg .pcard__title { font-size: var(--fs-heading); }
+  .pcard__sum { color: var(--stone); max-width: 52ch; font-size: var(--fs-body); }
   @media (max-width: 640px) { .pcard__sum { display: none; } .pcard__link { gap: var(--s-4); } }
-  .pcard__cta { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: 0.925rem; margin-top: 0.25rem; }
+  .pcard__cta { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-body); margin-top: 0.25rem; }
   .pcard__cta .icon { transition: transform var(--dur-2) var(--ease-out); }
   .pcard__link:focus-visible .pcard__cta,
   .pcard__link:hover .pcard__cta { color: var(--vermilion-ink); }

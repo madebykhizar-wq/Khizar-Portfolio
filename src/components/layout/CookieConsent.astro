@@ -23,13 +23,13 @@
     background: var(--paper);
     border: 1px solid var(--ink);
     box-shadow: 8px 8px 0 var(--ink);
-    font-size: 0.925rem;
+    font-size: var(--fs-body);
   }
   .consent a { color: var(--vermilion-ink); }
   .consent__actions { display: flex; gap: var(--s-3); flex-wrap: wrap; }
-  .consent .btn { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.9rem; }
+  .consent .btn { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: var(--fs-small); }
   @media (max-width: 560px) {
-    .consent { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: var(--s-4); gap: var(--s-3); font-size: 0.85rem; line-height: 1.45; box-shadow: 4px 4px 0 var(--ink); }
-    .consent .btn { min-height: 2.5rem; padding: 0.45rem 1rem; font-size: 0.85rem; }
+    .consent { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: var(--s-4); gap: var(--s-3); font-size: var(--fs-small); line-height: 1.45; box-shadow: 4px 4px 0 var(--ink); }
+    .consent .btn { min-height: 2.5rem; padding: 0.45rem 1rem; font-size: var(--fs-small); }
   }
 </style>

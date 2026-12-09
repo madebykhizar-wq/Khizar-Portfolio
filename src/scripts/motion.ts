@@ -19,6 +19,8 @@
  *   [data-step]                gets .is-active as it passes 70% of the viewport
  *   [data-count]               number counts up once when visible
  *   [data-parallax="6"]        subtle parallax (percent, capped at 8) on large images
+ *   [data-register]            "into register": colour plates (.reg__plate) start offset and
+ *                              converge on the ink layer (.reg__ink), then fade out
  *
  * Rules: initial hidden states exist only under html.js-motion (set inline in
  * the head, removed by a failsafe if this module never runs), so content is
@@ -185,10 +187,11 @@ function initDrawings() {
     const growX = rootEl.querySelectorAll<HTMLElement>('[data-grow="x"]');
     const growY = rootEl.querySelectorAll<HTMLElement>('[data-grow="y"]');
     const tl = gsap.timeline({ paused: true, onComplete: () => rootEl.classList.add('is-in') });
-    if (lines.length) tl.to(lines, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: 0.08 }, 0);
+    // Cap the total stagger so large groups (icon grids) never take more than ~1.2s to finish
+    if (lines.length) tl.to(lines, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: { amount: Math.min(0.08 * lines.length, 1.2) } }, 0);
     if (growY.length) tl.to(growY, { scaleY: 1, duration: 0.7, ease: 'power2.inOut', stagger: 0.08 }, 0);
     if (growX.length) tl.to(growX, { scaleX: 1, duration: 0.8, ease: 'power2.inOut', stagger: 0.08 }, 0.25);
-    if (fades.length) tl.to(fades, { opacity: 1, duration: 0.6, ease: 'none', stagger: 0.05 }, 0.2);
+    if (fades.length) tl.to(fades, { opacity: 1, duration: 0.6, ease: 'none', stagger: { amount: Math.min(0.05 * fades.length, 0.8) } }, 0.2);
     if (nodes.length) tl.to(nodes, { autoAlpha: 1, scale: 1, y: 0, duration: 0.6, ease: EASE, stagger: STAGGER }, lines.length ? 0.55 : 0);
     ScrollTrigger.create({ trigger: rootEl, start: 'clamp(top 80%)', once: true, onEnter: () => tl.play() });
   });
@@ -266,9 +269,26 @@ function initParallax() {
   });
 }
 
+/* ------------------------------------------------------------------ */
+/* Into register (MBK signature)                                       */
+/* ------------------------------------------------------------------ */
+function initRegister() {
+  const off = parseFloat(getComputedStyle(root).getPropertyValue('--register-offset')) || 8;
+  gsap.utils.toArray<HTMLElement>('[data-register]').forEach((el) => {
+    const ink = el.querySelector('.reg__ink');
+    const [a, b] = el.querySelectorAll('.reg__plate');
+    const tl = gsap.timeline({ paused: true, onStart: () => el.classList.add('is-in') });
+    tl.fromTo(a, { x: -off, y: off * 0.4, opacity: 0.7 }, { x: 0, y: 0, duration: DUR, ease: EASE }, 0)
+      .fromTo(b, { x: off, y: -off * 0.4, opacity: 0.7 }, { x: 0, y: 0, duration: DUR, ease: EASE }, 0)
+      .fromTo(ink, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out' }, 0.45)
+      .to([a, b], { opacity: 0, duration: 0.3, ease: 'power1.out' }, DUR - 0.15);
+    ScrollTrigger.create({ trigger: el, start: START, once: true, onEnter: () => tl.play() });
+  });
+}
+
 /** Everything that needs final states when motion is off (reduced motion / failsafe). */
 function showStatic() {
-  document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-lines], [data-draw-root], [data-step]').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-lines], [data-draw-root], [data-step], [data-register]').forEach((el) => {
     el.classList.add('is-in');
   });
   document.querySelectorAll<HTMLElement>('[data-step], [data-progress-step]').forEach((el) => el.classList.add('is-active'));
@@ -286,6 +306,7 @@ export function initMotion() {
   initProgress();
   initCounters();
   initParallax();
+  initRegister();
   // Recalculate once fonts and late images settle (no layout shift, just trigger positions)
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

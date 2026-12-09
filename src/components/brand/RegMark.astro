@@ -1,0 +1,17 @@
+---
+/** Registration target: the MBK brand mark for section markers and accents. */
+interface Props { size?: number; class?: string; spin?: boolean; }
+const { size = 24, class: cls = '', spin = false } = Astro.props;
+---
+<svg class:list={['regmark', spin && 'regmark--spin', cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+  <path d="M12 1v22M1 12h22" />
+  <circle cx="12" cy="12" r="6.5" />
+  <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none" />
+</svg>
+<style>
+  .regmark { flex: none; color: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    .regmark--spin { transition: transform var(--dur-3) var(--ease-out); }
+    :global(a:hover) .regmark--spin, .regmark--spin:hover { transform: rotate(90deg); }
+  }
+</style>

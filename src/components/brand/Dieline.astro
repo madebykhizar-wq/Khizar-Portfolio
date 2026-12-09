@@ -1,0 +1,24 @@
+---
+/**
+ * Dieline divider: a dashed fold line with a cut mark at each end and an
+ * optional label, like the score lines on a packaging net. Draws in with the
+ * existing [data-draw] preset (pathLength trick on the solid cut marks; the
+ * dashed fold fades).
+ */
+interface Props { label?: string; class?: string; }
+const { label, class: cls = '' } = Astro.props;
+---
+<div class:list={['dieline', cls]} data-draw-root role="presentation">
+  <svg class="dieline__svg" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 0v12M1000 0v12" pathLength="1" data-draw />
+    <path d="M8 6H992" stroke-dasharray="6 6" data-draw="fade" vector-effect="non-scaling-stroke" />
+  </svg>
+  {label && <span class="dieline__label label label--muted">{label}</span>}
+</div>
+<style>
+  .dieline { position: relative; display: grid; align-items: center; color: var(--line-strong); }
+  .dieline__svg { width: 100%; height: 12px; fill: none; stroke: currentColor; stroke-width: 1; overflow: visible; }
+  .dieline__label { position: absolute; left: 50%; transform: translateX(-50%); padding-inline: var(--s-3); background: var(--paper); }
+  :global(.section--night) .dieline { color: var(--night-line); }
+  :global(.section--night) .dieline__label { background: var(--night); }
+</style>

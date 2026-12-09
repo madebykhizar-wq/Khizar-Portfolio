@@ -35,7 +35,7 @@ const others = [
   .legal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .legal__aside { grid-column: 1 / span 3; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
   .legal__aside ul { display: grid; gap: 0.4rem; }
-  .legal__note { font-size: 0.85rem; padding: var(--s-4); border: 1px dashed var(--line-strong); margin-top: var(--s-4); }
+  .legal__note { font-size: var(--fs-small); padding: var(--s-4); border: 1px dashed var(--line-strong); margin-top: var(--s-4); }
   .legal__body { grid-column: 5 / -1; }
   .legal__body :global(h2:first-child) { margin-top: 0; }
   @media (max-width: 860px) { .legal__aside, .legal__body { grid-column: 1 / -1; position: static; } }

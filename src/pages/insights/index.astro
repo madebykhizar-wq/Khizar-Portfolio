@@ -47,7 +47,7 @@ const [lead, ...rest] = posts;
   .ins-lead { display: grid; gap: var(--s-4); padding: clamp(2rem, 1rem + 4vw, 4.5rem); background: var(--night); color: var(--on-night); text-decoration: none; position: relative; }
   .ins-lead .lead { color: var(--on-night-soft); max-width: 60ch; }
   .ins-lead .label--muted { color: var(--on-night-soft); }
-  .ins-lead__title { font-size: var(--fs-h2); max-width: 20ch; transition: color var(--dur-2); }
+  .ins-lead__title { font-size: var(--fs-heading); max-width: 20ch; transition: color var(--dur-2); }
   .ins-lead:hover .ins-lead__title { color: var(--vermilion); }
   .ins-lead__go { position: absolute; top: clamp(2rem, 1rem + 4vw, 4.5rem); right: clamp(2rem, 1rem + 4vw, 4.5rem); width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--vermilion); color: var(--ink); transition: transform var(--dur-2) var(--ease-out); }
   .ins-lead:hover .ins-lead__go { transform: rotate(45deg); }

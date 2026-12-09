@@ -62,8 +62,8 @@ import { DIVISIONS, SERVICES } from '../../data/services';
     border: 1px solid var(--ink); border-radius: var(--radius-pill);
     background: var(--paper); position: relative; z-index: 1;
   }
-  .eco__hub strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; }
-  .eco__hub .label { color: var(--stone); font-size: 0.66rem; }
+  .eco__hub strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subhead); letter-spacing: -0.02em; line-height: 1.1; }
+  .eco__hub .label { color: var(--stone); font-size: var(--fs-label); }
   .eco__hub-mark svg { width: 2.25rem; height: 2.25rem; display: block; fill: none; stroke: var(--vermilion); stroke-width: 1.5; }
   .eco__trunk { width: 1px; height: 2.5rem; background: var(--ink); transform-origin: top; }
   .eco__bus { width: calc((200% + 2 * var(--col-gap)) / 3); height: 1px; background: var(--ink); transform-origin: center; }
@@ -80,8 +80,8 @@ import { DIVISIONS, SERVICES } from '../../data/services';
     transition: border-color var(--dur-2), box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
   }
   .eco__idx { color: var(--c-ink); }
-  .eco__name { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.15; letter-spacing: -0.015em; }
-  .eco__promise { color: var(--stone); font-size: 0.9rem; }
+  .eco__name { font-family: var(--font-display); font-size: var(--fs-subhead); line-height: 1.15; letter-spacing: -0.015em; }
+  .eco__promise { color: var(--stone); font-size: var(--fs-small); }
   .eco__svcs {
     justify-self: stretch; display: grid; gap: 0; padding: var(--s-4) 0 0 var(--s-5);
     margin-left: var(--s-5); border-left: 1px solid var(--line-strong);
@@ -92,7 +92,7 @@ import { DIVISIONS, SERVICES } from '../../data/services';
   .eco__svc-icon { color: var(--c-ink); padding-top: 0.15rem; }
   .eco__svc-body { display: grid; gap: 0.2rem; }
   .eco__svc-name { font-weight: 600; }
-  .eco__svc-del { font-size: 0.82rem; color: var(--stone); line-height: 1.4; }
+  .eco__svc-del { font-size: var(--fs-small); color: var(--stone); line-height: 1.4; }
   .eco__svc:hover .eco__svc-name, .eco__svc:focus-visible .eco__svc-name { color: var(--c-ink); }
   .eco__cap { margin-top: var(--s-6); text-align: center; }
 
@@ -121,10 +121,10 @@ import { DIVISIONS, SERVICES } from '../../data/services';
   @media (max-width: 640px) {
     .eco__div { padding: var(--s-3) var(--s-4); }
     .eco__promise { display: none; }
-    .eco__name { font-size: 1.05rem; }
+    .eco__name { font-size: var(--fs-body); }
     .eco__hub { padding: 0.6rem 1rem 0.6rem 0.75rem; }
-    .eco__hub strong { font-size: 1.1rem; }
-    .eco__cap { margin-top: var(--s-4); font-size: 0.62rem; }
+    .eco__hub strong { font-size: var(--fs-body); }
+    .eco__cap { margin-top: var(--s-4); font-size: var(--fs-label); }
   }
 </style>
 

@@ -39,8 +39,8 @@ import { INDUSTRIES } from '../../data/industries';
     border: 1px solid var(--line-strong); color: var(--vermilion-ink);
     transition: background var(--dur-2), color var(--dur-2), border-color var(--dur-2);
   }
-  .ind__name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.015em; }
-  .ind__tp { display: grid; gap: 0.35rem; align-content: start; font-size: 0.86rem; color: var(--stone); }
+  .ind__name { font-family: var(--font-display); font-size: var(--fs-subhead); line-height: 1.15; letter-spacing: -0.015em; }
+  .ind__tp { display: grid; gap: 0.35rem; align-content: start; font-size: var(--fs-small); color: var(--stone); }
   .ind__tp span { padding-left: 0.85rem; position: relative; }
   .ind__tp span::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 1px; background: currentColor; }
   .ind__go { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink); padding-top: var(--s-3); border-top: 1px solid var(--line); }
@@ -60,7 +60,7 @@ import { INDUSTRIES } from '../../data/industries';
     .ind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
     .ind__card { padding: var(--s-4); gap: var(--s-3); }
     .ind__n, .ind__tp, .ind__go { display: none; }
-    .ind__name { font-size: 0.98rem; }
+    .ind__name { font-size: var(--fs-body); }
     .ind > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 </style>

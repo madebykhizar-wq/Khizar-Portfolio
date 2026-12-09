@@ -130,7 +130,7 @@ const principles = [
   .career { border-top: 1px solid var(--ink); }
   .career__item { display: grid; grid-template-columns: minmax(10rem, 0.3fr) 1fr; gap: var(--col-gap); padding: var(--s-6) 0; border-bottom: 1px solid var(--line-strong); }
   .career__main { display: grid; gap: var(--s-2); max-width: 70ch; }
-  .career__org { font-family: var(--font-display); font-size: 1.15rem; }
+  .career__org { font-family: var(--font-display); font-size: var(--fs-subhead); }
   .ab-how { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); align-items: center; }
   .ab-how__copy { grid-column: 1 / span 6; display: grid; gap: var(--s-5); }
   .ab-how__copy :global(.section-head) { margin-bottom: 0; }
@@ -139,7 +139,7 @@ const principles = [
   .ab-how__note { border-left: 2px solid var(--vermilion); padding-left: var(--s-4); }
   .princ { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); }
   .princ li { display: grid; gap: var(--s-3); align-content: start; border-top: 1px solid var(--night-line); padding-top: var(--s-5); }
-  .princ__n { font-family: var(--font-display); font-size: 3rem; color: var(--vermilion); line-height: 1; font-weight: 600; }
+  .princ__n { font-family: var(--font-display); font-size: var(--fs-heading); color: var(--vermilion); line-height: 1; font-weight: 600; }
   .princ p { color: var(--on-night-soft); }
   .ab-tools { display: grid; gap: var(--s-4); }
   @media (max-width: 960px) {
@@ -150,8 +150,8 @@ const principles = [
   }
   @media (max-width: 560px) {
     .princ { grid-template-columns: 1fr 1fr; gap: var(--s-4); }
-    .princ__n { font-size: 1.5rem; }
-    .princ p { font-size: 0.85rem; }
+    .princ__n { font-size: var(--fs-subhead); }
+    .princ p { font-size: var(--fs-small); }
     .career__item { padding: var(--s-4) 0; }
     .career__note { display: none; }
   }

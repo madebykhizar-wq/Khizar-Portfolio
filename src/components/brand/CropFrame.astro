@@ -1,0 +1,39 @@
+---
+/**
+ * Crop-mark frame: four print trim marks sit just outside the corners of any
+ * image, video or card. Marks are decorative (aria-hidden) and draw in with
+ * the existing [data-grow] preset when motion is on.
+ */
+interface Props { class?: string; tone?: 'ink' | 'night'; }
+const { class: cls = '', tone = 'ink' } = Astro.props;
+---
+<div class:list={['cropframe', `cropframe--${tone}`, cls]} data-draw-root>
+  <slot />
+  <span class="cropframe__m cropframe__m--tl" aria-hidden="true"><i data-grow="x"></i><i data-grow="y"></i></span>
+  <span class="cropframe__m cropframe__m--tr" aria-hidden="true"><i data-grow="x"></i><i data-grow="y"></i></span>
+  <span class="cropframe__m cropframe__m--bl" aria-hidden="true"><i data-grow="x"></i><i data-grow="y"></i></span>
+  <span class="cropframe__m cropframe__m--br" aria-hidden="true"><i data-grow="x"></i><i data-grow="y"></i></span>
+</div>
+<style>
+  .cropframe { position: relative; --mark: var(--ink); --len: 14px; --gap: 6px; }
+  .cropframe--night { --mark: var(--on-night-soft); }
+  .cropframe__m { position: absolute; width: 0; height: 0; pointer-events: none; }
+  .cropframe__m i { position: absolute; display: block; background: var(--mark); }
+  /* horizontal tick */
+  .cropframe__m i:first-child { width: var(--len); height: 1px; }
+  /* vertical tick */
+  .cropframe__m i:last-child { width: 1px; height: var(--len); }
+  .cropframe__m--tl { top: 0; left: 0; }
+  .cropframe__m--tl i:first-child { right: var(--gap); top: 0; transform-origin: right; }
+  .cropframe__m--tl i:last-child { bottom: var(--gap); left: 0; transform-origin: bottom; }
+  .cropframe__m--tr { top: 0; right: 0; }
+  .cropframe__m--tr i:first-child { left: var(--gap); top: 0; transform-origin: left; }
+  .cropframe__m--tr i:last-child { bottom: var(--gap); right: 0; transform-origin: bottom; }
+  .cropframe__m--bl { bottom: 0; left: 0; }
+  .cropframe__m--bl i:first-child { right: var(--gap); bottom: 0; transform-origin: right; }
+  .cropframe__m--bl i:last-child { top: var(--gap); left: 0; transform-origin: top; }
+  .cropframe__m--br { bottom: 0; right: 0; }
+  .cropframe__m--br i:first-child { left: var(--gap); bottom: 0; transform-origin: left; }
+  .cropframe__m--br i:last-child { top: var(--gap); right: 0; transform-origin: top; }
+  @media (max-width: 640px) { .cropframe { --len: 10px; --gap: 4px; } }
+</style>

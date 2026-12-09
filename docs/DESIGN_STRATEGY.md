@@ -182,7 +182,9 @@ The user has approved Outfit (display) + Inter (text), with no serif. Keep the p
 | Body | 16px | 15px | Inter 400, line height 1.55 |
 | Label (meta, eyebrows, table heads) | 12px | 11px | Outfit 500, uppercase, +0.1em |
 
-That is **five sizes, used everywhere**. Any other size needs a written reason.
+| Small (meta, chips, footer links) | 14px | 13px | Inter 400 |
+
+That is **five sizes plus one meta size, used everywhere**. Any other size needs a written reason. *(Built in Phase 1: `--fs-display`, `--fs-heading`, `--fs-subhead`, `--fs-body`, `--fs-small`, `--fs-label` in `tokens.css`. Every page now renders exactly these six; the decorative footer wordmark is the one exception.)*
 
 ### 3.5 Layout grid and spacing
 
@@ -404,7 +406,7 @@ Mobile rules (from the four earlier rounds of feedback):
 | LCP | < 2.5s | 2.2s |
 | CLS | < 0.05 | 0 |
 | TBT | < 200ms | 130ms |
-| JS (gzip) | ≤ 120 KB | to measure in Phase 1 |
+| JS (gzip) | ≤ 120 KB | 58 KB (measured, Phase 1) |
 | First load (home) | ≤ 1.5 MB | to verify with real work images |
 | Fonts | 2 variable woff2, preloaded | Yes |
 
@@ -440,7 +442,7 @@ Keep:
 
 | Phase | Scope | Output |
 |---|---|---|
-| 1. Foundation | Tokens (type, spacing, motion), icon set, brand primitives (RegMark, Dieline, CropFrame) | A style guide page at `/styleguide` (noindex) |
+| 1. Foundation ✅ | Tokens (type, spacing, motion), icon set, brand primitives (RegMark, Dieline, CropFrame, ColourBar, Register), press-wipe page transition | `/styleguide` (noindex). Done 9 Dec 2026 |
 | 2. Work | Extended work schema, Work index table + filters, case study template with next-project chain | The main conversion pages |
 | 3. Home | Rebuild to the 8-section wireframe in section 5 | Shorter, sharper home |
 | 4. Services, Industries, Studio, Contact | Templates aligned to the system; intent-routed contact; sticky mobile bar | Full site coherence |

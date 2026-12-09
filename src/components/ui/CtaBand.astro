@@ -27,7 +27,7 @@ const {
   .cta { padding-block: var(--section); position: relative; overflow: hidden; border-bottom: 1px solid var(--night-line); }
   .cta__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); position: relative; }
   .cta__slug { grid-column: 1 / -1; }
-  .cta__title { grid-column: 1 / span 8; font-size: var(--fs-h1); position: relative; z-index: 1; }
+  .cta__title { grid-column: 1 / span 8; font-size: var(--fs-heading); position: relative; z-index: 1; }
   .cta__title :global(em) { color: var(--vermilion); }
   .cta__side { grid-column: 9 / -1; align-self: end; display: grid; gap: var(--s-5); position: relative; z-index: 1; }
   .cta__reg { position: absolute; right: -4rem; top: -6rem; width: clamp(14rem, 10rem + 14vw, 26rem); opacity: 0.35; }
@@ -42,9 +42,9 @@ const {
   @media (max-width: 640px) {
     .cta { padding-block: 2.25rem; }
     .cta__grid { gap: var(--s-3); }
-    .cta__title { font-size: clamp(1.5rem, 1.1rem + 2.4vw, 1.9rem); }
+    .cta__title { font-size: var(--fs-heading); }
     .cta__side { gap: var(--s-4); }
-    .cta__side .lead { font-size: 0.9rem; }
+    .cta__side .lead { font-size: var(--fs-small); }
     .cta__side .btn-row { flex-wrap: nowrap; }
     .cta__long, .cta__reg { display: none; }
   }

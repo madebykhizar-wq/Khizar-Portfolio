@@ -45,7 +45,7 @@ const brands = await getBrands();
     transition: filter var(--dur-2), opacity var(--dur-2);
   }
   .marquee__item:hover img { filter: none; opacity: 1; }
-  .marquee__word { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); letter-spacing: -0.03em; color: var(--ink-2); white-space: nowrap; }
+  .marquee__word { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subhead); letter-spacing: -0.03em; color: var(--ink-2); white-space: nowrap; }
   @keyframes marquee { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
     .marquee__track { animation: none; width: auto; }

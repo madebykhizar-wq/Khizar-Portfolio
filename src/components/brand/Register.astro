@@ -1,0 +1,17 @@
+---
+/**
+ * "Into register" text: the MBK signature motion.
+ * Renders the text once for people and assistive tech (.reg__ink) and twice
+ * more as decorative colour plates that converge on it when scrolled into view.
+ *   <Register>Building brands.</Register>
+ *   <Register hover>Suzuki Gujranwala</Register>  plates slip on hover instead
+ */
+interface Props { hover?: boolean; class?: string; }
+const { hover = false, class: cls = '' } = Astro.props;
+const html = await Astro.slots.render('default');
+---
+<span class:list={['reg', hover && 'reg--hover', cls]} data-register={hover ? undefined : ''}>
+  <span class="reg__plate reg__plate--a" aria-hidden="true" set:html={html} />
+  <span class="reg__plate reg__plate--b" aria-hidden="true" set:html={html} />
+  <span class="reg__ink" set:html={html} />
+</span>

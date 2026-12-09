@@ -1,0 +1,23 @@
+---
+/**
+ * Press colour bar: the four brand plates, optionally with 60% and 30% tint
+ * steps like the control strip on a printed sheet.
+ */
+interface Props { tints?: boolean; size?: 'sm' | 'md'; class?: string; }
+const { tints = false, size = 'sm', class: cls = '' } = Astro.props;
+const plates = ['vermilion', 'cobalt', 'ochre', 'ink'];
+const steps = tints ? [100, 60, 30] : [100];
+---
+<span class:list={['colourbar', `colourbar--${size}`, cls]} aria-hidden="true">
+  {plates.map((p) => steps.map((t) => <i class={`p-${p}`} style={`--t: ${t}%`} />))}
+</span>
+<style>
+  .colourbar { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .colourbar i { display: block; width: 10px; height: 10px; background: color-mix(in srgb, var(--c) var(--t), transparent); }
+  .colourbar--md i { width: 16px; height: 16px; }
+  .p-vermilion { --c: var(--vermilion); }
+  .p-cobalt { --c: var(--cobalt); }
+  .p-ochre { --c: var(--ochre); }
+  .p-ink { --c: var(--ink); }
+  :global(.section--night) .p-ink, :global(.on-night) .p-ink { --c: var(--on-night); }
+</style>

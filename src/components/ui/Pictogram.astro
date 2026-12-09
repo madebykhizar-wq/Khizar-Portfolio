@@ -4,6 +4,12 @@
  * round caps and joins, so they sit alongside Lucide icons without a style
  * break. Paths carry pathLength="1" + data-draw so they draw in when their
  * [data-draw-root] enters the viewport (static when motion is off).
+ *
+ * Two families live here:
+ *  - industry pictograms (keyed by industry slug)
+ *  - the MBK brand set: print-production glyphs used across the site
+ *    (see docs/DESIGN_STRATEGY.md §7.1)
+ * A path that starts with "~" is drawn dashed (dielines, folds, ghosts).
  */
 interface Props { name: string; size?: 'sm' | 'md' | 'lg'; class?: string; draw?: boolean; }
 const { name, size = 'lg', class: cls = '', draw = true } = Astro.props;
@@ -41,6 +47,40 @@ const PATHS: Record<string, string[]> = {
     'M3.5 13.25h17',
     'M11 12.25h2v2h-2z',
   ],
+
+  /* ---------- MBK brand set ---------- */
+  // Registration target
+  registration: [
+    'M12 2.5v19M2.5 12h19',
+    'M12 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z',
+    'M12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z',
+  ],
+  // Crop marks around an implied trim box
+  crop: ['M7 2.5v4M2.5 7h4M17 2.5v4M21.5 7h-4M7 21.5v-4M2.5 17h4M17 21.5v-4M21.5 17h-4', '~M7 7h10v10H7z'],
+  // Box net: solid cut, dashed folds
+  dieline: ['M8 8h8v8H8z', '~M8 8 9.5 3.5h5L16 8M8 16l1.5 4.5h5L16 16M8 8 3.5 9.5v5L8 16M16 8l4.5 1.5v5L16 16'],
+  // Sheet with folded corner
+  fold: ['M5.5 2.75h8.25L18.5 7.5v13.75h-13Z', 'M13.75 2.75V7.5h4.75', '~M8.5 12h7M8.5 15.5h5'],
+  // Press colour bar
+  'colour-bar': ['M2.5 9h4v6h-4zM7.5 9h4v6h-4zM12.5 9h4v6h-4zM17.5 9h4v6h-4z', '~M2.5 18.5h19'],
+  // SKU: product box in perspective
+  sku: ['M12 2.75 20 7.25v9.5l-8 4.5-8-4.5v-9.5Z', 'M4 7.25 12 11.75l8-4.5', 'M12 11.75v9.5', '~M8 5l8 4.5'],
+  // Retail shelf with products
+  shelf: ['M2.5 11h19M2.5 20.5h19', 'M5 11V6h3v5M10 11V3.5h3.5V11M16 11V7h3v4', 'M5 20.5v-6h3.5v6M11 20.5v-4h3v4M16.5 20.5V13h2.5v7.5'],
+  // Brand identity: pen nib
+  identity: ['M12 2.75 18 10.5 12 21.25 6 10.5Z', 'M12 2.75v7.25', 'M12 10a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z', '~M3 21.25h18'],
+  // Website
+  browser: ['M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V6a1.5 1.5 0 0 1 1.5-1.5Z', 'M3 8.5h18', 'M6 6.5h.01M8.5 6.5h.01', '~M7 12.5h10M7 15.5h6'],
+  // E-commerce
+  cart: ['M2.75 3.75h2.5l2.1 11h10.4l2-8H6.4', 'M9 19.5a1.25 1.25 0 1 1 0 .01M17 19.5a1.25 1.25 0 1 1 0 .01'],
+  // SEO / growth
+  growth: ['M3.5 3.5v17h17', 'm6.5 16 4-5 3.5 2.5 5.5-7', 'M15 6.5h4.5V11'],
+  // Video and photo
+  camera: ['M5 7.25h2.75L9.5 4.5h5l1.75 2.75H19a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 5 7.25Z', 'M12 10a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z'],
+  // Content / conversation
+  chat: ['M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4.5 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z', 'M8 10.5h.01M12 10.5h.01M16 10.5h.01'],
+  // Arrow coming into register (ghost plate offset)
+  'arrow-register': ['M6.5 17.5 17.5 6.5', 'M8.5 6.5h9v9', '~M4.5 15.5 13 7M4.5 7h6.5'],
 };
 const paths = PATHS[name] ?? [];
 ---
@@ -55,5 +95,11 @@ const paths = PATHS[name] ?? [];
   aria-hidden="true"
   focusable="false"
 >
-  {paths.map((d) => (draw ? <path d={d} pathLength="1" data-draw /> : <path d={d} />))}
+  {paths.map((raw) => {
+    const dashed = raw.startsWith('~');
+    const d = dashed ? raw.slice(1) : raw;
+    // Dashed strokes can't use the pathLength draw trick, so they fade in instead.
+    if (dashed) return draw ? <path d={d} stroke-dasharray="1.5 2" data-draw="fade" /> : <path d={d} stroke-dasharray="1.5 2" />;
+    return draw ? <path d={d} pathLength="1" data-draw /> : <path d={d} />;
+  })}
 </svg>

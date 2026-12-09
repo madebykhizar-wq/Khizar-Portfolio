@@ -72,7 +72,7 @@ const filters = [
 <style>
   .work-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-7); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
   .work-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .work-filter button { min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); font-size: 0.9rem; transition: background var(--dur-1), color var(--dur-1); }
+  .work-filter button { min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); font-size: var(--fs-small); transition: background var(--dur-1), color var(--dur-1); }
   .work-filter button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .work-filter button:hover { border-color: var(--ink); }
   .cases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.25rem, 1.5rem + 3vw, 4.5rem) var(--col-gap); }

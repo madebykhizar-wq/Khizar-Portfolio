@@ -106,21 +106,21 @@ const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
   .ind-cta { margin-top: var(--s-4); }
   .real { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
   .real li { display: grid; gap: var(--s-3); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-5); }
-  .real__n { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--vermilion); font-weight: 600; }
+  .real__n { font-family: var(--font-display); font-size: var(--fs-heading); line-height: 1; color: var(--vermilion); font-weight: 600; }
   .exp { margin-top: var(--s-7); padding: var(--s-5) var(--s-6); border-left: 3px solid var(--vermilion); background: var(--paper-2); display: grid; gap: var(--s-2); max-width: 52rem; }
   .exp .label { color: var(--vermilion-ink); }
   .help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
   .help a { display: grid; gap: var(--s-3); padding: var(--s-6); border: 1px solid var(--night-line); text-decoration: none; height: 100%; position: relative; transition: background var(--dur-2), border-color var(--dur-2); }
   .help a:hover { background: var(--night-2); border-color: var(--on-night-soft); }
   .help__icon { color: var(--vermilion); }
-  .help__name { font-family: var(--font-display); font-size: var(--fs-h3); letter-spacing: -0.025em; line-height: 1.1; }
+  .help__name { font-family: var(--font-display); font-size: var(--fs-subhead); letter-spacing: -0.025em; line-height: 1.1; }
   .help__body { color: var(--on-night-soft); }
   .help a :global(.help__go) { position: absolute; top: var(--s-6); right: var(--s-6); }
   .touch { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
   .touch > div { grid-column: 1 / span 4; display: grid; gap: var(--s-3); align-content: start; }
   .touch h2 :global(em) { color: var(--vermilion-ink); }
   .touch__list { grid-column: 6 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--col-gap); }
-  .touch__list li { display: flex; gap: 0.7rem; align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-lead); }
+  .touch__list li { display: flex; gap: 0.7rem; align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-subhead); }
   .touch__list :global(.icon) { color: var(--vermilion); }
   .ind-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .others { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: var(--s-4); }

@@ -195,11 +195,11 @@ const story = [
   .cs-story__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .cs-story__aside { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
   .cs-obj ol { margin-top: var(--s-3); display: grid; }
-  .cs-obj li { display: grid; grid-template-columns: 2.25rem 1fr; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .cs-obj li { display: grid; grid-template-columns: 2.25rem 1fr; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
   .cs-story__main { grid-column: 6 / -1; display: grid; gap: var(--s-7); }
   .cs-chapter { display: grid; gap: var(--s-3); }
   .cs-chapter__k { color: var(--vermilion-ink); }
-  .cs-chapter__v { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.45; letter-spacing: -0.012em; font-weight: 600; }
+  .cs-chapter__v { font-family: var(--font-display); font-size: var(--fs-subhead); line-height: 1.45; letter-spacing: -0.012em; font-weight: 600; }
   .cs-gal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); padding-block: var(--s-7); border-top: 1px solid var(--night-line); }
   .cs-gal:first-child { border-top: 0; padding-top: 0; }
   .cs-gal__text { grid-column: 1 / span 4; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
@@ -218,7 +218,7 @@ const story = [
   .cs-behance { margin-top: var(--s-6); }
   .cs-next { border-top: 1px solid var(--line); }
   .cs-next__link { display: grid; gap: var(--s-3); padding-block: clamp(3rem, 2rem + 4vw, 6rem); text-decoration: none; }
-  .cs-next__title { font-family: var(--font-display); font-size: var(--fs-h1); letter-spacing: -0.04em; line-height: 1; display: inline-flex; align-items: center; gap: 1rem; transition: color var(--dur-2); }
+  .cs-next__title { font-family: var(--font-display); font-size: var(--fs-heading); letter-spacing: -0.04em; line-height: 1; display: inline-flex; align-items: center; gap: 1rem; transition: color var(--dur-2); }
   .cs-next__title :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
   .cs-next__link:hover .cs-next__title { color: var(--vermilion-ink); }
   .cs-next__link:hover .cs-next__title :global(.icon) { transform: translateX(0.3em); }
