@@ -69,7 +69,7 @@ const principles = [
             <div class="career__main">
               <h3 class="h4">{c.role}</h3>
               <p class="career__org">{c.org} · {c.place}</p>
-              <p class="muted">{c.note}</p>
+              <p class="muted career__note">{c.note}</p>
             </div>
           </li>
         ))}
@@ -139,7 +139,7 @@ const principles = [
   .ab-how__note { border-left: 2px solid var(--vermilion); padding-left: var(--s-4); }
   .princ { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); }
   .princ li { display: grid; gap: var(--s-3); align-content: start; border-top: 1px solid var(--night-line); padding-top: var(--s-5); }
-  .princ__n { font-family: var(--font-display); font-size: 3rem; color: var(--vermilion); line-height: 1; font-weight: 300; }
+  .princ__n { font-family: var(--font-display); font-size: 3rem; color: var(--vermilion); line-height: 1; font-weight: 600; }
   .princ p { color: var(--on-night-soft); }
   .ab-tools { display: grid; gap: var(--s-4); }
   @media (max-width: 960px) {
@@ -148,5 +148,11 @@ const principles = [
     .princ { grid-template-columns: 1fr 1fr; }
     .career__item { grid-template-columns: 1fr; gap: var(--s-2); }
   }
-  @media (max-width: 560px) { .princ { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .princ { grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+    .princ__n { font-size: 1.5rem; }
+    .princ p { font-size: 0.85rem; }
+    .career__item { padding: var(--s-4) 0; }
+    .career__note { display: none; }
+  }
 </style>

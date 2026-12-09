@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { ArrowUpRight, Check } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
-import ProofStrip from '../components/home/ProofStrip.astro';
+import BrandMarquee from '../components/home/BrandMarquee.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import Ecosystem from '../components/diagrams/Ecosystem.astro';
 import Journey from '../components/diagrams/Journey.astro';
@@ -36,15 +36,15 @@ const why = [
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/', title, description)]}>
   <HomeHero />
-  <ProofStrip />
+  <BrandMarquee />
 
   <!-- Studio introduction + ecosystem -->
   <section class="section" id="studio" aria-labelledby="studio-title">
     <div class="container">
-      <SectionHead slug="The studio" index="01" title="One studio for the brand, the website <em>and what comes after.</em>" id="studio-title" intro="Most growing businesses work with a designer, a web developer and a social media agency who never speak to each other. MBK connects those pieces so the brand you build is the one buyers actually see." />
+      <SectionHead slug="The studio" index="01" title="One studio for the brand, the website <em>and what comes after.</em>" id="studio-title" intro="Most businesses juggle a designer, a developer and an agency who never talk. MBK connects them." />
       <div class="studio">
         <div class="studio__copy" data-reveal>
-          <p class="studio__big">Made By Khizar is a <em>founder-led</em> creative and digital growth studio. Strategy and creative direction come from Khizar Hayat; specialist collaborators join when a project needs them.</p>
+          <p class="studio__big">Founder-led. Strategy and creative direction from Khizar Hayat, with specialists added when a project needs them.</p>
         </div>
         <div class="studio__aside" data-reveal style="--i:1">
           <ul role="list" class="studio__list">
@@ -155,7 +155,7 @@ const why = [
   .studio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); align-items: center; }
   .studio__copy { grid-column: 1 / span 6; display: grid; gap: var(--s-5); justify-items: start; }
   .studio__aside { grid-column: 8 / -1; display: grid; gap: var(--s-5); justify-items: start; align-self: end; }
-  .studio__big { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.35; letter-spacing: -0.015em; }
+  .studio__big { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.4; letter-spacing: -0.015em; }
   .studio__big em { color: var(--vermilion-ink); }
   .studio__list { display: grid; gap: 0.6rem; }
   .studio__list li { display: flex; gap: 0.7rem; align-items: flex-start; }
@@ -193,5 +193,12 @@ const why = [
     .ins__row { grid-template-columns: 1fr 2rem; gap: var(--s-2) var(--s-4); }
     .ins__row .div-chip { grid-column: 1 / -1; }
     .ins__meta { display: none; }
+  }
+  @media (max-width: 640px) {
+    .why__diagram, .why__list p { display: none; }
+    .why__list { grid-template-columns: 1fr 1fr; column-gap: var(--s-4); }
+    .why__list li { grid-template-columns: 1fr; gap: var(--s-2); padding: var(--s-4) 0; }
+    .why__list li:nth-child(2) { border-top: 1px solid var(--line); }
+    .studio__list { font-size: 0.9rem; }
   }
 </style>

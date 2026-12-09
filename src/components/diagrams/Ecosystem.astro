@@ -62,7 +62,7 @@ import { DIVISIONS, SERVICES } from '../../data/services';
     border: 1px solid var(--ink); border-radius: var(--radius-pill);
     background: var(--paper); position: relative; z-index: 1;
   }
-  .eco__hub strong { display: block; font-family: var(--font-display); font-weight: 450; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; }
+  .eco__hub strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; }
   .eco__hub .label { color: var(--stone); font-size: 0.66rem; }
   .eco__hub-mark svg { width: 2.25rem; height: 2.25rem; display: block; fill: none; stroke: var(--vermilion); stroke-width: 1.5; }
   .eco__trunk { width: 1px; height: 2.5rem; background: var(--ink); transform-origin: top; }
@@ -106,6 +106,7 @@ import { DIVISIONS, SERVICES } from '../../data/services';
     .eco:has(.eco__col:hover) .eco__col:not(:hover) { opacity: 0.32; }
   }
 
+  @media (max-width: 640px) { .eco__svc-del { display: none; } .eco__svc { padding-block: 0.6rem; } }
   @media (max-width: 860px) {
     .eco { justify-items: stretch; }
     .eco__hub { justify-self: start; }

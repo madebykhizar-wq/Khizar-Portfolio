@@ -31,6 +31,7 @@ const { eyebrow, title, intro, crumbs, tone = 'paper', division } = Astro.props;
   .page-hero__eyebrow { grid-column: 1 / -1; color: var(--vermilion-ink); }
   .section--night .page-hero__eyebrow { color: var(--vermilion); }
   .page-hero__title { grid-column: 1 / span 11; font-size: var(--fs-h1); }
+  @media (max-width: 640px) { .page-hero__intro { font-size: 0.95rem; } }
   .page-hero__title :global(em) { color: var(--vermilion); }
   .page-hero[data-division='digital'] .page-hero__title :global(em) { color: var(--cobalt); }
   .page-hero[data-division='growth'] .page-hero__title :global(em) { color: var(--ochre-ink); }

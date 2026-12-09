@@ -128,7 +128,18 @@ Demo or unconfirmed content is in place as you asked. **Please confirm or replac
 Remote Supabase and Behance images could not load in the sandbox (network policy). They load
 on Vercel.
 
-### Known costs in the Lighthouse result
+### Round 3 (typography, hero, density)
+
+- Type: Space Grotesk (headings, labels, numbers) + Manrope (body). Fraunces italic is kept
+  only for the accent word inside a headline.
+- Lighthouse mobile after this round (local build): home 97 / 96 / 100 / 100, LCP 2.1 s;
+  service page 98 / 96 / 100 / 100, LCP 2.2 s. CLS 0 on both.
+- Home hero is centred and fills the first screen; the four proof figures sit inside it as
+  small icon items. The client band is a logo marquee fed at build time from the
+  `client_brands` table (public anon key, read-only); if Supabase is unreachable it shows
+  the names instead.
+
+### Known costs in the earlier Lighthouse result
 
 - **LCP ~3.5 s:** the brand typeface (Fraunces) is loaded with all its axes (optical size,
   softness, wonk), about 265 KB for roman and italic. The headline style depends on those

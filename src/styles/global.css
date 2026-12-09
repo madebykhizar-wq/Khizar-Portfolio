@@ -65,19 +65,18 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 /* ===================== Typography ===================== */
 h1, h2, h3, .display, .h1, .h2, .h3 {
   font-family: var(--font-display);
-  font-weight: 460;
-  font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 0;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: var(--lh-snug);
   text-wrap: balance;
 }
 .display {
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
-  letter-spacing: -0.04em;
-  font-weight: 620;
+  letter-spacing: -0.045em;
+  font-weight: 700;
 }
-h1, .h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.035em; font-weight: 560; }
+h1, .h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700; }
 h2, .h2 { font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.035em; }
 h3, .h3 { font-size: var(--fs-h3); line-height: 1.12; }
 h4, .h4 {
@@ -87,9 +86,12 @@ h4, .h4 {
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
-em, .em {
-  font-style: italic;
-  font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 0;
+em, .em { font-style: italic; }
+/* The serif appears only as the accent word inside a headline */
+:is(h1, h2, h3, .display, .h1, .h2, .h3) em {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 .accent { color: var(--vermilion); }
 .section--night .accent, .on-night .accent { color: var(--vermilion); }
@@ -98,7 +100,7 @@ em, .em {
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--ink-2);
-  max-width: 40ch;
+  max-width: 46ch;
   text-wrap: pretty;
 }
 .muted { color: var(--stone); }
@@ -109,8 +111,8 @@ p { text-wrap: pretty; }
 .label {
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
   line-height: 1.4;
@@ -165,6 +167,7 @@ p { text-wrap: pretty; }
 .section--night .section-head__intro { color: var(--on-night-soft); }
 @media (max-width: 900px) {
   .section-head__title, .section-head__intro { grid-column: 1 / -1; }
+  .section-head__intro { font-size: 0.92rem; max-width: 40ch; }
 }
 
 /* ===================== Buttons ===================== */

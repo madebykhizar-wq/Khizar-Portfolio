@@ -33,7 +33,8 @@ const d = project.entry.data;
   .pcard__meta { display: grid; gap: 0.5rem; }
   .pcard__title { font-size: var(--fs-h3); }
   .pcard--lg .pcard__title { font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
-  .pcard__sum { color: var(--stone); max-width: 52ch; }
+  .pcard__sum { color: var(--stone); max-width: 52ch; font-size: 0.92rem; }
+  @media (max-width: 640px) { .pcard__sum { display: none; } .pcard__link { gap: var(--s-4); } }
   .pcard__cta { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: 0.925rem; margin-top: 0.25rem; }
   .pcard__cta .icon { transition: transform var(--dur-2) var(--ease-out); }
   .pcard__link:focus-visible .pcard__cta,

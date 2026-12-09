@@ -53,21 +53,25 @@ export const NAV = [
 export const PROOF = [
   {
     value: '450+',
+    short: 'SKUs designed',
     label: 'Product SKUs designed for a high-volume FMCG manufacturer',
     source: 'Résumé — Gujranwala Food Industries, 2023–2026',
   },
   {
     value: '5+',
+    short: 'Years in design',
     label: 'Years across brand identity, packaging and marketing design',
     source: 'Résumé summary',
   },
   {
     value: '3',
+    short: 'Sides of the shelf',
     label: 'Sides of the shelf: in-house brand team, agency and retail floor',
     source: 'Résumé — GFI, Pistowl Digital, Carrefour & Al-Fatah retail roles',
   },
   {
     value: '25+',
+    short: 'Identity systems',
     label: 'Brand identity systems delivered', // VERIFY — carried over from the previous site
     source: 'Previous website statistic — owner to confirm',
   },

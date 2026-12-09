@@ -75,7 +75,7 @@ const rows = 2 + facts.length + ENGAGEMENT_MATRIX.length + 1;
   .eng__icon { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); color: var(--vermilion-ink); }
   .eng__title { padding: var(--s-4) 0 var(--s-5); border-bottom: 1px solid var(--ink); }
   .eng__title h3 { font-size: var(--fs-h3); }
-  .eng__title p { color: var(--stone); margin-top: 0.35rem; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; }
+  .eng__title p { color: var(--stone); margin-top: 0.35rem; font-size: 0.92rem; }
   .eng__row { display: grid; gap: 0.3rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); align-content: start; }
   .eng__label { font-size: 0.64rem; color: var(--stone); }
   .eng__val { font-size: 0.95rem; display: flex; gap: 0.55rem; align-items: flex-start; }
@@ -87,9 +87,17 @@ const rows = 2 + facts.length + ENGAGEMENT_MATRIX.length + 1;
   .eng__legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
   .eng__legend .eng__mark { margin-top: 0; }
   @media (max-width: 900px) {
-    .eng { grid-template-columns: 1fr; grid-template-rows: none; gap: var(--s-5); }
-    .eng__card { grid-row: auto; grid-template-rows: none; }
-    .eng__row { grid-template-columns: 9rem 1fr; gap: 1rem; }
+    .eng {
+      display: flex; gap: var(--s-3);
+      overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s-3);
+      scrollbar-width: none;
+    }
+    .eng::-webkit-scrollbar { display: none; }
+    .eng__card { flex: 0 0 min(82%, 340px); scroll-snap-align: start; grid-template-rows: none; align-content: start; padding: 0 var(--s-4); }
+    .eng__row--cov, .eng__legend { display: none; }
+    .eng__row { padding: 0.6rem 0; }
+    .eng__val { font-size: 0.88rem; }
+    .eng__icon { width: 2.5rem; height: 2.5rem; }
   }
-  @media (max-width: 480px) { .eng__row { grid-template-columns: 1fr; gap: 0.3rem; } }
 </style>

@@ -47,6 +47,7 @@ import { PROCESS } from '../../data/services';
   .proc__out ul { display: grid; gap: 0.45rem; font-size: 0.9rem; }
   .proc__out li { display: grid; grid-template-columns: 0.9rem 1fr; gap: 0.5rem; align-items: baseline; }
   .proc__out li::before { content: ''; width: 0.5rem; height: 0.5rem; border: 1px solid var(--ochre); transform: rotate(45deg) translateY(-1px); }
+  @media (max-width: 640px) { .proc__body { display: none; } .proc__out { margin-top: var(--s-3); } }
   @media (max-width: 960px) {
     .proc__rail { left: 1.5rem; right: auto; top: 1.5rem; bottom: 0; width: 2px; height: auto; transform: translateX(-50%); }
     .proc__line { transform: scaleY(var(--p)); transform-origin: top; }

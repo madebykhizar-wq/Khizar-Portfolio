@@ -14,7 +14,7 @@ const H = headingLevel;
           <p class="divs__index" aria-hidden="true">{d.index}</p>
           <p class="div-chip" data-division={d.key}>Division {d.index}</p>
           <H class="divs__name" id={`div-${d.key}-title`} data-reveal-lines>{d.name}</H>
-          <p class="divs__promise" data-reveal style="--i:1"><em>{d.promise}</em></p>
+          <p class="divs__promise" data-reveal style="--i:1">{d.promise}</p>
         </div>
         <div class="divs__body">
           <p class="divs__summary" data-reveal style="--i:2">{d.summary}</p>
@@ -46,31 +46,34 @@ const H = headingLevel;
   .divs__panel--digital .divs__art { grid-column: 1 / span 6; }
   .divs__index {
     font-family: var(--font-display);
-    font-size: clamp(5rem, 3rem + 9vw, 12rem);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    font-weight: 250;
+    font-size: clamp(2.75rem, 2rem + 3vw, 5rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    font-weight: 600;
     color: transparent;
     -webkit-text-stroke: 1px var(--line-strong);
     margin-bottom: var(--s-4);
   }
   .section--night .divs__index { -webkit-text-stroke-color: var(--night-line); }
   .divs__name { font-size: var(--fs-h2); margin-top: var(--s-3); }
-  .divs__promise { font-family: var(--font-display); font-size: var(--fs-h4); margin-top: var(--s-3); }
+  .divs__promise { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); margin-top: var(--s-2); }
   .divs__panel--brand .divs__promise { color: var(--vermilion-ink); }
   .divs__panel--digital .divs__promise { color: var(--cobalt-ink); }
   .divs__panel--growth .divs__promise { color: var(--ochre); }
   .divs__summary { color: var(--ink-2); max-width: 46ch; }
   .section--night .divs__summary { color: var(--on-night-soft); }
-  .divs__caps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-5); border-top: 1px solid var(--line); }
-  .section--night .divs__caps { border-color: var(--night-line); }
-  .divs__caps li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .divs__caps { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .divs__caps li { padding: 0.35rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-size: 0.8rem; line-height: 1.3; }
   .section--night .divs__caps li { border-color: var(--night-line); }
   .divs__links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
   @media (max-width: 960px) {
     .divs__head, .divs__body, .divs__art,
     .divs__panel--digital .divs__head, .divs__panel--digital .divs__body, .divs__panel--digital .divs__art { grid-column: 1 / -1; grid-row: auto; }
-    .divs__art { max-width: 520px; }
+    .divs__art { max-width: 340px; margin-inline: auto; width: 100%; }
   }
-  @media (max-width: 480px) { .divs__caps { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .divs__summary { display: none; }
+    .divs__art { max-width: 260px; }
+    .divs__body { gap: var(--s-4); }
+  }
 </style>
