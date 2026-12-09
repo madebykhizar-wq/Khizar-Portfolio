@@ -122,6 +122,10 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .site-header.is-menu-open .menu-toggle { border-color: rgb(255 255 255 / 0.2); }
   .site-header.is-scrolled .menu-toggle { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .site-header.is-menu-open .menu-toggle { background: var(--on-night); color: var(--ink); }
+  /* Over a dark hero (home): light text until the glass capsule appears */
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) { color: var(--on-night); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-nav a[aria-current='page'] { color: var(--vermilion); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle { border-color: rgb(255 255 255 / 0.25); }
   .site-header__brand { text-decoration: none; }
   .site-nav ul { display: flex; gap: clamp(1rem, 0.2rem + 1.6vw, 2.25rem); list-style: none; padding: 0; }
   .site-nav a {

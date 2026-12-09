@@ -4,7 +4,8 @@ import { PROOF } from '../../data/site';
 
 const icons = [Package, CalendarCheck, Store, Fingerprint];
 ---
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--dark section--night on-night" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"><i class="hero__blob hero__blob--a"></i><i class="hero__blob hero__blob--b"></i><i class="hero__blob hero__blob--c"></i></div>
   <div class="container hero__inner">
     <p class="hero__eyebrow label" data-intro>
       <span class="dot" aria-hidden="true"></span> Founder-led creative studio
@@ -40,29 +41,63 @@ const icons = [Package, CalendarCheck, Store, Fingerprint];
 
 <style>
   /* Centered hero that fills the first screen on every device */
+  /* Dark hero that sits under the floating header, with a slow moving
+     gradient in the brand colours and rounded bottom corners. */
   .hero {
-    min-height: calc(100svh - var(--header-h));
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: var(--header-h);
+    min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-block: var(--s-6) var(--s-7);
+    padding-bottom: var(--s-7);
+    background: var(--night);
+    color: var(--on-night);
+    border-radius: 0 0 clamp(1.25rem, 0.8rem + 2vw, 2.5rem) clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
   }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .hero__bg::after {
+    /* fades the colour out towards the bottom so the text stays the focus */
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 45%, rgb(18 17 15 / 0.55) 0%, transparent 70%), linear-gradient(to bottom, transparent 70%, rgb(18 17 15 / 0.6));
+  }
+  .hero__blob {
+    position: absolute; display: block; border-radius: 50%;
+    filter: blur(70px); opacity: 0.55;
+    will-change: transform;
+  }
+  .hero__blob--a { width: 42vmax; height: 42vmax; left: -14vmax; top: -10vmax; background: var(--vermilion); }
+  .hero__blob--b { width: 40vmax; height: 40vmax; right: -14vmax; top: 10%; background: var(--cobalt); opacity: 0.5; }
+  .hero__blob--c { width: 30vmax; height: 30vmax; left: 20%; bottom: -14vmax; background: var(--ochre); opacity: 0.4; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__blob--a { animation: blob-a 22s ease-in-out infinite alternate; }
+    .hero__blob--b { animation: blob-b 26s ease-in-out infinite alternate; }
+    .hero__blob--c { animation: blob-c 30s ease-in-out infinite alternate; }
+  }
+  @keyframes blob-a { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+  @keyframes blob-b { to { transform: translate(-16vmax, 12vmax) scale(0.9); } }
+  @keyframes blob-c { to { transform: translate(-12vmax, -10vmax) scale(1.2); } }
   .hero__inner { display: grid; justify-items: center; text-align: center; gap: var(--s-5); }
   .hero__eyebrow {
     padding: 0.45rem 0.9rem;
-    border: 1px solid var(--line-strong);
+    border: 1px solid rgb(255 255 255 / 0.18);
     border-radius: var(--radius-pill);
-    color: var(--ink-2);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--on-night);
     font-size: 0.68rem;
   }
   .hero__eyebrow .dot { background: var(--vermilion); }
   .hero__title { max-width: 14ch; margin-inline: auto; }
   .hero__title .line-mask > span { display: inline-block; }
+  .hero__title { color: var(--on-night); }
   .hero__title em { color: var(--vermilion); }
   .hero__sub {
     max-width: 34ch;
     font-size: clamp(1rem, 0.94rem + 0.35vw, 1.2rem);
     line-height: 1.5;
-    color: var(--stone);
+    color: var(--on-night-soft);
   }
   .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
   .hero__proof {
@@ -71,23 +106,24 @@ const icons = [Package, CalendarCheck, Store, Fingerprint];
     gap: var(--s-3) var(--s-6);
     margin-top: var(--s-4);
     padding-top: var(--s-5);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
   }
   .hero__proof li { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
   .hero__proof-icon {
     display: grid; place-items: center; flex: none;
     width: 2rem; height: 2rem; border-radius: 50%;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    color: var(--vermilion-ink);
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    color: var(--vermilion);
   }
-  .hero__proof-text { font-size: 0.85rem; color: var(--stone); line-height: 1.25; }
-  .hero__proof-text strong { font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: 1rem; letter-spacing: -0.02em; margin-right: 0.15rem; }
+  .hero__proof-text { font-size: 0.85rem; color: var(--on-night-soft); line-height: 1.25; }
+  .hero__proof-text strong { font-family: var(--font-display); font-weight: 700; color: var(--on-night); font-size: 1rem; letter-spacing: -0.02em; margin-right: 0.15rem; }
 
   @media (max-width: 760px) {
-    .hero { padding-block: var(--s-4) var(--s-6); }
+    .hero { min-height: 0; padding-top: calc(var(--header-h) + 2.75rem); padding-bottom: 3rem; }
+    .hero__blob { filter: blur(50px); }
     .hero__inner { gap: var(--s-4); }
-    .hero__title { font-size: clamp(2.35rem, 11vw, 3.4rem); line-height: 1; }
+    .hero__title { font-size: clamp(2rem, 9.4vw, 2.7rem); line-height: 1.05; }
     .hero__ctas { flex-wrap: nowrap; gap: var(--s-2); }
     .hero__ctas .btn { padding-inline: 1rem; font-size: 0.9rem; white-space: nowrap; min-height: 2.9rem; }
     .hero__proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); margin-top: var(--s-2); padding-top: var(--s-4); width: 100%; }
