@@ -6,7 +6,7 @@ const { slug, index, title, intro, id } = Astro.props;
   <p class="section-head__slug label label--muted" data-reveal>
     {index && <span>{index}</span>}<span class="section-head__line" aria-hidden="true"></span><span>{slug}</span>
   </p>
-  <h2 class="section-head__title" id={id} data-reveal set:html={title} />
+  <h2 class="section-head__title" id={id} data-reveal-lines set:html={title} />
   {intro && <p class="section-head__intro" data-reveal style="--i:1">{intro}</p>}
   <slot />
 </div>

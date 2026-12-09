@@ -1,9 +1,9 @@
 import { initAnalytics, track } from './analytics';
-import { initReveals, initScrubbed, initCopyEmail, initMagnetic } from './motion';
+import { initMotion, initSmoothScroll, initCopyEmail, initMagnetic } from './motion';
 
 (window as unknown as { __mbkReady: boolean }).__mbkReady = true;
 initAnalytics();
-initReveals();
+initSmoothScroll();
+initMotion();
 initCopyEmail((email) => track('copy_email', { event_category: 'Lead Engagement', event_label: email }));
 initMagnetic();
-initScrubbed();

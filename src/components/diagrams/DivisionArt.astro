@@ -1,85 +1,132 @@
 ---
-/** Custom illustration per division — part of the MBK graphic language. */
+/**
+ * Division artwork as technical drawings, in the studio's print-production
+ * language: line only, mono annotations, one division colour.
+ *   brand   — a carton dieline (cut = solid, fold = dashed) with the mark on
+ *             the front panel and spot-colour swatches
+ *   digital — a wireframe page on a 12-column grid with its mobile view
+ *   growth  — a content calendar feeding search and social visibility
+ * Lines draw on scroll ([data-draw], pathLength 1); labels fade in after.
+ */
 interface Props { division: 'brand' | 'digital' | 'growth'; }
 const { division } = Astro.props;
 ---
-<div class:list={['dart', `dart--${division}`]} aria-hidden="true">
+<div class:list={['dart', `dart--${division}`]} aria-hidden="true" data-draw-root>
   {division === 'brand' && (
-    <svg viewBox="0 0 400 300">
-      <!-- product range: three packs sharing one system -->
-      <g class="dart__packs">
-        <g transform="translate(46 60)"><rect width="88" height="170" rx="6" class="p p1" /><rect x="14" y="24" width="60" height="6" class="t" /><circle cx="44" cy="80" r="22" class="m" /><rect x="14" y="128" width="40" height="5" class="t" /><rect x="0" y="146" width="88" height="24" class="band b1" /></g>
-        <g transform="translate(156 40)"><rect width="88" height="190" rx="6" class="p p2" /><rect x="14" y="24" width="60" height="6" class="t" /><circle cx="44" cy="84" r="22" class="m" /><rect x="14" y="134" width="40" height="5" class="t" /><rect x="0" y="166" width="88" height="24" class="band b2" /></g>
-        <g transform="translate(266 76)"><rect width="88" height="154" rx="6" class="p p3" /><rect x="14" y="22" width="60" height="6" class="t" /><circle cx="44" cy="74" r="22" class="m" /><rect x="14" y="116" width="40" height="5" class="t" /><rect x="0" y="130" width="88" height="24" class="band b3" /></g>
+    <svg viewBox="0 0 480 360">
+      <!-- registration targets -->
+      <g class="reg" data-node><circle cx="24" cy="24" r="7" /><path d="M24 12v24M12 24h24" /></g>
+      <g class="reg" data-node><circle cx="456" cy="336" r="7" /><path d="M456 324v24M444 336h24" /></g>
+      <!-- cut lines -->
+      <path class="ln" pathLength="1" data-draw d="M50 110 V75 Q50 60 65 60 H135 Q150 60 150 75 V110 L160 86 H190 L200 110 V75 Q200 60 215 60 H285 Q300 60 300 75 V110 L310 86 H340 L350 110 V260 L340 284 H310 L300 260 V295 Q300 310 285 310 H215 Q200 310 200 295 V260 L190 284 H160 L150 260 V295 Q150 310 135 310 H65 Q50 310 50 295 V260 L30 250 V120 Z" />
+      <!-- fold lines -->
+      <path class="fold" data-draw="fade" d="M50 110 H350 M50 260 H350 M150 110 V260 M200 110 V260 M300 110 V260" />
+      <!-- front panel: mark + type -->
+      <circle class="acc" pathLength="1" data-draw cx="100" cy="160" r="22" />
+      <path class="acc" pathLength="1" data-draw d="M91 160 l6 6 12-13" />
+      <path class="ln" pathLength="1" data-draw d="M70 205 H130 M78 218 H122" />
+      <path class="ln thin" pathLength="1" data-draw d="M210 140 H290 M210 152 H275 M210 164 H285 M210 200 h28 v20 h-28 Z" />
+      <!-- swatches -->
+      <g data-node>
+        <rect class="sw sw1" x="380" y="110" width="44" height="30" />
+        <rect class="sw sw2" x="380" y="146" width="44" height="30" />
+        <rect class="sw sw3" x="380" y="182" width="44" height="30" />
+        <rect class="sw sw4" x="380" y="218" width="44" height="30" />
       </g>
-      <line x1="20" y1="246" x2="380" y2="246" class="shelf" />
-      <text x="20" y="278" class="cap">ONE SYSTEM · EVERY SKU</text>
+      <text class="cap" x="380" y="100" data-node>SPOT</text>
+      <text class="cap" x="100" y="128" text-anchor="middle" data-node>FRONT</text>
+      <text class="cap" x="250" y="128" text-anchor="middle" data-node>BACK</text>
+      <text class="cap" x="40" y="336" data-node>CUT ——   FOLD - - -</text>
     </svg>
   )}
   {division === 'digital' && (
-    <svg viewBox="0 0 400 300">
-      <rect x="40" y="30" width="250" height="190" rx="6" class="frame" />
-      <line x1="40" y1="54" x2="290" y2="54" class="frame" />
-      <rect x="58" y="72" width="120" height="70" class="fill" />
-      <rect x="190" y="74" width="82" height="7" class="t" /><rect x="190" y="88" width="64" height="5" class="t2" /><rect x="190" y="98" width="70" height="5" class="t2" /><rect x="190" y="116" width="46" height="14" rx="7" class="cta" />
-      <rect x="58" y="156" width="66" height="48" class="card" /><rect x="132" y="156" width="66" height="48" class="card" /><rect x="206" y="156" width="66" height="48" class="card" />
-      <rect x="300" y="96" width="70" height="140" rx="10" class="frame phone" />
-      <rect x="310" y="116" width="50" height="32" class="fill" /><rect x="310" y="156" width="44" height="5" class="t2" /><rect x="310" y="166" width="36" height="5" class="t2" /><rect x="310" y="196" width="34" height="12" rx="6" class="cta" />
-      <path d="M90 250 h40 l10 -12 l10 24 l10 -12 h40" class="pulse" />
-      <text x="40" y="278" class="cap">FAST · FINDABLE · BUILT TO CONVERT</text>
+    <svg viewBox="0 0 480 360">
+      <!-- browser frame -->
+      <path class="ln" pathLength="1" data-draw d="M30 30 H400 a8 8 0 0 1 8 8 V292 a8 8 0 0 1-8 8 H30 a8 8 0 0 1-8-8 V38 a8 8 0 0 1 8-8 Z" />
+      <path class="ln" pathLength="1" data-draw d="M22 56 H408" />
+      <g data-node><circle class="dot" cx="38" cy="43" r="3.5" /><circle class="dot" cx="50" cy="43" r="3.5" /><circle class="dot" cx="62" cy="43" r="3.5" /><rect class="ln" x="120" y="37" width="200" height="12" rx="6" /></g>
+      <!-- 12-column grid -->
+      <path class="grid" data-draw="fade" d="M46 56 V300 M75 56 V300 M104 56 V300 M133 56 V300 M162 56 V300 M191 56 V300 M220 56 V300 M249 56 V300 M278 56 V300 M307 56 V300 M336 56 V300 M365 56 V300 M384 56 V300" />
+      <!-- nav -->
+      <path class="ln thin" pathLength="1" data-draw d="M46 74 H90 M250 74 H272 M282 74 H304 M314 74 H336" />
+      <rect class="acc" x="346" y="66" width="38" height="16" rx="8" pathLength="1" data-draw />
+      <!-- hero -->
+      <path class="ln bold" pathLength="1" data-draw d="M46 112 H230 M46 132 H200" />
+      <path class="ln thin" pathLength="1" data-draw d="M46 156 H210 M46 166 H190" />
+      <rect class="acc" x="46" y="182" width="70" height="20" rx="10" pathLength="1" data-draw />
+      <path class="ln" pathLength="1" data-draw d="M249 98 H384 V206 H249 Z M249 98 L384 206 M384 98 L249 206" />
+      <!-- cards -->
+      <path class="ln" pathLength="1" data-draw d="M46 226 H133 V284 H46 Z M162 226 H249 V284 H162 Z M278 226 H365 V284 H278 Z" />
+      <!-- mobile view -->
+      <path class="ln fillpaper" pathLength="1" data-draw d="M392 150 H452 a8 8 0 0 1 8 8 V322 a8 8 0 0 1-8 8 H392 a8 8 0 0 1-8-8 V158 a8 8 0 0 1 8-8 Z" />
+      <path class="ln thin" pathLength="1" data-draw d="M394 176 H440 M394 186 H430 M394 252 H450 M394 262 H442 M394 272 H450" />
+      <rect class="acc" x="394" y="198" width="40" height="12" rx="6" pathLength="1" data-draw />
+      <path class="ln thin" pathLength="1" data-draw d="M394 220 H450 V244 H394 Z" />
+      <!-- annotations -->
+      <path class="lead" data-draw="fade" d="M116 192 L150 330 M420 330 V336" />
+      <text class="cap" x="40" y="22" data-node>12-COLUMN GRID</text>
+      <text class="cap" x="150" y="344" data-node>PRIMARY ACTION ABOVE THE FOLD</text>
+      <text class="cap" x="384" y="350" data-node>MOBILE</text>
     </svg>
   )}
   {division === 'growth' && (
-    <svg viewBox="0 0 400 300">
-      <g class="film">
-        <rect x="30" y="40" width="200" height="130" rx="4" class="frame" />
-        {[0,1,2,3,4,5,6,7].map((i) => <rect x={38 + i * 24} y="46" width="12" height="8" rx="1.5" class="hole" />)}
-        {[0,1,2,3,4,5,6,7].map((i) => <rect x={38 + i * 24} y="156" width="12" height="8" rx="1.5" class="hole" />)}
-        <path d="M118 86 L148 105 L118 124 Z" class="play" />
+    <svg viewBox="0 0 480 360">
+      <!-- content calendar -->
+      <path class="ln" pathLength="1" data-draw d="M24 60 H264 V276 H24 Z" />
+      <path class="ln thin" pathLength="1" data-draw d="M24 84 H264 M24 132 H264 M24 180 H264 M24 228 H264 M58 60 V276 M92 60 V276 M127 60 V276 M161 60 V276 M195 60 V276 M230 60 V276" />
+      <g data-node>
+        <path class="mk" d="M38 100 l12 7 -12 7 Z" />
+        <rect class="mkl" x="106" y="98" width="14" height="14" />
+        <circle class="mk" cx="178" cy="106" r="5" />
+        <circle class="mk" cx="75" cy="156" r="5" />
+        <path class="mk" d="M140 148 l12 7 -12 7 Z" />
+        <rect class="mkl" x="208" y="148" width="14" height="14" />
+        <circle class="mk" cx="41" cy="204" r="5" />
+        <path class="mk" d="M174 196 l12 7 -12 7 Z" />
+        <rect class="mkl" x="240" y="196" width="14" height="14" />
+        <circle class="mk" cx="110" cy="252" r="5" />
+        <path class="mk" d="M208 244 l12 7 -12 7 Z" />
       </g>
-      <g class="bars">
-        <rect x="262" y="140" width="22" height="30" class="bar" />
-        <rect x="292" y="118" width="22" height="52" class="bar" />
-        <rect x="322" y="92" width="22" height="78" class="bar" />
-        <rect x="352" y="56" width="22" height="114" class="bar hi" />
-      </g>
-      <path d="M30 220 C 110 220, 150 200, 200 196 S 300 170, 374 120" class="curve" />
-      <circle cx="374" cy="120" r="5" class="dotc" />
-      <text x="30" y="278" class="cap">PLANNED · PRODUCED · PUBLISHED</text>
+      <text class="cap" x="24" y="48" data-node>CONTENT CALENDAR</text>
+      <!-- flow arrow -->
+      <path class="acc" pathLength="1" data-draw d="M276 168 H316 M308 160 l8 8 -8 8" />
+      <!-- search / feed results -->
+      <path class="ln" pathLength="1" data-draw d="M328 60 H456 V276 H328 Z" />
+      <rect class="ln thin" x="340" y="72" width="104" height="14" rx="7" pathLength="1" data-draw />
+      <path class="ln thin" pathLength="1" data-draw d="M340 150 H430 M340 160 H410 M340 186 H430 M340 196 H404 M340 222 H430 M340 232 H414" />
+      <path class="acc" pathLength="1" data-draw d="M336 100 H448 V132 H336 Z" />
+      <path class="acc" pathLength="1" data-draw d="M344 112 H420 M344 121 H400" />
+      <path class="acc" pathLength="1" data-draw d="M440 260 V244 M434 250 l6-6 6 6" />
+      <text class="cap" x="328" y="48" data-node>FOUND ON SEARCH</text>
+      <!-- pipeline -->
+      <text class="cap" x="24" y="320" data-node>PLAN</text>
+      <text class="cap" x="128" y="320" data-node>PRODUCE</text>
+      <text class="cap" x="252" y="320" data-node>PUBLISH</text>
+      <text class="cap" x="372" y="320" data-node>MEASURE</text>
+      <path class="lead" data-draw="fade" d="M70 316 H118 M196 316 H242 M322 316 H362" />
     </svg>
   )}
 </div>
 <style>
-  .dart { width: 100%; }
-  .dart svg { width: 100%; height: auto; }
-  .cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; fill: currentColor; opacity: 0.7; }
-  /* brand */
-  .dart--brand .p { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
-  .dart--brand .t { fill: var(--ink); }
-  .dart--brand .m { fill: var(--vermilion); }
-  .dart--brand .band { fill: var(--ink); }
-  .dart--brand .b2 { fill: var(--vermilion); }
-  .dart--brand .shelf { stroke: var(--ink); stroke-width: 2; }
-  .dart--brand .p2 { fill: var(--vermilion-soft); }
-  /* digital */
-  .dart--digital .frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
-  .dart--digital .fill { fill: var(--cobalt); }
-  .dart--digital .t { fill: var(--ink); }
-  .dart--digital .t2 { fill: var(--line-strong); }
-  .dart--digital .cta { fill: var(--vermilion); }
-  .dart--digital .card { fill: var(--cobalt-soft); }
-  .dart--digital .pulse { fill: none; stroke: var(--cobalt); stroke-width: 2; stroke-linejoin: round; }
-  /* growth (on night) */
-  .dart--growth .frame { fill: var(--night-3); stroke: var(--on-night-soft); stroke-width: 1.2; }
-  .dart--growth .hole { fill: var(--night); }
-  .dart--growth .play { fill: var(--ochre); }
-  .dart--growth .bar { fill: var(--night-3); stroke: var(--on-night-soft); stroke-width: 1; }
-  .dart--growth .bar.hi { fill: var(--ochre); stroke: none; }
-  .dart--growth .curve { fill: none; stroke: var(--ochre); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 4 6; }
-  .dart--growth .dotc { fill: var(--ochre); }
-  @media (prefers-reduced-motion: no-preference) {
-    .dart--brand .dart__packs g { transition: transform var(--dur-3) var(--ease-out); }
-    .dart--growth .curve { animation: march 1.6s linear infinite; }
-  }
-  @keyframes march { to { stroke-dashoffset: -20; } }
+  .dart { width: 100%; --stroke: var(--ink); --soft: var(--line-strong); }
+  .dart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .dart--brand { --acc: var(--vermilion); }
+  .dart--digital { --acc: var(--cobalt); }
+  .dart--growth { --acc: var(--ochre); --stroke: var(--on-night); --soft: var(--night-line); }
+  .ln, .acc, .reg, .fold, .grid, .lead { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ln { stroke: var(--stroke); stroke-width: 1.5; }
+  .ln.thin { stroke-width: 1; opacity: 0.75; }
+  .ln.bold { stroke-width: 6; }
+  .ln.fillpaper { fill: var(--paper-2); }
+  .acc { stroke: var(--acc); stroke-width: 2; }
+  .reg { stroke: var(--stroke); stroke-width: 1; opacity: 0.6; }
+  .fold { stroke: var(--stroke); stroke-width: 1; stroke-dasharray: 5 5; opacity: 0.6; }
+  .grid { stroke: var(--acc); stroke-width: 1; opacity: 0.18; }
+  .lead { stroke: var(--stroke); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.6; }
+  .dot { fill: var(--soft); }
+  .sw { stroke: var(--stroke); stroke-width: 1; }
+  .sw1 { fill: var(--vermilion); } .sw2 { fill: var(--ink); } .sw3 { fill: var(--paper-2); } .sw4 { fill: var(--ochre); }
+  .mk { fill: var(--acc); }
+  .mkl { fill: none; stroke: var(--acc); stroke-width: 1.5; }
+  .cap { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; fill: var(--stroke); opacity: 0.7; }
 </style>

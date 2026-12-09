@@ -122,10 +122,30 @@ Demo or unconfirmed content is in place as you asked. **Please confirm or replac
 | `npm test` | **84/84 pass**: 41 existing API, security and tenant-isolation tests (unchanged); the SEO suite rewritten for the new build (24: metadata, canonical, JSON-LD, one H1 per page, sitemap, robots, llms.txt, GA4 event names, internal link and asset check across every built page); new contact API and dispatcher (12) and redirect/function-limit (7) tests |
 | `npm run scan:secrets` | 0 critical (the Supabase anon key in the admin is a public key, as before) |
 | Browser QA (Playwright, local build) | Screenshots at 1440 and 390 px; packaging tool end-to-end with mocked API; contact form invalid/success/503 paths; keyboard tab order and focus rings; mobile menu with Escape; no horizontal overflow; nothing hidden under reduced motion; no JS errors |
-| Lighthouse | **Not run.** Measure on the Vercel preview |
+| Lighthouse 12, mobile preset (local production build, simulated slow 4G) | Run on 6 pages. Performance 88 on all six; Accessibility 96–97; Best Practices 100 (96 on /work only because the sandbox blocks remote images); SEO 100. CLS 0–0.023, TBT 0–90 ms, LCP 3.4–3.5 s. Re-measure on the Vercel preview, which has a real CDN. |
+| Motion and menu QA (Playwright) | Mobile menu: focus moves into the menu, Tab and Shift+Tab stay trapped, Esc closes it and returns focus to the toggle, page scroll locks and unlocks. Header: transparent at top, glass (`blur(14px) saturate(140%)`) after 40 px. Reduced motion: no smooth scroll, 0 hidden elements. JavaScript off: 0 hidden elements. No JS errors on 8 pages × 2 viewports. |
 
 Remote Supabase and Behance images could not load in the sandbox (network policy). They load
 on Vercel.
+
+### Known costs in the Lighthouse result
+
+- **LCP ~3.5 s:** the brand typeface (Fraunces) is loaded with all its axes (optical size,
+  softness, wonk), about 265 KB for roman and italic. The headline style depends on those
+  axes. A weight-only file would bring LCP down but change the look, so it was not swapped
+  without your decision.
+- **Accessibility 96–97:** the only failing check is the large ghost "MBK" wordmark in the
+  footer. It is decorative and hidden from screen readers, and its low contrast is
+  intentional.
+
+### Motion notes
+
+- Page transitions use the browser's native cross-document View Transitions
+  (`@view-transition`), not Astro's ClientRouter, so every page's scripts run normally.
+  Browsers without support load pages as before.
+- DEMO content: the ecosystem, journey, process and engagement graphics use service names
+  and deliverables from `src/data/services.ts`. No figures or client names were added. The
+  proof numbers (450+, 5+, 3, 25+) are the existing ones, now counting up.
 
 ## 5. Next steps for you
 

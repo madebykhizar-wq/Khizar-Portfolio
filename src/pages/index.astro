@@ -45,10 +45,12 @@ const why = [
       <div class="studio">
         <div class="studio__copy" data-reveal>
           <p class="studio__big">Made By Khizar is a <em>founder-led</em> creative and digital growth studio. Strategy and creative direction come from Khizar Hayat; specialist collaborators join when a project needs them.</p>
+        </div>
+        <div class="studio__aside" data-reveal style="--i:1">
           <ul role="list" class="studio__list">
-            <li><Check class="icon" aria-hidden="true" /> Experience inside FMCG manufacturing, a digital agency and retail</li>
-            <li><Check class="icon" aria-hidden="true" /> Brand, packaging, web and content planned as one system</li>
-            <li><Check class="icon" aria-hidden="true" /> Clear scopes, honest timelines and no inflated promises</li>
+            <li><Check class="icon icon--sm" aria-hidden="true" /> Experience inside FMCG manufacturing, a digital agency and retail</li>
+            <li><Check class="icon icon--sm" aria-hidden="true" /> Brand, packaging, web and content planned as one system</li>
+            <li><Check class="icon icon--sm" aria-hidden="true" /> Clear scopes, honest timelines and no inflated promises</li>
           </ul>
           <a class="link" href="/about">Meet the founder <ArrowUpRight class="icon" aria-hidden="true" /></a>
         </div>
@@ -151,13 +153,14 @@ const why = [
 
 <style>
   .studio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); align-items: center; }
-  .studio__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
+  .studio__copy { grid-column: 1 / span 6; display: grid; gap: var(--s-5); justify-items: start; }
+  .studio__aside { grid-column: 8 / -1; display: grid; gap: var(--s-5); justify-items: start; align-self: end; }
   .studio__big { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.35; letter-spacing: -0.015em; }
   .studio__big em { color: var(--vermilion-ink); }
   .studio__list { display: grid; gap: 0.6rem; }
   .studio__list li { display: flex; gap: 0.7rem; align-items: flex-start; }
   .studio__list .icon { color: var(--vermilion); margin-top: 0.2rem; }
-  .studio__eco { grid-column: 7 / -1; }
+  .studio__eco { grid-column: 1 / -1; margin-top: var(--s-6); }
   .studio__journey { margin-top: clamp(3rem, 2rem + 5vw, 7rem); display: grid; gap: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); }
   .divisions-wrap .section--tight { padding-bottom: 0; }
 
@@ -184,8 +187,8 @@ const why = [
   .ins__row:hover :global(.ins__icon) { transform: translate(3px, -3px); }
 
   @media (max-width: 960px) {
-    .studio__copy, .studio__eco, .why__diagram, .why__list { grid-column: 1 / -1; }
-    .studio__eco, .why__diagram { max-width: 560px; margin-inline: auto; width: 100%; }
+    .studio__copy, .studio__aside, .studio__eco, .why__diagram, .why__list { grid-column: 1 / -1; }
+    .why__diagram { max-width: 560px; margin-inline: auto; width: 100%; }
     .work-grid > :global(*) { grid-column: 1 / -1 !important; margin-top: 0 !important; }
     .ins__row { grid-template-columns: 1fr 2rem; gap: var(--s-2) var(--s-4); }
     .ins__row .div-chip { grid-column: 1 / -1; }

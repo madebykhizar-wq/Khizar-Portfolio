@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
         <div class="site-footer__contact">
           <a class="site-footer__email" href={`mailto:${SITE.email}`}><Mail class="icon" aria-hidden="true" />{SITE.email}</a>
           <button type="button" class="copy-btn" data-copy-email={SITE.email}>
-            <Copy class="icon" aria-hidden="true" /><span data-copy-label>Copy email</span>
+            <Copy class="icon icon--sm" aria-hidden="true" /><span data-copy-label>Copy email</span>
           </button>
         </div>
         <div class="btn-row">
@@ -105,7 +105,6 @@ const year = new Date().getFullYear();
     min-height: 2.75rem; padding-inline: 0.5rem;
   }
   .copy-btn:hover { color: var(--on-night); }
-  .copy-btn .icon { width: 1rem; height: 1rem; }
   .site-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
   .site-footer__cols ul { list-style: none; padding: 0; margin-top: var(--s-4); display: grid; gap: 0.15rem; }
   .site-footer__cols a { color: var(--on-night-soft); text-decoration: none; display: inline-block; padding-block: 0.3rem; font-size: 0.95rem; }

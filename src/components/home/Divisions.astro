@@ -13,7 +13,7 @@ const H = headingLevel;
         <div class="divs__head">
           <p class="divs__index" aria-hidden="true">{d.index}</p>
           <p class="div-chip" data-division={d.key}>Division {d.index}</p>
-          <H class="divs__name" id={`div-${d.key}-title`} data-reveal>{d.name}</H>
+          <H class="divs__name" id={`div-${d.key}-title`} data-reveal-lines>{d.name}</H>
           <p class="divs__promise" data-reveal style="--i:1"><em>{d.promise}</em></p>
         </div>
         <div class="divs__body">
@@ -24,11 +24,11 @@ const H = headingLevel;
           <div class="divs__links" data-reveal style="--i:4">
             {d.services.map((slug) => {
               const s = SERVICES.find((x) => x.slug === slug)!;
-              return <a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a>;
+              return <a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></a>;
             })}
           </div>
         </div>
-        <div class="divs__art" data-reveal style="--i:2"><DivisionArt division={d.key} /></div>
+        <div class="divs__art"><DivisionArt division={d.key} /></div>
       </div>
     </article>
   ))}

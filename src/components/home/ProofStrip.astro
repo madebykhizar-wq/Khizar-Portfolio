@@ -8,7 +8,10 @@ import { PROOF, BRANDS_WORKED_ON } from '../../data/site';
       {PROOF.map((p, i) => (
         <div class="proof__item" data-reveal style={`--i:${i}`}>
           <dt class="proof__label">{p.label}</dt>
-          <dd class="proof__value">{p.value}</dd>
+          <dd class="proof__value">{(() => {
+            const m = String(p.value).match(/^(\d+)(\D*)$/);
+            return m ? <span data-count={m[1]} data-suffix={m[2]}>{p.value}</span> : p.value;
+          })()}</dd>
         </div>
       ))}
     </dl>

@@ -175,7 +175,7 @@ const story = [
     <nav class="cs-next" aria-label="Next case study">
       <a href={`/work/${next.slug}`} class="container cs-next__link">
         <span class="label label--muted">Next case study</span>
-        <span class="cs-next__title">{next.title} <ArrowRight class="icon" aria-hidden="true" /></span>
+        <span class="cs-next__title">{next.title} <ArrowRight class="icon icon--lg" aria-hidden="true" /></span>
       </a>
     </nav>
   </article>
@@ -219,7 +219,7 @@ const story = [
   .cs-next { border-top: 1px solid var(--line); }
   .cs-next__link { display: grid; gap: var(--s-3); padding-block: clamp(3rem, 2rem + 4vw, 6rem); text-decoration: none; }
   .cs-next__title { font-family: var(--font-display); font-size: var(--fs-h1); letter-spacing: -0.04em; line-height: 1; display: inline-flex; align-items: center; gap: 1rem; transition: color var(--dur-2); }
-  .cs-next__title :global(.icon) { width: 0.6em; height: 0.6em; transition: transform var(--dur-2) var(--ease-out); }
+  .cs-next__title :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
   .cs-next__link:hover .cs-next__title { color: var(--vermilion-ink); }
   .cs-next__link:hover .cs-next__title :global(.icon) { transform: translateX(0.3em); }
   @media (max-width: 960px) {

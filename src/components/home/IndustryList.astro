@@ -1,51 +1,67 @@
 ---
-import { ArrowRight } from '@lucide/astro';
-import Icon from '../ui/Icon.astro';
+/**
+ * Industry cards: one custom pictogram each (drawn on scroll), the sector,
+ * and the touchpoints MBK typically designs for it.
+ */
+import { ArrowUpRight } from '@lucide/astro';
+import Pictogram from '../ui/Pictogram.astro';
 import { INDUSTRIES } from '../../data/industries';
 ---
-<ul role="list" class="ind">
+<ul role="list" class="ind" data-draw-root>
   {INDUSTRIES.map((ind, i) => (
     <li data-reveal style={`--i:${i}`}>
-      <a href={`/industries/${ind.slug}`} class="ind__row">
-        <span class="ind__n label label--muted">{String(i + 1).padStart(2, '0')}</span>
-        <span class="ind__icon"><Icon name={ind.icon} /></span>
+      <a href={`/industries/${ind.slug}`} class="ind__card">
+        <span class="ind__top">
+          <span class="ind__picto"><Pictogram name={ind.slug} /></span>
+          <span class="ind__n label label--muted">{String(i + 1).padStart(2, '0')}</span>
+        </span>
         <span class="ind__name">{ind.name}</span>
-        <span class="ind__sum">{ind.touchpoints.slice(0, 4).join(' · ')}</span>
-        <span class="ind__go" aria-hidden="true"><ArrowRight class="icon" /></span>
+        <span class="ind__tp">
+          {ind.touchpoints.slice(0, 3).map((t) => <span>{t}</span>)}
+        </span>
+        <span class="ind__go label">Explore <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></span>
       </a>
     </li>
   ))}
 </ul>
 <style>
-  .ind { border-top: 1px solid var(--line); }
-  .ind li { border-bottom: 1px solid var(--line); }
-  .ind__row {
-    display: grid;
-    grid-template-columns: 3rem 2.5rem minmax(0, 1.2fr) minmax(0, 1fr) 3rem;
-    align-items: center;
-    gap: var(--s-4);
-    padding: clamp(1.1rem, 0.8rem + 1vw, 1.75rem) 0;
-    text-decoration: none;
-    position: relative;
-    isolation: isolate;
+  .ind { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
+  .ind > li { display: grid; }
+  .ind__card {
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-4);
+    padding: var(--s-5); text-decoration: none;
+    background: var(--paper); border: 1px solid var(--line-strong);
+    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2);
   }
-  .ind__row::before {
-    content: ''; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1;
-    background: var(--ink);
-    transform: scaleY(0); transform-origin: bottom;
-    transition: transform var(--dur-2) var(--ease-out);
+  .ind__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .ind__picto {
+    width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid var(--line-strong); color: var(--vermilion-ink);
+    transition: background var(--dur-2), color var(--dur-2), border-color var(--dur-2);
   }
-  .ind__row:hover::before, .ind__row:focus-visible::before { transform: scaleY(1); }
-  .ind__row:hover, .ind__row:focus-visible { color: var(--paper); }
-  .ind__row:hover .ind__sum, .ind__row:hover .ind__n { color: var(--line-strong); }
-  .ind__name { font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 1.8vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; }
-  .ind__icon :global(.icon) { width: 1.75rem; height: 1.75rem; color: var(--vermilion); }
-  .ind__sum { color: var(--stone); font-size: 0.925rem; }
-  .ind__go { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid currentColor; transition: transform var(--dur-2) var(--ease-out), background var(--dur-2); }
-  .ind__row:hover .ind__go { transform: rotate(-45deg); background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
-  @media (max-width: 860px) {
-    .ind__row { grid-template-columns: 2.25rem minmax(0, 1fr) 2.75rem; }
-    .ind__n, .ind__sum { display: none; }
-    .ind__go { width: 2.75rem; height: 2.75rem; }
+  .ind__name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.015em; }
+  .ind__tp { display: grid; gap: 0.35rem; align-content: start; font-size: 0.86rem; color: var(--stone); }
+  .ind__tp span { padding-left: 0.85rem; position: relative; }
+  .ind__tp span::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 1px; background: currentColor; }
+  .ind__go { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  .ind__go :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
+
+  @media (hover: hover) {
+    .ind__card:hover { transform: translateY(-6px); border-color: var(--ink); box-shadow: 0 22px 34px -26px rgba(22, 19, 15, 0.55); }
+    .ind__card:hover .ind__picto { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
+    .ind__card:hover .ind__go :global(.icon) { transform: translate(3px, -3px); }
+  }
+  .ind__card:active { transform: scale(0.985); }
+  .ind__card:focus-visible { border-color: var(--ink); }
+
+  @media (max-width: 1180px) { .ind { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .ind { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) {
+    .ind { grid-template-columns: 1fr; }
+    .ind__card { grid-template-columns: auto 1fr; grid-template-rows: auto; column-gap: var(--s-4); align-items: center; }
+    .ind__top { grid-row: span 2; }
+    .ind__n { display: none; }
+    .ind__tp { display: none; }
+    .ind__go { grid-column: 2; border-top: 0; padding-top: 0; }
   }
 </style>

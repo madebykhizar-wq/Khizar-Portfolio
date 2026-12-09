@@ -75,13 +75,27 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     position: sticky;
     top: 0;
     z-index: 100;
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    background: transparent;
     border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-2), transform var(--dur-2) var(--ease-out), background var(--dur-2);
+    transition: border-color var(--dur-2), transform 420ms var(--ease-out), background-color var(--dur-2);
   }
-  .site-header.is-scrolled { border-bottom-color: var(--line); }
+  /* Glass bar once the page has scrolled 40px. Paper at 78% keeps ink text above 12:1. */
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header.is-scrolled { background: var(--paper); }
+  }
   .site-header.is-hidden { transform: translateY(-100%); }
+  /* backdrop-filter would make the fixed menu position against the bar, so drop it while open */
+  .site-header.is-menu-open { background: var(--night); color: var(--on-night); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--night-line); }
+  .site-header.is-menu-open .menu-toggle { border-color: var(--night-line); }
   .site-header__inner {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -100,11 +114,11 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .site-nav a::after {
     content: '';
     position: absolute; left: 0; right: 0; bottom: 0.2rem;
-    height: 1px; background: currentColor;
+    height: 1.5px; background: currentColor;
     transform: scaleX(0); transform-origin: right;
     transition: transform var(--dur-2) var(--ease-out);
   }
-  .site-nav a:hover::after, .site-nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+  .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
   .site-nav a[aria-current='page'] { color: var(--vermilion-ink); }
   .site-header__actions { display: flex; align-items: center; gap: var(--s-3); }
   .site-header__cta { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.9rem; }
@@ -126,16 +140,31 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .menu-toggle[aria-expanded='true'] .menu-toggle__bars i:first-child { top: 4.25px; transform: rotate(45deg); }
   .menu-toggle[aria-expanded='true'] .menu-toggle__bars i:last-child { top: 4.25px; transform: rotate(-45deg); }
 
+  /* Full-screen menu: covers the viewport, the bar sits on top of it */
   .mobile-menu {
     position: fixed;
-    inset: var(--header-h) 0 0 0;
+    inset: 0;
+    z-index: 1;
+    padding-top: var(--header-h);
     background: var(--night);
     color: var(--on-night);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  .mobile-menu.is-open { animation: menu-in 320ms var(--ease-out) both; }
+  @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
   .mobile-menu__inner { padding-block: var(--s-6) var(--s-8); display: grid; gap: var(--s-7); }
   .mobile-menu__list { list-style: none; padding: 0; }
+  .mobile-menu__list li { overflow: hidden; }
+  .mobile-menu.is-open .mobile-menu__list a,
+  .mobile-menu.is-open .mobile-menu__services,
+  .mobile-menu.is-open .mobile-menu__foot {
+    animation: menu-link-in 640ms var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i, 0) * 60ms);
+  }
+  .mobile-menu.is-open .mobile-menu__services { --i: 7; }
+  .mobile-menu.is-open .mobile-menu__foot { --i: 8; }
+  @keyframes menu-link-in { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
   .mobile-menu__list a {
     display: flex; align-items: baseline; gap: 1rem;
     font-family: var(--font-display);
@@ -155,6 +184,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .mobile-menu__foot .btn { --btn-fg: var(--ink); }
   .mobile-menu .btn--accent::before { background: var(--on-night); }
 
+  @media (prefers-reduced-motion: reduce) {
+    .site-header, .mobile-menu.is-open, .mobile-menu.is-open * { animation: none !important; transition: none !important; }
+  }
   @media (max-width: 1080px) {
     .site-nav { display: none; }
     .menu-toggle { display: inline-flex; }
@@ -171,48 +203,86 @@ const isActive = (href: string) => current === href || current.startsWith(href +
 </style>
 
 <script>
+  type LenisLike = { stop: () => void; start: () => void };
+  const lenis = () => (window as unknown as { __lenis?: LenisLike }).__lenis;
+
   const header = document.querySelector<HTMLElement>('[data-header]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
   const label = document.querySelector<HTMLElement>('[data-menu-label]');
 
   if (header && toggle && menu) {
-    const setOpen = (open: boolean) => {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const focusables = () =>
+      [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter(
+        (el) => el.offsetParent !== null || el === toggle,
+      );
+
+    const setOpen = (open: boolean, returnFocus = false) => {
       toggle.setAttribute('aria-expanded', String(open));
       if (label) label.textContent = open ? 'Close menu' : 'Open menu';
       menu.hidden = !open;
-      document.documentElement.style.overflow = open ? 'hidden' : '';
+      menu.classList.toggle('is-open', open);
+      header.classList.toggle('is-menu-open', open);
       header.classList.remove('is-hidden');
-      if (open) menu.querySelector<HTMLElement>('a')?.focus();
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        lenis()?.stop();
+        menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+      } else {
+        lenis()?.start();
+        if (returnFocus) toggle.focus();
+      }
     };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false, true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        // Focus trap: cycle between the toggle and the menu's links
+        const items = focusables();
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (!active || !items.includes(active)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
     menu.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) setOpen(false);
     });
-    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => e.matches && isOpen() && setOpen(false));
 
     let lastY = window.scrollY;
     let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 40);
+      if (!isOpen() && !header.contains(document.activeElement)) {
+        if (y > 320 && y > lastY + 4) header.classList.add('is-hidden');
+        else if (y < lastY - 4 || y <= 320) header.classList.remove('is-hidden');
+      }
+      lastY = y;
+      ticking = false;
+    };
+    update();
     window.addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        header.classList.toggle('is-scrolled', y > 8);
-        const menuOpen = toggle.getAttribute('aria-expanded') === 'true';
-        if (!menuOpen && !header.contains(document.activeElement)) {
-          header.classList.toggle('is-hidden', y > 480 && y > lastY + 4);
-          if (y < lastY - 4) header.classList.remove('is-hidden');
-        }
-        lastY = y;
-        ticking = false;
-      });
+      requestAnimationFrame(update);
     }, { passive: true });
   }
 </script>

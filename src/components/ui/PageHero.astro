@@ -17,7 +17,7 @@ const { eyebrow, title, intro, crumbs, tone = 'paper', division } = Astro.props;
       <p class="label page-hero__eyebrow" data-reveal>
         {division ? <span class="div-chip" data-division={division}>{eyebrow}</span> : <><span class="dot" aria-hidden="true"></span>{eyebrow}</>}
       </p>
-      <h1 class="page-hero__title" data-reveal-lines set:html={title} />
+      <h1 class="page-hero__title" data-intro set:html={title} />
       {intro && <p class="lead page-hero__intro" data-reveal style="--i:2">{intro}</p>}
       <div class="page-hero__extra"><slot /></div>
     </div>

@@ -75,7 +75,7 @@ const faqSchema = {
   <section class="section" aria-labelledby="approach-title">
     <div class="container">
       <SectionHead slug="MBK approach" title="How we <em>do it.</em>" id="approach-title" intro="A clear sequence, agreed up front, with your team involved at the moments that matter." />
-      <ol role="list" class="svc-approach" data-scrub>
+      <ol role="list" class="svc-approach">
         {service.approach.map((a, i) => (
           <li data-reveal style={`--i:${i}`} data-step>
             <span class="svc-approach__step label"><span class="svc-approach__dot" aria-hidden="true"></span>Step {i + 1}</span>
@@ -92,7 +92,7 @@ const faqSchema = {
       <div class="svc-deliv__head">
         <SectionHead slug="Deliverables" title="What you <em>receive.</em>" id="deliv-title" />
         <p class="muted">Exact deliverables are confirmed in each proposal and scaled to your needs.</p>
-        <div class="svc-deliv__icon" aria-hidden="true"><Icon name={service.icon} class="icon svc-deliv__big" /></div>
+        <div class="svc-deliv__icon" aria-hidden="true"><Icon name={service.icon} size="lg" /></div>
       </div>
       <ul role="list" class="svc-deliv__list">
         {service.deliverables.map((d, i) => <li data-reveal style={`--i:${i % 4}`}><span class="label label--muted">{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
@@ -128,7 +128,7 @@ const faqSchema = {
         <p class="label label--muted">FAQ</p>
         <h2 id="faq-title" class="h3 svc-split__title">Common <em>questions.</em></h2>
       </div>
-      <Faq items={service.faqs} />
+      <div class="svc-faq"><Faq items={service.faqs} /></div>
     </div>
   </section>
 
@@ -180,7 +180,7 @@ const faqSchema = {
   .svc-deliv__head :global(.section-head__title) { grid-column: 1 / -1; }
   .svc-deliv__list { grid-column: 7 / -1; }
   .svc-deliv__icon { margin-top: var(--s-5); }
-  .svc-deliv__icon :global(.svc-deliv__big) { width: 6rem; height: 6rem; stroke-width: 0.9; color: var(--vermilion); }
+  .svc-deliv__icon { width: 4rem; height: 4rem; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--vermilion-ink); }
   .svc-outcomes li { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
   .svc-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .svc-related { border-top: 1px solid var(--line); }

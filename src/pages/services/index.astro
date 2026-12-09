@@ -43,7 +43,7 @@ const itemList = {
       <div class="container">
         <div class="svcx-div__head">
           <p class="div-chip" data-division={d.key}>Division {d.index}</p>
-          <h2 id={`svcx-${d.key}`} data-reveal>{d.name}</h2>
+          <h2 id={`svcx-${d.key}`} data-reveal-lines>{d.name}</h2>
           <p class="lead" data-reveal style="--i:1">{d.summary}</p>
         </div>
         <ul role="list" class="svcx-list">
@@ -94,9 +94,9 @@ const itemList = {
 </BaseLayout>
 <style>
   .svcx-eco { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: center; }
-  .svcx-eco__copy { grid-column: 1 / span 5; }
+  .svcx-eco__copy { grid-column: 1 / span 8; }
   .svcx-eco__copy :global(.section-head__title) { grid-column: 1 / -1; }
-  .svcx-eco__diagram { grid-column: 7 / -1; }
+  .svcx-eco__diagram { grid-column: 1 / -1; margin-top: var(--s-5); }
   .svcx-div__head { display: grid; gap: var(--s-4); max-width: 52rem; margin-bottom: var(--s-7); }
   .svcx-list { border-top: 1px solid var(--line); }
   .section--night .svcx-list, .section--night .svcx-list li { border-color: var(--night-line); }

@@ -1,27 +1,36 @@
 ---
+/**
+ * Process: Discover → Strategize → Create → Launch → Optimize.
+ * A line draws with scroll and each stage lights up as it is reached; every
+ * stage lists the concrete deliverables it produces.
+ */
 import { PROCESS } from '../../data/services';
 ---
-<div class="proc" data-scrub>
-  <svg class="proc__svg" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 20 H1000" class="proc__base" />
-    <path d="M0 20 H1000" class="proc__line" data-draw />
-  </svg>
+<div class="proc" data-progress-root>
+  <div class="proc__rail" aria-hidden="true"><span class="proc__base"></span><span class="proc__line" data-progress></span></div>
   <ol class="proc__list" role="list">
     {PROCESS.map((p, i) => (
-      <li class="proc__step" data-step data-reveal style={`--i:${i}`}>
+      <li class="proc__step" data-progress-step data-reveal style={`--i:${i}`}>
         <span class="proc__node" aria-hidden="true"><span>{p.n}</span></span>
         <h3 class="proc__name">{p.name}</h3>
         <p class="proc__body">{p.body}</p>
-        <p class="proc__out label"><span class="dot" aria-hidden="true"></span>{p.output}</p>
+        <div class="proc__out">
+          <p class="label">You receive</p>
+          <ul role="list">
+            {p.deliverables.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
       </li>
     ))}
   </ol>
 </div>
 <style>
-  .proc { position: relative; }
-  .proc__svg { position: absolute; left: 0; right: 0; top: 1.5rem; width: 100%; height: 40px; transform: translateY(-50%); }
-  .proc__base { stroke: var(--night-line); stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
-  .proc__line { stroke: var(--vermilion); stroke-width: 2; fill: none; }
+  .proc { position: relative; --p: 1; }
+  :global(.js-motion) .proc { --p: 0; }
+  .proc__rail { position: absolute; left: 1.5rem; right: calc(20% - 1.5rem); top: 1.5rem; height: 2px; }
+  .proc__base, .proc__line { position: absolute; inset: 0; }
+  .proc__base { background: var(--night-line); }
+  .proc__line { background: var(--vermilion); transform: scaleX(var(--p)); transform-origin: left; }
   .proc__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--col-gap); position: relative; }
   .proc__node {
     display: grid; place-items: center;
@@ -30,16 +39,20 @@ import { PROCESS } from '../../data/services';
     font-family: var(--font-mono); font-size: 0.8rem;
     transition: background var(--dur-2), border-color var(--dur-2), color var(--dur-2), transform var(--dur-2) var(--ease-out);
   }
-  .proc__step.is-active .proc__node { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); transform: scale(1.08); }
-  :global(html:not(.js-motion)) .proc__node { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
+  .proc__step.is-active .proc__node, :global(html:not(.js-motion)) .proc__node { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); transform: scale(1.06); }
   .proc__name { font-size: var(--fs-h3); margin-top: var(--s-5); }
   .proc__body { color: var(--on-night-soft); margin-top: var(--s-3); font-size: 0.95rem; }
-  .proc__out { margin-top: var(--s-4); color: var(--ochre); font-size: 0.68rem; }
+  .proc__out { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px dashed var(--night-line); display: grid; gap: 0.6rem; }
+  .proc__out .label { color: var(--ochre); font-size: 0.66rem; }
+  .proc__out ul { display: grid; gap: 0.45rem; font-size: 0.9rem; }
+  .proc__out li { display: grid; grid-template-columns: 0.9rem 1fr; gap: 0.5rem; align-items: baseline; }
+  .proc__out li::before { content: ''; width: 0.5rem; height: 0.5rem; border: 1px solid var(--ochre); transform: rotate(45deg) translateY(-1px); }
   @media (max-width: 960px) {
-    .proc__svg { display: none; }
-    .proc__list { grid-template-columns: 1fr; gap: 0; border-left: 1px solid var(--night-line); margin-left: 1.5rem; }
-    .proc__step { padding: 0 0 var(--s-6) var(--s-6); position: relative; }
-    .proc__node { position: absolute; left: -1.5rem; top: 0; }
+    .proc__rail { left: 1.5rem; right: auto; top: 1.5rem; bottom: 0; width: 2px; height: auto; transform: translateX(-50%); }
+    .proc__line { transform: scaleY(var(--p)); transform-origin: top; }
+    .proc__list { grid-template-columns: 1fr; gap: 0; }
+    .proc__step { padding: 0 0 var(--s-7) 4.75rem; position: relative; }
+    .proc__node { position: absolute; left: 0; top: 0; }
     .proc__name { margin-top: 0.4rem; }
   }
 </style>

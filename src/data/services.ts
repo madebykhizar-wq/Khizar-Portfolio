@@ -452,81 +452,126 @@ export const SERVICES: Service[] = [
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const getDivision = (key: DivisionKey) => DIVISIONS.find((d) => d.key === key)!;
 
-/** The end-to-end journey used by the ecosystem infographic. */
-export const JOURNEY: { label: string; division: DivisionKey; href: string }[] = [
-  { label: 'Brand strategy', division: 'brand', href: '/services/brand-identity' },
-  { label: 'Identity', division: 'brand', href: '/services/brand-identity' },
-  { label: 'Packaging', division: 'brand', href: '/services/packaging-design' },
-  { label: 'Website', division: 'digital', href: '/services/website-design-development' },
-  { label: 'Content', division: 'growth', href: '/services/content-social-media' },
-  { label: 'Visibility', division: 'digital', href: '/services/seo' },
-  { label: 'Enquiries', division: 'growth', href: '/contact' },
+/** The end-to-end client journey used by the journey infographic. */
+export const JOURNEY: { label: string; note: string; division: DivisionKey; href: string }[] = [
+  { label: 'Brand strategy', note: 'Who you serve and why you win', division: 'brand', href: '/services/brand-identity' },
+  { label: 'Identity', note: 'A system buyers recognise', division: 'brand', href: '/services/brand-identity' },
+  { label: 'Packaging', note: 'Packs that sell on the shelf', division: 'brand', href: '/services/packaging-design' },
+  { label: 'Website', note: 'Your best salesperson online', division: 'digital', href: '/services/website-design-development' },
+  { label: 'Content', note: 'Proof of the work behind the product', division: 'growth', href: '/services/content-social-media' },
+  { label: 'Visibility', note: 'Found on search and social', division: 'digital', href: '/services/seo' },
+  { label: 'Enquiries', note: 'Qualified leads in your inbox', division: 'growth', href: '/contact' },
 ];
 
 export const PROCESS = [
   {
     n: '01',
     name: 'Discover',
-    body: 'We learn the business, the buyer and the market: interviews, competitor and shelf review, and a look at what already works.',
-    output: 'Discovery notes & brief',
+    body: 'We learn the business, the buyer and the market before anything is designed.',
+    deliverables: ['Stakeholder interviews', 'Competitor, shelf & website audit', 'Discovery brief'],
   },
   {
     n: '02',
     name: 'Strategize',
-    body: 'We agree positioning, priorities and the plan — what to make, for whom, in what order and how success will be judged.',
-    output: 'Strategy & scope',
+    body: 'We agree positioning, priorities and the plan: what to make, for whom and in what order.',
+    deliverables: ['Positioning & key messages', 'Scope, priorities & timeline', 'Success measures we will track'],
   },
   {
     n: '03',
     name: 'Create',
     body: 'Identity, packaging, website or content is designed and refined with you in focused review rounds.',
-    output: 'Designs & prototypes',
+    deliverables: ['Design concepts in real applications', 'Prototypes & mock-ups', 'Two structured review rounds'],
   },
   {
     n: '04',
     name: 'Launch',
-    body: 'Print-ready files, live websites and published content — with the details that usually get missed handled properly.',
-    output: 'Final files & go-live',
+    body: 'Everything goes live properly, including the details that usually get missed.',
+    deliverables: ['Print-ready artwork on supplier dielines', 'Live website with analytics', 'Organised master files & handover'],
   },
   {
     n: '05',
     name: 'Optimize',
-    body: 'We review what is working, fix what is not and plan the next improvement, as a one-off review or ongoing partnership.',
-    output: 'Review & next steps',
+    body: 'We review what is working, fix what is not and plan the next improvement.',
+    deliverables: ['Performance & search review', 'Prioritised fix list', 'Next-quarter plan'],
   },
 ] as const;
 
+export type Coverage = 'full' | 'partial' | 'none';
+
+/** Three ways to work together, compared row by row. */
 export const ENGAGEMENTS = [
   {
+    key: 'project',
     name: 'Project',
-    bestFor: 'A defined outcome: a new identity, packaging range or website.',
-    scope: 'Fixed scope and deliverables',
+    tagline: 'One defined outcome, delivered properly.',
+    bestFor: 'A new identity, packaging range or website with a clear finish line.',
     duration: 'Typically 3–12 weeks',
     rhythm: 'Milestone reviews',
+    commercial: 'Fixed quote for an agreed scope',
     icon: 'Target',
   },
   {
-    name: 'Creative partnership',
-    bestFor: 'Businesses that want a senior creative lead without hiring one.',
-    scope: 'Agreed monthly capacity across divisions',
+    key: 'partnership',
+    name: 'Monthly partnership',
+    tagline: 'A senior creative team, without the hiring.',
+    bestFor: 'Steady content, campaigns, packaging updates and website improvements every month.',
     duration: 'Rolling, minimum 3 months',
-    rhythm: 'Weekly or fortnightly check-ins',
-    icon: 'Handshake',
-  },
-  {
-    name: 'Website & digital',
-    bestFor: 'A new site, redesign, e-commerce store or SEO programme.',
-    scope: 'Discovery, design, build and launch',
-    duration: 'Typically 4–10 weeks + optional care plan',
-    rhythm: 'Sprint reviews',
-    icon: 'MonitorSmartphone',
-  },
-  {
-    name: 'Monthly content',
-    bestFor: 'Consistent social, video and campaign creative.',
-    scope: 'Content calendar and monthly production',
-    duration: 'Rolling, minimum 3 months',
-    rhythm: 'Monthly plan & review',
+    rhythm: 'Monthly plan, fortnightly check-ins',
+    commercial: 'Fixed monthly retainer',
     icon: 'CalendarRange',
   },
+  {
+    key: 'transformation',
+    name: 'Full transformation',
+    tagline: 'Brand, website and growth rebuilt as one system.',
+    bestFor: 'Established companies repositioning for new markets, buyers or a new generation of leadership.',
+    duration: 'Typically 3–6 months, then optional partnership',
+    rhythm: 'Phased roadmap with steering reviews',
+    commercial: 'Phased proposal',
+    icon: 'Layers',
+  },
 ] as const;
+
+/** What each model covers. Text notes explain partial coverage. */
+export const ENGAGEMENT_MATRIX: { label: string; values: { c: Coverage; note: string }[] }[] = [
+  {
+    label: 'Brand strategy & identity',
+    values: [
+      { c: 'partial', note: 'When it is the project' },
+      { c: 'partial', note: 'Refinements & new assets' },
+      { c: 'full', note: 'Repositioning & full system' },
+    ],
+  },
+  {
+    label: 'Packaging & print',
+    values: [
+      { c: 'partial', note: 'When it is the project' },
+      { c: 'full', note: 'New SKUs & range updates' },
+      { c: 'full', note: 'Range architecture' },
+    ],
+  },
+  {
+    label: 'Website & SEO',
+    values: [
+      { c: 'partial', note: 'When it is the project' },
+      { c: 'partial', note: 'Updates, pages & SEO' },
+      { c: 'full', note: 'New site & search plan' },
+    ],
+  },
+  {
+    label: 'Content, video & social',
+    values: [
+      { c: 'none', note: 'Add-on' },
+      { c: 'full', note: 'Monthly calendar' },
+      { c: 'full', note: 'Launch content system' },
+    ],
+  },
+  {
+    label: 'Strategy time with Khizar',
+    values: [
+      { c: 'partial', note: 'Kick-off & reviews' },
+      { c: 'full', note: 'Monthly planning' },
+      { c: 'full', note: 'Fortnightly steering' },
+    ],
+  },
+];

@@ -53,7 +53,7 @@ const steps = [
           <div class="ct__alt" data-reveal style="--i:4">
             <p class="label label--muted">Prefer to write directly?</p>
             <a class="ct__alt-link" href={`mailto:${SITE.email}`}><Mail class="icon" aria-hidden="true" />{SITE.email}</a>
-            <button type="button" class="ct__copy" data-copy-email={SITE.email}><Copy class="icon" aria-hidden="true" /><span data-copy-label>Copy email</span></button>
+            <button type="button" class="ct__copy" data-copy-email={SITE.email}><Copy class="icon icon--sm" aria-hidden="true" /><span data-copy-label>Copy email</span></button>
             <a class="ct__alt-link" href={SITE.whatsappMessage} target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" />WhatsApp {SITE.phoneDisplay}</a>
             <a class="ct__alt-link" href={`tel:${SITE.phone}`}><Phone class="icon" aria-hidden="true" />Call {SITE.phoneDisplay}</a>
           </div>
@@ -157,7 +157,6 @@ const steps = [
   .ct__alt-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; min-height: 2.5rem; font-weight: 500; }
   .ct__alt-link:hover { color: var(--vermilion-ink); }
   .ct__copy { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: var(--fs-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); min-height: 2.5rem; }
-  .ct__copy :global(.icon) { width: 1rem; height: 1rem; }
   .ct__formwrap { grid-column: 7 / -1; }
   .ct__form { display: grid; gap: var(--s-5); padding: clamp(1.5rem, 1rem + 2vw, 3rem); background: var(--paper-2); border: 1px solid var(--line-strong); position: relative; }
   .ct__form::before { content: 'ENQUIRY — MBK/01'; position: absolute; top: -0.7rem; left: 1.5rem; background: var(--paper); padding: 0 0.5rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--stone); }

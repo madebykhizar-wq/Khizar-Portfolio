@@ -1,43 +1,95 @@
 ---
+/**
+ * Engagement models compared side by side: Project / Monthly partnership /
+ * Full transformation. Rows line up across cards (CSS subgrid); on small
+ * screens each card stands alone with its own row labels.
+ * Coverage marks: full circle = included, half = depends on scope, dash = add-on.
+ */
+import { ArrowUpRight } from '@lucide/astro';
 import Icon from '../ui/Icon.astro';
-import { ENGAGEMENTS } from '../../data/services';
+import { ENGAGEMENTS, ENGAGEMENT_MATRIX, type Coverage } from '../../data/services';
+
+const coverageText: Record<Coverage, string> = { full: 'Included', partial: 'Depends on scope', none: 'Add-on' };
+const facts = [
+  { key: 'bestFor', label: 'Best for' },
+  { key: 'duration', label: 'Typical length' },
+  { key: 'rhythm', label: 'Working rhythm' },
+  { key: 'commercial', label: 'How it is priced' },
+] as const;
+const rows = 2 + facts.length + ENGAGEMENT_MATRIX.length + 1;
 ---
-<div class="eng" role="region" aria-label="Engagement models comparison" tabindex="0">
-  <table>
-    <caption class="visually-hidden">Ways to work with MBK compared by best fit, scope, typical duration and rhythm</caption>
-    <thead>
-      <tr>
-        <th scope="col"><span class="visually-hidden">Model</span></th>
-        <th scope="col"><span class="label">Best for</span></th>
-        <th scope="col"><span class="label">Scope</span></th>
-        <th scope="col"><span class="label">Duration</span></th>
-        <th scope="col"><span class="label">Rhythm</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      {ENGAGEMENTS.map((e, i) => (
-        <tr data-reveal style={`--i:${i}`}>
-          <th scope="row"><span class="eng__model"><span class="eng__icon"><Icon name={e.icon} /></span>{e.name}</span></th>
-          <td>{e.bestFor}</td>
-          <td>{e.scope}</td>
-          <td>{e.duration}</td>
-          <td>{e.rhythm}</td>
-        </tr>
+<div class="eng" style={`--rows:${rows}`}>
+  {ENGAGEMENTS.map((e, ci) => (
+    <article class="eng__card" data-reveal style={`--i:${ci}`} aria-labelledby={`eng-${e.key}`}>
+      <header class="eng__head">
+        <span class="eng__icon"><Icon name={e.icon} size="lg" /></span>
+        <span class="label label--muted">Model {String(ci + 1).padStart(2, '0')}</span>
+      </header>
+      <div class="eng__title">
+        <h3 id={`eng-${e.key}`}>{e.name}</h3>
+        <p>{e.tagline}</p>
+      </div>
+      {facts.map((f) => (
+        <div class="eng__row">
+          <span class="eng__label label">{f.label}</span>
+          <span class="eng__val">{e[f.key]}</span>
+        </div>
       ))}
-    </tbody>
-  </table>
+      {ENGAGEMENT_MATRIX.map((m) => {
+        const v = m.values[ci];
+        return (
+          <div class="eng__row eng__row--cov" data-c={v.c}>
+            <span class="eng__label label">{m.label}</span>
+            <span class="eng__val">
+              <svg class="eng__mark" viewBox="0 0 16 16" aria-hidden="true">
+                {v.c === 'none' ? <path d="M4 8h8" /> : <circle cx="8" cy="8" r="6" />}
+                {v.c === 'full' && <circle cx="8" cy="8" r="6" class="fill" />}
+                {v.c === 'partial' && <path d="M8 2a6 6 0 0 1 0 12Z" class="fill" />}
+              </svg>
+              <span><span class="visually-hidden">{coverageText[v.c]}: </span>{v.note}</span>
+            </span>
+          </div>
+        );
+      })}
+      <div class="eng__foot">
+        <a class="link" href={`/contact?model=${e.key}`}>Discuss a {e.name.toLowerCase()} <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></a>
+      </div>
+    </article>
+  ))}
 </div>
-<p class="eng__note muted">Timelines are typical ranges, confirmed in each proposal after a discovery call.</p>
+<p class="eng__legend label label--muted">
+  <span><svg class="eng__mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><circle cx="8" cy="8" r="6" class="fill" /></svg> Included</span>
+  <span><svg class="eng__mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 2a6 6 0 0 1 0 12Z" class="fill" /></svg> Depends on scope</span>
+  <span><svg class="eng__mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" /></svg> Add-on</span>
+  <span>Timelines are typical ranges, confirmed in each proposal.</span>
+</p>
 <style>
-  .eng { overflow-x: auto; border-top: 1px solid var(--ink); }
-  .eng:focus-visible { outline-offset: 4px; }
-  table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
-  thead th { padding: 1rem 1rem 1rem 0; color: var(--stone); font-weight: 500; border-bottom: 1px solid var(--line); }
-  tbody th, tbody td { padding: 1.4rem 1rem 1.4rem 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 0.95rem; }
-  tbody th { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h4); letter-spacing: -0.02em; white-space: nowrap; }
-  .eng__model { display: flex; align-items: center; gap: 0.75rem; }
-  .eng__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--vermilion-soft); color: var(--vermilion-ink); flex: none; }
-  tbody tr { transition: background var(--dur-1); }
-  tbody tr:hover { background: var(--paper-2); }
-  .eng__note { margin-top: var(--s-4); font-size: 0.875rem; }
+  .eng { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); gap: 0 var(--col-gap); }
+  .eng__card {
+    grid-row: span var(--rows); display: grid; grid-template-rows: subgrid;
+    border: 1px solid var(--line-strong); background: var(--paper); padding: 0 var(--s-5);
+    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2);
+  }
+  .eng__card:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 18px 30px -22px rgba(22, 19, 15, 0.45); }
+  .eng__head { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s-5); }
+  .eng__icon { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); color: var(--vermilion-ink); }
+  .eng__title { padding: var(--s-4) 0 var(--s-5); border-bottom: 1px solid var(--ink); }
+  .eng__title h3 { font-size: var(--fs-h3); }
+  .eng__title p { color: var(--stone); margin-top: 0.35rem; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; }
+  .eng__row { display: grid; gap: 0.3rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); align-content: start; }
+  .eng__label { font-size: 0.64rem; color: var(--stone); }
+  .eng__val { font-size: 0.95rem; display: flex; gap: 0.55rem; align-items: flex-start; }
+  .eng__mark { width: 1rem; height: 1rem; flex: none; margin-top: 0.2rem; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+  .eng__mark .fill { fill: var(--vermilion); stroke: none; }
+  .eng__row--cov[data-c='none'] .eng__val { color: var(--stone); }
+  .eng__foot { padding: var(--s-5) 0; align-self: end; }
+  .eng__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: var(--s-5); }
+  .eng__legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .eng__legend .eng__mark { margin-top: 0; }
+  @media (max-width: 900px) {
+    .eng { grid-template-columns: 1fr; grid-template-rows: none; gap: var(--s-5); }
+    .eng__card { grid-row: auto; grid-template-rows: none; }
+    .eng__row { grid-template-columns: 9rem 1fr; gap: 1rem; }
+  }
+  @media (max-width: 480px) { .eng__row { grid-template-columns: 1fr; gap: 0.3rem; } }
 </style>

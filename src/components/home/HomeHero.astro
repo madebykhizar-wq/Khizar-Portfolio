@@ -5,26 +5,26 @@ import { SITE } from '../../data/site';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container">
-    <div class="hero__meta label label--muted" data-reveal>
+    <div class="hero__meta label label--muted" data-intro>
       <span><span class="dot accent" aria-hidden="true"></span> Founder-led creative &amp; digital growth studio</span>
       <span class="hero__meta-loc">{SITE.location.city}, Pakistan — working worldwide</span>
     </div>
 
-    <h1 class="hero__title display" id="hero-title" data-reveal>
+    <h1 class="hero__title display" id="hero-title">
       <span class="line-mask" style="--i:0"><span>Building brands.</span></span>
       <span class="line-mask hero__line2" style="--i:1"><span>Creating <em>digital growth.</em></span></span>
     </h1>
 
     <div class="hero__body">
       <div class="hero__copy">
-        <p class="lead" data-reveal style="--i:3">
+        <p class="lead" data-intro style="--i:3">
           MBK helps established businesses — manufacturers, FMCG and product brands, exporters and service firms — build stronger brands, better digital experiences and marketing that brings real enquiries.
         </p>
-        <div class="btn-row" data-reveal style="--i:4">
+        <div class="btn-row" data-intro style="--i:4">
           <a href="/contact" class="btn btn--accent" data-cta="hero_start_project" data-magnetic>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
           <a href="/work" class="btn btn--ghost" data-cta="hero_explore_work">Explore our work</a>
         </div>
-        <ul class="hero__pillars" role="list" data-reveal style="--i:5">
+        <ul class="hero__pillars" role="list" data-intro style="--i:5">
           <li><span class="div-chip" data-division="brand">Brand &amp; Creative</span></li>
           <li><span class="div-chip" data-division="digital">Website &amp; Digital</span></li>
           <li><span class="div-chip" data-division="growth">Content &amp; Growth</span></li>
@@ -35,7 +35,7 @@ import { SITE } from '../../data/site';
       </div>
     </div>
 
-    <a class="hero__scroll label label--muted" href="#studio"><ArrowDown class="icon" aria-hidden="true" /> Scroll to discover</a>
+    <a class="hero__scroll label label--muted" href="#studio"><ArrowDown class="icon icon--sm" aria-hidden="true" /> Scroll to discover</a>
   </div>
 </section>
 
@@ -57,7 +57,6 @@ import { SITE } from '../../data/site';
   .hero__visual { grid-column: 6 / -1; }
   .hero__pillars { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding-top: var(--s-5); border-top: 1px solid var(--line); }
   .hero__scroll { margin-top: var(--s-7); text-decoration: none; display: inline-flex; gap: 0.5rem; }
-  .hero__scroll .icon { width: 1rem; height: 1rem; }
   @media (prefers-reduced-motion: no-preference) {
     .hero__scroll .icon { animation: nudge 2.4s var(--ease-in-out) infinite; }
   }
