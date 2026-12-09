@@ -40,9 +40,11 @@ const motionOn = () => root.classList.contains('js-motion') && !reduced;
 const EASE = 'expo.out'; // ≈ cubic-bezier(0.16, 1, 0.3, 1) used in CSS (--ease-out)
 const DUR = 0.9;
 const STAGGER = 0.06;
-// clamp() makes elements near the end of the page fire even if they can never
-// scroll up to the 88% line.
-const START = 'clamp(top 88%)';
+// Not clamp(): a clamped start sits at exactly scroll 0 for anything already on
+// screen at load, and ScrollTrigger only fires once scroll is *past* the start,
+// so above-the-fold content stayed hidden until the first scroll. Every animated
+// element sits above the footer, so all of them can reach the 88% line.
+const START = 'top 88%';
 
 let lenis: Lenis | null = null;
 
@@ -193,7 +195,7 @@ function initDrawings() {
     if (growX.length) tl.to(growX, { scaleX: 1, duration: 0.8, ease: 'power2.inOut', stagger: 0.08 }, 0.25);
     if (fades.length) tl.to(fades, { opacity: 1, duration: 0.6, ease: 'none', stagger: { amount: Math.min(0.05 * fades.length, 0.8) } }, 0.2);
     if (nodes.length) tl.to(nodes, { autoAlpha: 1, scale: 1, y: 0, duration: 0.6, ease: EASE, stagger: STAGGER }, lines.length ? 0.55 : 0);
-    ScrollTrigger.create({ trigger: rootEl, start: 'clamp(top 80%)', once: true, onEnter: () => tl.play() });
+    ScrollTrigger.create({ trigger: rootEl, start: 'top 80%', once: true, onEnter: () => tl.play() });
   });
 }
 
