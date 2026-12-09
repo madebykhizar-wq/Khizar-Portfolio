@@ -71,28 +71,16 @@ const isActive = (href: string) => current === href || current.startsWith(href +
 </header>
 
 <style>
+  /* The bar is a floating capsule. Its size never changes (no layout shift):
+     at the top of the page it is invisible, after 40px it turns to glass. */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: transparent;
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-2), transform 420ms var(--ease-out), background-color var(--dur-2);
+    height: var(--header-h);
+    padding: 0.5rem 0.5rem 0;
+    transition: transform 420ms var(--ease-out);
   }
-  /* Glass bar once the page has scrolled 40px. Paper at 78% keeps ink text above 12:1. */
-  .site-header.is-scrolled {
-    background: color-mix(in srgb, var(--paper) 78%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    border-bottom-color: var(--line);
-  }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .site-header.is-scrolled { background: var(--paper); }
-  }
-  .site-header.is-hidden { transform: translateY(-100%); }
-  /* backdrop-filter would make the fixed menu position against the bar, so drop it while open */
-  .site-header.is-menu-open { background: var(--night); color: var(--on-night); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--night-line); }
-  .site-header.is-menu-open .menu-toggle { border-color: var(--night-line); }
   .site-header__inner {
     position: relative;
     z-index: 2;
@@ -100,8 +88,40 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     align-items: center;
     justify-content: space-between;
     gap: var(--s-5);
-    min-height: var(--header-h);
+    height: 100%;
+    max-width: calc(var(--max) - 1rem);
+    padding-inline: calc(var(--gutter) - 0.5rem);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: background-color 360ms var(--ease-out), border-color 360ms var(--ease-out), box-shadow 360ms var(--ease-out), padding 360ms var(--ease-out);
   }
+  .site-header.is-scrolled .site-header__inner {
+    padding-inline: max(1.1rem, calc(var(--gutter) - 1.25rem)) 0.5rem;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border-color: rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      inset 0 -1px 0 rgb(22 19 15 / 0.05),
+      0 1px 2px rgb(22 19 15 / 0.06),
+      0 14px 36px -14px rgb(22 19 15 / 0.32);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header.is-scrolled .site-header__inner { background: var(--paper); border-color: var(--line); }
+  }
+  .site-header.is-hidden { transform: translateY(calc(-100% - 3rem)); }
+  /* Menu open: the capsule becomes dark glass over the dark menu */
+  .site-header.is-menu-open { color: var(--on-night); }
+  .site-header.is-menu-open .site-header__inner {
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .site-header.is-menu-open .menu-toggle { border-color: rgb(255 255 255 / 0.2); }
+  .site-header.is-scrolled .menu-toggle { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .site-header.is-menu-open .menu-toggle { background: var(--on-night); color: var(--ink); }
   .site-header__brand { text-decoration: none; }
   .site-nav ul { display: flex; gap: clamp(1rem, 0.2rem + 1.6vw, 2.25rem); list-style: none; padding: 0; }
   .site-nav a {
@@ -146,7 +166,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     inset: 0;
     z-index: 1;
     padding-top: var(--header-h);
-    background: var(--night);
+    background:
+      radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--vermilion) 16%, transparent), transparent 60%),
+      var(--night);
     color: var(--on-night);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -193,6 +215,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   }
   @media (max-width: 560px) {
     .site-header__cta { display: none; }
+    .site-header__brand :global(.logo__sub) { display: none; }
   }
   /* No-JS fallback: menu toggle can't work, so show the nav as a scrollable row */
   :global(html:not(.js)) .menu-toggle { display: none; }
