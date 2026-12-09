@@ -1,0 +1,133 @@
+---
+import { ArrowUpRight, Check } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import Icon from '../../components/ui/Icon.astro';
+import ProjectCard from '../../components/ui/ProjectCard.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { INDUSTRIES, type Industry } from '../../data/industries';
+import { SERVICES, getDivision } from '../../data/services';
+import { getProjects } from '../../lib/projects';
+import { breadcrumbs, webPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return INDUSTRIES.map((i) => ({ params: { slug: i.slug }, props: { industry: i } }));
+}
+const { industry } = Astro.props as { industry: Industry };
+const path = `/industries/${industry.slug}`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }, { name: industry.name, path }];
+const projects = (await getProjects()).filter((p) => industry.relatedWork.includes(p.slug) && p.entry.data.caseStudy).slice(0, 2);
+const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
+---
+<BaseLayout title={industry.title} description={industry.metaDescription} schema={[webPage(path, industry.title, industry.metaDescription), breadcrumbs(crumbs)]}>
+  <PageHero eyebrow={industry.name} title={industry.headline} intro={industry.intro} crumbs={crumbs}>
+    <div class="btn-row ind-cta" data-reveal style="--i:3">
+      <a class="btn btn--accent" href="/contact" data-cta={`industry_${industry.slug}_enquire`}>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="real-title">
+    <div class="container">
+      <SectionHead slug="Sector realities" title="What we know <em>about your world.</em>" id="real-title" />
+      <ol role="list" class="real">
+        {industry.realities.map((r, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="real__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h4">{r.title}</h3>
+            <p class="muted">{r.body}</p>
+          </li>
+        ))}
+      </ol>
+      {industry.experienceNote && (
+        <aside class="exp" data-reveal>
+          <span class="label">Relevant experience</span>
+          <p>{industry.experienceNote}</p>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--night" aria-labelledby="help-title">
+    <div class="container">
+      <SectionHead slug="How MBK helps" title="The services that <em>matter most here.</em>" id="help-title" />
+      <ul role="list" class="help">
+        {industry.howWeHelp.map((h, i) => {
+          const s = SERVICES.find((x) => x.slug === h.service)!;
+          return (
+            <li data-reveal style={`--i:${i}`}>
+              <a href={`/services/${s.slug}`}>
+                <span class="help__icon"><Icon name={s.icon} /></span>
+                <span class="div-chip" data-division={s.division}>{getDivision(s.division).name}</span>
+                <span class="help__name">{s.name}</span>
+                <span class="help__body">{h.body}</span>
+                <ArrowUpRight class="icon help__go" aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="touch-title">
+    <div class="container touch">
+      <div>
+        <p class="label label--muted">Typical touchpoints</p>
+        <h2 class="h3" id="touch-title">Every place a buyer <em>meets your brand.</em></h2>
+      </div>
+      <ul role="list" class="touch__list">
+        {industry.touchpoints.map((t, i) => <li data-reveal style={`--i:${i % 4}`}><Check class="icon" aria-hidden="true" />{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="section section--paper2" aria-labelledby="ind-work-title">
+      <div class="container">
+        <SectionHead slug="Related work" title="Selected <em>projects.</em>" id="ind-work-title" />
+        <div class="ind-work">{projects.map((p, i) => <ProjectCard project={p} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight" aria-labelledby="other-ind">
+    <div class="container">
+      <h2 id="other-ind" class="label label--muted">Other industries</h2>
+      <ul role="list" class="others">
+        {others.map((o) => <li><a class="link" href={`/industries/${o.slug}`}>{o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+<style>
+  .ind-cta { margin-top: var(--s-4); }
+  .real { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  .real li { display: grid; gap: var(--s-3); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-5); }
+  .real__n { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--vermilion); font-weight: 300; }
+  .exp { margin-top: var(--s-7); padding: var(--s-5) var(--s-6); border-left: 3px solid var(--vermilion); background: var(--paper-2); display: grid; gap: var(--s-2); max-width: 52rem; }
+  .exp .label { color: var(--vermilion-ink); }
+  .help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); }
+  .help a { display: grid; gap: var(--s-3); padding: var(--s-6); border: 1px solid var(--night-line); text-decoration: none; height: 100%; position: relative; transition: background var(--dur-2), border-color var(--dur-2); }
+  .help a:hover { background: var(--night-2); border-color: var(--on-night-soft); }
+  .help__icon { color: var(--vermilion); }
+  .help__icon :global(.icon) { width: 2rem; height: 2rem; }
+  .help__name { font-family: var(--font-display); font-size: var(--fs-h3); letter-spacing: -0.025em; line-height: 1.1; }
+  .help__body { color: var(--on-night-soft); }
+  .help a :global(.help__go) { position: absolute; top: var(--s-6); right: var(--s-6); }
+  .touch { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
+  .touch > div { grid-column: 1 / span 4; display: grid; gap: var(--s-3); align-content: start; }
+  .touch h2 :global(em) { color: var(--vermilion-ink); }
+  .touch__list { grid-column: 6 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--col-gap); }
+  .touch__list li { display: flex; gap: 0.7rem; align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-lead); }
+  .touch__list :global(.icon) { color: var(--vermilion); }
+  .ind-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .others { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: var(--s-4); }
+  @media (max-width: 960px) {
+    .real, .help, .ind-work { grid-template-columns: 1fr; }
+    .touch > div, .touch__list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) { .touch__list { grid-template-columns: 1fr; } }
+</style>

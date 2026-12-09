@@ -1,0 +1,30 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+---
+<LegalLayout
+  title="Terms of Use | Made By Khizar"
+  heading="Terms of use"
+  description="Terms covering use of this website and how a project with Made By Khizar begins."
+  path="/terms"
+  updated="December 2026"
+>
+  <h2>Using this website</h2>
+  <p>You may browse this website for personal and business evaluation. Unless permission is given in writing, you may not copy, republish or commercially use its text, design work or other original material. Names, logos and project materials shown here may belong to their respective owners.</p>
+
+  <h2>Enquiries and project agreements</h2>
+  <p>Sending an enquiry does not create a client relationship or reserve a project slot. Before work begins, the project scope, deliverables, schedule, fees, payment arrangements and revision terms are confirmed in a written proposal or agreement.</p>
+  <p>Any transfer or licence of work created for a client is governed by that project’s written agreement and the agreed payment terms. The <a href="/refund-policy">refund policy</a> describes the current refund approach.</p>
+
+  <h2>Free tools</h2>
+  <p>Output from the <a href="/tools/packaging-brief">packaging brief tool</a> is AI-assisted guidance only. It is not legal, regulatory or print certification, and should be reviewed by qualified people before it is used for production.</p>
+
+  <h2>Portfolio information and external links</h2>
+  <p>Project examples and service descriptions are provided for information. They do not guarantee a particular result or mean that a third party endorses this site. This website may link to services or websites operated by others; their content and terms are their responsibility.</p>
+
+  <h2>Availability and liability</h2>
+  <p>Website content may change or become unavailable. Nothing in these terms limits a right or remedy that cannot lawfully be limited under the laws that apply to you.</p>
+
+  <h2>Questions</h2>
+  <p>For questions about these terms or a proposed project, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalLayout>

@@ -1,0 +1,235 @@
+---
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Media from '../../components/ui/Media.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { caseStudies, resolveMedia, type Project } from '../../lib/projects';
+import { SERVICES, getDivision } from '../../data/services';
+import { INDUSTRIES } from '../../data/industries';
+import { SITE } from '../../data/site';
+import { breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await caseStudies();
+  return all.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: all[(i + 1) % all.length] } }));
+}
+const { project, next } = Astro.props as { project: Project; next: Project };
+const d = project.entry.data;
+const path = `/work/${project.slug}`;
+const title = `${project.title} — ${d.sector} Case Study | Made By Khizar`;
+const description = d.summary.slice(0, 158);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.title, path }];
+
+// Gallery: use the editorial sections exported by Portfolio Studio when present
+type RawSection = { heading?: string; body?: string; images?: string[] };
+const rawSections: RawSection[] = ((project.raw as unknown as { caseStudy?: { sections?: RawSection[] } }).caseStudy?.sections ?? [])
+  .filter((s) => (s.images?.length ?? 0) > 0);
+const used = new Set<string>([project.cover.src]);
+const chapters = rawSections.map((s) => {
+  const imgs = (s.images ?? []).filter((src) => !used.has(src));
+  imgs.forEach((src) => used.add(src));
+  return { heading: (s.heading ?? '').replace(/^\d+\s*[—-]\s*/, ''), body: s.body ?? '', images: imgs.map(resolveMedia) };
+}).filter((c) => c.images.length);
+const leftovers = project.gallery.filter((m) => !used.has(m.src));
+
+const services = d.services.map((s) => SERVICES.find((x) => x.slug === s)).filter(Boolean) as typeof SERVICES;
+const industries = d.industries.map((s) => INDUSTRIES.find((x) => x.slug === s)).filter(Boolean) as typeof INDUSTRIES;
+const coverAbs = project.cover.local ? undefined : project.cover.src;
+
+const creativeWork = {
+  '@type': 'CreativeWork',
+  '@id': `${SITE.url}${path}#work`,
+  name: project.title,
+  headline: `${project.title} — ${d.sector}`,
+  description: d.summary,
+  url: `${SITE.url}${path}`,
+  ...(coverAbs ? { image: coverAbs } : {}),
+  dateCreated: project.year,
+  genre: d.sector,
+  creator: { '@id': PERSON_ID },
+  publisher: { '@id': ORG_ID },
+  keywords: services.map((s) => s.name).join(', '),
+};
+const story = [
+  { k: 'Context', v: d.context },
+  { k: 'Challenge', v: d.challenge },
+  { k: 'Strategy', v: d.strategy },
+  { k: 'Creative direction', v: d.direction },
+  { k: 'Execution', v: d.execution },
+].filter((s) => s.v);
+---
+<BaseLayout title={title} description={description} image={coverAbs} schema={[webPage(path, title, description), creativeWork, breadcrumbs(crumbs)]}>
+  <article>
+    <header class="cs-hero">
+      <div class="container">
+        <Breadcrumbs items={crumbs} />
+        <div class="cs-hero__grid">
+          <p class="label cs-hero__eyebrow" data-reveal>
+            {d.divisions.map((k) => <span class="div-chip" data-division={k}>{getDivision(k).name}</span>)}
+          </p>
+          <h1 class="cs-hero__title display" data-reveal-lines>{project.title}</h1>
+          <p class="lead cs-hero__sum" data-reveal style="--i:2">{d.summary}</p>
+          <dl class="spec cs-hero__spec" data-reveal style="--i:3">
+            <dt>Client</dt><dd>{project.client}</dd>
+            <dt>Sector</dt><dd>{d.sector}</dd>
+            <dt>Engagement</dt><dd>{d.engagement}</dd>
+            <dt>Year</dt><dd>{project.year}</dd>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <figure class="cs-cover">
+      <div class="container">
+        <div class="cs-cover__frame crop"><div class="cs-cover__img" data-reveal="image">
+          <Media media={project.cover} alt={`${project.title} — key visual`} eager sizes="(min-width: 1440px) 1340px, 100vw" widths={[640, 960, 1280, 1600, 2000]} />
+        </div></div>
+      </div>
+    </figure>
+
+    {(story.length > 0 || d.objectives.length > 0) && (
+      <section class="section cs-story" aria-label="Project story">
+        <div class="container cs-story__grid">
+          <aside class="cs-story__aside">
+            <p class="label label--muted">Overview</p>
+            {d.objectives.length > 0 && (
+              <div class="cs-obj">
+                <h2 class="h4">Objectives</h2>
+                <ol role="list">{d.objectives.map((o, i) => <li><span class="label label--muted">{String(i + 1).padStart(2, '0')}</span>{o}</li>)}</ol>
+              </div>
+            )}
+          </aside>
+          <div class="cs-story__main">
+            {story.map((s) => (
+              <section class="cs-chapter" data-reveal>
+                <h2 class="label cs-chapter__k">{s.k}</h2>
+                <p class="cs-chapter__v">{s.v}</p>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {chapters.length > 0 && (
+      <section class="section section--night cs-gallery" aria-label="Visual gallery">
+        <div class="container">
+          {chapters.map((c, ci) => (
+            <div class="cs-gal">
+              <div class="cs-gal__text" data-reveal>
+                <p class="label label--muted">{String(ci + 1).padStart(2, '0')} / {String(chapters.length).padStart(2, '0')}</p>
+                <h2 class="h3">{c.heading}</h2>
+                <p class="muted">{c.body}</p>
+              </div>
+              <div class:list={['cs-gal__imgs', `cs-gal__imgs--${Math.min(c.images.length, 4)}`]}>
+                {c.images.map((m, i) => (
+                  <div class="cs-gal__img" data-reveal="image" style={`--i:${i}`}>
+                    <Media media={m} alt={`${project.title} — ${c.heading} (${i + 1})`} sizes="(min-width: 900px) 45vw, 100vw" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {leftovers.length > 0 && (
+      <section class="section section--paper2" aria-label="More images">
+        <div class="container cs-more">
+          {leftovers.map((m, i) => (
+            <div class="cs-more__img" data-reveal="image" style={`--i:${i % 3}`}>
+              <Media media={m} alt={`${project.title} — image ${i + 1}`} sizes="(min-width: 900px) 33vw, 100vw" fit="contain" />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="deliv-h">
+      <div class="container cs-close">
+        {d.deliverables.length > 0 && (
+          <div>
+            <h2 id="deliv-h" class="label label--muted">Deliverables</h2>
+            <ul role="list" class="cs-deliv">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        )}
+        {d.outcomes.length > 0 && (
+          <div>
+            <h2 class="label label--muted">Verified outcomes</h2>
+            <ul role="list" class="cs-deliv">{d.outcomes.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        )}
+        <div>
+          <h2 class="label label--muted">Related services</h2>
+          <ul role="list" class="cs-links">
+            {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+            {industries.map((s) => <li><a class="link" href={`/industries/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+          </ul>
+          {project.behance && <p class="cs-behance"><a class="btn btn--ghost" href={project.behance} target="_blank" rel="noopener">Full presentation on Behance <ArrowUpRight class="icon" aria-hidden="true" /></a></p>}
+        </div>
+      </div>
+    </section>
+
+    <nav class="cs-next" aria-label="Next case study">
+      <a href={`/work/${next.slug}`} class="container cs-next__link">
+        <span class="label label--muted">Next case study</span>
+        <span class="cs-next__title">{next.title} <ArrowRight class="icon" aria-hidden="true" /></span>
+      </a>
+    </nav>
+  </article>
+  <CtaBand title="Want work like this <em>for your brand?</em>" />
+</BaseLayout>
+
+<style>
+  .cs-hero { padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(2rem, 1rem + 3vw, 4rem); }
+  .cs-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: end; }
+  .cs-hero__eyebrow { grid-column: 1 / -1; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .cs-hero__title { grid-column: 1 / -1; }
+  .cs-hero__sum { grid-column: 1 / span 6; }
+  .cs-hero__spec { grid-column: 8 / -1; }
+  .cs-cover__frame { aspect-ratio: 16 / 9; background: var(--paper-3); }
+  .cs-cover__img { width: 100%; height: 100%; overflow: hidden; }
+  .cs-cover__img :global(img), .cs-cover__img :global(picture) { width: 100%; height: 100%; display: block; }
+  .cs-story__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .cs-story__aside { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .cs-obj ol { margin-top: var(--s-3); display: grid; }
+  .cs-obj li { display: grid; grid-template-columns: 2.25rem 1fr; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .cs-story__main { grid-column: 6 / -1; display: grid; gap: var(--s-7); }
+  .cs-chapter { display: grid; gap: var(--s-3); }
+  .cs-chapter__k { color: var(--vermilion-ink); }
+  .cs-chapter__v { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.45; letter-spacing: -0.012em; font-weight: 360; }
+  .cs-gal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); padding-block: var(--s-7); border-top: 1px solid var(--night-line); }
+  .cs-gal:first-child { border-top: 0; padding-top: 0; }
+  .cs-gal__text { grid-column: 1 / span 4; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .cs-gal__imgs { grid-column: 5 / -1; display: grid; gap: var(--s-4); grid-template-columns: 1fr 1fr; }
+  .cs-gal__imgs--1 { grid-template-columns: 1fr; }
+  .cs-gal__imgs--3 > :first-child { grid-column: 1 / -1; }
+  .cs-gal__img { overflow: hidden; background: var(--night-2); aspect-ratio: 16 / 9; }
+  .cs-gal__img :global(img), .cs-gal__img :global(picture) { width: 100%; height: 100%; display: block; }
+  .cs-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .cs-more__img { aspect-ratio: 4 / 3; background: var(--paper-3); overflow: hidden; }
+  .cs-more__img :global(img) { width: 100%; height: 100%; }
+  .cs-close { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .cs-deliv, .cs-links { margin-top: var(--s-4); display: grid; }
+  .cs-deliv li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .cs-links { gap: 0.75rem; }
+  .cs-behance { margin-top: var(--s-6); }
+  .cs-next { border-top: 1px solid var(--line); }
+  .cs-next__link { display: grid; gap: var(--s-3); padding-block: clamp(3rem, 2rem + 4vw, 6rem); text-decoration: none; }
+  .cs-next__title { font-family: var(--font-display); font-size: var(--fs-h1); letter-spacing: -0.04em; line-height: 1; display: inline-flex; align-items: center; gap: 1rem; transition: color var(--dur-2); }
+  .cs-next__title :global(.icon) { width: 0.6em; height: 0.6em; transition: transform var(--dur-2) var(--ease-out); }
+  .cs-next__link:hover .cs-next__title { color: var(--vermilion-ink); }
+  .cs-next__link:hover .cs-next__title :global(.icon) { transform: translateX(0.3em); }
+  @media (max-width: 960px) {
+    .cs-hero__sum, .cs-hero__spec, .cs-story__aside, .cs-story__main, .cs-gal__text, .cs-gal__imgs { grid-column: 1 / -1; }
+    .cs-story__aside, .cs-gal__text { position: static; }
+    .cs-close { grid-template-columns: 1fr; }
+    .cs-more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .cs-gal__imgs { grid-template-columns: 1fr; }
+    .cs-more { grid-template-columns: 1fr; }
+  }
+</style>

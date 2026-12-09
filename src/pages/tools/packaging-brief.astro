@@ -1,0 +1,339 @@
+---
+import { ArrowUpRight, ClipboardCopy, Download, TriangleAlert } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import { breadcrumbs, webPage, ORG_ID } from '../../lib/schema';
+import { SITE } from '../../data/site';
+
+const title = 'Packaging Brief Generator — Free AI-Assisted Tool | Made By Khizar';
+const description = 'Free packaging strategy brief for FMCG and product brands: shelf differentiation, front-of-pack hierarchy, production risks and a pre-print checklist. AI-assisted, reviewed by a human before production.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools/packaging-brief' }, { name: 'Packaging brief', path: '/tools/packaging-brief' }];
+const app = {
+  '@type': 'WebApplication',
+  name: 'MBK Packaging Brief Generator',
+  url: `${SITE.url}/tools/packaging-brief`,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': ORG_ID },
+};
+const formats = [
+  'Glass Bottle with Custom Die-Cut Label',
+  'Matte Stand-Up Barrier Pouch with Gusset',
+  'Rigid Paperboard Folding Carton Box',
+  'Aluminum Beverage Can with Tactile Varnish',
+  'Cosmetic Glass Jar with Outer Unit Box',
+  'Flexible Flow-Wrap Sachet or Bar Wrap',
+  'Corrugated E-Commerce Mailer Box & Tape',
+  'Custom Bespoke Structural Package',
+];
+const regions = [
+  { v: 'Pakistan (PFA / PSQCA)', l: 'Pakistan (PFA / PSQCA)' },
+  { v: 'Middle East / GCC (GSO / ESMA)', l: 'Middle East / GCC (GSO / ESMA)' },
+  { v: 'European Union / United Kingdom (EFSA/Trading Standards)', l: 'EU / UK (EFSA / Trading Standards)' },
+  { v: 'United States / North America (FDA/FTC)', l: 'United States / North America (FDA / FTC)' },
+  { v: 'Global / Multi-Jurisdiction Export', l: 'Global / multi-market export' },
+];
+const tiers = [
+  { v: 'Accessible / Mainstream Grocery', l: 'Mainstream grocery / general trade' },
+  { v: 'Mass Premium (Specialty retail, Whole Foods, Erewhon)', l: 'Mass premium / modern trade' },
+  { v: 'Luxury / Prestige (High-end department stores, boutique D2C)', l: 'Luxury / prestige' },
+  { v: 'Direct-to-Consumer / Subscription Box Focus', l: 'Direct-to-consumer / online' },
+];
+const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gluten Free', 'Halal Certified', 'FSC Certified Sustainable Pack', 'High Protein', 'Artisanal Small Batch'];
+---
+<BaseLayout title={title} description={description} schema={[webPage('/tools/packaging-brief', title, description), app, breadcrumbs(crumbs)]}>
+  <PageHero
+    eyebrow="Free tool · Packaging Intelligence"
+    title="Packaging strategy <em>before production.</em>"
+    intro="Answer a few questions about your product and get a structured packaging brief — shelf strategy, front-of-pack hierarchy, production risks and a pre-print checklist. A useful starting point for your team, printer or designer."
+    crumbs={crumbs}
+  />
+
+  <section class="section pb">
+    <div class="container pb__grid">
+      <aside class="pb__aside">
+        <p class="label label--muted">How it works</p>
+        <ol role="list" class="pb__how">
+          <li><span class="label">01</span>Describe the product, format and market.</li>
+          <li><span class="label">02</span>The brief is drafted with AI assistance using MBK’s packaging framework.</li>
+          <li><span class="label">03</span>Copy or download it — and review it with a specialist before print.</li>
+        </ol>
+        <p class="pb__disc muted"><TriangleAlert class="icon" aria-hidden="true" /> AI-assisted guidance only. It is not legal, regulatory or print certification. Always confirm requirements with your compliance team and printer.</p>
+      </aside>
+
+      <div class="pb__main">
+        <form class="pb__form" novalidate data-pb-form>
+          <div class="pb__step"><span class="pb__num">1</span><h2 class="h4">Product &amp; format</h2></div>
+          <div class="pb__row">
+            <div class="field">
+              <label for="pName">Product / brand name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="pName" required maxlength="100" placeholder="e.g. Saffron Valley Honey" />
+            </div>
+            <div class="field">
+              <label for="pCategory">Product category <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="pCategory" required maxlength="100" placeholder="e.g. Natural honey / spreads" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="pFormat">Packaging format <span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="pFormat" required>
+              <option value="">Choose a packaging format…</option>
+              {formats.map((f) => <option value={f}>{f}</option>)}
+            </select>
+          </div>
+
+          <div class="pb__step"><span class="pb__num">2</span><h2 class="h4">Market &amp; audience</h2></div>
+          <div class="pb__row">
+            <div class="field">
+              <label for="pRegion">Target market</label>
+              <select class="select" id="pRegion">{regions.map((r) => <option value={r.v}>{r.l}</option>)}</select>
+            </div>
+            <div class="field">
+              <label for="pTier">Price tier &amp; retail context</label>
+              <select class="select" id="pTier">{tiers.map((t) => <option value={t.v}>{t.l}</option>)}</select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pAudience">Target audience <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="pAudience" rows="3" required maxlength="300" placeholder="e.g. Health-conscious urban families buying from modern trade stores and online."></textarea>
+          </div>
+
+          <div class="pb__step"><span class="pb__num">3</span><h2 class="h4">Claims &amp; competition</h2></div>
+          <fieldset class="field pb__claims">
+            <legend>Front-of-pack claims (choose any)</legend>
+            <div class="choices">
+              {claims.map((c) => <label class="choice"><input type="checkbox" name="claim" value={c} /><span>{c}</span></label>)}
+            </div>
+            <input class="input" id="pCustomClaims" maxlength="200" placeholder="Other claims, separated by commas" aria-label="Other claims, separated by commas" />
+          </fieldset>
+          <div class="field">
+            <label for="pCompetitors">Key competitors or visual references <span class="muted">(optional)</span></label>
+            <input class="input" id="pCompetitors" maxlength="200" placeholder="e.g. Brands you sit next to on shelf" />
+          </div>
+
+          <p class="field__error pb__err" role="alert" data-pb-error></p>
+          <button type="submit" class="btn btn--accent" data-pb-submit>Generate packaging brief <ArrowUpRight class="icon" aria-hidden="true" /></button>
+        </form>
+
+        <div class="pb__loading" data-pb-loading hidden role="status" aria-live="polite">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="22" /><path d="M40 8v64M8 40h64" /></svg>
+          <p data-pb-stage>Reviewing shelf context…</p>
+        </div>
+
+        <article class="pb__result" data-pb-result hidden tabindex="-1" aria-labelledby="resProductName">
+          <header class="pb__rhead">
+            <p class="label label--muted">Packaging intelligence brief</p>
+            <h2 id="resProductName" class="h2"></h2>
+            <ul role="list" class="tags" data-pb-meta></ul>
+          </header>
+          <section><h3 class="label">Positioning summary</h3><p data-r="executive_summary" class="pb__big"></p></section>
+          <section>
+            <h3 class="label">Audience &amp; purchase drivers</h3>
+            <p><strong>Persona:</strong> <span data-r="persona"></span></p>
+            <ul data-r="drivers" class="pb__ul"></ul>
+          </section>
+          <section class="pb__two">
+            <div><h3 class="label">Shelf differentiation</h3><p data-r="diff"></p></div>
+            <div><h3 class="label">Materials &amp; finishes</h3><p data-r="material"></p></div>
+          </section>
+          <section><h3 class="label">Front-of-pack hierarchy</h3><ol data-r="pdp" class="pb__pdp" role="list"></ol></section>
+          <section><h3 class="label">Pre-print checklist</h3><ul data-r="checklist" class="pb__check" role="list"></ul></section>
+          <section><h3 class="label">Production risks</h3><div data-r="risks" class="pb__risks"></div></section>
+          <section><h3 class="label">Studio perspective</h3><p data-r="angle" class="pb__big"></p><p data-r="disclaimer" class="pb__discl muted"></p></section>
+          <div class="btn-row pb__actions">
+            <button type="button" class="btn btn--ghost" data-pb-copy><ClipboardCopy class="icon" aria-hidden="true" /> <span>Copy brief</span></button>
+            <button type="button" class="btn btn--ghost" data-pb-download><Download class="icon" aria-hidden="true" /> Download .txt</button>
+            <a class="btn btn--accent" href="/contact?service=packaging-design" data-cta="pb_book">Turn this into packaging <ArrowUpRight class="icon" aria-hidden="true" /></a>
+            <button type="button" class="link" data-pb-again>Start a new brief</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pb__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .pb__aside { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .pb__how { display: grid; border-top: 1px solid var(--line); }
+  .pb__how li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .pb__how .label { color: var(--vermilion-ink); }
+  .pb__disc { display: flex; gap: 0.6rem; font-size: 0.875rem; padding: var(--s-4); border: 1px dashed var(--line-strong); }
+  .pb__disc :global(.icon) { color: var(--ochre-ink); margin-top: 0.15rem; }
+  .pb__main { grid-column: 6 / -1; }
+  .pb__form { display: grid; gap: var(--s-5); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--line-strong); background: var(--paper-2); }
+  .pb__form[hidden] { display: none; }
+  .pb__step { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-3); }
+  .pb__step:first-child { padding-top: 0; }
+  .pb__num { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.8rem; }
+  .pb__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .pb__claims { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-3); min-width: 0; }
+  .pb__claims legend { margin-bottom: 0.6rem; }
+  .pb__loading { display: grid; place-items: center; gap: var(--s-4); padding: var(--s-9) var(--s-5); border: 1px solid var(--line-strong); text-align: center; }
+  .pb__loading[hidden] { display: none; }
+  .pb__loading svg { width: 4rem; }
+  .pb__loading circle, .pb__loading path { fill: none; stroke: var(--vermilion); stroke-width: 1.5; }
+  @media (prefers-reduced-motion: no-preference) { .pb__loading svg { animation: spin 2.4s linear infinite; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pb__result { display: grid; gap: var(--s-6); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--ink); }
+  .pb__result[hidden] { display: none; }
+  .pb__result section { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .pb__result h3.label { color: var(--vermilion-ink); }
+  .pb__rhead :global(.tags li) { font-size: 0.8rem; }
+  .pb__rhead { display: grid; gap: var(--s-3); }
+  .pb__big { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.4; }
+  .pb__ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .pb__two { grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
+  .pb__two > div { display: grid; gap: var(--s-3); align-content: start; }
+  .pb__pdp, .pb__check { display: grid; gap: 0.5rem; }
+  .pb__pdp :global(li), .pb__check :global(li) { padding: var(--s-4); background: var(--paper-2); display: grid; gap: 0.25rem; }
+  .pb__check :global(li) { grid-template-columns: auto 1fr; column-gap: 0.75rem; }
+  .pb__check :global(input) { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--vermilion); }
+  .pb__risks { display: grid; gap: 0.6rem; }
+  .pb__risks > :global(div) { padding: var(--s-4); border-left: 3px solid var(--ochre); background: var(--paper-2); display: grid; gap: 0.25rem; }
+  .pb__discl { font-size: 0.85rem; }
+  .pb__actions { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  @media (max-width: 960px) {
+    .pb__aside, .pb__main { grid-column: 1 / -1; position: static; }
+  }
+  @media (max-width: 600px) { .pb__row, .pb__two { grid-template-columns: 1fr; } .pb__result { box-shadow: 5px 5px 0 var(--ink); } }
+</style>
+
+<script>
+  import { track } from '../../scripts/analytics';
+  type Brief = Record<string, any>;
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('[data-pb-form]');
+  const err = $('[data-pb-error]');
+  const loading = $('[data-pb-loading]');
+  const stage = $('[data-pb-stage]');
+  const result = $('[data-pb-result]');
+  const submit = $<HTMLButtonElement>('[data-pb-submit]');
+  let brief: Brief | null = null;
+
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() ?? '';
+  const stages = ['Reviewing shelf context…', 'Structuring the front-of-pack hierarchy…', 'Checking production risks…', 'Writing the checklist…'];
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const productName = val('pName'), category = val('pCategory'), packFormat = val('pFormat'), audience = val('pAudience');
+    if (!productName || !category || !packFormat || !audience) {
+      err.textContent = 'Please complete the required fields marked *.';
+      (document.getElementById(!productName ? 'pName' : !category ? 'pCategory' : !packFormat ? 'pFormat' : 'pAudience') as HTMLElement)?.focus();
+      return;
+    }
+    const claims = [
+      ...[...form.querySelectorAll<HTMLInputElement>('input[name="claim"]:checked')].map((c) => c.value),
+      ...val('pCustomClaims').split(',').map((s) => s.trim()).filter(Boolean),
+    ];
+    submit.disabled = true;
+    form.hidden = true;
+    loading.hidden = false;
+    let i = 0;
+    stage.textContent = stages[0];
+    const timer = setInterval(() => (stage.textContent = stages[++i % stages.length]), 1800);
+    try {
+      const res = await fetch('/api/ai/packaging-brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product_name: productName,
+          category,
+          pack_format: packFormat,
+          market_region: val('pRegion'),
+          price_tier: val('pTier'),
+          target_audience: audience,
+          key_claims: [...new Set(claims)],
+          competitors_or_inspiration: val('pCompetitors'),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || `Server error (${res.status})`);
+      brief = data.brief;
+      render(data.brief);
+      track('packaging_brief_generated', { event_category: 'Tool', event_label: category });
+      result.hidden = false;
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    } catch (e) {
+      form.hidden = false;
+      err.textContent = `${(e as Error).message}. Please try again.`;
+    } finally {
+      clearInterval(timer);
+      loading.hidden = true;
+      submit.disabled = false;
+    }
+  });
+
+  function render(b: Brief) {
+    $('#resProductName').textContent = b.product_name;
+    $('[data-pb-meta]').innerHTML = [b.category, b.pack_format, b.market_region, b.price_tier].filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('');
+    const set = (k: string, v: string) => ($(`[data-r="${k}"]`).textContent = v || '');
+    set('executive_summary', b.executive_summary);
+    set('persona', b.audience_analysis?.primary_persona);
+    $('[data-r="drivers"]').innerHTML = (b.audience_analysis?.purchase_drivers || []).map((d: string) => `<li>${esc(d)}</li>`).join('');
+    set('diff', b.shelf_strategy?.visual_differentiation);
+    set('material', b.shelf_strategy?.material_finish_recommendation);
+    $('[data-r="pdp"]').innerHTML = (b.pdp_hierarchy || []).map((h: Brief) => `<li><strong>${esc(h.level)}. ${esc(h.element)}</strong><span class="muted">${esc(h.purpose)}</span><small>${esc(h.visual_treatment)}</small></li>`).join('');
+    $('[data-r="checklist"]').innerHTML = (b.mandatory_pack_checklist || []).map((c: Brief, i: number) => `<li><input type="checkbox" id="chk${i}"><label for="chk${i}"><strong>${esc(c.item)}</strong> <span class="muted">[${esc(c.category)}]</span><br><small>${esc(c.detail)}</small></label></li>`).join('');
+    $('[data-r="risks"]').innerHTML = (b.technical_risks_to_resolve || []).map((r: Brief) => `<div><strong>${esc(r.risk)}</strong><span><em>Impact:</em> ${esc(r.impact)}</span><span><em>Recommendation:</em> ${esc(r.recommendation)}</span></div>`).join('');
+    set('angle', b.studio_creative_angle);
+    set('disclaimer', b.disclaimer);
+  }
+
+  const asText = (b: Brief) => `PACKAGING INTELLIGENCE BRIEF — ${b.product_name}
+Category: ${b.category} | Format: ${b.pack_format}
+Market: ${b.market_region} | Price tier: ${b.price_tier}
+
+POSITIONING
+${b.executive_summary}
+
+FRONT-OF-PACK HIERARCHY
+${(b.pdp_hierarchy || []).map((h: Brief) => `${h.level}. ${h.element} — ${h.purpose} (${h.visual_treatment})`).join('\n')}
+
+SHELF STRATEGY
+Differentiation: ${b.shelf_strategy?.visual_differentiation}
+Materials & finishes: ${b.shelf_strategy?.material_finish_recommendation}
+
+PRE-PRINT CHECKLIST
+${(b.mandatory_pack_checklist || []).map((c: Brief) => `[ ] ${c.item} (${c.category}): ${c.detail}`).join('\n')}
+
+PRODUCTION RISKS
+${(b.technical_risks_to_resolve || []).map((r: Brief) => `- ${r.risk}\n  Impact: ${r.impact}\n  Recommendation: ${r.recommendation}`).join('\n')}
+
+STUDIO PERSPECTIVE
+${b.studio_creative_angle}
+
+${b.disclaimer}
+Generated with Made By Khizar — https://www.madebykhizar.com/tools/packaging-brief`;
+
+  $('[data-pb-copy]').addEventListener('click', async (e) => {
+    if (!brief) return;
+    const label = (e.currentTarget as HTMLElement).querySelector('span')!;
+    try {
+      await navigator.clipboard.writeText(asText(brief));
+      label.textContent = 'Copied';
+      setTimeout(() => (label.textContent = 'Copy brief'), 1800);
+    } catch {
+      label.textContent = 'Copy blocked — use download';
+    }
+  });
+  $('[data-pb-download]').addEventListener('click', () => {
+    if (!brief) return;
+    const url = URL.createObjectURL(new Blob([asText(brief)], { type: 'text/plain' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `${String(brief.product_name).toLowerCase().replace(/[^a-z0-9]+/g, '-')}-packaging-brief.txt` });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+  $('[data-pb-again]').addEventListener('click', () => {
+    result.hidden = true;
+    form.hidden = false;
+    form.reset();
+    (document.getElementById('pName') as HTMLElement).focus();
+  });
+</script>

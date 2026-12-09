@@ -4,100 +4,118 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
+const publicDir = path.join(rootDir, 'public');
+const distDir = path.join(rootDir, 'dist');
+const ORIGIN = 'https://www.madebykhizar.com';
+const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
+const distOpts = hasDist ? {} : { skip: 'dist/ not built — run `npm run test:dist`' };
 
 test('robots.txt exists, allows search and AI search crawlers, and references sitemap.xml', () => {
-  const robotsPath = path.join(rootDir, 'robots.txt');
-  assert.ok(fs.existsSync(robotsPath), 'robots.txt must exist');
-  const content = fs.readFileSync(robotsPath, 'utf8');
-
+  const content = fs.readFileSync(path.join(publicDir, 'robots.txt'), 'utf8');
   assert.ok(content.includes('User-agent: *'), 'Must declare default user-agent');
   assert.ok(content.includes('Disallow: /admin/'), 'Must disallow admin area');
   assert.ok(content.includes('Disallow: /api/'), 'Must disallow private API routes');
   assert.ok(content.includes('OAI-SearchBot'), 'Must include OAI-SearchBot directive for ChatGPT search');
   assert.ok(content.includes('PerplexityBot'), 'Must include PerplexityBot directive');
-  assert.ok(content.includes('Sitemap: https://madebykhizar.com/sitemap.xml'), 'Must declare sitemap location');
+  assert.ok(content.includes(`Sitemap: ${ORIGIN}/sitemap.xml`), 'Must declare sitemap location');
 });
 
 test('llms.txt exists and contains authoritative studio and services summary', () => {
-  const llmsPath = path.join(rootDir, 'llms.txt');
-  assert.ok(fs.existsSync(llmsPath), 'llms.txt must exist');
-  const content = fs.readFileSync(llmsPath, 'utf8');
-
-  assert.ok(content.includes('Made By Khizar'), 'Must include brand name');
-  assert.ok(content.includes('Khizar Hayat'), 'Must include founder name');
-  assert.ok(content.includes('Brand Identity Systems'), 'Must include Brand Identity service');
-  assert.ok(content.includes('Packaging & Label Design'), 'Must include Packaging service');
-  assert.ok(content.includes('Synvora'), 'Must include case study references');
-  assert.ok(content.includes('BIOXY'), 'Must include case study references');
+  const content = fs.readFileSync(path.join(publicDir, 'llms.txt'), 'utf8');
+  for (const s of ['Made By Khizar', 'Khizar Hayat', 'Brand Identity Systems', 'Packaging & Label Design', 'Synvora', 'BIOXY']) {
+    assert.ok(content.includes(s), `llms.txt must mention ${s}`);
+  }
+  assert.ok(!/\.html\b/.test(content), 'llms.txt must use the new clean URLs');
 });
 
-test('sitemap.xml exists, is valid XML, and includes all canonical pages & project case studies', () => {
-  const sitemapPath = path.join(rootDir, 'sitemap.xml');
-  assert.ok(fs.existsSync(sitemapPath), 'sitemap.xml must exist');
-  const content = fs.readFileSync(sitemapPath, 'utf8');
-
+test('sitemap.xml is valid and lists the canonical pages and case studies', distOpts, () => {
+  const content = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.ok(content.startsWith('<?xml'), 'Must start with XML declaration');
   assert.ok(content.includes('<urlset'), 'Must contain urlset root tag');
-  assert.ok(content.includes('https://madebykhizar.com/'), 'Must contain home URL');
-  assert.ok(content.includes('https://madebykhizar.com/services.html'), 'Must contain services URL');
-  assert.ok(content.includes('https://madebykhizar.com/work.html'), 'Must contain work URL');
-  assert.ok(content.includes('https://madebykhizar.com/about.html'), 'Must contain about URL');
-  assert.ok(content.includes('https://madebykhizar.com/packaging-intelligence.html'), 'Must contain packaging intelligence URL');
-  assert.ok(content.includes('https://madebykhizar.com/projects/synvora.html'), 'Must contain synvora project URL');
-  assert.ok(content.includes('https://madebykhizar.com/projects/bioxy.html'), 'Must contain bioxy project URL');
-  assert.ok(!content.includes('/admin/'), 'Sitemap must never include admin URLs');
+  for (const p of ['/', '/services', '/services/packaging-design', '/industries', '/work', '/work/synvora', '/work/bioxy', '/about', '/insights', '/contact', '/tools/packaging-brief']) {
+    assert.ok(content.includes(`<loc>${ORIGIN}${p}</loc>`), `Sitemap must contain ${p}`);
+  }
+  assert.ok(!content.includes('.html'), 'Sitemap must not list legacy .html URLs');
+  assert.ok(!content.includes('/admin'), 'Sitemap must never include admin URLs');
   assert.ok(!content.includes('/api/'), 'Sitemap must never include api URLs');
+  assert.ok(!content.includes('/404'), 'Sitemap must not include the 404 page');
 });
 
 const pagesToTest = [
-  'index.html',
-  'services.html',
-  'work.html',
-  'about.html',
-  'packaging-intelligence.html',
-  'privacy.html',
-  'terms.html',
-  'refund-policy.html',
-  'projects/synvora.html',
-  'projects/bioxy.html'
+  '/', '/services', '/services/brand-identity', '/services/packaging-design', '/industries', '/industries/manufacturing',
+  '/work', '/work/synvora', '/work/bioxy', '/about', '/insights', '/insights/packaging-systems-not-single-packs',
+  '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy',
 ];
+const fileFor = (p) => path.join(distDir, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`);
 
-for (const pageRel of pagesToTest) {
-  test(`${pageRel} has complete, crawlable metadata and valid JSON-LD schema`, () => {
-    const fullPath = path.join(rootDir, pageRel);
-    assert.ok(fs.existsSync(fullPath), `${pageRel} must exist`);
-    const html = fs.readFileSync(fullPath, 'utf8');
+for (const page of pagesToTest) {
+  test(`${page} has complete, crawlable metadata and valid JSON-LD schema`, distOpts, () => {
+    const html = fs.readFileSync(fileFor(page), 'utf8');
 
-    // Title & description checks
-    const titleMatch = html.match(/<title>([^<]+)<\/title>/);
-    assert.ok(titleMatch && titleMatch[1].trim().length > 10, `${pageRel} must have a descriptive title`);
+    const title = html.match(/<title>([^<]+)<\/title>/);
+    assert.ok(title && title[1].trim().length > 10, 'must have a descriptive title');
+    const desc = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+    assert.ok(desc && desc[1].trim().length > 50, 'must have a meta description');
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'must have exactly one h1');
+    assert.match(html, /<html lang="en"/);
 
-    const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i);
-    assert.ok(descMatch && descMatch[1].trim().length > 30, `${pageRel} must have a compelling meta description`);
+    const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+    assert.ok(canonical, 'must have a canonical link');
+    assert.equal(canonical[1], page === '/' ? `${ORIGIN}/` : `${ORIGIN}${page}`, 'canonical must be the clean URL');
 
-    // Canonical link check
-    const canonicalMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
-    assert.ok(canonicalMatch && canonicalMatch[1].startsWith('https://madebykhizar.com/'), `${pageRel} must have canonical link to https://madebykhizar.com/`);
+    for (const og of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) assert.ok(html.includes(og), `must have ${og}`);
+    assert.ok(!/name="robots" content="noindex/.test(html), 'public pages must be indexable');
 
-    // Open Graph checks
-    assert.ok(html.includes('og:title'), `${pageRel} must have og:title`);
-    assert.ok(html.includes('og:description'), `${pageRel} must have og:description`);
-    assert.ok(html.includes('og:image'), `${pageRel} must have og:image`);
-
-    // JSON-LD schema check (if present on index, services, work, about, projects)
-    const schemaMatches = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
-    if (pageRel !== 'privacy.html' && pageRel !== 'terms.html' && pageRel !== 'refund-policy.html') {
-      assert.ok(schemaMatches.length > 0, `${pageRel} must contain JSON-LD schema`);
-      for (const match of schemaMatches) {
-        let parsed = null;
-        assert.doesNotThrow(() => {
-          parsed = JSON.parse(match[1]);
-        }, `${pageRel} JSON-LD must be valid JSON`);
-        assert.ok(parsed && parsed['@context'] === 'https://schema.org', `${pageRel} JSON-LD context must be https://schema.org`);
-      }
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    assert.ok(blocks.length > 0, 'must contain JSON-LD');
+    for (const b of blocks) {
+      const parsed = JSON.parse(b[1]);
+      assert.equal(parsed['@context'], 'https://schema.org');
+      const types = (parsed['@graph'] || [parsed]).flatMap((n) => [].concat(n['@type']));
+      assert.ok(types.includes('Organization'), 'graph must include the Organization');
+      assert.ok(types.includes('BreadcrumbList') || page === '/', 'inner pages must include breadcrumbs');
     }
   });
 }
+
+test('404 page exists and is noindex', distOpts, () => {
+  const html = fs.readFileSync(path.join(distDir, '404.html'), 'utf8');
+  assert.match(html, /name="robots" content="noindex/);
+});
+
+test('legacy preloader, fake language switcher and custom cursor are gone', distOpts, () => {
+  const html = fs.readFileSync(fileFor('/'), 'utf8');
+  assert.ok(!/preloader/i.test(html));
+  assert.ok(!/lang-switch|language-switcher/i.test(html));
+  assert.ok(!/custom-cursor|cursor-dot/i.test(html));
+  assert.ok(!/body\s*\{\s*opacity:\s*0/.test(html));
+});
+
+test('GA4 event names are preserved', () => {
+  const src = walk(path.join(rootDir, 'src')).filter((f) => /\.(astro|ts)$/.test(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const e of ['generate_lead', 'contact_whatsapp_click', 'contact_email_click', 'copy_email', 'portfolio_behance_click']) {
+    assert.ok(src.includes(e), `GA4 event ${e} must still be tracked`);
+  }
+});
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
+}
+
+test('every internal link and asset in the build resolves', distOpts, () => {
+  const htmlFiles = walk(distDir).filter((f) => f.endsWith('.html') && !f.includes(`${path.sep}admin${path.sep}`));
+  const broken = [];
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const url = decodeURIComponent(m[1]);
+      if (url.startsWith('//') || url.startsWith('/api/')) continue;
+      const target = path.join(distDir, url);
+      const exists = fs.existsSync(target) && fs.statSync(target).isFile() || fs.existsSync(path.join(target, 'index.html'));
+      if (!exists) broken.push(`${path.relative(distDir, file)} → ${url}`);
+    }
+  }
+  assert.deepEqual([...new Set(broken)], []);
+});

@@ -1,0 +1,76 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import DivisionArt from '../diagrams/DivisionArt.astro';
+import { DIVISIONS, SERVICES } from '../../data/services';
+interface Props { headingLevel?: 'h2' | 'h3'; }
+const { headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<div class="divs">
+  {DIVISIONS.map((d, i) => (
+    <article class:list={['divs__panel', `divs__panel--${d.key}`, d.key === 'growth' && 'section--night']} id={`division-${d.key}`} aria-labelledby={`div-${d.key}-title`}>
+      <div class="container divs__grid">
+        <div class="divs__head">
+          <p class="divs__index" aria-hidden="true">{d.index}</p>
+          <p class="div-chip" data-division={d.key}>Division {d.index}</p>
+          <H class="divs__name" id={`div-${d.key}-title`} data-reveal>{d.name}</H>
+          <p class="divs__promise" data-reveal style="--i:1"><em>{d.promise}</em></p>
+        </div>
+        <div class="divs__body">
+          <p class="divs__summary" data-reveal style="--i:2">{d.summary}</p>
+          <ul role="list" class="divs__caps" data-reveal style="--i:3">
+            {d.capabilities.map((c) => <li>{c}</li>)}
+          </ul>
+          <div class="divs__links" data-reveal style="--i:4">
+            {d.services.map((slug) => {
+              const s = SERVICES.find((x) => x.slug === slug)!;
+              return <a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a>;
+            })}
+          </div>
+        </div>
+        <div class="divs__art" data-reveal style="--i:2"><DivisionArt division={d.key} /></div>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+  .divs__panel { padding-block: clamp(3.5rem, 2rem + 5vw, 7rem); border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+  .divs__panel--brand { background: var(--paper); }
+  .divs__panel--digital { background: var(--paper-2); }
+  .divs__panel--growth { border-top-color: var(--night-line); }
+  .divs__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: start; }
+  .divs__head { grid-column: 1 / span 5; position: relative; }
+  .divs__body { grid-column: 1 / span 5; grid-row: 2; display: grid; gap: var(--s-5); }
+  .divs__art { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: center; }
+  .divs__panel--digital .divs__head, .divs__panel--digital .divs__body { grid-column: 8 / -1; }
+  .divs__panel--digital .divs__art { grid-column: 1 / span 6; }
+  .divs__index {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 3rem + 9vw, 12rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    font-weight: 250;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    margin-bottom: var(--s-4);
+  }
+  .section--night .divs__index { -webkit-text-stroke-color: var(--night-line); }
+  .divs__name { font-size: var(--fs-h2); margin-top: var(--s-3); }
+  .divs__promise { font-family: var(--font-display); font-size: var(--fs-h4); margin-top: var(--s-3); }
+  .divs__panel--brand .divs__promise { color: var(--vermilion-ink); }
+  .divs__panel--digital .divs__promise { color: var(--cobalt-ink); }
+  .divs__panel--growth .divs__promise { color: var(--ochre); }
+  .divs__summary { color: var(--ink-2); max-width: 46ch; }
+  .section--night .divs__summary { color: var(--on-night-soft); }
+  .divs__caps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-5); border-top: 1px solid var(--line); }
+  .section--night .divs__caps { border-color: var(--night-line); }
+  .divs__caps li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .section--night .divs__caps li { border-color: var(--night-line); }
+  .divs__links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+  @media (max-width: 960px) {
+    .divs__head, .divs__body, .divs__art,
+    .divs__panel--digital .divs__head, .divs__panel--digital .divs__body, .divs__panel--digital .divs__art { grid-column: 1 / -1; grid-row: auto; }
+    .divs__art { max-width: 520px; }
+  }
+  @media (max-width: 480px) { .divs__caps { grid-template-columns: 1fr; } }
+</style>

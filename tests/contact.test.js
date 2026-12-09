@@ -1,0 +1,144 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHandler, validateEnquiry, __resetRateLimit } from '../api/contact.js';
+
+function mockRes() {
+  return {
+    _status: 200, _headers: {}, _body: null,
+    setHeader(k, v) { this._headers[k] = v; return this; },
+    status(c) { this._status = c; return this; },
+    json(d) { this._body = d; return this; },
+  };
+}
+
+const NOW = 1_800_000_000_000;
+const valid = (over = {}) => ({
+  name: 'Ayesha Khan',
+  email: 'ayesha@example.com',
+  company: 'Example Foods',
+  website: 'example.com',
+  service: 'packaging-design',
+  message: 'We need packaging for a new range of 12 spice SKUs launching next quarter.',
+  budget: '1500-5000',
+  timeline: '1-3-months',
+  started_at: NOW - 10_000,
+  fax: '',
+  ...over,
+});
+const req = (body, ip = '203.0.113.1', method = 'POST') => ({ method, headers: { 'x-forwarded-for': ip }, body });
+
+function setup(env = {}, fetchImpl) {
+  __resetRateLimit();
+  const calls = [];
+  const f = fetchImpl || (async (url, opts) => { calls.push({ url, opts }); return { ok: true, status: 200, json: async () => ({ success: true }) }; });
+  return { handler: createHandler({ env, fetchImpl: f, now: () => NOW }), calls };
+}
+
+test('contact: rejects non-POST with 405 and Allow header', async () => {
+  const { handler } = setup();
+  const res = mockRes();
+  await handler(req({}, '1.1.1.1', 'GET'), res);
+  assert.equal(res._status, 405);
+  assert.equal(res._headers.Allow, 'POST');
+});
+
+test('contact: validation errors return 422 with field messages', async () => {
+  const { handler } = setup({ RESEND_API_KEY: 'test' });
+  const res = mockRes();
+  await handler(req(valid({ name: '', email: 'nope', service: 'hacking', message: 'short' })), res);
+  assert.equal(res._status, 422);
+  assert.deepEqual(Object.keys(res._body.fields).sort(), ['email', 'message', 'name', 'service']);
+});
+
+test('contact: validateEnquiry strips control chars, trims and lowercases email', () => {
+  const { data, errors } = validateEnquiry(valid({ name: '  Ali\u0007 Raza ', email: 'ALI@Example.COM ' }));
+  assert.equal(data.name, 'Ali Raza');
+  assert.equal(data.email, 'ali@example.com');
+  assert.deepEqual(errors, {});
+});
+
+test('contact: rejects budget and timeline outside the allowed lists', () => {
+  const { errors } = validateEnquiry(valid({ budget: '1 million', timeline: 'yesterday' }));
+  assert.ok(errors.budget && errors.timeline);
+});
+
+test('contact: honeypot submission is silently accepted and nothing is sent', async () => {
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test' });
+  const res = mockRes();
+  await handler(req(valid({ fax: 'http://spam.example' })), res);
+  assert.equal(res._status, 200);
+  assert.equal(res._body.spam, true);
+  assert.equal(calls.length, 0);
+});
+
+test('contact: submissions faster than 3 seconds are treated as spam', async () => {
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test' });
+  const res = mockRes();
+  await handler(req(valid({ started_at: NOW - 500 })), res);
+  assert.equal(res._body.spam, true);
+  assert.equal(calls.length, 0);
+});
+
+test('contact: returns 503 not_configured when RESEND_API_KEY is missing', async () => {
+  const { handler, calls } = setup({});
+  const res = mockRes();
+  await handler(req(valid()), res);
+  assert.equal(res._status, 503);
+  assert.equal(res._body.error, 'not_configured');
+  assert.equal(calls.length, 0);
+});
+
+test('contact: delivers through Resend with reply_to and escaped HTML', async () => {
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test', CONTACT_TO_EMAIL: 'inbox@example.com' });
+  const res = mockRes();
+  await handler(req(valid({ company: 'Acme <script>' })), res);
+  assert.equal(res._status, 200);
+  assert.equal(res._body.ok, true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  const payload = JSON.parse(calls[0].opts.body);
+  assert.deepEqual(payload.to, ['inbox@example.com']);
+  assert.equal(payload.reply_to, 'ayesha@example.com');
+  assert.ok(!payload.html.includes('<script>'));
+});
+
+test('contact: Turnstile is enforced when a secret is configured', async () => {
+  __resetRateLimit();
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    calls.push(url);
+    if (url.includes('turnstile')) return { ok: true, json: async () => ({ success: false }) };
+    return { ok: true, status: 200 };
+  };
+  const handler = createHandler({ env: { RESEND_API_KEY: 'x', TURNSTILE_SECRET_KEY: 'y' }, fetchImpl, now: () => NOW });
+  const noToken = mockRes();
+  await handler(req(valid()), noToken);
+  assert.equal(noToken._status, 403);
+  const badToken = mockRes();
+  await handler(req(valid({ turnstile_token: 'bad' }), '203.0.113.2'), badToken);
+  assert.equal(badToken._status, 403);
+  assert.ok(!calls.some((u) => u.includes('resend')));
+});
+
+test('contact: delivery failure returns 502', async () => {
+  const { handler } = setup({ RESEND_API_KEY: 'x' }, async () => ({ ok: false, status: 500 }));
+  const res = mockRes();
+  await handler(req(valid()), res);
+  assert.equal(res._status, 502);
+});
+
+test('contact: rate limits to 5 requests per IP per 15 minutes', async () => {
+  const { handler } = setup({});
+  for (let i = 0; i < 5; i++) {
+    const r = mockRes();
+    await handler(req(valid(), '198.51.100.7'), r);
+    assert.notEqual(r._status, 429);
+  }
+  const blocked = mockRes();
+  await handler(req(valid(), '198.51.100.7'), blocked);
+  assert.equal(blocked._status, 429);
+  assert.ok(Number(blocked._headers['Retry-After']) > 0);
+  const other = mockRes();
+  await handler(req(valid(), '198.51.100.8'), other);
+  assert.notEqual(other._status, 429);
+});

@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { breadcrumbs, webPage } from '../../lib/schema';
+
+const title = 'Insights — Brand, Packaging, Websites & Growth | Made By Khizar';
+const description = 'Practical, experience-based articles on brand strategy, FMCG packaging, B2B and manufacturer websites, SEO, video and content from Made By Khizar.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }];
+const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const [lead, ...rest] = posts;
+---
+<BaseLayout title={title} description={description} schema={[webPage('/insights', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+  <PageHero eyebrow="Insights" title="Notes from <em>the studio floor.</em>" intro="Written from real projects and roles — packaging lines, agency briefs, retail shelves and websites. No filler, no keyword stuffing." crumbs={crumbs} />
+  <section class="section">
+    <div class="container">
+      {lead && (
+        <a href={`/insights/${lead.id}`} class="ins-lead" data-reveal>
+          <span class="div-chip" data-division={lead.data.division}>{lead.data.topic}</span>
+          <h2 class="ins-lead__title">{lead.data.title}</h2>
+          <p class="lead">{lead.data.description}</p>
+          <span class="label label--muted">{fmt(lead.data.published)} · {lead.data.readingTime}</span>
+          <span class="ins-lead__go" aria-hidden="true"><ArrowUpRight class="icon" /></span>
+        </a>
+      )}
+      <ul role="list" class="ins-list">
+        {rest.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a href={`/insights/${p.id}`}>
+              <span class="div-chip" data-division={p.data.division}>{p.data.topic}</span>
+              <h2 class="h3">{p.data.title}</h2>
+              <p class="muted">{p.data.description}</p>
+              <span class="label label--muted">{fmt(p.data.published)} · {p.data.readingTime}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="ins-note muted">More articles are added as they are written — on brand strategy, packaging, manufacturing and B2B marketing, websites, SEO, video and content.</p>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .ins-lead { display: grid; gap: var(--s-4); padding: clamp(2rem, 1rem + 4vw, 4.5rem); background: var(--night); color: var(--on-night); text-decoration: none; position: relative; }
+  .ins-lead .lead { color: var(--on-night-soft); max-width: 60ch; }
+  .ins-lead .label--muted { color: var(--on-night-soft); }
+  .ins-lead__title { font-size: var(--fs-h2); max-width: 20ch; transition: color var(--dur-2); }
+  .ins-lead:hover .ins-lead__title { color: var(--vermilion); }
+  .ins-lead__go { position: absolute; top: clamp(2rem, 1rem + 4vw, 4.5rem); right: clamp(2rem, 1rem + 4vw, 4.5rem); width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--vermilion); color: var(--ink); transition: transform var(--dur-2) var(--ease-out); }
+  .ins-lead:hover .ins-lead__go { transform: rotate(45deg); }
+  .ins-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); margin-top: var(--col-gap); }
+  .ins-list a { display: grid; gap: var(--s-3); padding: var(--s-6) 0; border-top: 1px solid var(--ink); text-decoration: none; align-content: start; height: 100%; }
+  .ins-list a:hover h2 { color: var(--vermilion-ink); }
+  .ins-note { margin-top: var(--s-7); max-width: 60ch; }
+  @media (max-width: 860px) { .ins-list { grid-template-columns: 1fr; } .ins-lead__go { display: none; } }
+</style>

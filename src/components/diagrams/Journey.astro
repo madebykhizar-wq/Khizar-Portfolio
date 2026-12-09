@@ -1,0 +1,47 @@
+---
+/** Service journey: Brand strategy → … → Enquiries. Each stop links to the service. */
+import { JOURNEY } from '../../data/services';
+---
+<div class="journey" data-journey>
+  <ol class="journey__track" role="list">
+    {JOURNEY.map((stop, i) => (
+      <li class="journey__stop" data-division={stop.division} style={`--i:${i}`} data-reveal>
+        <a href={stop.href}>
+          <span class="journey__n label">{String(i + 1).padStart(2, '0')}</span>
+          <span class="journey__dot" aria-hidden="true"></span>
+          <span class="journey__name">{stop.label}</span>
+          <span class="journey__div label">{stop.division === 'brand' ? 'Brand' : stop.division === 'digital' ? 'Digital' : 'Growth'}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .journey { position: relative; }
+  .journey__track { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative; }
+  .journey__track::before {
+    content: ''; position: absolute; left: 0; right: 0; top: calc(1.65rem + 7px); height: 1px;
+    background: linear-gradient(90deg, var(--vermilion) 0 40%, var(--cobalt) 40% 60%, var(--ochre) 60% 72%, var(--cobalt) 72% 86%, var(--ochre) 86%);
+  }
+  .journey__stop a { display: grid; gap: 0.6rem; text-decoration: none; padding-right: 0.75rem; position: relative; }
+  .journey__n { color: var(--stone); }
+  .journey__dot { width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 2px solid var(--c); position: relative; z-index: 1; transition: background var(--dur-2), transform var(--dur-2) var(--ease-out); }
+  .journey__stop[data-division='brand'] { --c: var(--vermilion); --ci: var(--vermilion-ink); }
+  .journey__stop[data-division='digital'] { --c: var(--cobalt); --ci: var(--cobalt-ink); }
+  .journey__stop[data-division='growth'] { --c: var(--ochre); --ci: var(--ochre-ink); }
+  .journey__name { font-family: var(--font-display); font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.6rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .journey__div { color: var(--ci); font-size: 0.68rem; }
+  .journey__stop a:hover .journey__dot, .journey__stop a:focus-visible .journey__dot { background: var(--c); transform: scale(1.35); }
+  .journey__stop:last-child .journey__dot { background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ochre) 25%, transparent); }
+  .journey__stop a:hover .journey__name { color: var(--ci); }
+  @media (max-width: 900px) {
+    .journey__track { grid-template-columns: 1fr; }
+    .journey__track::before { left: 7px; right: auto; top: 0; bottom: 0; width: 1px; height: auto;
+      background: linear-gradient(180deg, var(--vermilion) 0 40%, var(--cobalt) 40% 60%, var(--ochre) 60% 72%, var(--cobalt) 72% 86%, var(--ochre) 86%); }
+    .journey__stop a { grid-template-columns: 15px 1fr auto; grid-template-areas: 'dot name div'; align-items: center; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+    .journey__n { display: none; }
+    .journey__dot { grid-area: dot; }
+    .journey__name { grid-area: name; }
+    .journey__div { grid-area: div; }
+  }
+</style>

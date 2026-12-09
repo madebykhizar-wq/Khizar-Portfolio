@@ -1,0 +1,45 @@
+---
+import { PROCESS } from '../../data/services';
+---
+<div class="proc" data-scrub>
+  <svg class="proc__svg" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20 H1000" class="proc__base" />
+    <path d="M0 20 H1000" class="proc__line" data-draw />
+  </svg>
+  <ol class="proc__list" role="list">
+    {PROCESS.map((p, i) => (
+      <li class="proc__step" data-step data-reveal style={`--i:${i}`}>
+        <span class="proc__node" aria-hidden="true"><span>{p.n}</span></span>
+        <h3 class="proc__name">{p.name}</h3>
+        <p class="proc__body">{p.body}</p>
+        <p class="proc__out label"><span class="dot" aria-hidden="true"></span>{p.output}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .proc { position: relative; }
+  .proc__svg { position: absolute; left: 0; right: 0; top: 1.5rem; width: 100%; height: 40px; transform: translateY(-50%); }
+  .proc__base { stroke: var(--night-line); stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+  .proc__line { stroke: var(--vermilion); stroke-width: 2; fill: none; }
+  .proc__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--col-gap); position: relative; }
+  .proc__node {
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--night); border: 1px solid var(--on-night-soft);
+    font-family: var(--font-mono); font-size: 0.8rem;
+    transition: background var(--dur-2), border-color var(--dur-2), color var(--dur-2), transform var(--dur-2) var(--ease-out);
+  }
+  .proc__step.is-active .proc__node { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); transform: scale(1.08); }
+  :global(html:not(.js-motion)) .proc__node { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
+  .proc__name { font-size: var(--fs-h3); margin-top: var(--s-5); }
+  .proc__body { color: var(--on-night-soft); margin-top: var(--s-3); font-size: 0.95rem; }
+  .proc__out { margin-top: var(--s-4); color: var(--ochre); font-size: 0.68rem; }
+  @media (max-width: 960px) {
+    .proc__svg { display: none; }
+    .proc__list { grid-template-columns: 1fr; gap: 0; border-left: 1px solid var(--night-line); margin-left: 1.5rem; }
+    .proc__step { padding: 0 0 var(--s-6) var(--s-6); position: relative; }
+    .proc__node { position: absolute; left: -1.5rem; top: 0; }
+    .proc__name { margin-top: 0.4rem; }
+  }
+</style>

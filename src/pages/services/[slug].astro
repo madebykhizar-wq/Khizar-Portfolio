@@ -1,0 +1,200 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Faq from '../../components/ui/Faq.astro';
+import ProjectCard from '../../components/ui/ProjectCard.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { SERVICES, getDivision, type Service } from '../../data/services';
+import { INDUSTRIES } from '../../data/industries';
+import { getProjects } from '../../lib/projects';
+import { breadcrumbs, service as serviceSchema, webPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service } = Astro.props as { service: Service };
+const division = getDivision(service.division);
+const path = `/services/${service.slug}`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name: service.name, path },
+];
+const projects = (await getProjects()).filter((p) => service.relatedWork.includes(p.slug) && p.entry.data.caseStudy).slice(0, 2);
+const related = service.related.map((s) => SERVICES.find((x) => x.slug === s)!).filter(Boolean);
+const industries = INDUSTRIES.filter((i) => i.howWeHelp.some((h) => h.service === service.slug));
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: service.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<BaseLayout
+  title={service.title}
+  description={service.metaDescription}
+  schema={[webPage(path, service.title, service.metaDescription), serviceSchema(path, service.name, service.metaDescription, service.name), breadcrumbs(crumbs), faqSchema]}
+>
+  <PageHero eyebrow={division.name} title={service.headline} intro={service.intro} crumbs={crumbs} division={service.division}>
+    <div class="btn-row svc-hero-cta" data-reveal style="--i:3">
+      <a class="btn btn--accent" href={`/contact?service=${service.slug}`} data-cta={`service_${service.slug}_enquire`}>Discuss your project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+      <a class="btn btn--ghost" href="#deliverables">See deliverables</a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="who-title">
+    <div class="container svc-split">
+      <div>
+        <p class="label label--muted">Who it’s for</p>
+        <h2 id="who-title" class="h3 svc-split__title">Is this <em>you?</em></h2>
+      </div>
+      <ul role="list" class="svc-who">
+        {service.whoFor.map((w, i) => (
+          <li data-reveal style={`--i:${i}`}><span class="label label--muted">{String(i + 1).padStart(2, '0')}</span>{w}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--night" aria-labelledby="problems-title">
+    <div class="container">
+      <SectionHead slug="The business problem" title="What usually <em>goes wrong.</em>" id="problems-title" />
+      <ol role="list" class="svc-problems">
+        {service.problems.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="svc-problems__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h4">{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="approach-title">
+    <div class="container">
+      <SectionHead slug="MBK approach" title="How we <em>do it.</em>" id="approach-title" intro="A clear sequence, agreed up front, with your team involved at the moments that matter." />
+      <ol role="list" class="svc-approach" data-scrub>
+        {service.approach.map((a, i) => (
+          <li data-reveal style={`--i:${i}`} data-step>
+            <span class="svc-approach__step label"><span class="svc-approach__dot" aria-hidden="true"></span>Step {i + 1}</span>
+            <h3 class="h3">{a.step}</h3>
+            <p class="muted">{a.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="deliverables" aria-labelledby="deliv-title">
+    <div class="container svc-deliv">
+      <div class="svc-deliv__head">
+        <SectionHead slug="Deliverables" title="What you <em>receive.</em>" id="deliv-title" />
+        <p class="muted">Exact deliverables are confirmed in each proposal and scaled to your needs.</p>
+        <div class="svc-deliv__icon" aria-hidden="true"><Icon name={service.icon} class="icon svc-deliv__big" /></div>
+      </div>
+      <ul role="list" class="svc-deliv__list">
+        {service.deliverables.map((d, i) => <li data-reveal style={`--i:${i % 4}`}><span class="label label--muted">{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="outcome-title">
+    <div class="container svc-split">
+      <div>
+        <p class="label label--muted">What it helps with</p>
+        <h2 id="outcome-title" class="h3 svc-split__title">Designed to <em>support</em> —</h2>
+        <p class="muted svc-note">We focus on what we can influence and report honestly. We never promise guaranteed rankings, leads or sales.</p>
+      </div>
+      <ul role="list" class="svc-outcomes">
+        {service.outcomes.map((o, i) => <li data-reveal style={`--i:${i}`}>{o}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="section section--paper2" aria-labelledby="svc-work-title">
+      <div class="container">
+        <SectionHead slug="Relevant work" title="Related <em>projects.</em>" id="svc-work-title" />
+        <div class="svc-work">{projects.map((p, i) => <ProjectCard project={p} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container svc-split">
+      <div>
+        <p class="label label--muted">FAQ</p>
+        <h2 id="faq-title" class="h3 svc-split__title">Common <em>questions.</em></h2>
+      </div>
+      <Faq items={service.faqs} />
+    </div>
+  </section>
+
+  <section class="section section--tight svc-related" aria-labelledby="related-title">
+    <div class="container">
+      <h2 id="related-title" class="label label--muted">Often combined with</h2>
+      <ul role="list" class="svc-related__list">
+        {related.map((r) => (
+          <li>
+            <a href={`/services/${r.slug}`}>
+              <span class="div-chip" data-division={r.division}>{getDivision(r.division).short}</span>
+              <span class="svc-related__name">{r.name}</span>
+              <ArrowUpRight class="icon" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      {industries.length > 0 && (
+        <p class="svc-related__ind muted">Industries: {industries.map((ind, i) => (<><a href={`/industries/${ind.slug}`}>{ind.short}</a>{i < industries.length - 1 ? ', ' : ''}</>))}</p>
+      )}
+    </div>
+  </section>
+
+  <CtaBand title={`Ready to talk about <em>${service.navName.toLowerCase()}?</em>`} />
+</BaseLayout>
+
+<style>
+  .svc-hero-cta { margin-top: var(--s-4); }
+  .svc-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
+  .svc-split > :first-child { grid-column: 1 / span 4; }
+  .svc-split > :last-child { grid-column: 6 / -1; }
+  .svc-split__title { margin-top: var(--s-3); }
+  .svc-split__title :global(em), .svc-deliv :global(em) { color: var(--vermilion-ink); }
+  .svc-note { margin-top: var(--s-4); font-size: 0.9rem; max-width: 34ch; }
+  .svc-who li, .svc-deliv__list li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-lead); line-height: 1.4; }
+  .svc-who li:first-child, .svc-deliv__list li:first-child { border-top: 1px solid var(--line); }
+  .svc-problems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  .svc-problems li { border-top: 1px solid var(--night-line); padding-top: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+  .svc-problems__n { font-family: var(--font-display); font-size: 3.5rem; line-height: 1; color: var(--vermilion); font-weight: 300; }
+  .svc-problems p { color: var(--on-night-soft); }
+  .svc-approach { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); counter-reset: s; }
+  .svc-approach li { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 2px solid var(--line); transition: border-color var(--dur-3); }
+  .svc-approach li:global(.is-active), :global(html:not(.js-motion)) .svc-approach li { border-top-color: var(--vermilion); }
+  .svc-approach__step { color: var(--vermilion-ink); }
+  .svc-approach__dot { width: 0.5rem; height: 0.5rem; background: var(--vermilion); border-radius: 50%; }
+  .svc-deliv { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
+  .svc-deliv__head { grid-column: 1 / span 5; display: grid; gap: var(--s-4); align-content: start; }
+  .svc-deliv__head :global(.section-head) { margin-bottom: 0; }
+  .svc-deliv__head :global(.section-head__title) { grid-column: 1 / -1; }
+  .svc-deliv__list { grid-column: 7 / -1; }
+  .svc-deliv__icon { margin-top: var(--s-5); }
+  .svc-deliv__icon :global(.svc-deliv__big) { width: 6rem; height: 6rem; stroke-width: 0.9; color: var(--vermilion); }
+  .svc-outcomes li { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .svc-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .svc-related { border-top: 1px solid var(--line); }
+  .svc-related__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin-top: var(--s-5); }
+  .svc-related__list a { display: grid; gap: var(--s-3); padding: var(--s-5); border: 1px solid var(--line-strong); text-decoration: none; height: 100%; position: relative; transition: background var(--dur-2), color var(--dur-2); }
+  .svc-related__list a:hover { background: var(--ink); color: var(--paper); }
+  .svc-related__list :global(.icon) { position: absolute; top: var(--s-5); right: var(--s-5); }
+  .svc-related__name { font-family: var(--font-display); font-size: var(--fs-h4); letter-spacing: -0.015em; padding-right: 2rem; }
+  .svc-related__ind { margin-top: var(--s-5); }
+  .svc-related__ind a { color: var(--ink); }
+  @media (max-width: 960px) {
+    .svc-split > :first-child, .svc-split > :last-child, .svc-deliv__head, .svc-deliv__list { grid-column: 1 / -1; }
+    .svc-problems, .svc-related__list, .svc-work { grid-template-columns: 1fr; }
+    .svc-approach { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .svc-approach { grid-template-columns: 1fr; } }
+</style>

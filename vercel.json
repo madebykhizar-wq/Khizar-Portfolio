@@ -1,4 +1,175 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "public"
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/work.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy.html",
+      "destination": "/refund-policy",
+      "permanent": true
+    },
+    {
+      "source": "/packaging-intelligence.html",
+      "destination": "/tools/packaging-brief",
+      "permanent": true
+    },
+    {
+      "source": "/packaging-intelligence",
+      "destination": "/tools/packaging-brief",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bioxy.html",
+      "destination": "/work/bioxy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bioxy",
+      "destination": "/work/bioxy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/synvora.html",
+      "destination": "/work/synvora",
+      "permanent": true
+    },
+    {
+      "source": "/projects/synvora",
+      "destination": "/work/synvora",
+      "permanent": true
+    },
+    {
+      "source": "/projects/logofolio-vol-1.html",
+      "destination": "/work/logofolio-vol-1",
+      "permanent": true
+    },
+    {
+      "source": "/projects/logofolio-vol-1",
+      "destination": "/work/logofolio-vol-1",
+      "permanent": true
+    },
+    {
+      "source": "/projects/minimal-mark.html",
+      "destination": "/work/minimal-mark",
+      "permanent": true
+    },
+    {
+      "source": "/projects/minimal-mark",
+      "destination": "/work/minimal-mark",
+      "permanent": true
+    },
+    {
+      "source": "/projects/hyundai-gujranwala.html",
+      "destination": "/work/hyundai-gujranwala",
+      "permanent": true
+    },
+    {
+      "source": "/projects/hyundai-gujranwala",
+      "destination": "/work/hyundai-gujranwala",
+      "permanent": true
+    },
+    {
+      "source": "/projects/40-social-media-posts.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/projects/40-social-media-posts",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/projects/personal-portfolio.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/projects/personal-portfolio",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/services/packaging",
+      "destination": "/services/packaging-design",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
 }

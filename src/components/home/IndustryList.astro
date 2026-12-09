@@ -1,0 +1,51 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Icon from '../ui/Icon.astro';
+import { INDUSTRIES } from '../../data/industries';
+---
+<ul role="list" class="ind">
+  {INDUSTRIES.map((ind, i) => (
+    <li data-reveal style={`--i:${i}`}>
+      <a href={`/industries/${ind.slug}`} class="ind__row">
+        <span class="ind__n label label--muted">{String(i + 1).padStart(2, '0')}</span>
+        <span class="ind__icon"><Icon name={ind.icon} /></span>
+        <span class="ind__name">{ind.name}</span>
+        <span class="ind__sum">{ind.touchpoints.slice(0, 4).join(' · ')}</span>
+        <span class="ind__go" aria-hidden="true"><ArrowRight class="icon" /></span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .ind { border-top: 1px solid var(--line); }
+  .ind li { border-bottom: 1px solid var(--line); }
+  .ind__row {
+    display: grid;
+    grid-template-columns: 3rem 2.5rem minmax(0, 1.2fr) minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: var(--s-4);
+    padding: clamp(1.1rem, 0.8rem + 1vw, 1.75rem) 0;
+    text-decoration: none;
+    position: relative;
+    isolation: isolate;
+  }
+  .ind__row::before {
+    content: ''; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1;
+    background: var(--ink);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .ind__row:hover::before, .ind__row:focus-visible::before { transform: scaleY(1); }
+  .ind__row:hover, .ind__row:focus-visible { color: var(--paper); }
+  .ind__row:hover .ind__sum, .ind__row:hover .ind__n { color: var(--line-strong); }
+  .ind__name { font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 1.8vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; }
+  .ind__icon :global(.icon) { width: 1.75rem; height: 1.75rem; color: var(--vermilion); }
+  .ind__sum { color: var(--stone); font-size: 0.925rem; }
+  .ind__go { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid currentColor; transition: transform var(--dur-2) var(--ease-out), background var(--dur-2); }
+  .ind__row:hover .ind__go { transform: rotate(-45deg); background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
+  @media (max-width: 860px) {
+    .ind__row { grid-template-columns: 2.25rem minmax(0, 1fr) 2.75rem; }
+    .ind__n, .ind__sum { display: none; }
+    .ind__go { width: 2.75rem; height: 2.75rem; }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+/**
+ * Hero "system drawing": a packaging dieline (Brand) connects to a website
+ * (Digital) which feeds a rising enquiry curve (Growth). Drawn with CSS
+ * stroke animation — no JS, final state shown for reduced motion.
+ */
+---
+<figure class="hero-system" aria-labelledby="hero-system-cap">
+  <svg viewBox="0 0 640 560" role="img" aria-labelledby="hero-system-title hero-system-desc">
+    <title id="hero-system-title">How MBK connects brand, digital and growth</title>
+    <desc id="hero-system-desc">A packaging dieline labelled Brand connects to a website frame labelled Digital, which leads to a rising curve labelled Growth, ending at Enquiries.</desc>
+
+    <!-- grid guides -->
+    <g class="hs-grid" aria-hidden="true">
+      {Array.from({ length: 9 }).map((_, i) => <line x1={i * 80} y1="0" x2={i * 80} y2="560" />)}
+      {Array.from({ length: 8 }).map((_, i) => <line x1="0" y1={i * 80} x2="640" y2={i * 80} />)}
+    </g>
+
+    <!-- 01 BRAND: carton dieline -->
+    <g class="hs-brand">
+      <path class="hs-cut d1" pathLength="1" d="M70 150 H230 V90 H70 Z M90 90 Q90 66 112 66 H188 Q210 66 210 90 M70 150 H20 V300 H70 M230 150 H280 V300 H230 M280 160 L300 172 V278 L280 290 M70 300 V350 H230 V300" />
+      <path class="hs-fold d2 fade" d="M70 150 H230 M70 300 H230 M70 150 V300 M230 150 V300 M280 160 V290" />
+      <circle class="hs-fill-brand d3 pop" cx="150" cy="200" r="18" />
+      <rect class="hs-ink d3 pop" x="112" y="232" width="76" height="7" rx="2" />
+      <rect class="hs-ink-soft d3 pop" x="122" y="246" width="56" height="5" rx="2" />
+      <rect class="hs-ink-soft d3 pop" x="100" y="276" width="34" height="10" rx="2" />
+      <text class="hs-label" x="20" y="48">01 — BRAND</text>
+      <text class="hs-small" x="20" y="390">Identity · Packaging · Print</text>
+    </g>
+
+    <!-- connector -->
+    <path class="hs-connector d4 fade" d="M300 225 C 335 225, 316 330, 352 330" />
+    <circle class="hs-node d4 pop" cx="300" cy="225" r="4" />
+
+    <!-- 02 DIGITAL: browser -->
+    <g class="hs-digital">
+      <path class="hs-line d5" pathLength="1" d="M352 250 H620 V448 H352 Z M352 274 H620" />
+      <circle class="hs-ink-soft d5 pop" cx="366" cy="262" r="3.5" />
+      <circle class="hs-ink-soft d5 pop" cx="378" cy="262" r="3.5" />
+      <circle class="hs-ink-soft d5 pop" cx="390" cy="262" r="3.5" />
+      <rect class="hs-fill-digital d6 grow" x="368" y="290" width="136" height="62" rx="2" />
+      <rect class="hs-ink d6 pop" x="516" y="292" width="88" height="7" rx="2" />
+      <rect class="hs-ink-soft d6 pop" x="516" y="306" width="70" height="5" rx="2" />
+      <rect class="hs-ink-soft d6 pop" x="516" y="316" width="78" height="5" rx="2" />
+      <rect class="hs-cta d6 pop" x="516" y="332" width="54" height="16" rx="8" />
+      <rect class="hs-card d6 pop" x="368" y="368" width="72" height="62" rx="2" />
+      <rect class="hs-card d6 pop" x="450" y="368" width="72" height="62" rx="2" />
+      <rect class="hs-card d6 pop" x="532" y="368" width="72" height="62" rx="2" />
+      <text class="hs-label" x="352" y="486">02 — DIGITAL</text>
+      <text class="hs-small" x="352" y="508">Website · E-commerce · SEO</text>
+    </g>
+
+    <!-- 03 GROWTH: rising curve -->
+    <g class="hs-growth">
+      <path class="hs-curve d7" pathLength="1" d="M372 222 C 420 214, 440 196, 470 176 S 530 140, 548 112 S 590 66, 610 42" />
+      <path class="hs-arrow d8 pop" d="M598 40 L612 40 L612 54" />
+      <circle class="hs-fill-growth d8 pop" cx="470" cy="176" r="6" />
+      <circle class="hs-fill-growth d8 pop" cx="548" cy="112" r="6" />
+      <circle class="hs-fill-growth d8 pop" cx="372" cy="222" r="6" />
+      <text class="hs-label" x="420" y="48">03 — GROWTH</text>
+      <text class="hs-small" x="420" y="70">Content · Visibility · Enquiries</text>
+    </g>
+
+    <!-- registration target -->
+    <g class="hs-reg" aria-hidden="true">
+      <circle cx="604" cy="524" r="11" />
+      <path d="M604 504 V544 M584 524 H624" />
+    </g>
+  </svg>
+  <figcaption id="hero-system-cap" class="visually-hidden">Brand, digital and growth work as one connected system.</figcaption>
+</figure>
+
+<style>
+  .hero-system { width: 100%; }
+  .hero-system svg { width: 100%; height: auto; overflow: visible; }
+  .hs-grid line { stroke: var(--line); stroke-width: 0.6; stroke-dasharray: 2 5; }
+  .hs-cut, .hs-line { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+  .hs-fold { fill: none; stroke: var(--vermilion); stroke-width: 1; stroke-dasharray: 5 5; }
+  .hs-connector { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 5; }
+  .hs-curve { fill: none; stroke: var(--ochre); stroke-width: 3; stroke-linecap: round; }
+  .hs-arrow { fill: none; stroke: var(--ochre); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .hs-fill-brand { fill: var(--vermilion); }
+  .hs-fill-digital { fill: var(--cobalt); }
+  .hs-fill-growth { fill: var(--ochre); stroke: var(--paper); stroke-width: 2; }
+  .hs-ink { fill: var(--ink); }
+  .hs-ink-soft { fill: var(--line-strong); }
+  .hs-card { fill: var(--paper-2); stroke: var(--line-strong); stroke-width: 1; }
+  .hs-cta { fill: var(--vermilion); }
+  .hs-node { fill: var(--ink); }
+  .hs-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; fill: var(--ink); font-weight: 600; }
+  .hs-small { font-family: var(--font-sans); font-size: 13px; fill: var(--stone); }
+  .hs-reg circle, .hs-reg path { fill: none; stroke: var(--ink); stroke-width: 1; }
+
+  /* Draw-on animation (pathLength=1 trick) */
+  :global(.js-motion) .hero-system [pathLength] { stroke-dasharray: 1; animation: hs-draw 1.4s var(--ease-in-out) both; }
+  :global(.js-motion) .hero-system .fade { animation: hs-fade 0.8s ease both; }
+  :global(.js-motion) .hero-system .pop { animation: hs-pop 0.6s var(--ease-out) both; transform-box: fill-box; transform-origin: center; }
+  :global(.js-motion) .hero-system .grow { animation: hs-grow 0.9s var(--ease-out) both; transform-box: fill-box; transform-origin: left center; }
+  .d1 { animation-delay: 0.2s !important; }
+  .d2 { animation-delay: 0.9s !important; }
+  .d3 { animation-delay: 1.2s !important; }
+  .d4 { animation-delay: 1.4s !important; }
+  .d5 { animation-delay: 1.7s !important; }
+  .d6 { animation-delay: 2.1s !important; }
+  .d7 { animation-delay: 2.4s !important; }
+  .d8 { animation-delay: 3.0s !important; }
+  @keyframes hs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes hs-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+  @keyframes hs-grow { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes hs-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-system * { animation: none !important; stroke-dashoffset: 0 !important; }
+    .hs-cut, .hs-line, .hs-curve { stroke-dasharray: none !important; }
+  }
+</style>

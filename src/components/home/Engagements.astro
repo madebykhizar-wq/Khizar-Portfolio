@@ -1,0 +1,43 @@
+---
+import Icon from '../ui/Icon.astro';
+import { ENGAGEMENTS } from '../../data/services';
+---
+<div class="eng" role="region" aria-label="Engagement models comparison" tabindex="0">
+  <table>
+    <caption class="visually-hidden">Ways to work with MBK compared by best fit, scope, typical duration and rhythm</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">Model</span></th>
+        <th scope="col"><span class="label">Best for</span></th>
+        <th scope="col"><span class="label">Scope</span></th>
+        <th scope="col"><span class="label">Duration</span></th>
+        <th scope="col"><span class="label">Rhythm</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {ENGAGEMENTS.map((e, i) => (
+        <tr data-reveal style={`--i:${i}`}>
+          <th scope="row"><span class="eng__model"><span class="eng__icon"><Icon name={e.icon} /></span>{e.name}</span></th>
+          <td>{e.bestFor}</td>
+          <td>{e.scope}</td>
+          <td>{e.duration}</td>
+          <td>{e.rhythm}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="eng__note muted">Timelines are typical ranges, confirmed in each proposal after a discovery call.</p>
+<style>
+  .eng { overflow-x: auto; border-top: 1px solid var(--ink); }
+  .eng:focus-visible { outline-offset: 4px; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+  thead th { padding: 1rem 1rem 1rem 0; color: var(--stone); font-weight: 500; border-bottom: 1px solid var(--line); }
+  tbody th, tbody td { padding: 1.4rem 1rem 1.4rem 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 0.95rem; }
+  tbody th { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h4); letter-spacing: -0.02em; white-space: nowrap; }
+  .eng__model { display: flex; align-items: center; gap: 0.75rem; }
+  .eng__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--vermilion-soft); color: var(--vermilion-ink); flex: none; }
+  tbody tr { transition: background var(--dur-1); }
+  tbody tr:hover { background: var(--paper-2); }
+  .eng__note { margin-top: var(--s-4); font-size: 0.875rem; }
+</style>

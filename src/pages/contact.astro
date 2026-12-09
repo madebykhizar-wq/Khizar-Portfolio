@@ -1,0 +1,274 @@
+---
+import { ArrowUpRight, Copy, Mail, MessageCircle, Phone } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { SERVICES } from '../data/services';
+import { SITE } from '../data/site';
+import { breadcrumbs, webPage } from '../lib/schema';
+
+const title = 'Contact — Start a Project with Made By Khizar';
+const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp — you will hear back from Khizar directly.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const budgets = [
+  { v: 'under-1500', l: 'Under $1,500' },
+  { v: '1500-5000', l: '$1,500 – $5,000' },
+  { v: '5000-15000', l: '$5,000 – $15,000' },
+  { v: '15000-plus', l: '$15,000+' },
+  { v: 'not-sure', l: 'Not sure yet' },
+];
+const timelines = [
+  { v: 'asap', l: 'As soon as possible' },
+  { v: '1-3-months', l: '1–3 months' },
+  { v: '3-6-months', l: '3–6 months' },
+  { v: 'flexible', l: 'Flexible' },
+];
+const steps = [
+  { t: 'You send the brief', b: 'A few lines is enough. Attachments can follow by email.' },
+  { t: 'Khizar replies', b: 'Usually within one working day, with questions or a time to talk.' },
+  { t: 'Discovery call', b: '30–45 minutes on goals, scope, timing and budget.' },
+  { t: 'Proposal', b: 'A clear scope, timeline and fee — before any work starts.' },
+];
+---
+<BaseLayout title={title} description={description} schema={[webPage('/contact', title, description, 'ContactPage'), breadcrumbs(crumbs)]}>
+  <Fragment slot="head">
+    {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  </Fragment>
+
+  <section class="ct">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="ct__grid">
+        <div class="ct__intro">
+          <p class="label ct__eyebrow" data-reveal><span class="dot" aria-hidden="true"></span>Start a project</p>
+          <h1 data-reveal-lines>Tell us what <em>you’re building.</em></h1>
+          <p class="lead" data-reveal style="--i:2">Share a few details and you will hear back from Khizar directly — not a sales team.</p>
+
+          <ol role="list" class="ct__steps" data-reveal style="--i:3">
+            {steps.map((s, i) => (
+              <li><span class="label">{String(i + 1).padStart(2, '0')}</span><div><strong>{s.t}</strong><p class="muted">{s.b}</p></div></li>
+            ))}
+          </ol>
+
+          <div class="ct__alt" data-reveal style="--i:4">
+            <p class="label label--muted">Prefer to write directly?</p>
+            <a class="ct__alt-link" href={`mailto:${SITE.email}`}><Mail class="icon" aria-hidden="true" />{SITE.email}</a>
+            <button type="button" class="ct__copy" data-copy-email={SITE.email}><Copy class="icon" aria-hidden="true" /><span data-copy-label>Copy email</span></button>
+            <a class="ct__alt-link" href={SITE.whatsappMessage} target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" />WhatsApp {SITE.phoneDisplay}</a>
+            <a class="ct__alt-link" href={`tel:${SITE.phone}`}><Phone class="icon" aria-hidden="true" />Call {SITE.phoneDisplay}</a>
+          </div>
+        </div>
+
+        <div class="ct__formwrap">
+          <form class="ct__form" action="/api/contact" method="post" novalidate data-contact-form>
+            <fieldset class="ct__fs">
+              <legend class="visually-hidden">Your details</legend>
+              <div class="ct__row">
+                <div class="field">
+                  <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="e-name" />
+                  <p class="field__error" id="e-name" data-error-for="name"></p>
+                </div>
+                <div class="field">
+                  <label for="f-email">Business email <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" />
+                  <p class="field__error" id="e-email" data-error-for="email"></p>
+                </div>
+              </div>
+              <div class="ct__row">
+                <div class="field">
+                  <label for="f-company">Company / brand <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="f-company" name="company" autocomplete="organization" required minlength="2" maxlength="160" aria-describedby="e-company" />
+                  <p class="field__error" id="e-company" data-error-for="company"></p>
+                </div>
+                <div class="field">
+                  <label for="f-website">Website <span class="muted">(optional)</span></label>
+                  <input class="input" id="f-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com" aria-describedby="e-website" />
+                  <p class="field__error" id="e-website" data-error-for="website"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="f-service">What do you need? <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="f-service" name="service" required aria-describedby="e-service">
+                <option value="">Choose a service…</option>
+                {SERVICES.map((s) => <option value={s.slug}>{s.name}</option>)}
+                <option value="not-sure">Not sure yet — need advice</option>
+              </select>
+              <p class="field__error" id="e-service" data-error-for="service"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-message">Project overview <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="textarea" id="f-message" name="message" required minlength="20" maxlength="4000" aria-describedby="h-message e-message" placeholder="What are you building or improving, who is it for, and what does success look like?"></textarea>
+              <p class="field__hint" id="h-message">A few sentences is plenty.</p>
+              <p class="field__error" id="e-message" data-error-for="message"></p>
+            </div>
+
+            <fieldset class="field ct__choices">
+              <legend>Budget range <span class="muted">(optional, USD)</span></legend>
+              <div class="choices">
+                {budgets.map((b) => <label class="choice"><input type="radio" name="budget" value={b.v} /><span>{b.l}</span></label>)}
+              </div>
+            </fieldset>
+
+            <fieldset class="field ct__choices">
+              <legend>Timeline <span class="muted">(optional)</span></legend>
+              <div class="choices">
+                {timelines.map((t) => <label class="choice"><input type="radio" name="timeline" value={t.v} /><span>{t.l}</span></label>)}
+              </div>
+            </fieldset>
+
+            <div class="ct__hp" aria-hidden="true">
+              <label for="f-fax">Fax (leave empty)</label>
+              <input id="f-fax" name="fax" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="started_at" value="" data-started />
+
+            {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-response-field-name="turnstile_token"></div>}
+
+            <div class="ct__submit">
+              <button type="submit" class="btn btn--accent" data-submit>
+                <span data-submit-label>Send enquiry</span><ArrowUpRight class="icon" aria-hidden="true" />
+              </button>
+              <p class="muted ct__privacy">By sending, you agree to our <a href="/privacy">privacy policy</a>. We never share your details.</p>
+            </div>
+            <div class="ct__status" role="status" aria-live="polite" data-status></div>
+          </form>
+          <noscript><p class="ct__noscript">This form needs JavaScript. Please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or message us on WhatsApp instead.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ct { padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--section); }
+  .ct__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--col-gap); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
+  .ct__intro { grid-column: 1 / span 5; display: grid; gap: var(--s-6); align-content: start; }
+  .ct__intro h1 em { color: var(--vermilion); }
+  .ct__eyebrow { color: var(--vermilion-ink); }
+  .ct__steps { display: grid; border-top: 1px solid var(--line); }
+  .ct__steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .ct__steps .label { color: var(--vermilion-ink); padding-top: 0.2rem; }
+  .ct__steps p { font-size: 0.925rem; }
+  .ct__alt { display: grid; gap: 0.5rem; justify-items: start; }
+  .ct__alt-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; min-height: 2.5rem; font-weight: 500; }
+  .ct__alt-link:hover { color: var(--vermilion-ink); }
+  .ct__copy { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: var(--fs-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); min-height: 2.5rem; }
+  .ct__copy :global(.icon) { width: 1rem; height: 1rem; }
+  .ct__formwrap { grid-column: 7 / -1; }
+  .ct__form { display: grid; gap: var(--s-5); padding: clamp(1.5rem, 1rem + 2vw, 3rem); background: var(--paper-2); border: 1px solid var(--line-strong); position: relative; }
+  .ct__form::before { content: 'ENQUIRY — MBK/01'; position: absolute; top: -0.7rem; left: 1.5rem; background: var(--paper); padding: 0 0.5rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--stone); }
+  .ct__fs { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-5); min-width: 0; }
+  .ct__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .ct__choices { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .ct__choices legend { margin-bottom: 0.6rem; }
+  .ct__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ct__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  .ct__privacy { font-size: 0.85rem; max-width: 32ch; }
+  .ct__privacy a { color: var(--ink); }
+  .ct__status:empty { display: none; }
+  .ct__status { padding: var(--s-4) var(--s-5); border-left: 3px solid var(--ink); background: var(--paper); }
+  .ct__status[data-kind='success'] { border-color: #2f7a46; }
+  .ct__status[data-kind='error'] { border-color: var(--vermilion-ink); }
+  .ct__status a { color: var(--vermilion-ink); }
+  .ct__noscript { margin-top: var(--s-4); padding: var(--s-4); border: 1px solid var(--vermilion-ink); }
+  [data-submit][disabled] { opacity: 0.6; pointer-events: none; }
+  @media (max-width: 960px) {
+    .ct__intro, .ct__formwrap { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) { .ct__row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { track } from '../scripts/analytics';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const started = form.querySelector<HTMLInputElement>('[data-started]');
+    if (started) started.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+
+    // Preselect a service from ?service=
+    const pre = new URLSearchParams(location.search).get('service');
+    const select = form.querySelector<HTMLSelectElement>('#f-service');
+    if (pre && select && [...select.options].some((o) => o.value === pre)) select.value = pre;
+
+    const setError = (name: string, msg: string) => {
+      const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+      if (el) el.textContent = msg;
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+    const clientValidate = () => {
+      const fd = new FormData(form);
+      const errs: Record<string, string> = {};
+      const v = (k: string) => String(fd.get(k) || '').trim();
+      if (v('name').length < 2) errs.name = 'Please enter your name.';
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) errs.email = 'Please enter a valid email address.';
+      if (v('company').length < 2) errs.company = 'Please enter your company or brand name.';
+      if (!v('service')) errs.service = 'Please choose the service you need.';
+      if (v('message').length < 20) errs.message = 'Please tell us a little more (at least 20 characters).';
+      return errs;
+    };
+    const show = (kind: 'success' | 'error' | 'info', html: string) => {
+      status.dataset.kind = kind;
+      status.innerHTML = html;
+    };
+    const fallback = `Please email <a href="mailto:madebykhizar@gmail.com">madebykhizar@gmail.com</a> or <a href="https://wa.me/923420255825" target="_blank" rel="noopener">message us on WhatsApp</a> — your details are still in the form, so you can copy them.`;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ['name', 'email', 'company', 'website', 'service', 'message'].forEach((k) => setError(k, ''));
+      const errs = clientValidate();
+      if (Object.keys(errs).length) {
+        Object.entries(errs).forEach(([k, m]) => setError(k, m));
+        form.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
+        show('error', 'Please check the highlighted fields.');
+        return;
+      }
+      submit.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      show('info', 'Sending your enquiry…');
+      const payload: Record<string, unknown> = Object.fromEntries(new FormData(form).entries());
+      payload.page = location.pathname;
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) {
+          if (!json.spam) {
+            track('generate_lead', { event_category: 'Inquiry', event_label: String(payload.service || 'General Inquiry'), value: 1 });
+          }
+          form.reset();
+          if (started) started.value = String(Date.now());
+          show('success', '<strong>Thank you — your enquiry has been sent.</strong> Khizar will reply to your email, usually within one working day.');
+          submitLabel.textContent = 'Sent';
+          return;
+        }
+        if (res.status === 422 && json.fields) {
+          Object.entries(json.fields as Record<string, string>).forEach(([k, m]) => setError(k, m));
+          show('error', 'Please check the highlighted fields.');
+        } else if (json.error === 'not_configured') {
+          show('error', `<strong>Our online form isn’t connected yet.</strong> ${fallback}`);
+        } else if (res.status === 429) {
+          show('error', `<strong>Too many attempts.</strong> ${fallback}`);
+        } else {
+          show('error', `<strong>${json.message || 'Something went wrong.'}</strong> ${fallback}`);
+        }
+      } catch {
+        show('error', `<strong>We couldn’t reach the server.</strong> ${fallback}`);
+      }
+      submit.disabled = false;
+      submitLabel.textContent = 'Send enquiry';
+      (window as any).turnstile?.reset?.();
+    });
+  }
+</script>

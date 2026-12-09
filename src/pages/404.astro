@@ -1,0 +1,35 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | Made By Khizar" description="This page could not be found. Explore Made By Khizar's services, work and insights." noindex>
+  <section class="section nf">
+    <div class="container nf__grid">
+      <svg class="nf__art" viewBox="0 0 240 240" aria-hidden="true">
+        <rect x="40" y="40" width="160" height="160" fill="none" stroke="currentColor" stroke-dasharray="6 6" />
+        <path d="M40 20v12M20 40h12M200 20v12M220 40h-12M40 220v-12M20 200h12M200 220v-12M220 200h-12" stroke="currentColor" />
+        <circle cx="120" cy="120" r="34" fill="none" stroke="var(--vermilion)" stroke-width="1.5" />
+        <path d="M120 74v92M74 120h92" stroke="var(--vermilion)" stroke-width="1.5" />
+      </svg>
+      <div>
+        <p class="label label--muted">Error 404 · Off the dieline</p>
+        <h1 class="display nf__title">This page didn’t make it <em>to print.</em></h1>
+        <p class="lead">The link may be old, or the page has moved during our studio revamp. Try one of these instead.</p>
+        <div class="btn-row">
+          <a class="btn btn--accent" href="/">Back to home <ArrowUpRight class="icon" aria-hidden="true" /></a>
+          <a class="btn btn--ghost" href="/work">See the work</a>
+          <a class="btn btn--ghost" href="/services">Services</a>
+          <a class="btn btn--ghost" href="/contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { min-height: 70vh; display: grid; align-items: center; }
+  .nf__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-7); align-items: center; }
+  .nf__art { width: 100%; max-width: 280px; color: var(--stone); }
+  .nf__title { font-size: var(--fs-h1); margin-block: var(--s-4); }
+  .nf .btn-row { margin-top: var(--s-6); }
+  @media (max-width: 760px) { .nf__grid { grid-template-columns: 1fr; } .nf__art { max-width: 160px; } }
+</style>

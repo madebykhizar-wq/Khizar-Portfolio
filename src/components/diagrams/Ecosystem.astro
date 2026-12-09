@@ -1,0 +1,99 @@
+---
+/**
+ * Three-division relationship diagram. Each overlap names what the two
+ * divisions produce together; the centre is the shared goal.
+ * Interactive: hover/focus/tap a division to highlight its ring.
+ */
+---
+<figure class="eco" data-eco>
+  <svg viewBox="0 0 600 560" role="img" aria-labelledby="eco-title eco-desc">
+    <title id="eco-title">The MBK ecosystem</title>
+    <desc id="eco-desc">Three overlapping rings: Brand and Creative, Website and Digital, Content and Growth. Brand plus Digital gives websites that look like the brand. Digital plus Growth gives content that gets found. Brand plus Growth gives campaigns that stay on-brand. All three together lead to qualified enquiries.</desc>
+    <g class="eco__ring" data-ring="brand">
+      <circle cx="210" cy="210" r="160" />
+      <text x="110" y="118" class="eco__name">Brand</text>
+      <text x="110" y="140" class="eco__sub">&amp; Creative</text>
+    </g>
+    <g class="eco__ring" data-ring="digital">
+      <circle cx="390" cy="210" r="160" />
+      <text x="420" y="118" class="eco__name">Digital</text>
+      <text x="420" y="140" class="eco__sub">Website &amp; SEO</text>
+    </g>
+    <g class="eco__ring" data-ring="growth">
+      <circle cx="300" cy="366" r="160" />
+      <text x="300" y="480" class="eco__name" text-anchor="middle">Growth</text>
+      <text x="300" y="502" class="eco__sub" text-anchor="middle">Content &amp; Video</text>
+    </g>
+    <g class="eco__overlaps">
+      <text x="300" y="150" text-anchor="middle" class="eco__ov">Websites that</text>
+      <text x="300" y="168" text-anchor="middle" class="eco__ov">look like the brand</text>
+      <text x="408" y="336" text-anchor="middle" class="eco__ov">Content that</text>
+      <text x="408" y="354" text-anchor="middle" class="eco__ov">gets found</text>
+      <text x="192" y="336" text-anchor="middle" class="eco__ov">Campaigns that</text>
+      <text x="192" y="354" text-anchor="middle" class="eco__ov">stay on-brand</text>
+    </g>
+    <g class="eco__core">
+      <circle cx="300" cy="262" r="44" />
+      <text x="300" y="258" text-anchor="middle" class="eco__core-t">Qualified</text>
+      <text x="300" y="276" text-anchor="middle" class="eco__core-t">enquiries</text>
+    </g>
+  </svg>
+  <figcaption class="eco__keys">
+    <button type="button" class="div-chip" data-division="brand" data-eco-key="brand" aria-pressed="false">Brand &amp; Creative</button>
+    <button type="button" class="div-chip" data-division="digital" data-eco-key="digital" aria-pressed="false">Website &amp; Digital</button>
+    <button type="button" class="div-chip" data-division="growth" data-eco-key="growth" aria-pressed="false">Content &amp; Growth</button>
+  </figcaption>
+</figure>
+
+<style>
+  .eco { width: 100%; }
+  .eco svg { width: 100%; height: auto; overflow: visible; }
+  .eco__ring circle { fill: transparent; stroke-width: 1.5; transition: fill var(--dur-2), opacity var(--dur-2), stroke-width var(--dur-2); }
+  .eco__ring[data-ring='brand'] circle { stroke: var(--vermilion); }
+  .eco__ring[data-ring='digital'] circle { stroke: var(--cobalt); }
+  .eco__ring[data-ring='growth'] circle { stroke: var(--ochre); }
+  .eco__ring { transition: opacity var(--dur-2); }
+  .eco__name { font-family: var(--font-display); font-size: 34px; letter-spacing: -0.03em; fill: var(--ink); }
+  .eco__sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--stone); }
+  .eco__ov { font-family: var(--font-sans); font-size: 13.5px; fill: var(--ink-2); }
+  .eco__core circle { fill: var(--ink); }
+  .eco__core-t { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--paper); }
+  .eco[data-active] .eco__ring { opacity: 0.25; }
+  .eco[data-active='brand'] [data-ring='brand'], .eco[data-active='digital'] [data-ring='digital'], .eco[data-active='growth'] [data-ring='growth'] { opacity: 1; }
+  .eco[data-active='brand'] [data-ring='brand'] circle { fill: color-mix(in srgb, var(--vermilion) 10%, transparent); stroke-width: 2.5; }
+  .eco[data-active='digital'] [data-ring='digital'] circle { fill: color-mix(in srgb, var(--cobalt) 9%, transparent); stroke-width: 2.5; }
+  .eco[data-active='growth'] [data-ring='growth'] circle { fill: color-mix(in srgb, var(--ochre) 13%, transparent); stroke-width: 2.5; }
+  .eco__keys { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--s-5); justify-content: center; }
+  .eco__keys button { min-height: 2.75rem; padding: 0.5rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); transition: background var(--dur-1), border-color var(--dur-1); }
+  .eco__keys button:hover, .eco__keys button[aria-pressed='true'] { border-color: var(--ink); background: var(--paper); }
+
+  :global(.js-motion) .eco circle { stroke-dasharray: 1006; stroke-dashoffset: 1006; transition: stroke-dashoffset 1.8s var(--ease-in-out), fill var(--dur-2), stroke-width var(--dur-2); }
+  :global(.js-motion) .eco.is-in circle { stroke-dashoffset: 0; }
+  :global(.js-motion) .eco [data-ring='digital'] circle { transition-delay: 0.2s; }
+  :global(.js-motion) .eco [data-ring='growth'] circle { transition-delay: 0.4s; }
+  :global(.js-motion) .eco__core circle { stroke-dasharray: none; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-eco]').forEach((eco) => {
+    const keys = eco.querySelectorAll<HTMLButtonElement>('[data-eco-key]');
+    const set = (key: string | null) => {
+      if (key) eco.dataset.active = key;
+      else delete eco.dataset.active;
+      keys.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.ecoKey === key)));
+    };
+    keys.forEach((k) => {
+      k.addEventListener('click', () => set(eco.dataset.active === k.dataset.ecoKey ? null : k.dataset.ecoKey!));
+      k.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && set(k.dataset.ecoKey!));
+      k.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && set(null));
+    });
+    eco.querySelectorAll<SVGGElement>('[data-ring]').forEach((ring) => {
+      ring.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && set(ring.dataset.ring!));
+      ring.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && set(null));
+    });
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { eco.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(eco);
+  });
+</script>

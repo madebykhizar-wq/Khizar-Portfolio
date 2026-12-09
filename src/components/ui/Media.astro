@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import type { Media } from '../../lib/projects';
+interface Props {
+  media: Media;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  fit?: 'cover' | 'contain';
+}
+const { media, alt, widths = [480, 800, 1200, 1600], sizes = '(min-width: 1100px) 50vw, 100vw', eager = false, class: cls, fit = 'cover' } = Astro.props;
+---
+{media.local ? (
+  <Picture
+    src={media.local}
+    alt={alt}
+    widths={widths.filter((w) => w <= media.local!.width)}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    class={cls}
+    style={`object-fit:${fit}`}
+  />
+) : (
+  <img
+    src={media.src}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    class={cls}
+    style={`object-fit:${fit}`}
+    referrerpolicy="no-referrer"
+  />
+)}

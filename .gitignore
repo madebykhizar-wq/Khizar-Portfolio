@@ -13,7 +13,8 @@
 .output/
 .turbo/
 .next/
-public/
+dist/
+.astro/
 
 # Node.js dependencies and run logs
 node_modules/

@@ -1,0 +1,42 @@
+---
+import { ArrowUpRight, MessageCircle } from '@lucide/astro';
+import { SITE } from '../../data/site';
+interface Props { title?: string; text?: string; }
+const {
+  title = 'Have a brand worth <em>building properly?</em>',
+  text = 'Tell us where the business is going. You will get a clear, honest reply from Khizar — usually within one working day — with next steps or the right person to talk to.',
+} = Astro.props;
+---
+<section class="cta section--night" aria-labelledby="cta-title">
+  <div class="container cta__grid">
+    <p class="label label--muted cta__slug"><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Start a project</p>
+    <h2 class="cta__title" id="cta-title" data-reveal-lines set:html={title} />
+    <div class="cta__side">
+      <p class="lead" data-reveal>{text}</p>
+      <div class="btn-row" data-reveal style="--i:1">
+        <a href="/contact" class="btn btn--accent" data-magnetic data-cta="cta_band_start">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        <a href={SITE.whatsappMessage} class="btn btn--ghost" target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp Khizar</a>
+      </div>
+    </div>
+    <svg class="cta__reg" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="60" /><circle cx="100" cy="100" r="30" /><path d="M100 10 V190 M10 100 H190" />
+    </svg>
+  </div>
+</section>
+<style>
+  .cta { padding-block: var(--section); position: relative; overflow: hidden; border-bottom: 1px solid var(--night-line); }
+  .cta__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); position: relative; }
+  .cta__slug { grid-column: 1 / -1; }
+  .cta__title { grid-column: 1 / span 8; font-size: var(--fs-h1); position: relative; z-index: 1; }
+  .cta__title :global(em) { color: var(--vermilion); }
+  .cta__side { grid-column: 9 / -1; align-self: end; display: grid; gap: var(--s-5); position: relative; z-index: 1; }
+  .cta__reg { position: absolute; right: -4rem; top: -6rem; width: clamp(14rem, 10rem + 14vw, 26rem); opacity: 0.35; }
+  .cta__reg circle, .cta__reg path { fill: none; stroke: var(--night-line); stroke-width: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cta__reg { animation: spin 90s linear infinite; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) {
+    .cta__title, .cta__side { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,23 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+// Static-first build. Vercel serves `dist/` and the root-level `api/` folder
+// as Vercel Functions (Studio OS, admin, packaging brief, contact).
+export default defineConfig({
+  site: 'https://www.madebykhizar.com',
+  output: 'static',
+  trailingSlash: 'never',
+  build: {
+    format: 'directory',
+    inlineStylesheets: 'auto',
+  },
+  prefetch: {
+    prefetchAll: false,
+    defaultStrategy: 'hover',
+  },
+  image: {
+    // Remote project media is served from Supabase Storage and Behance's CDN.
+    domains: ['ahmmjhubfwhazewptrad.supabase.co', 'mir-s3-cdn-cf.behance.net'],
+  },
+  devToolbar: { enabled: false },
+});

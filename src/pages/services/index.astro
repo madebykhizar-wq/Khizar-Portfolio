@@ -1,0 +1,125 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Ecosystem from '../../components/diagrams/Ecosystem.astro';
+import Journey from '../../components/diagrams/Journey.astro';
+import ProcessTimeline from '../../components/diagrams/ProcessTimeline.astro';
+import Engagements from '../../components/home/Engagements.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { DIVISIONS, SERVICES } from '../../data/services';
+import { breadcrumbs, webPage } from '../../lib/schema';
+
+const title = 'Services — Brand, Packaging, Websites, SEO & Content | Made By Khizar';
+const description = 'Three connected divisions: Brand & Creative, Website & Digital Experience, and Content & Growth. Identity, packaging, websites, e-commerce, SEO, video and social content.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
+const itemList = {
+  '@type': 'ItemList',
+  itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://www.madebykhizar.com/services/${s.slug}`, name: s.name })),
+};
+---
+<BaseLayout title={title} description={description} schema={[webPage('/services', title, description, 'CollectionPage'), breadcrumbs(crumbs), itemList]}>
+  <PageHero
+    eyebrow="Services"
+    title="Everything a growing business needs to <em>look, sell and grow</em> like a leader."
+    intro="Three divisions — Brand & Creative, Website & Digital Experience, Content & Growth — planned as one system so your identity, packaging, website and content finally work together."
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-labelledby="eco-title-s">
+    <div class="container svcx-eco">
+      <div class="svcx-eco__copy">
+        <SectionHead slug="How it connects" title="Three divisions, <em>one outcome.</em>" id="eco-title-s" />
+        <p class="lead">Each division can be hired on its own. Together they remove the gaps between the people who design your brand, build your website and produce your content.</p>
+      </div>
+      <div class="svcx-eco__diagram"><Ecosystem /></div>
+    </div>
+  </section>
+
+  {DIVISIONS.map((d) => (
+    <section class:list={['section', 'svcx-div', d.key === 'growth' ? 'section--night' : d.key === 'digital' ? 'section--paper2' : '']} id={d.key} aria-labelledby={`svcx-${d.key}`}>
+      <div class="container">
+        <div class="svcx-div__head">
+          <p class="div-chip" data-division={d.key}>Division {d.index}</p>
+          <h2 id={`svcx-${d.key}`} data-reveal>{d.name}</h2>
+          <p class="lead" data-reveal style="--i:1">{d.summary}</p>
+        </div>
+        <ul role="list" class="svcx-list">
+          {d.services.map((slug, i) => {
+            const s = SERVICES.find((x) => x.slug === slug)!;
+            return (
+              <li data-reveal style={`--i:${i}`}>
+                <a href={`/services/${s.slug}`} class="svcx-item">
+                  <span class="svcx-item__icon"><Icon name={s.icon} /></span>
+                  <span class="svcx-item__body">
+                    <span class="svcx-item__name">{s.name}</span>
+                    <span class="svcx-item__intro">{s.metaDescription}</span>
+                    <span class="svcx-item__deliv">{s.deliverables.slice(0, 4).join(' · ')}</span>
+                  </span>
+                  <span class="svcx-item__go"><ArrowUpRight class="icon" aria-hidden="true" /></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="svcx-caps label label--muted">Also within this division: {d.capabilities.join(' · ')}</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="journey-title-s">
+    <div class="container">
+      <SectionHead slug="Service journey" title="Start anywhere. <em>Connect everything.</em>" id="journey-title-s" intro="Most clients start with one need — a new identity, packaging range or website — and add the next piece when it makes sense." />
+      <Journey />
+    </div>
+  </section>
+
+  <section class="section section--night" aria-labelledby="process-title-s">
+    <div class="container">
+      <SectionHead slug="Process" title="Discover → Strategize → Create → <em>Launch → Optimize</em>" id="process-title-s" />
+      <ProcessTimeline />
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="engage-title-s">
+    <div class="container">
+      <SectionHead slug="Ways to work" title="Engagement <em>models.</em>" id="engage-title-s" />
+      <Engagements />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+<style>
+  .svcx-eco { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: center; }
+  .svcx-eco__copy { grid-column: 1 / span 5; }
+  .svcx-eco__copy :global(.section-head__title) { grid-column: 1 / -1; }
+  .svcx-eco__diagram { grid-column: 7 / -1; }
+  .svcx-div__head { display: grid; gap: var(--s-4); max-width: 52rem; margin-bottom: var(--s-7); }
+  .svcx-list { border-top: 1px solid var(--line); }
+  .section--night .svcx-list, .section--night .svcx-list li { border-color: var(--night-line); }
+  .svcx-list li { border-bottom: 1px solid var(--line); }
+  .svcx-item { display: grid; grid-template-columns: 4rem 1fr 3rem; gap: var(--s-5); padding: var(--s-6) 0; text-decoration: none; align-items: start; }
+  .svcx-item__icon { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--vermilion-soft); color: var(--vermilion-ink); }
+  .svcx-div#digital .svcx-item__icon { background: var(--cobalt-soft); color: var(--cobalt-ink); }
+  .svcx-div#growth .svcx-item__icon { background: var(--night-3); color: var(--ochre); }
+  .svcx-item__body { display: grid; gap: 0.5rem; }
+  .svcx-item__name { font-family: var(--font-display); font-size: var(--fs-h3); letter-spacing: -0.025em; line-height: 1.1; }
+  .svcx-item__intro { color: var(--stone); max-width: 62ch; }
+  .section--night .svcx-item__intro { color: var(--on-night-soft); }
+  .svcx-item__deliv { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stone); }
+  .section--night .svcx-item__deliv { color: var(--on-night-soft); }
+  .svcx-item__go { width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; transition: transform var(--dur-2) var(--ease-out), background var(--dur-2); }
+  .svcx-item:hover .svcx-item__go { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); transform: rotate(45deg); }
+  .svcx-item:hover .svcx-item__name { color: var(--vermilion-ink); }
+  .section--night .svcx-item:hover .svcx-item__name { color: var(--vermilion); }
+  .svcx-caps { margin-top: var(--s-5); line-height: 1.8; display: block; }
+  @media (max-width: 960px) {
+    .svcx-eco__copy, .svcx-eco__diagram { grid-column: 1 / -1; }
+    .svcx-item { grid-template-columns: 3rem 1fr; }
+    .svcx-item__icon { width: 3rem; height: 3rem; }
+    .svcx-item__go { display: none; }
+  }
+</style>

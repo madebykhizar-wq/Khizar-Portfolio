@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import frauncesWoff2 from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+import instrumentWoff2 from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+
+import Seo from '../components/layout/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import CookieConsent from '../components/layout/CookieConsent.astro';
+import { organization, person, website } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+  published?: Date;
+  bodyClass?: string;
+}
+const { schema = [], bodyClass, ...seo } = Astro.props;
+const fullSchema = [organization(), person(), website(), ...schema];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3eee5" />
+    <meta name="format-detection" content="telephone=no" />
+    <script is:inline>
+      // Progressive enhancement flag. Reveal states only arm when JS runs and
+      // motion is allowed; a failsafe removes them if the module never loads.
+      (function (d) {
+        var h = d.documentElement;
+        h.classList.remove('no-js');
+        h.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          h.classList.add('js-motion');
+          setTimeout(function () { if (!window.__mbkReady) h.classList.remove('js-motion'); }, 2500);
+        }
+      })(document);
+    </script>
+    <link rel="preload" href={frauncesWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrumentWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <Seo {...seo} schema={fullSchema} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <CookieConsent />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

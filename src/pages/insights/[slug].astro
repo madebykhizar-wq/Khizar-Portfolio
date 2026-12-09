@@ -1,0 +1,73 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { DIVISIONS, SERVICES } from '../../data/services';
+import { SITE } from '../../data/site';
+import { breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', ({ data }) => !data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'insights'> };
+const { Content } = await render(post);
+const d = post.data;
+const path = `/insights/${post.id}`;
+const title = `${d.title} | Made By Khizar Insights`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name: d.title, path }];
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const division = DIVISIONS.find((x) => x.key === d.division)!;
+const services = division.services.map((s) => SERVICES.find((x) => x.slug === s)!);
+const article = {
+  '@type': 'Article',
+  '@id': `${SITE.url}${path}#article`,
+  headline: d.title,
+  description: d.description,
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': ORG_ID },
+  mainEntityOfPage: `${SITE.url}${path}`,
+  articleSection: d.topic,
+  inLanguage: 'en',
+};
+---
+<BaseLayout title={title} description={d.description} type="article" published={d.published} schema={[webPage(path, d.title, d.description), article, breadcrumbs(crumbs)]}>
+  <article class="art">
+    <header class="container art__head">
+      <Breadcrumbs items={crumbs} />
+      <p class="div-chip art__chip" data-division={d.division}>{d.topic}</p>
+      <h1 class="art__title" data-reveal-lines>{d.title}</h1>
+      <p class="lead art__lead">{d.description}</p>
+      <p class="label label--muted art__meta">By Khizar Hayat · <time datetime={d.published.toISOString()}>{fmt(d.published)}</time> · {d.readingTime}</p>
+    </header>
+    <div class="container art__body">
+      <div class="prose"><Content /></div>
+      <aside class="art__aside">
+        <p class="label label--muted">Related services</p>
+        <ul role="list">
+          {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+        </ul>
+        <a class="btn btn--accent" href="/contact">Discuss a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+      </aside>
+    </div>
+  </article>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .art__head { display: grid; gap: var(--s-4); padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--s-7); border-bottom: 1px solid var(--line); }
+  .art__chip { margin-top: var(--s-6); }
+  .art__title { font-size: var(--fs-h1); max-width: 18ch; }
+  .art__lead { max-width: 52ch; }
+  .art__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); padding-block: var(--s-8) var(--section); }
+  .art__body .prose { grid-column: 1 / span 8; }
+  .art__aside { grid-column: 10 / -1; display: grid; gap: var(--s-4); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .art__aside ul { display: grid; gap: 0.6rem; }
+  @media (max-width: 960px) {
+    .art__body .prose, .art__aside { grid-column: 1 / -1; }
+    .art__aside { position: static; }
+  }
+</style>

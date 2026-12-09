@@ -1,0 +1,144 @@
+---
+import { ArrowUpRight, Copy, Mail, MessageCircle } from '@lucide/astro';
+import Logo from '../ui/Logo.astro';
+import { SITE } from '../../data/site';
+import { SERVICES } from '../../data/services';
+import { INDUSTRIES } from '../../data/industries';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer section--night on-night" id="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__pitch">
+        <p class="label label--muted"><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Made By Khizar — MBK</p>
+        <p class="site-footer__statement">Building brands.<br /><em>Creating digital growth.</em></p>
+        <div class="site-footer__contact">
+          <a class="site-footer__email" href={`mailto:${SITE.email}`}><Mail class="icon" aria-hidden="true" />{SITE.email}</a>
+          <button type="button" class="copy-btn" data-copy-email={SITE.email}>
+            <Copy class="icon" aria-hidden="true" /><span data-copy-label>Copy email</span>
+          </button>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--accent" href="/contact">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+          <a class="btn btn--ghost" href={SITE.whatsappMessage} target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp</a>
+        </div>
+      </div>
+
+      <nav class="site-footer__cols" aria-label="Footer">
+        <div>
+          <p class="label label--muted">Services</p>
+          <ul role="list">
+            <li><a href="/services">All services</a></li>
+            {SERVICES.map((s) => <li><a href={`/services/${s.slug}`}>{s.navName}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="label label--muted">Industries</p>
+          <ul role="list">
+            <li><a href="/industries">All industries</a></li>
+            {INDUSTRIES.map((i) => <li><a href={`/industries/${i.slug}`}>{i.short}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="label label--muted">Studio</p>
+          <ul role="list">
+            <li><a href="/work">Work</a></li>
+            <li><a href="/about">About Khizar</a></li>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/tools/packaging-brief">Packaging brief tool</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label label--muted">Elsewhere</p>
+          <ul role="list">
+            <li><a href={SITE.social.linkedin} target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href={SITE.social.behance} target="_blank" rel="noopener me">Behance</a></li>
+            <li><a href={SITE.social.instagram} target="_blank" rel="noopener me">Instagram</a></li>
+            <li><a href={SITE.social.facebook} target="_blank" rel="noopener me">Facebook</a></li>
+            <li><a href={SITE.social.threads} target="_blank" rel="noopener me">Threads</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__base">
+      <a href="/" aria-label="Made By Khizar — home" class="site-footer__logo"><Logo /></a>
+      <p class="muted">Founder-led studio based in {SITE.location.city}, {SITE.location.country}. Working with businesses in Pakistan and internationally.</p>
+      <ul role="list" class="site-footer__legal">
+        <li>© {year} {SITE.name}</li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refund-policy">Refund policy</a></li>
+        <li><button type="button" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="site-footer__giant" aria-hidden="true">Made By Khizar</p>
+</footer>
+
+<style>
+  .site-footer { padding-top: var(--section); overflow: hidden; }
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+    gap: var(--s-8) var(--col-gap);
+    padding-bottom: var(--s-8);
+    border-bottom: 1px solid var(--night-line);
+  }
+  .site-footer__pitch { display: grid; gap: var(--s-5); align-content: start; }
+  .site-footer__statement {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 330;
+  }
+  .site-footer__statement em { color: var(--vermilion); }
+  .site-footer__contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .site-footer__email { display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--fs-lead); text-decoration: none; border-bottom: 1px solid var(--night-line); padding-bottom: 0.2rem; }
+  .site-footer__email:hover { border-color: var(--vermilion); }
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-family: var(--font-mono); font-size: var(--fs-mono); text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--on-night-soft);
+    min-height: 2.75rem; padding-inline: 0.5rem;
+  }
+  .copy-btn:hover { color: var(--on-night); }
+  .copy-btn .icon { width: 1rem; height: 1rem; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
+  .site-footer__cols ul { list-style: none; padding: 0; margin-top: var(--s-4); display: grid; gap: 0.15rem; }
+  .site-footer__cols a { color: var(--on-night-soft); text-decoration: none; display: inline-block; padding-block: 0.3rem; font-size: 0.95rem; }
+  .site-footer__cols a:hover { color: var(--on-night); }
+  .site-footer__base {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-5);
+    align-items: center;
+    padding-block: var(--s-6);
+    font-size: 0.875rem;
+  }
+  .site-footer__logo { text-decoration: none; }
+  .site-footer__legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; padding: 0; color: var(--on-night-soft); }
+  .site-footer__legal a, .site-footer__legal button { color: var(--on-night-soft); text-decoration: none; font-size: 0.875rem; padding-block: 0.4rem; }
+  .site-footer__legal a:hover, .site-footer__legal button:hover { color: var(--on-night); }
+  .site-footer__giant {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 15.5vw, 17rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    color: var(--night-3);
+    text-align: center;
+    margin-bottom: -0.12em;
+    user-select: none;
+    font-weight: 400;
+  }
+  @media (max-width: 1080px) {
+    .site-footer__top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer__base { grid-template-columns: 1fr; }
+  }
+</style>

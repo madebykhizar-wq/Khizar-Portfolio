@@ -1,0 +1,21 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+---
+<LegalLayout
+  title="Refund Policy | Made By Khizar"
+  heading="Refund policy"
+  description="The current approach to deposits, completed work and unused prepaid work."
+  path="/refund-policy"
+  updated="December 2026"
+>
+  <h2>Deposits and completed work</h2>
+  <p>Deposits and payments for work that has been completed are non-refundable.</p>
+
+  <h2>Unused prepaid work</h2>
+  <p>Unused prepaid work can be refunded. If a project ends before all prepaid work is used, get in touch so we can confirm what work has been completed and what portion remains unused.</p>
+
+  <h2>How to request a refund</h2>
+  <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your name, project details and the unused prepaid work you are asking about. The project agreement and the work completed will be reviewed before any eligible refund is confirmed.</p>
+  <p>This policy does not remove rights that cannot be excluded by the laws that apply to you. Any different terms agreed in writing for a particular project should be read alongside this policy.</p>
+</LegalLayout>

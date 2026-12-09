@@ -1,0 +1,53 @@
+---
+/**
+ * Founder-led hybrid model: Khizar leads direction and client
+ * communication; specialists join by project. Honest, non-inflated.
+ */
+const specialists = [
+  { label: 'Developers', angle: -60 },
+  { label: 'Camera crew', angle: 0 },
+  { label: 'Photographers', angle: 60 },
+  { label: 'Copywriters', angle: 120 },
+  { label: 'SEO & ads specialists', angle: 180 },
+  { label: 'Print & production partners', angle: 240 },
+];
+const R = 190;
+const cx = 300, cy = 260;
+const pts = specialists.map((s) => ({ ...s, x: cx + R * Math.cos((s.angle * Math.PI) / 180), y: cy + R * Math.sin((s.angle * Math.PI) / 180) }));
+---
+<figure class="hybrid">
+  <svg viewBox="0 0 600 520" role="img" aria-labelledby="hybrid-t hybrid-d">
+    <title id="hybrid-t">How MBK works</title>
+    <desc id="hybrid-d">Khizar Hayat sits at the centre, leading creative direction and client communication. Around him, AI-assisted tools and a network of specialists — developers, camera crew, photographers, copywriters, SEO and ads specialists and print partners — join projects as needed.</desc>
+    <circle cx={cx} cy={cy} r={R} class="hy-orbit" />
+    <circle cx={cx} cy={cy} r="112" class="hy-ai" />
+    <text x={cx} y={cy - 86} text-anchor="middle" class="hy-ai-t">AI-ASSISTED</text>
+    {pts.map((p) => (
+      <g class="hy-spec">
+        <line x1={cx} y1={cy} x2={p.x} y2={p.y} class="hy-spoke" />
+        <circle cx={p.x} cy={p.y} r="7" class="hy-node" />
+        <text x={p.x} y={p.y + (p.y > cy + 10 ? 28 : p.y < cy - 10 ? -16 : 5)} dx={Math.abs(p.y - cy) < 10 ? (p.x > cx ? 14 : -14) : 0} text-anchor={Math.abs(p.y - cy) < 10 ? (p.x > cx ? 'start' : 'end') : 'middle'} class="hy-label">{p.label}</text>
+      </g>
+    ))}
+    <circle cx={cx} cy={cy} r="70" class="hy-core" />
+    <text x={cx} y={cy - 6} text-anchor="middle" class="hy-core-t">Khizar</text>
+    <text x={cx} y={cy + 16} text-anchor="middle" class="hy-core-s">DIRECTION &amp; CONTACT</text>
+  </svg>
+</figure>
+<style>
+  .hybrid svg { width: 100%; height: auto; overflow: visible; }
+  .hy-orbit { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 6; }
+  .hy-ai { fill: var(--paper-2); stroke: var(--line); }
+  .hy-ai-t { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; fill: var(--stone); }
+  .hy-spoke { stroke: var(--line-strong); stroke-width: 1; }
+  .hy-node { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; transition: fill var(--dur-2); }
+  .hy-spec:hover .hy-node { fill: var(--vermilion); }
+  .hy-label { font-family: var(--font-sans); font-size: 14px; fill: var(--ink-2); }
+  .hy-core { fill: var(--ink); }
+  .hy-core-t { font-family: var(--font-display); font-size: 26px; fill: var(--paper); letter-spacing: -0.02em; }
+  .hy-core-s { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; fill: var(--vermilion); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hy-orbit { animation: spin 60s linear infinite; transform-origin: 300px 260px; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

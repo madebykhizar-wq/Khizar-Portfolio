@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import IndustryList from '../../components/home/IndustryList.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { INDUSTRIES } from '../../data/industries';
+import { SERVICES } from '../../data/services';
+import { breadcrumbs, webPage } from '../../lib/schema';
+
+const title = 'Industries — Manufacturing, FMCG, Textile, E-commerce | Made By Khizar';
+const description = 'MBK works with manufacturers, exporters, FMCG and food brands, textile and apparel companies, e-commerce brands and professional service firms in Pakistan and abroad.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }];
+const cols = ['brand-identity', 'packaging-design', 'website-design-development', 'ecommerce-development', 'seo', 'video-production', 'content-social-media'];
+const level = (ind: (typeof INDUSTRIES)[number], s: string) => ind.howWeHelp.findIndex((h) => h.service === s);
+---
+<BaseLayout title={title} description={description} schema={[webPage('/industries', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+  <PageHero
+    eyebrow="Industries"
+    title="For businesses where presentation <em>moves the numbers.</em>"
+    intro="MBK focuses on established companies that make, move and sell things — where packaging, catalogues, websites and content directly affect how buyers judge you."
+    crumbs={crumbs}
+  />
+  <section class="section">
+    <div class="container"><IndustryList /></div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="matrix-title">
+    <div class="container">
+      <SectionHead slug="Capability map" title="Where each industry <em>usually starts.</em>" id="matrix-title" intro="The services that most often matter first in each sector. A filled mark shows a typical starting point; an outlined mark shows a common next step." />
+      <div class="matrix" role="region" aria-label="Industry and service capability map" tabindex="0">
+        <table>
+          <caption class="visually-hidden">Typical service priorities per industry</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Industry</span></th>
+              {cols.map((c) => <th scope="col"><span class="matrix__col">{SERVICES.find((s) => s.slug === c)!.navName}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {INDUSTRIES.map((ind) => (
+              <tr>
+                <th scope="row"><a href={`/industries/${ind.slug}`}>{ind.short}</a></th>
+                {cols.map((c) => {
+                  const l = level(ind, c);
+                  return (
+                    <td>
+                      {l === -1 ? <span class="matrix__none" aria-label="Not a typical priority">–</span>
+                        : l < 2 ? <span class="matrix__dot matrix__dot--fill" role="img" aria-label="Typical starting point"></span>
+                        : <span class="matrix__dot" role="img" aria-label="Common next step"></span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Don’t see your industry? <em>Let’s talk anyway.</em>" />
+</BaseLayout>
+<style>
+  .matrix { overflow-x: auto; }
+  table { width: 100%; min-width: 820px; border-collapse: collapse; }
+  th, td { padding: 1rem 0.5rem; border-bottom: 1px solid var(--line); text-align: center; }
+  thead th { vertical-align: bottom; }
+  .matrix__col { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--stone); font-weight: 500; }
+  tbody th { text-align: left; font-family: var(--font-display); font-size: var(--fs-h4); font-weight: 400; letter-spacing: -0.02em; white-space: nowrap; }
+  tbody th a { text-decoration: none; }
+  tbody th a:hover { color: var(--vermilion-ink); }
+  .matrix__dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--vermilion); }
+  .matrix__dot--fill { background: var(--vermilion); }
+  .matrix__none { color: var(--line-strong); }
+  tbody tr:hover { background: var(--paper); }
+</style>

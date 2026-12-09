@@ -23,6 +23,7 @@ const IGNORED_DIRS = new Set([
   '.vercel',
   '.turbo',
   '.next',
+  '.astro',
   'dist',
   'build',
   'scratch',

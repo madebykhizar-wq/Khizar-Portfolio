@@ -1,0 +1,16 @@
+---
+interface Props { slug: string; index?: string; title: string; intro?: string; id?: string; }
+const { slug, index, title, intro, id } = Astro.props;
+---
+<div class="section-head">
+  <p class="section-head__slug label label--muted" data-reveal>
+    {index && <span>{index}</span>}<span class="section-head__line" aria-hidden="true"></span><span>{slug}</span>
+  </p>
+  <h2 class="section-head__title" id={id} data-reveal set:html={title} />
+  {intro && <p class="section-head__intro" data-reveal style="--i:1">{intro}</p>}
+  <slot />
+</div>
+<style>
+  .section-head__slug { display: flex; align-items: center; gap: 0.9rem; }
+  .section-head__line { flex: 0 0 3rem; height: 1px; background: currentColor; opacity: 0.5; }
+</style>

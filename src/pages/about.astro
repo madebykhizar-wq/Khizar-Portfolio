@@ -1,0 +1,152 @@
+---
+import { Picture } from 'astro:assets';
+import { ArrowUpRight, Download } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import HybridModel from '../components/diagrams/HybridModel.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import { CAREER, SITE } from '../data/site';
+import { breadcrumbs, webPage } from '../lib/schema';
+import portrait from '../assets/khizar-hayat.jpg';
+
+const title = 'About Khizar Hayat — Founder of Made By Khizar | Brand & Packaging Designer';
+const description = 'Khizar Hayat is the founder and creative director of Made By Khizar, with experience in FMCG packaging (450+ SKUs), brand identity, agency work and retail. Based in Gujranwala, Pakistan.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
+const tools = ['Adobe Illustrator', 'Photoshop', 'InDesign', 'Premiere Pro', 'Adobe Firefly', 'CorelDRAW', 'Midjourney', 'ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'Microsoft Office'];
+const principles = [
+  { t: 'Strategy before styling', b: 'Direction is agreed in plain language before any design starts, so feedback is about goals — not taste.' },
+  { t: 'Systems, not one-offs', b: 'A logo, a pack or a page should make the next one easier. Everything is built to scale.' },
+  { t: 'Built for production', b: 'Files work at the printer, the developer and the marketplace — not just in a presentation.' },
+  { t: 'Honest by default', b: 'Clear scopes, realistic timelines and no invented results. If something is not the right fit, you will hear it early.' },
+];
+---
+<BaseLayout title={title} description={description} schema={[webPage('/about', title, description, 'ProfilePage'), breadcrumbs(crumbs)]}>
+  <section class="ab-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="ab-hero__grid">
+        <div class="ab-hero__copy">
+          <p class="label ab-hero__eyebrow" data-reveal><span class="dot" aria-hidden="true"></span>Founder &amp; creative director</p>
+          <h1 data-reveal-lines>Khizar Hayat — <em>the person behind the studio.</em></h1>
+          <p class="lead" data-reveal style="--i:2">I started MBK to give established businesses something I rarely saw in Pakistan: one senior creative partner who understands the factory, the shelf, the screen and the sales conversation — and connects them.</p>
+          <div class="btn-row" data-reveal style="--i:3">
+            <a class="btn btn--accent" href="/contact">Work with MBK <ArrowUpRight class="icon" aria-hidden="true" /></a>
+            <a class="btn btn--ghost" href={SITE.resume} download><Download class="icon" aria-hidden="true" /> Résumé (PDF)</a>
+          </div>
+        </div>
+        <figure class="ab-hero__photo crop">
+          <div class="ab-hero__img" data-reveal="image">
+            <Picture src={portrait} alt="Portrait of Khizar Hayat, founder of Made By Khizar" widths={[400, 700, 1000]} sizes="(min-width: 960px) 40vw, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+          </div>
+          <figcaption class="label label--muted">Gujranwala, Pakistan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container ab-story">
+      <div>
+        <p class="label label--muted">The story</p>
+        <h2 id="story-title" class="h2">From the shop floor <em>to the studio.</em></h2>
+      </div>
+      <div class="prose ab-story__text" data-reveal>
+        <p>My path into brand and packaging design was not a straight line — and that turned out to be useful. Early on I designed thumbnails, posters and social content and edited long-form video for a YouTube channel. I then spent time working in FMCG retail at Al-Fatah and as a merchandiser for Carrefour, managing more than 150 SKUs on shelf and watching how people actually choose products.</p>
+        <p>That retail experience shaped everything that followed. As an in-house graphic designer for Pakson International (Boss Furniture), I produced catalogues, product visuals and marketing creative for a manufacturer. At Pistowl Digital, a digital marketing agency, I moved into brand identity — logos, colour systems and guidelines for multiple businesses. Then at Gujranwala Food Industries, one of Pakistan’s large confectionery manufacturers, I led packaging and creative design for more than 450 product SKUs.</p>
+        <p>Made By Khizar brings those experiences together: the discipline of high-volume FMCG packaging, the strategic thinking of brand identity work, and a practical understanding of retail and digital marketing. Today I combine that experience with modern design technology and AI-assisted workflows — always with human judgement in charge — and work with trusted specialists when a project needs skills beyond my own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="career-title">
+    <div class="container">
+      <SectionHead slug="Experience" title="Where the experience <em>comes from.</em>" id="career-title" intro="Roles as listed on Khizar’s résumé. Employer names are shown to describe experience, not as studio client endorsements." />
+      <ol role="list" class="career">
+        {CAREER.map((c, i) => (
+          <li class="career__item" data-reveal style={`--i:${i % 3}`}>
+            <p class="career__period label label--muted">{c.period}</p>
+            <div class="career__main">
+              <h3 class="h4">{c.role}</h3>
+              <p class="career__org">{c.org} · {c.place}</p>
+              <p class="muted">{c.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="container ab-how">
+      <div class="ab-how__copy">
+        <SectionHead slug="How MBK works" title="Founder-led. <em>Specialist-supported.</em>" id="how-title" />
+        <p class="lead">MBK is deliberately small. You deal with Khizar from first call to final file. When a project needs development, filming, photography or copywriting at scale, vetted specialists join — briefed, directed and quality-checked by MBK, so you still have one point of contact.</p>
+        <p class="muted ab-how__note">MBK is not a large agency and does not pretend to be one. That is the point: senior attention, without layers.</p>
+      </div>
+      <div class="ab-how__diagram" data-reveal><HybridModel /></div>
+    </div>
+  </section>
+
+  <section class="section section--night" aria-labelledby="principles-title">
+    <div class="container">
+      <SectionHead slug="Principles" title="How I like <em>to work.</em>" id="principles-title" />
+      <ol role="list" class="princ">
+        {principles.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="princ__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h4">{p.t}</h3>
+            <p>{p.b}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="tools-title">
+    <div class="container ab-tools">
+      <h2 id="tools-title" class="label label--muted">Tools of the trade</h2>
+      <ul role="list" class="tags">{tools.map((t) => <li>{t}</li>)}</ul>
+      <p class="muted">Languages: English, Urdu, Punjabi.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Let’s talk about <em>your brand.</em>" />
+</BaseLayout>
+
+<style>
+  .ab-hero { padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--section); }
+  .ab-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: end; }
+  .ab-hero__copy { grid-column: 1 / span 7; display: grid; gap: var(--s-5); }
+  .ab-hero__copy h1 :global(em), .ab-hero__copy h1 em { color: var(--vermilion); }
+  .ab-hero__eyebrow { color: var(--vermilion-ink); }
+  .ab-hero__photo { grid-column: 8 / -1; display: grid; gap: var(--s-3); }
+  .ab-hero__img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); }
+  .ab-hero__img :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.15) contrast(1.02); }
+  .ab-story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
+  .ab-story > :first-child { grid-column: 1 / span 5; display: grid; gap: var(--s-4); align-content: start; }
+  .ab-story h2 em { color: var(--vermilion-ink); }
+  .ab-story__text { grid-column: 7 / -1; }
+  .career { border-top: 1px solid var(--ink); }
+  .career__item { display: grid; grid-template-columns: minmax(10rem, 0.3fr) 1fr; gap: var(--col-gap); padding: var(--s-6) 0; border-bottom: 1px solid var(--line-strong); }
+  .career__main { display: grid; gap: var(--s-2); max-width: 70ch; }
+  .career__org { font-family: var(--font-display); font-size: 1.15rem; }
+  .ab-how { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); align-items: center; }
+  .ab-how__copy { grid-column: 1 / span 6; display: grid; gap: var(--s-5); }
+  .ab-how__copy :global(.section-head) { margin-bottom: 0; }
+  .ab-how__copy :global(.section-head__title) { grid-column: 1 / -1; }
+  .ab-how__diagram { grid-column: 8 / -1; }
+  .ab-how__note { border-left: 2px solid var(--vermilion); padding-left: var(--s-4); }
+  .princ { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); }
+  .princ li { display: grid; gap: var(--s-3); align-content: start; border-top: 1px solid var(--night-line); padding-top: var(--s-5); }
+  .princ__n { font-family: var(--font-display); font-size: 3rem; color: var(--vermilion); line-height: 1; font-weight: 300; }
+  .princ p { color: var(--on-night-soft); }
+  .ab-tools { display: grid; gap: var(--s-4); }
+  @media (max-width: 960px) {
+    .ab-hero__copy, .ab-hero__photo, .ab-story > :first-child, .ab-story__text, .ab-how__copy, .ab-how__diagram { grid-column: 1 / -1; }
+    .ab-hero__photo { max-width: 460px; }
+    .princ { grid-template-columns: 1fr 1fr; }
+    .career__item { grid-template-columns: 1fr; gap: var(--s-2); }
+  }
+  @media (max-width: 560px) { .princ { grid-template-columns: 1fr; } }
+</style>

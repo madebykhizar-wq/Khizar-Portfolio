@@ -1,0 +1,42 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { breadcrumbs, webPage } from '../lib/schema';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  path: string;
+  updated: string;
+}
+const { title, heading, description, path, updated } = Astro.props;
+const crumbs = [{ name: 'Home', path: '/' }, { name: heading, path }];
+const others = [
+  { name: 'Privacy policy', path: '/privacy' },
+  { name: 'Terms of use', path: '/terms' },
+  { name: 'Refund policy', path: '/refund-policy' },
+].filter((o) => o.path !== path);
+---
+<BaseLayout title={title} description={description} schema={[webPage(path, title, description), breadcrumbs(crumbs)]}>
+  <PageHero eyebrow={`Legal · Updated ${updated}`} title={heading} intro={description} crumbs={crumbs} />
+  <section class="section">
+    <div class="container legal">
+      <aside class="legal__aside">
+        <p class="label label--muted">Also see</p>
+        <ul role="list">{others.map((o) => <li><a class="link" href={o.path}>{o.name}</a></li>)}</ul>
+        <p class="legal__note">Draft for review. Please confirm these details with a qualified adviser before treating them as final legal text.</p>
+      </aside>
+      <div class="prose legal__body"><slot /></div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .legal__aside { grid-column: 1 / span 3; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .legal__aside ul { display: grid; gap: 0.4rem; }
+  .legal__note { font-size: 0.85rem; padding: var(--s-4); border: 1px dashed var(--line-strong); margin-top: var(--s-4); }
+  .legal__body { grid-column: 5 / -1; }
+  .legal__body :global(h2:first-child) { margin-top: 0; }
+  @media (max-width: 860px) { .legal__aside, .legal__body { grid-column: 1 / -1; position: static; } }
+</style>
