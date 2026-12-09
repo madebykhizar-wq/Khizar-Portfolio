@@ -171,5 +171,15 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/contact",
+      "destination": "/api/public?endpoint=contact"
+    },
+    {
+      "source": "/api/ai/packaging-brief",
+      "destination": "/api/public?endpoint=packaging-brief"
+    }
   ]
 }

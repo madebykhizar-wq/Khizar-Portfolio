@@ -50,3 +50,23 @@ test('redirect destinations point at real routes', () => {
   }
   assert.ok(fs.existsSync(pagesDir));
 });
+
+function listFunctions(dir, rel = 'api') {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    if (d.name.startsWith('_') || d.name.startsWith('.')) return [];
+    const p = path.join(dir, d.name);
+    if (d.isDirectory()) return listFunctions(p, `${rel}/${d.name}`);
+    return /\.(js|mjs|ts)$/.test(d.name) ? [`${rel}/${d.name}`] : [];
+  });
+}
+
+test('stays within the Vercel Hobby limit of 12 serverless functions', () => {
+  const fns = listFunctions(path.join(root, 'api'));
+  assert.ok(fns.length <= 12, `found ${fns.length} functions: ${fns.join(', ')}`);
+});
+
+test('public endpoints keep their URLs through rewrites', () => {
+  const rw = Object.fromEntries((vercel.rewrites || []).map((r) => [r.source, r.destination]));
+  assert.equal(rw['/api/contact'], '/api/public?endpoint=contact');
+  assert.equal(rw['/api/ai/packaging-brief'], '/api/public?endpoint=packaging-brief');
+});

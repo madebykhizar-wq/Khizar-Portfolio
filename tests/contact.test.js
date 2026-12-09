@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHandler, validateEnquiry, __resetRateLimit } from '../api/contact.js';
+import { createHandler, validateEnquiry, __resetRateLimit } from '../api/_handlers/contact.js';
 
 function mockRes() {
   return {
@@ -141,4 +141,17 @@ test('contact: rate limits to 5 requests per IP per 15 minutes', async () => {
   const other = mockRes();
   await handler(req(valid(), '198.51.100.8'), other);
   assert.notEqual(other._status, 429);
+});
+
+test('public dispatcher routes by endpoint and 404s unknown names', async () => {
+  const { default: dispatch } = await import('../api/public.js');
+  const unknown = mockRes();
+  await dispatch({ method: 'POST', query: { endpoint: '__proto__' }, headers: {} }, unknown);
+  assert.equal(unknown._status, 404);
+  const viaUrl = mockRes();
+  await dispatch({ method: 'GET', url: '/api/public?endpoint=contact', headers: {} }, viaUrl);
+  assert.equal(viaUrl._status, 405);
+  const brief = mockRes();
+  await dispatch({ method: 'GET', query: { endpoint: 'packaging-brief' }, headers: {} }, brief);
+  assert.equal(brief._status, 405);
 });

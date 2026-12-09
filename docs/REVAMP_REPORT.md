@@ -49,8 +49,8 @@ Decap `admin/config.yml`.
 
 ### Preserved
 - **Studio OS / admin:** `public/admin/index.html` (served at `/admin/`, same relative
-  paths), plus `api/studio/*`, `api/admin/*`, `api/_utils/*`, `api/ai/*` and
-  `scripts/migrations`. None of these were edited. No database or schema changes.
+  paths), plus `api/studio/*`, `api/admin/*`, `api/_utils/*` and `scripts/migrations`.
+  None of these were edited. No database or schema changes.
 - **Project data:** `public/content/projects.json` (still written by the admin) feeds the work
   pages. Case-study narrative lives in `src/content/work/*.md`.
 - **GA4:** same measurement ID, same consent storage key and cookie, and the same events:
@@ -63,7 +63,7 @@ Decap `admin/config.yml`.
 
 ## 2. Contact form
 
-`POST /api/contact` (`api/contact.js`) handles the form with:
+`POST /api/contact` (logic in `api/_handlers/contact.js`) handles the form with:
 - server-side validation of every field against allow-lists;
 - spam traps: a honeypot field `fax` and a 3-second minimum fill time;
 - an in-memory rate limit of 5 submissions per IP per 15 minutes (per function instance);
@@ -79,6 +79,15 @@ visitors your email and WhatsApp instead**, so no enquiry silently disappears.
 | `CONTACT_FROM_EMAIL` | Verify `madebykhizar.com` in Resend, then e.g. `MBK Website <hello@madebykhizar.com>`. Verifying the domain needs DNS records in Cloudflare, which **you** must add |
 | `CONTACT_TO_EMAIL` | Defaults to `madebykhizar@gmail.com` |
 | `TURNSTILE_SECRET_KEY` and `PUBLIC_TURNSTILE_SITE_KEY` | Optional; create in the Cloudflare dashboard. Set both, then redeploy |
+
+### Serverless function limit (Vercel Hobby: 12)
+
+Main already used all 12 Hobby-plan functions, so adding a contact endpoint failed the first
+preview build ("No more than 12 Serverless Functions"). Instead of touching Studio OS, the two
+**public** endpoints now share one function, `api/public.js`. Rewrites in `vercel.json` keep
+both URLs, `/api/contact` and `/api/ai/packaging-brief`, unchanged. The packaging brief handler
+code is unchanged; it only moved to `api/_handlers/`. A test fails if the count goes over 12.
+Upgrading to Vercel Pro would also lift the limit, but that is a spending decision for you.
 
 ## 3. Content to verify before launch
 
@@ -110,7 +119,7 @@ Demo or unconfirmed content is in place as you asked. **Please confirm or replac
 | --- | --- |
 | `astro build` | 32 pages and the sitemap built, 0 errors |
 | `astro check` | 0 errors, 0 warnings |
-| `npm test` | **81/81 pass**: 41 existing API, security and tenant-isolation tests (unchanged); the SEO suite rewritten for the new build (24: metadata, canonical, JSON-LD, one H1 per page, sitemap, robots, llms.txt, GA4 event names, internal link and asset check across every built page); new contact API (11) and redirect (5) tests |
+| `npm test` | **84/84 pass**: 41 existing API, security and tenant-isolation tests (unchanged); the SEO suite rewritten for the new build (24: metadata, canonical, JSON-LD, one H1 per page, sitemap, robots, llms.txt, GA4 event names, internal link and asset check across every built page); new contact API and dispatcher (12) and redirect/function-limit (7) tests |
 | `npm run scan:secrets` | 0 critical (the Supabase anon key in the admin is a public key, as before) |
 | Browser QA (Playwright, local build) | Screenshots at 1440 and 390 px; packaging tool end-to-end with mocked API; contact form invalid/success/503 paths; keyboard tab order and focus rings; mobile menu with Escape; no horizontal overflow; nothing hidden under reduced motion; no JS errors |
 | Lighthouse | **Not run.** Measure on the Vercel preview |

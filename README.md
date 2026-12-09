@@ -38,8 +38,10 @@ public/
   assets/               → logo, favicons, résumé, project images
   admin/                → Studio admin (unchanged)
 api/
-  contact.js            → contact form endpoint (validation, spam traps, rate limit, Turnstile, Resend)
-  ai/, studio/, admin/  → existing functions (unchanged)
+  public.js             → one function serving /api/contact and /api/ai/packaging-brief (via vercel.json rewrites)
+  _handlers/contact.js  → contact form logic (validation, spam traps, rate limit, Turnstile, Resend)
+  _handlers/packaging-brief.js → packaging brief tool logic (moved from api/ai/, unchanged)
+  studio/, admin/       → existing functions (unchanged)
 ```
 
 ### Editing content
@@ -65,6 +67,12 @@ api/
 
 Existing variables used by Studio OS and the AI tool (Supabase, AI provider keys) are unchanged.
 Never commit `.env` files.
+
+## Serverless function limit
+
+The Vercel Hobby plan allows 12 functions per deployment. Every `.js` file under `api/` whose
+path has no `_` folder counts as one. Add new public endpoints to `api/public.js` and a rewrite
+in `vercel.json` rather than as new files. `tests/redirects.test.js` fails if the count goes over 12.
 
 ## Redirects
 

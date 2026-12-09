@@ -1,4 +1,4 @@
-import { sendJson, parseJsonBody } from './_utils/auth.js';
+import { sendJson, parseJsonBody } from '../_utils/auth.js';
 
 /**
  * Public project-enquiry endpoint (Vercel Function).
