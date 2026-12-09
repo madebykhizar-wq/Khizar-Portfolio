@@ -76,4 +76,9 @@ import { JOURNEY } from '../../data/services';
     .journey__note { grid-area: note; max-width: none; }
     .journey__div { grid-area: div; }
   }
+  @media (max-width: 640px) {
+    .journey__note { display: none; }
+    .journey__stop a { padding: 0.5rem 0; }
+    .journey__name { font-size: 1rem; }
+  }
 </style>

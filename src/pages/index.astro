@@ -195,6 +195,7 @@ const why = [
     .ins__meta { display: none; }
   }
   @media (max-width: 640px) {
+    .work-grid > :global(:nth-child(n + 3)) { display: none; }
     .why__diagram, .why__list p { display: none; }
     .why__list { grid-template-columns: 1fr 1fr; column-gap: var(--s-4); }
     .why__list li { grid-template-columns: 1fr; gap: var(--s-2); padding: var(--s-4) 0; }

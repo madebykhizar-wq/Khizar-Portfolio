@@ -128,6 +128,15 @@ Demo or unconfirmed content is in place as you asked. **Please confirm or replac
 Remote Supabase and Behance images could not load in the sandbox (network policy). They load
 on Vercel.
 
+### Round 4 (fonts and mobile density)
+
+- Type is now Outfit (headings, labels, numbers) + Inter (body), with no serif. Accent words in
+  headlines use the brand colour. `docs/font-pairings.png` compares the six pairings considered.
+- Phones: tighter section spacing and headings, journey notes and division drawings hidden,
+  home shows two projects. Home is ~11,300 px tall at 360 px (it was ~22,000 px).
+- Lighthouse mobile (local build): home 97 / 96 / 100 / 100, service page 99 / 96 / 96 / 100;
+  LCP 2.1 s, CLS 0.
+
 ### Round 3 (typography, hero, density)
 
 - Type: Space Grotesk (headings, labels, numbers) + Manrope (body). Fraunces italic is kept

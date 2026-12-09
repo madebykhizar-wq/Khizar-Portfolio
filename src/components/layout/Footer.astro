@@ -94,10 +94,14 @@ const year = new Date().getFullYear();
     letter-spacing: -0.04em;
     font-weight: 700;
   }
-  .site-footer__statement em { color: var(--vermilion); font-family: var(--font-serif); font-weight: 500; }
+  .site-footer__statement em { color: var(--vermilion); font-style: normal; }
   /* Phones: the CTA band above already asks; keep only the email here */
   @media (max-width: 640px) {
     .site-footer__statement, .site-footer__pitch .btn-row { display: none; }
+    .site-footer__top { gap: var(--s-5); }
+    .site-footer__cols { gap: var(--s-4); }
+    .site-footer__cols ul { margin-top: var(--s-2); }
+    .site-footer__cols a { font-size: 0.86rem; padding-block: 0.2rem; }
   }
   .site-footer__contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
   .site-footer__email { display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--fs-lead); text-decoration: none; border-bottom: 1px solid var(--night-line); padding-bottom: 0.2rem; }
