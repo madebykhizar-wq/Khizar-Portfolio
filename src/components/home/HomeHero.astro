@@ -86,7 +86,8 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   /* Dark hero that fills exactly one screen on every device, sits under the
      floating header, and has a living gradient in the brand plates. */
   .hero {
-    --title: min(5.25rem, calc((100vw - 2 * var(--gutter)) / 12.2));
+    /* "Creating digital growth." is ~9.93em wide in Outfit; 10.2 leaves a small safety margin */
+    --title: min(5.75rem, calc((100vw - 2 * var(--gutter)) / 10.2));
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -310,6 +311,10 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   }
   @keyframes ribbon { to { transform: translateX(-50%); } }
 
+  @media (max-width: 760px) {
+    /* on phones the title uses (almost) the full screen width */
+    .hero { --title: calc((100vw - 2rem) / 10.2); }
+  }
   @media (max-width: 760px) {
     .hero { padding-top: calc(var(--header-h) + 0.5rem); }
     .hero__inner { gap: clamp(1rem, 0.2rem + 2.6vh, 1.75rem); }
