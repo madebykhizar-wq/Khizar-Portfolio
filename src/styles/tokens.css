@@ -18,14 +18,16 @@
 
 :root {
   /* ---- Colour ---- */
-  --paper: #f3eee5;
-  --paper-2: #ebe4d7;
-  --paper-3: #e1d8c8;
+  /* Light studio theme: a light warm-grey page with white panels */
+  --paper: #f4f3f0;
+  --paper-2: #ebe9e4;
+  --paper-3: #dfdcd5;
+  --panel: #ffffff;
   --ink: #16130f;
   --ink-2: #2b2722;
   --stone: #686155;          /* 5.4:1 on paper */
-  --line: #d3c9b8;
-  --line-strong: #b9ad99;
+  --line: #e2ded6;
+  --line-strong: #c4bdb0;
 
   --night: #12110f;
   --night-2: #1c1a17;
@@ -101,6 +103,7 @@
   --radius-s: 4px;
   --radius-m: 10px;
   --radius-pill: 999px;
+  --radius-l: 1.25rem;
 
   /* ---- Motion (see §8 of the strategy) ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* expo out: everything entering */

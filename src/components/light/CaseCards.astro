@@ -1,0 +1,72 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Media from '../ui/Media.astro';
+import { getService } from '../../data/services';
+import type { Project } from '../../lib/projects';
+
+// Split case-study cards: story on one side, cover on the other.
+// The figure at the bottom is a confirmed result when one exists; otherwise
+// a plain fact about the project (deliverables count, year), never a guess.
+interface Props { projects: Project[]; }
+const { projects } = Astro.props;
+---
+<ul role="list" class="cc">
+  {projects.map((p, i) => {
+    const d = p.entry.data;
+    const result = d.results.find((r) => !r.demo);
+    const tags = d.services.map((s) => getService(s)?.navName).filter(Boolean).slice(0, 3);
+    return (
+      <li class="cc__item" data-reveal>
+        <a href={`/work/${p.slug}`} class:list={['cc__card', i % 2 === 1 && 'cc__card--flip']}>
+          <div class="cc__text">
+            <p class="cc__brand">{d.title}</p>
+            <p class="cc__summary">{d.summary}</p>
+            <ul role="list" class="cc__tags"><li>{d.sector}</li>{tags.map((t) => <li>{t}</li>)}</ul>
+            <div class="cc__fact">
+              {result ? (
+                <p><strong>{result.value}</strong> {result.label}</p>
+              ) : d.deliverables.length ? (
+                <p><strong>{d.deliverables.length}</strong> deliverables</p>
+              ) : (
+                <p><strong>{p.year}</strong> project</p>
+              )}
+              <p class="cc__meta">{d.engagement}{p.year ? ` · ${p.year}` : ''}</p>
+            </div>
+            <span class="cc__go">Read the case study <ArrowUpRight class="icon" aria-hidden="true" /></span>
+          </div>
+          <div class="cc__img"><Media media={p.cover} alt="" sizes="(min-width: 900px) 640px, 100vw" widths={[480, 800, 1200]} /></div>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .cc { display: grid; gap: var(--s-4); margin-top: var(--s-7); max-width: 72rem; margin-inline: auto; }
+  .cc__card {
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--s-5); align-items: stretch;
+    padding: var(--s-3); border-radius: var(--radius-l); background: var(--panel); border: 1px solid var(--line);
+    text-decoration: none; color: var(--ink); transition: box-shadow var(--dur-2), border-color var(--dur-2);
+  }
+  .cc__card:hover { border-color: var(--line-strong); box-shadow: 0 24px 48px -28px rgb(22 19 15 / 0.4); }
+  .cc__card--flip .cc__text { order: 2; }
+  .cc__text { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4) var(--s-3); }
+  .cc__brand { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-subhead); letter-spacing: -0.02em; }
+  .cc__summary { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
+  .cc__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .cc__tags li { padding: 0.15rem 0.55rem; border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: 0.75rem; color: var(--ink-2); }
+  .cc__fact { margin-top: auto; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .cc__fact strong { font-family: var(--font-display); font-size: var(--fs-heading); font-weight: 600; letter-spacing: -0.03em; margin-right: 0.25rem; }
+  .cc__meta { font-size: var(--fs-small); color: var(--stone); margin-top: 0.15rem; }
+  .cc__go { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-small); font-weight: 600; color: var(--vermilion-ink); }
+  .cc__go :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
+  .cc__card:hover .cc__go :global(.icon) { transform: translate(2px, -2px); }
+  .cc__img { border-radius: calc(var(--radius-l) - 0.5rem); overflow: hidden; background: var(--paper-2); aspect-ratio: 16 / 10; align-self: center; }
+  .cc__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-3) var(--ease-out); }
+  .cc__card:hover .cc__img :global(img) { transform: scale(1.03); }
+  @media (max-width: 860px) {
+    .cc__card { grid-template-columns: 1fr; }
+    .cc__card--flip .cc__text { order: 0; }
+    .cc__img { order: -1; aspect-ratio: 4 / 3; }
+  }
+</style>

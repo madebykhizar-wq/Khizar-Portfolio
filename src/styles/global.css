@@ -214,6 +214,7 @@ p { text-wrap: pretty; }
 .section--night .btn--accent::before { background: var(--on-night); }
 .section--night .btn--accent:hover { color: var(--ink); --btn-bd: var(--on-night); }
 
+.btn--light { --btn-bg: var(--panel); --btn-fg: var(--ink); --btn-bd: var(--panel); }
 .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--line-strong); }
 .btn--ghost::before { background: var(--ink); }
 .btn--ghost:hover, .btn--ghost:focus-visible { color: var(--paper); --btn-bd: var(--ink); }

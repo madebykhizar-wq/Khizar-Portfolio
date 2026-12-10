@@ -1,0 +1,46 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+// A large statement whose words light up as it scrolls through the screen.
+const text = 'We build brands that look as good as the business behind them.';
+const words = text.split(' ');
+---
+<section class="rs" aria-label="Our promise">
+  <div class="container rs__inner">
+    <p class="rs__text" data-rs>
+      {words.map((w, i) => <span style={`--w:${i}`}>{w} </span>)}
+    </p>
+    <a href="/contact" class="btn btn--accent rs__btn" data-cta="statement_start_project">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+  </div>
+</section>
+
+<style>
+  .rs { padding-block: clamp(4rem, 2rem + 8vw, 9rem); }
+  .rs__inner { display: grid; justify-items: center; gap: var(--s-6); text-align: center; }
+  .rs__text { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem); letter-spacing: -0.04em; line-height: 1.05; max-width: 18ch; text-wrap: balance; }
+  .rs__text span { color: var(--ink); transition: color 0.4s; }
+  .js-motion .rs__text span { color: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+  .js-motion .rs__text span.is-lit { color: var(--ink); }
+  .rs__btn { min-height: 2.75rem; padding: 0.5rem 1.2rem; }
+</style>
+
+<script>
+  // Light each word as the statement moves up the screen.
+  const el = document.querySelector<HTMLElement>('[data-rs]');
+  if (el && document.documentElement.classList.contains('js-motion')) {
+    const words = [...el.querySelectorAll('span')];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = innerHeight;
+      // 0 when the top enters at 85% of the screen, 1 when the bottom reaches 45%
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.45 + r.height)));
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>

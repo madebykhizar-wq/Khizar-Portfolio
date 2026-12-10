@@ -1,14 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HomeHero from '../components/home/HomeHero.astro';
-import BrandMarquee from '../components/home/BrandMarquee.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
-import DivisionGrid from '../components/home/DivisionGrid.astro';
-import IndustryList from '../components/home/IndustryList.astro';
+import LightHero from '../components/light/LightHero.astro';
+import BrandGrid from '../components/light/BrandGrid.astro';
+import Panel from '../components/light/Panel.astro';
+import SectionTop from '../components/light/SectionTop.astro';
+import ServiceCards from '../components/light/ServiceCards.astro';
+import CaseCards from '../components/light/CaseCards.astro';
+import RevealStatement from '../components/light/RevealStatement.astro';
+import InsightCards from '../components/light/InsightCards.astro';
+import ContactPanel from '../components/light/ContactPanel.astro';
 import ProcessTimeline from '../components/diagrams/ProcessTimeline.astro';
-import WorkIndex from '../components/work/WorkIndex.astro';
-import FounderNote from '../components/home/FounderNote.astro';
-import StartRouter from '../components/home/StartRouter.astro';
+import { ArrowUpRight } from '@lucide/astro';
 import { caseStudies, getProjects } from '../lib/projects';
 import { webPage } from '../lib/schema';
 
@@ -16,51 +18,69 @@ const title = 'Made By Khizar — Brand, Packaging & Digital Growth Studio in Pa
 const description =
   'Founder-led creative and digital growth studio. Brand identity, FMCG packaging, websites, SEO, video and content for manufacturers, exporters and product brands in Pakistan, the GCC, UK and beyond.';
 
-// Home is the short version of the site: every section answers one
-// question (see docs/DESIGN_STRATEGY.md §5). Longer material lives on
-// /about, /services and /insights.
-const work = (await caseStudies()).slice(0, 5);
+// Light studio layout: white rounded panels on a light page.
+const work = (await caseStudies()).slice(0, 4);
 const total = (await getProjects()).length;
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/', title, description)]}>
-  <HomeHero />
-  <BrandMarquee />
+  <LightHero />
+  <BrandGrid />
+
+  <Panel labelledby="svc-title">
+    <div class="container">
+      <SectionTop id="svc-title" label="Services" title="Everything a growing brand needs, <em>under one roof.</em>" intro="Brand, packaging, websites and content, planned together so every piece pulls in the same direction." />
+      <ServiceCards />
+    </div>
+  </Panel>
 
   <section class="section" aria-labelledby="work-title">
     <div class="container">
-      <SectionHead slug="Selected work" index="03" title="Work that had to perform <em>in the real world.</em>" id="work-title" />
-      <div class="home-work">
-        <WorkIndex projects={work} headingLevel="p" headingId="work-count" action={{ href: '/work', label: `All work (${total})` }} />
+      <SectionTop id="work-title" label="Case studies" title="Selected work" intro="Real projects for real businesses: what the brief was, what we made and why." />
+      <CaseCards projects={work} />
+      <div class="home-allwork" data-reveal>
+        <div>
+          <p class="home-allwork__title">Explore all projects</p>
+          <p class="home-allwork__text">{total} projects across identity, packaging, websites and content.</p>
+        </div>
+        <div class="home-allwork__btns">
+          <a class="btn btn--light" href="/work" data-cta="allwork_explore">See all work</a>
+          <a class="btn btn--accent" href="/contact" data-cta="allwork_start_project">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--paper2" aria-labelledby="divisions-title">
+  <RevealStatement />
+
+  <Panel tone="dark" labelledby="process-title">
     <div class="container">
-      <SectionHead slug="What we do" index="04" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" intro="Each division can be hired on its own. They work best together." />
-      <div class="home-div"><DivisionGrid /></div>
+      <SectionTop id="process-title" label="How we work" title="Five stages, <em>no guesswork.</em>" intro="Every engagement follows the same path, so you always know what happens next." />
+      <div class="home-process"><ProcessTimeline /></div>
+    </div>
+  </Panel>
+
+  <section class="section" aria-labelledby="ins-title">
+    <div class="container">
+      <SectionTop id="ins-title" label="Insights" title="Notes from the shelf, the screen <em>and the factory floor.</em>" intro="Practical writing on brand, packaging and websites for businesses that make and sell things." />
+      <InsightCards />
     </div>
   </section>
 
-  <section class="section section--night" aria-labelledby="process-title">
-    <div class="container">
-      <SectionHead slug="How we work" index="05" title="Five stages, <em>no guesswork.</em>" id="process-title" intro="From a logo refresh to a full website, every engagement follows the same path, so you always know what happens next." />
-      <ProcessTimeline />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="industries-title">
-    <div class="container">
-      <SectionHead slug="Industries" index="06" title="Built for businesses that <em>make, move and sell things.</em>" id="industries-title" />
-      <IndustryList />
-    </div>
-  </section>
-
-  <FounderNote />
-  <StartRouter label="08 · Start" ctaPrefix="home_router" />
+  <ContactPanel />
 </BaseLayout>
 
 <style>
-  .home-work { margin-top: var(--s-6); }
-  .home-div { margin-top: var(--s-7); }
+  .home-allwork {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5);
+    max-width: 72rem; margin: var(--s-4) auto 0; padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    border-radius: var(--radius-l); color: var(--on-night);
+    background:
+      radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--vermilion) 45%, transparent), transparent 65%),
+      radial-gradient(50% 120% at 70% 100%, color-mix(in srgb, var(--cobalt) 40%, transparent), transparent 65%),
+      var(--night);
+  }
+  .home-allwork__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-heading); letter-spacing: -0.03em; line-height: 1.1; }
+  .home-allwork__text { color: var(--on-night-soft); margin-top: var(--s-2); }
+  .home-allwork__btns { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .home-process { margin-top: var(--s-7); }
 </style>

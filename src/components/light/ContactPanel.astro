@@ -1,0 +1,63 @@
+---
+import { ArrowUpRight, Mail, MessageCircle, Copy } from '@lucide/astro';
+import { Picture } from 'astro:assets';
+import Panel from './Panel.astro';
+import SectionTop from './SectionTop.astro';
+import { SITE } from '../../data/site';
+import photo from '../../assets/khizar-hayat.jpg';
+---
+<Panel tone="dark" labelledby="cp-title" class="cp">
+  <div class="container">
+    <SectionTop id="cp-title" label="Start a project" title="Let’s build something <em>your buyers remember.</em>" intro="Tell us about the brand, the product or the website. You’ll hear back from Khizar himself, usually within one working day." />
+    <div class="cp__grid">
+      <figure class="cp__photo" data-reveal>
+        <Picture src={photo} alt="Khizar Hayat, founder of Made By Khizar" widths={[400, 720]} sizes="(min-width: 900px) 420px, 90vw" formats={['avif', 'webp']} />
+        <figcaption>Hi, I’m <strong>Khizar Hayat</strong>, founder of Made By Khizar. I lead every project personally, from the first call to the final files.</figcaption>
+      </figure>
+      <div class="cp__actions" data-reveal>
+        <a class="cp__row cp__row--main" href="/contact" data-cta="contactpanel_start_project">
+          <span><strong>Start a project</strong><small>A short brief, about 3 minutes</small></span>
+          <ArrowUpRight class="icon" aria-hidden="true" />
+        </a>
+        <a class="cp__row" href={SITE.whatsappMessage} target="_blank" rel="noopener" data-cta="contact_whatsapp_click">
+          <MessageCircle class="icon" aria-hidden="true" />
+          <span><strong>WhatsApp Khizar</strong><small>{SITE.phoneDisplay}</small></span>
+        </a>
+        <div class="cp__row">
+          <Mail class="icon" aria-hidden="true" />
+          <span><a href={`mailto:${SITE.email}`} data-cta="contact_email_click"><strong>{SITE.email}</strong></a><small>For briefs, files and quotes</small></span>
+          <button type="button" class="cp__copy" data-copy-email={SITE.email}><Copy class="icon icon--sm" aria-hidden="true" /><span data-copy-label>Copy</span></button>
+        </div>
+        <p class="cp__where">Based in {SITE.location.city}, {SITE.location.country}. Working with clients in Pakistan, the GCC, the UK and beyond.</p>
+      </div>
+    </div>
+  </div>
+</Panel>
+
+<style>
+  .cp__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-6); margin-top: var(--s-7); max-width: 64rem; margin-inline: auto; align-items: center; }
+  .cp__photo { display: grid; gap: var(--s-3); }
+  .cp__photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-l); }
+  .cp__photo figcaption { font-size: var(--fs-small); color: var(--on-night-soft); }
+  .cp__photo figcaption strong { color: var(--on-night); }
+  .cp__actions { display: grid; gap: var(--s-3); }
+  .cp__row {
+    display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5);
+    border: 1px solid var(--night-line); border-radius: var(--radius-l); background: var(--night-2);
+    color: var(--on-night); text-decoration: none; transition: border-color var(--dur-2), background-color var(--dur-2);
+  }
+  a.cp__row:hover { border-color: rgb(255 255 255 / 0.3); }
+  .cp__row span { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+  .cp__row span a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+  .cp__row small { color: var(--on-night-soft); font-size: var(--fs-small); }
+  .cp__row--main { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); padding-block: var(--s-5); }
+  .cp__row--main strong { font-size: var(--fs-subhead); }
+  .cp__row--main small { color: var(--ink); }
+  a.cp__row--main:hover { border-color: var(--on-night); }
+  .cp__copy { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.7rem; min-height: 2.25rem; border: 1px solid var(--night-line); border-radius: var(--radius-pill); background: transparent; color: var(--on-night); font-size: var(--fs-small); cursor: pointer; }
+  .cp__where { font-size: var(--fs-small); color: var(--on-night-soft); padding-inline: var(--s-2); }
+  @media (max-width: 860px) {
+    .cp__grid { grid-template-columns: 1fr; }
+    .cp__photo { max-width: 22rem; margin-inline: auto; }
+  }
+</style>

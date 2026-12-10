@@ -1,0 +1,15 @@
+---
+// A rounded white (or dark) panel that sits inset from the page edges.
+interface Props { tone?: 'white' | 'dark'; id?: string; labelledby?: string; class?: string; }
+const { tone = 'white', id, labelledby, class: cls = '' } = Astro.props;
+---
+<section class:list={['panel', `panel--${tone}`, tone === 'dark' && 'on-night section--night', cls]} id={id} aria-labelledby={labelledby}>
+  <slot />
+</section>
+
+<style>
+  .panel { margin-inline: clamp(0.5rem, 0.2rem + 1.2vw, 1.25rem); border-radius: var(--radius-l); padding-block: var(--section); position: relative; }
+  .panel + :global(.panel) { margin-top: clamp(0.5rem, 0.2rem + 1.2vw, 1.25rem); }
+  .panel--white { background: var(--panel); }
+  .panel--dark { background: var(--night); color: var(--on-night); }
+</style>

@@ -1,0 +1,106 @@
+---
+import { ArrowUpRight, MessageCircle } from '@lucide/astro';
+import Media from '../ui/Media.astro';
+import { PROOF, SITE } from '../../data/site';
+import { getProjects } from '../../lib/projects';
+
+// Light, centred hero: proof pill, two-line title, two CTAs, then a moving
+// strip of real project covers.
+const covers = (await getProjects()).slice(0, 10);
+---
+<section class="lh" aria-labelledby="lh-title">
+  <div class="container lh__inner">
+    <p class="lh__proof" data-intro>
+      <span class="lh__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>{PROOF[0].value}</strong> {PROOF[0].short} · <strong>{PROOF[1].value}</strong> {PROOF[1].short.replace('Years', 'years')}
+    </p>
+    <h1 class="lh__title" id="lh-title">
+      <span class="line-mask" style="--i:0"><span>Brand, packaging &amp; websites</span></span>
+      <span class="line-mask" style="--i:1"><span>for brands that <em>sell.</em></span></span>
+    </h1>
+    <p class="lh__sub" data-intro style="--i:3">
+      A founder-led studio in {SITE.location.city}, {SITE.location.country}. We help manufacturers and product brands look as good as they are, and win more buyers.
+    </p>
+    <div class="lh__ctas" data-intro style="--i:4">
+      <a href="/contact" class="btn btn--accent" data-cta="hero_start_project" data-magnetic>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+      <a href="/work" class="btn btn--ghost lh__ghost" data-cta="hero_explore_work">See our work</a>
+      <a href={SITE.whatsappMessage} class="lh__wa" target="_blank" rel="noopener" data-cta="contact_whatsapp_click" aria-label="WhatsApp Khizar"><MessageCircle class="icon" aria-hidden="true" /></a>
+    </div>
+  </div>
+
+  <div class="lh__strip" data-intro style="--i:5">
+    <div class="lh__track">
+      {[0, 1].map((copy) => (
+        <ul role="list" class="lh__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {covers.map((p) => (
+            <li>
+              <a
+                href={p.entry.data.caseStudy ? `/work/${p.slug}` : (p.behance ?? '/work')}
+                {...(!p.entry.data.caseStudy && p.behance ? { target: '_blank', rel: 'noopener', 'data-cta': 'portfolio_behance_click' } : {})}
+                tabindex={copy === 1 ? -1 : undefined}
+                class="lh__card"
+              >
+                <Media media={p.thumb} alt="" sizes="(min-width: 900px) 320px, 240px" widths={[320, 640]} />
+                <span class="lh__card-name">{p.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lh { padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem)); margin-top: calc(-1 * var(--header-h)); padding-bottom: var(--s-6); overflow: hidden; }
+  .lh__inner { display: grid; justify-items: center; text-align: center; gap: clamp(1rem, 0.6rem + 1vw, 1.5rem); }
+  .lh__proof {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.35rem 0.85rem 0.35rem 0.5rem;
+    border-radius: var(--radius-pill); background: var(--panel); border: 1px solid var(--line);
+    font-size: var(--fs-small); color: var(--stone); box-shadow: 0 1px 2px rgb(22 19 15 / 0.05);
+  }
+  .lh__proof strong { color: var(--ink); font-weight: 600; }
+  .lh__dots { display: inline-flex; }
+  .lh__dots i { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 2px solid var(--panel); margin-left: -0.25rem; background: var(--vermilion); }
+  .lh__dots i:first-child { margin-left: 0; }
+  .lh__dots i:nth-child(2) { background: var(--cobalt); }
+  .lh__dots i:nth-child(3) { background: var(--ochre); }
+  .lh__title {
+    font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
+    font-size: min(5rem, calc((100vw - 2 * var(--gutter)) / 13.2)); max-width: none;
+  }
+  .lh__title .line-mask { white-space: nowrap; }
+  .lh__title .line-mask > span { display: inline-block; }
+  .lh__title em { font-style: normal; color: var(--vermilion); }
+  .lh__sub { max-width: 54ch; color: var(--stone); font-size: var(--fs-subhead); line-height: 1.5; text-wrap: balance; }
+  .lh__ctas { display: flex; gap: var(--s-2); align-items: center; justify-content: center; flex-wrap: wrap; }
+  .lh__ctas .btn { min-height: 2.75rem; padding: 0.5rem 1.2rem; }
+  .lh__ghost { background: var(--panel); }
+  .lh__wa { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--ink); transition: border-color var(--dur-1), color var(--dur-1); }
+  .lh__wa:hover { border-color: #25d366; color: #128c4a; }
+
+  .lh__strip { margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .lh__track { display: flex; width: max-content; }
+  .lh__list { display: flex; gap: var(--s-4); padding-right: var(--s-4); }
+  .lh__card { position: relative; display: block; width: clamp(15rem, 10rem + 14vw, 21rem); aspect-ratio: 4 / 3; border-radius: var(--radius-l); overflow: hidden; background: var(--paper-2); }
+  .lh__card :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-3) var(--ease-out); }
+  .lh__card:hover :global(img) { transform: scale(1.04); }
+  .lh__card-name {
+    position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.3rem 0.7rem; border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: var(--fs-small); font-weight: 500; color: var(--ink);
+    opacity: 0; translate: 0 6px; transition: opacity var(--dur-2), translate var(--dur-2) var(--ease-out);
+  }
+  .lh__card:hover .lh__card-name, .lh__card:focus-visible .lh__card-name { opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lh__track { animation: lh-strip 60s linear infinite; }
+    .lh__strip:hover .lh__track { animation-play-state: paused; }
+  }
+  @keyframes lh-strip { to { transform: translateX(-50%); } }
+  @media (max-width: 760px) {
+    .lh__title { font-size: calc((100vw - 24px) / 9.4); }
+    .lh__title .line-mask { white-space: normal; }
+    .lh__sub { font-size: var(--fs-body); }
+    .lh__card-name { opacity: 1; translate: 0 0; }
+  }
+</style>
