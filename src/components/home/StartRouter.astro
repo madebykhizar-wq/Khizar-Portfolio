@@ -1,0 +1,85 @@
+---
+/**
+ * Intent-routed start: four ways in, each to the place that answers it.
+ * Analytics: WhatsApp and mailto links are tracked by href, the copy button
+ * fires copy_email, the rest send cta_click with their data-cta label.
+ */
+import { ArrowUpRight, Copy } from '@lucide/astro';
+import Pictogram from '../ui/Pictogram.astro';
+import ColourBar from '../brand/ColourBar.astro';
+import { SITE } from '../../data/site';
+
+const routes = [
+  { k: 'New project', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: '/contact', cta: 'home_router_project', glyph: 'identity', label: 'Start a project' },
+  { k: 'Packaging brief', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: 'home_router_brief', glyph: 'sku', label: 'Open the brief tool' },
+  { k: 'Quick question', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, glyph: 'chat', label: 'WhatsApp Khizar' },
+];
+---
+<section class="section section--night on-night start" aria-labelledby="start-title">
+  <div class="container">
+    <div class="start__head">
+      <p class="label start__k" data-reveal><ColourBar /> 08 · Start</p>
+      <h2 id="start-title" class="start__title" data-reveal-lines>Start where it <em>makes sense.</em></h2>
+      <p class="start__intro" data-reveal style="--i:1">Khizar replies personally, usually within one working day.</p>
+    </div>
+    <ul role="list" class="start__grid">
+      {routes.map((r, i) => (
+        <li class="start__item" data-reveal style={`--i:${i}`}>
+          <a class="start__card" href={r.href} data-cta={r.cta} {...(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="start__glyph"><Pictogram name={r.glyph} size="md" /></span>
+            <span class="start__name">{r.k}</span>
+            <span class="start__body">{r.b}</span>
+            <span class="start__go">{r.label} <ArrowUpRight class="icon" aria-hidden="true" /></span>
+          </a>
+        </li>
+      ))}
+      <li class="start__item" data-reveal style="--i:3">
+        <div class="start__card start__card--email">
+          <span class="start__glyph"><Pictogram name="browser" size="md" /></span>
+          <span class="start__name">Email</span>
+          <a class="start__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <button type="button" class="start__go start__copy" data-copy-email={SITE.email}>
+            <Copy class="icon icon--sm" aria-hidden="true" /><span data-copy-label>Copy email</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .start__head { display: grid; gap: var(--s-4); max-width: 46rem; margin-bottom: var(--s-7); }
+  .start__k { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--on-night-soft); }
+  .start__title { font-size: var(--fs-heading); }
+  .start__title :global(em) { color: var(--vermilion); }
+  .start__intro { color: var(--on-night-soft); }
+  .start__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .start__item { display: flex; }
+  .start__card {
+    position: relative; flex: 1; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-3);
+    padding: var(--s-5); border: 1px solid var(--night-line); border-radius: var(--radius);
+    color: inherit; text-decoration: none; background: rgb(255 255 255 / 0.02);
+    transition: border-color var(--dur-2), background var(--dur-2), transform var(--dur-2) var(--ease-out);
+  }
+  a.start__card:hover, a.start__card:focus-visible { border-color: var(--vermilion); background: rgb(255 255 255 / 0.05); transform: translateY(-3px); }
+  .start__card--email:hover { border-color: var(--on-night-soft); }
+  .start__glyph { color: var(--vermilion); }
+  .start__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 600; letter-spacing: -0.02em; }
+  .start__body { font-size: var(--fs-small); color: var(--on-night-soft); }
+  .start__mail { font-size: var(--fs-small); color: var(--on-night); word-break: break-all; text-underline-offset: 0.2em; }
+  .start__go { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-small); font-weight: 600; color: var(--on-night); }
+  .start__go :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
+  a.start__card:hover .start__go :global(.icon) { transform: translate(2px, -2px); }
+  .start__copy { justify-self: start; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--night-line); border-radius: var(--radius-pill); transition: border-color var(--dur-1); }
+  .start__copy:hover, .start__copy:focus-visible { border-color: var(--on-night); }
+  @media (max-width: 1100px) { .start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .start__head { margin-bottom: var(--s-6); }
+    .start__grid { grid-template-columns: 1fr; gap: var(--s-3); }
+    .start__card { grid-template-columns: auto 1fr; grid-template-rows: auto; column-gap: var(--s-4); row-gap: var(--s-1); padding: var(--s-4); }
+    .start__glyph { grid-row: 1 / span 3; }
+    .start__body { display: none; }
+    .start__card--email .start__mail { grid-column: 2; }
+    .start__go, .start__copy { grid-column: 2; }
+  }
+</style>

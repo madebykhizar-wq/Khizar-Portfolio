@@ -1,0 +1,252 @@
+---
+/**
+ * Typographic work index: one row per project (no., project, sector,
+ * services, year). Case studies link to their page, archive pieces to
+ * Behance. On desktop the row cover follows the cursor and comes into
+ * register; on touch and narrow screens it shows as an inline thumbnail.
+ * Used on /work (with filters) and on the home page (without).
+ */
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+import Media from '../ui/Media.astro';
+import type { Project } from '../../lib/projects';
+import { SERVICES, getDivision } from '../../data/services';
+import { INDUSTRIES } from '../../data/industries';
+
+interface Props {
+  projects: Project[];
+  filters?: boolean;
+  headingId?: string;
+  headingLevel?: 'h2' | 'h3' | 'p';
+  action?: { href: string; label: string };
+}
+const { projects, filters = false, headingId = 'index-title', headingLevel = 'h2', action } = Astro.props;
+const Heading = headingLevel;
+
+const rows = projects.map((p) => {
+  const d = p.entry.data;
+  const services = d.services.map((s) => SERVICES.find((x) => x.slug === s)?.name).filter(Boolean) as string[];
+  const isCase = d.caseStudy;
+  return {
+    p,
+    d,
+    services,
+    href: isCase ? `/work/${p.slug}` : p.behance,
+    external: !isCase,
+    kind: isCase ? 'Case study' : 'Archive',
+  };
+});
+const caseCount = rows.filter((r) => !r.external).length;
+
+const divisions = [
+  { key: 'all', label: 'All' },
+  { key: 'brand', label: getDivision('brand').name },
+  { key: 'digital', label: getDivision('digital').name },
+  { key: 'growth', label: getDivision('growth').name },
+];
+const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.includes(i.slug)));
+---
+  <div class="wroot" data-windex-root>
+<div class="wbar">
+    <Heading id={headingId} class="label label--muted">
+      Index — <span data-wcount>{rows.length}</span> projects · {caseCount} case studies
+    </Heading>
+    {filters && <div class="wbar__filters" data-wfilter hidden>
+      <div class="wseg" role="group" aria-label="Filter by division">
+        {divisions.map((f, i) => <button type="button" data-div={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+      </div>
+      {usedIndustries.length > 0 && (
+        <label class="wsel">
+          <span class="visually-hidden">Filter by industry</span>
+          <select data-ind>
+            <option value="all">All industries</option>
+            {usedIndustries.map((i) => <option value={i.slug}>{i.name}</option>)}
+          </select>
+        </label>
+      )}
+    </div>}
+    {action && <a class="link wbar__action" href={action.href}>{action.label} <ArrowRight class="icon" aria-hidden="true" /></a>}
+  </div>
+
+  <div class="whead label label--muted" aria-hidden="true">
+    <span>No.</span><span>Project</span><span>Sector</span><span>Services</span><span>Year</span><span></span>
+  </div>
+
+  <ol role="list" class="windex" data-windex>
+    {rows.map((r, i) => {
+      const Tag = r.href ? 'a' : 'div';
+      return (
+        <li class="wrow" data-divisions={r.d.divisions.join(' ')} data-industries={r.d.industries.join(' ')} data-reveal style={`--i:${i % 6}`}>
+          <Tag
+            class="wrow__link"
+            href={r.href}
+            {...(r.external && r.href ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            <span class="wrow__no label label--muted">{String(i + 1).padStart(2, '0')}</span>
+            <span class="wrow__thumb" aria-hidden="true">
+              <span class="wrow__plate wrow__plate--a"></span>
+              <span class="wrow__plate wrow__plate--b"></span>
+              <span class="wrow__img"><Media media={r.p.thumb} alt="" sizes="(min-width: 900px) 320px, 72px" widths={[160, 320, 640]} /></span>
+            </span>
+            <span class="wrow__title">
+              <span class="wrow__name">{r.p.title}</span>
+              <span class="wrow__kind label label--muted">{r.kind}{r.p.featured && r.d.caseStudy ? ' · Featured' : ''}</span>
+            </span>
+            <span class="wrow__sector">{r.d.sector}</span>
+            <span class="wrow__services">{r.services.slice(0, 2).join(', ') || r.d.engagement}</span>
+            <span class="wrow__year label label--muted">{r.p.year}</span>
+            <span class="wrow__go" aria-hidden="true">
+              {r.external ? <ArrowUpRight class="icon" /> : <ArrowRight class="icon" />}
+            </span>
+            {r.external && r.href && <span class="visually-hidden">(opens Behance in a new tab)</span>}
+          </Tag>
+        </li>
+      );
+    })}
+  </ol>
+  <p class="wempty muted" data-wempty hidden role="status">
+    Nothing in this combination yet. <a href="/contact">Ask about relevant experience</a>.
+  </p>
+  <p class="visually-hidden" aria-live="polite" data-wlive></p>
+</div>
+
+<style>
+  .wbar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-5); }
+  .wbar__filters { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .wseg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .wseg button { min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); font-size: var(--fs-small); transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1); }
+  .wseg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .wseg button:hover { border-color: var(--ink); }
+  .wsel select {
+    min-height: 2.75rem; padding: 0.5rem 2.25rem 0.5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong);
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23141414' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.9rem center;
+    appearance: none; font: inherit; font-size: var(--fs-small); color: var(--ink); cursor: pointer;
+  }
+
+  /* Columns: no. | thumb (mobile only) | project | sector | services | year | arrow */
+  .whead, .wrow__link {
+    display: grid; align-items: center; gap: var(--col-gap);
+    grid-template-columns: 2.5rem minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2.4fr) 3.5rem 1.5rem;
+  }
+  .whead { padding-block: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+
+  .windex { position: relative; }
+  .wrow { border-bottom: 1px solid var(--line); }
+  .wrow[hidden] { display: none; }
+  .wrow__link { position: relative; padding-block: var(--s-5); text-decoration: none; color: inherit; }
+  .wrow__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; transition: color var(--dur-2), transform var(--dur-2) var(--ease-out); display: inline-block; }
+  .wrow__title { display: grid; gap: 0.25rem; }
+  .wrow__kind { font-size: var(--fs-label); }
+  .wrow__sector, .wrow__services { font-size: var(--fs-small); color: var(--stone); }
+  .wrow__go { justify-self: end; transition: transform var(--dur-2) var(--ease-out), color var(--dur-2); }
+  a.wrow__link:hover .wrow__name, a.wrow__link:focus-visible .wrow__name { color: var(--vermilion-ink); transform: translateX(0.35rem); }
+  a.wrow__link:hover .wrow__go { color: var(--vermilion-ink); transform: translateX(0.25rem); }
+  a.wrow__link[target='_blank']:hover .wrow__go { transform: translate(0.2rem, -0.2rem); }
+
+  /* Thumb: inline on touch / narrow screens, a cursor-following preview on desktop. */
+  .wrow__thumb { position: relative; display: block; }
+  .wrow__img, .wrow__plate { position: absolute; inset: 0; display: block; }
+  .wrow__img { overflow: hidden; background: var(--paper-3); }
+  .wrow__img :global(img), .wrow__img :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .wrow__plate { mix-blend-mode: multiply; opacity: 0; }
+  .wrow__plate--a { background: var(--cobalt); }
+  .wrow__plate--b { background: var(--vermilion); }
+
+  @media (hover: hover) and (min-width: 900px) {
+    .wrow__thumb {
+      position: absolute; z-index: 3; pointer-events: none;
+      left: var(--px, 60%); top: var(--py, 50%);
+      width: clamp(14rem, 18vw, 20rem); aspect-ratio: 4 / 3;
+      translate: -50% -50%; opacity: 0; scale: 0.92; visibility: hidden;
+      transition: opacity var(--dur-2) var(--ease-out), scale var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-2);
+    }
+    .wrow__plate { transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-3) var(--ease-out); }
+    .wrow__plate--a { transform: translate(calc(var(--register-offset) * -1), calc(var(--register-offset) * -0.6)); }
+    .wrow__plate--b { transform: translate(var(--register-offset), calc(var(--register-offset) * 0.6)); }
+    .wrow.is-active .wrow__thumb { opacity: 1; scale: 1; visibility: visible; transition-delay: 0s; }
+    /* Plates show for a beat, then slide under the image: the preview "comes into register". */
+    .wrow.is-active .wrow__plate { transform: none; animation: wplate var(--dur-4) var(--ease-out) forwards; }
+    .windex:hover .wrow:not(.is-active) .wrow__name { color: var(--stone); }
+  }
+  @keyframes wplate { 0% { opacity: 0.55; } 60% { opacity: 0.55; } 100% { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wrow__thumb, .wrow__plate { transition: none !important; animation: none !important; }
+    .wrow__plate { display: none; }
+  }
+
+  .wempty { padding-block: var(--s-6); }
+
+  @media (max-width: 899px), (hover: none) {
+    .whead { display: none; }
+    .wrow__link { grid-template-columns: 4.5rem minmax(0, 1fr) auto; grid-template-areas: 'thumb title go' 'thumb meta go'; gap: 0.25rem var(--s-4); padding-block: var(--s-4); }
+    .wrow__no, .wrow__services { display: none; }
+    .wrow__thumb { grid-area: thumb; width: 4.5rem; aspect-ratio: 1; }
+    .wrow__title { grid-area: title; }
+    .wrow__sector { grid-area: meta; }
+    .wrow__year { display: none; }
+    .wrow__go { grid-area: go; }
+    .wrow__name { font-size: var(--fs-body); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-windex-root]').forEach((wroot) => {
+  const root = wroot.querySelector<HTMLElement>('[data-wfilter]');
+  const list = wroot.querySelector<HTMLElement>('[data-windex]');
+  if (list) {
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('.wrow'));
+    const empty = wroot.querySelector<HTMLElement>('[data-wempty]');
+    const live = wroot.querySelector<HTMLElement>('[data-wlive]');
+    const count = wroot.querySelector<HTMLElement>('[data-wcount]');
+    let div = 'all';
+    let ind = 'all';
+
+    const apply = () => {
+      let shown = 0;
+      rows.forEach((r) => {
+        const okDiv = div === 'all' || (r.dataset.divisions || '').split(' ').includes(div);
+        const okInd = ind === 'all' || (r.dataset.industries || '').split(' ').includes(ind);
+        const ok = okDiv && okInd;
+        r.hidden = !ok;
+        if (ok) { shown++; r.classList.add('is-in'); }
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (count) count.textContent = String(shown);
+      if (live) live.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    if (root) {
+      root.hidden = false;
+      root.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-div]');
+        if (!btn) return;
+        div = btn.dataset.div!;
+        root.querySelectorAll('[data-div]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        apply();
+      });
+      root.querySelector<HTMLSelectElement>('[data-ind]')?.addEventListener('change', (e) => {
+        ind = (e.target as HTMLSelectElement).value;
+        apply();
+      });
+    }
+
+    // Desktop preview: the active row's thumb follows the cursor inside the list.
+    const fine = window.matchMedia('(hover: hover) and (min-width: 900px)');
+    let raf = 0;
+    list.addEventListener('pointermove', (e) => {
+      if (!fine.matches) return;
+      const row = (e.target as HTMLElement).closest<HTMLElement>('.wrow');
+      rows.forEach((r) => r.classList.toggle('is-active', r === row));
+      if (!row) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const box = row.getBoundingClientRect();
+        row.style.setProperty('--px', `${e.clientX - box.left}px`);
+        row.style.setProperty('--py', `${e.clientY - box.top}px`);
+      });
+    });
+    list.addEventListener('pointerleave', () => rows.forEach((r) => r.classList.remove('is-active')));
+  }
+  });
+</script>

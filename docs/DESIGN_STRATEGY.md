@@ -444,7 +444,7 @@ Keep:
 |---|---|---|
 | 1. Foundation ✅ | Tokens (type, spacing, motion), icon set, brand primitives (RegMark, Dieline, CropFrame, ColourBar, Register), press-wipe page transition | `/styleguide` (noindex). Done 9 Dec 2026 |
 | 2. Work ✅ | Extended work schema (brief, city, coverVideo, featured, results with a `demo` flag, credits), Work index table with division and industry filters and a cursor preview that comes into register, case study template (meta row, crop-marked cover, brief, what we did, outcome, credits, next-project chain, sticky mini-CTA) | `/work`, `/work/[slug]`. Done 9 Dec 2026. Outcomes show a `DEMO` notice until the client confirms results |
-| 3. Home | Rebuild to the 8-section wireframe in section 5 | Shorter, sharper home |
+| 3. Home ✅ | Rebuild to the 8-section wireframe in section 5: hero, brands, work index (shared `WorkIndex`), three divisions (`DivisionGrid`), process, industries, founder note (`FounderNote`, quote from /about), intent-routed start (`StartRouter`) | Home is 5,843px on desktop (was 11,843) and 6,183px at 390px (was 10,567). Lighthouse (local): performance 99, accessibility 96, SEO 100, LCP 2.1s, CLS 0, TBT 60ms. Done 10 Dec 2026 |
 | 4. Services, Industries, Studio, Contact | Templates aligned to the system; intent-routed contact; sticky mobile bar | Full site coherence |
 | 5. QA and launch prep | Accessibility audit, Lighthouse, real-device test, content pass (`DEMO` placeholders flagged) | Preview for approval. **No production deploy or merge to `main` without explicit approval** |
 

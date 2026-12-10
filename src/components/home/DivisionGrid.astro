@@ -1,0 +1,50 @@
+---
+/**
+ * Compact three-division overview for the home page: a colour-coded top rule
+ * per division (its plate colour), the promise, capability chips and links
+ * to the service pages. The long illustrated panels live in Divisions.astro.
+ */
+import { ArrowUpRight } from '@lucide/astro';
+import { DIVISIONS, SERVICES } from '../../data/services';
+---
+<ul role="list" class="dgrid">
+  {DIVISIONS.map((d, i) => (
+    <li class:list={['dgrid__item', `dgrid__item--${d.key}`]} data-reveal style={`--i:${i}`}>
+      <article aria-labelledby={`dg-${d.key}`}>
+        <p class="dgrid__k label"><span class="dgrid__no">{d.index}</span><span class="div-chip" data-division={d.key}>Division</span></p>
+        <h3 class="dgrid__name" id={`dg-${d.key}`}>{d.name}</h3>
+        <p class="dgrid__promise">{d.promise}</p>
+        <ul role="list" class="chips dgrid__caps">{d.capabilities.map((c) => <li><span class="chip">{c}</span></li>)}</ul>
+        <div class="dgrid__links">
+          {d.services.map((slug) => {
+            const s = SERVICES.find((x) => x.slug === slug)!;
+            return <a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></a>;
+          })}
+        </div>
+      </article>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
+  .dgrid__item { --plate: var(--div-brand); border-top: 3px solid var(--plate); padding-top: var(--s-5); }
+  .dgrid__item--digital { --plate: var(--div-digital); }
+  .dgrid__item--growth { --plate: var(--div-growth); }
+  .dgrid__item article { display: grid; gap: var(--s-4); align-content: start; height: 100%; grid-template-rows: auto auto auto 1fr auto; }
+  .dgrid__k { display: flex; align-items: center; gap: var(--s-3); color: var(--stone); }
+  .dgrid__no { font-weight: 600; color: var(--ink); }
+  .dgrid__name { font-size: var(--fs-subhead); font-weight: 700; letter-spacing: -0.02em; }
+  .dgrid__promise { font-family: var(--font-display); font-weight: 500; color: var(--ink-2); }
+  .dgrid__caps .chip { min-height: 1.75rem; padding-block: 0.2rem; }
+  .dgrid__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; padding-top: var(--s-2); }
+  @media (max-width: 960px) {
+    .dgrid { grid-template-columns: 1fr; gap: var(--s-6); }
+  }
+  @media (max-width: 640px) {
+    .dgrid__caps { display: none; }
+    .dgrid { gap: var(--s-5); }
+    .dgrid__item { padding-top: var(--s-4); }
+    .dgrid__item article { gap: var(--s-3); }
+  }
+</style>

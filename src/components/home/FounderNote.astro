@@ -1,0 +1,54 @@
+---
+/**
+ * Founder note: who you will actually work with. The quote is Khizar's own
+ * published wording from the About page; keep the two in step.
+ */
+import { Picture } from 'astro:assets';
+import { ArrowUpRight } from '@lucide/astro';
+import portrait from '../../assets/khizar-hayat.jpg';
+import CropFrame from '../brand/CropFrame.astro';
+import Register from '../brand/Register.astro';
+import { SITE } from '../../data/site';
+---
+<section class="section section--paper2 founder" aria-labelledby="founder-title">
+  <div class="container founder__grid">
+    <CropFrame class="founder__photo">
+      <div class="founder__img" data-reveal="image">
+        <Picture src={portrait} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 30vw, 60vw" formats={['avif', 'webp']} />
+      </div>
+    </CropFrame>
+    <div class="founder__copy">
+      <p class="label label--muted" data-reveal><span>07</span> · Who you work with</p>
+      <h2 id="founder-title" class="visually-hidden">A note from the founder</h2>
+      <blockquote class="founder__quote" data-reveal style="--i:1">
+        <p>“I started MBK to give established businesses something I rarely saw in Pakistan: one senior creative partner who understands the factory, the shelf, the screen and the sales conversation — and connects them.”</p>
+      </blockquote>
+      <p class="founder__sig" data-reveal style="--i:2">
+        <span class="founder__name"><Register>{SITE.founder}</Register></span>
+        <span class="label label--muted">{SITE.founderRole} · {SITE.location.city}</span>
+      </p>
+      <a class="link" href="/about" data-reveal style="--i:3">The full story <ArrowUpRight class="icon" aria-hidden="true" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: center; }
+  :global(.founder__photo) { grid-column: 2 / span 4; aspect-ratio: 4 / 5; background: var(--paper-3); }
+  .founder__img { width: 100%; height: 100%; overflow: hidden; }
+  .founder__img :global(img), .founder__img :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .founder__copy { grid-column: 7 / -1; display: grid; gap: var(--s-5); justify-items: start; }
+  .founder__quote { margin: 0; }
+  .founder__quote p { font-family: var(--font-display); font-size: var(--fs-heading); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: pretty; }
+  .founder__sig { display: grid; gap: var(--s-1); }
+  .founder__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 700; letter-spacing: -0.02em; }
+  @media (max-width: 900px) {
+    .founder__grid { grid-template-columns: 7rem minmax(0, 1fr); align-items: start; }
+    :global(.founder__photo) { grid-column: 1; }
+    .founder__copy { grid-column: 2; gap: var(--s-4); }
+    .founder__quote p { font-size: var(--fs-subhead); line-height: 1.3; }
+  }
+  @media (max-width: 480px) {
+    .founder__grid { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  }
+</style>
