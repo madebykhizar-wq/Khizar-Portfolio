@@ -86,7 +86,7 @@ const routes = [
   .start__glyph { color: var(--vermilion); }
   .start__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 600; letter-spacing: -0.02em; }
   .start__body { font-size: var(--fs-small); color: var(--on-night-soft); }
-  .start__mail { font-size: var(--fs-small); color: var(--on-night); word-break: break-all; text-underline-offset: 0.2em; }
+  .start__mail { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--fs-small); color: var(--on-night); word-break: break-all; text-underline-offset: 0.2em; }
   .start__go { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-small); font-weight: 600; color: var(--on-night); }
   .start__go :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
   a.start__card:hover .start__go :global(.icon) { transform: translate(2px, -2px); }

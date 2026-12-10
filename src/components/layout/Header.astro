@@ -9,7 +9,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
 ---
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a href="/" class="site-header__brand" aria-label="Made By Khizar — home">
+    <a href="/" class="site-header__brand">
       <Logo />
     </a>
 
@@ -124,6 +124,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .site-header.is-menu-open .menu-toggle { background: var(--on-night); color: var(--ink); }
   /* Over a dark hero (home): light text until the glass capsule appears */
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) { color: var(--on-night); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) :global(.logo__sub) { opacity: 0.85; }
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-nav a[aria-current='page'] { color: var(--vermilion); }
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle { border-color: rgb(255 255 255 / 0.25); }
   .site-header__brand { text-decoration: none; }
