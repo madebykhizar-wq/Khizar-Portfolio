@@ -42,7 +42,7 @@ const tiers = [
 ];
 const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gluten Free', 'Halal Certified', 'FSC Certified Sustainable Pack', 'High Protein', 'Artisanal Small Batch'];
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/tools/packaging-brief', title, description), app, breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} stickyBar={false} schema={[webPage('/tools/packaging-brief', title, description), app, breadcrumbs(crumbs)]}>
   <PageHero
     eyebrow="Free tool · Packaging Intelligence"
     title="Packaging strategy <em>before production.</em>"

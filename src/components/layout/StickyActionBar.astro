@@ -1,0 +1,68 @@
+---
+/**
+ * Mobile-only action bar: "Start a project" + WhatsApp, always one thumb away.
+ * Shows once the visitor has scrolled past the first screen, hides again when
+ * a page's own closing CTA or the footer is on screen, while the cookie
+ * banner is open, and on pages that opt out (contact).
+ * Analytics: the WhatsApp link is tracked by href; Start sends cta_click.
+ */
+import { ArrowUpRight, MessageCircle } from '@lucide/astro';
+import { SITE } from '../../data/site';
+---
+<div class="sab" data-sab hidden>
+  <a class="btn btn--accent sab__start" href="/contact" data-cta="sticky_bar_start">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+  <a class="sab__wa" href={SITE.whatsappMessage} target="_blank" rel="noopener" aria-label="WhatsApp Khizar (opens in a new tab)">
+    <MessageCircle class="icon" aria-hidden="true" />
+  </a>
+</div>
+
+<style>
+  .sab { display: none; }
+  @media (max-width: 900px) {
+    .sab {
+      position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter);
+      bottom: max(var(--s-3), env(safe-area-inset-bottom));
+      display: flex; gap: var(--s-2); padding: var(--s-2);
+      background: rgb(20 19 17 / 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--radius-pill);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
+      transform: translateY(160%); transition: transform var(--dur-3) var(--ease-out);
+    }
+    .sab[hidden] { display: none; }
+    .sab.is-on { transform: none; }
+    .sab__start { flex: 1; justify-content: center; min-height: 2.75rem; }
+    .sab__wa {
+      flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+      color: var(--on-night); border: 1px solid rgb(255 255 255 / 0.2);
+    }
+    .sab__wa:hover, .sab__wa:focus-visible { border-color: var(--on-night); }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    .sab { transition: none; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sab]');
+  if (bar) {
+    bar.hidden = false;
+    // Sections that already offer a way to start: hide the bar while they show.
+    const ends = document.querySelectorAll('.cta, .start, #site-footer, .cs-next, [data-sab-hide]');
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      update();
+    });
+    ends.forEach((el) => io.observe(el));
+    const consent = document.querySelector<HTMLElement>('[data-consent]');
+    function update() {
+      const past = window.scrollY > window.innerHeight * 0.8;
+      const consentOpen = !!consent && !consent.hidden && consent.offsetParent !== null;
+      const on = past && visible.size === 0 && !consentOpen;
+      bar!.classList.toggle('is-on', on);
+      bar!.inert = !on;
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

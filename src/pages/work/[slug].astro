@@ -325,6 +325,8 @@ const nextData = next.entry.data;
   .cs-sticky__q { font-size: var(--fs-small); }
   .cs-sticky :global(.btn) { min-height: 2.5rem; }
 
+  /* On phones the site-wide sticky bar takes this job. */
+  @media (max-width: 900px) { .cs-sticky { display: none; } }
   @media (max-width: 960px) {
     .cs-hero__sum, .cs-story__aside, .cs-story__main, .cs-gal__text, .cs-gal__imgs { grid-column: 1 / -1; }
     .cs-story__aside, .cs-gal__text { position: static; }

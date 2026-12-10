@@ -10,6 +10,7 @@ import Seo from '../components/layout/Seo.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import CookieConsent from '../components/layout/CookieConsent.astro';
+import StickyActionBar from '../components/layout/StickyActionBar.astro';
 import { organization, person, website } from '../lib/schema';
 
 interface Props {
@@ -21,8 +22,10 @@ interface Props {
   schema?: Record<string, unknown>[];
   published?: Date;
   bodyClass?: string;
+  /** Mobile sticky 'Start a project' bar. Off on pages that are the destination (contact). */
+  stickyBar?: boolean;
 }
-const { schema = [], bodyClass, ...seo } = Astro.props;
+const { schema = [], bodyClass, stickyBar = true, ...seo } = Astro.props;
 const fullSchema = [organization(), person(), website(), ...schema];
 ---
 <!doctype html>
@@ -62,6 +65,7 @@ const fullSchema = [organization(), person(), website(), ...schema];
       <slot />
     </main>
     <Footer />
+    {stickyBar && <StickyActionBar />}
     <CookieConsent />
     <script>
       import '../scripts/site';

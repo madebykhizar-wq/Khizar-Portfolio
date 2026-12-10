@@ -5,7 +5,6 @@ import PageHero from '../../components/ui/PageHero.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import Icon from '../../components/ui/Icon.astro';
 import Ecosystem from '../../components/diagrams/Ecosystem.astro';
-import Journey from '../../components/diagrams/Journey.astro';
 import ProcessTimeline from '../../components/diagrams/ProcessTimeline.astro';
 import Engagements from '../../components/home/Engagements.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
@@ -39,7 +38,7 @@ const itemList = {
   </section>
 
   {DIVISIONS.map((d) => (
-    <section class:list={['section', 'svcx-div', d.key === 'growth' ? 'section--night' : d.key === 'digital' ? 'section--paper2' : '']} id={d.key} aria-labelledby={`svcx-${d.key}`}>
+    <section class:list={['section', 'svcx-div', d.key === 'digital' ? 'section--paper2' : '']} id={d.key} aria-labelledby={`svcx-${d.key}`}>
       <div class="container">
         <div class="svcx-div__head">
           <p class="div-chip" data-division={d.key}>Division {d.index}</p>
@@ -68,13 +67,6 @@ const itemList = {
       </div>
     </section>
   ))}
-
-  <section class="section" aria-labelledby="journey-title-s">
-    <div class="container">
-      <SectionHead slug="Service journey" title="Start anywhere. <em>Connect everything.</em>" id="journey-title-s" intro="Most clients start with one need — a new identity, packaging range or website — and add the next piece when it makes sense." />
-      <Journey />
-    </div>
-  </section>
 
   <section class="section section--night" aria-labelledby="process-title-s">
     <div class="container">

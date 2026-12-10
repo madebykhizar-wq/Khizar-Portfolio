@@ -152,7 +152,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <CtaBand title={`Ready to talk about <em>${service.navName.toLowerCase()}?</em>`} />
+  <CtaBand title={`Ready to talk about <em>${service.navName.toLowerCase()}?</em>`} service={service.slug} cta={`service_${service.slug}`} />
 </BaseLayout>
 
 <style>

@@ -9,18 +9,38 @@ import Pictogram from '../ui/Pictogram.astro';
 import ColourBar from '../brand/ColourBar.astro';
 import { SITE } from '../../data/site';
 
+interface Props {
+  /** Title HTML; <em> renders in vermilion. */
+  title?: string;
+  intro?: string;
+  label?: string;
+  /** Service slug to preselect on /contact. */
+  service?: string;
+  /** Prefix for the cta_click labels (home_router, service_router, …). */
+  ctaPrefix?: string;
+}
+const {
+  title = 'Start where it <em>makes sense.</em>',
+  intro = 'Khizar replies personally, usually within one working day.',
+  label = 'Start',
+  service,
+  ctaPrefix = 'router',
+} = Astro.props;
+const projectHref = service ? `/contact?service=${service}` : '/contact';
+const uid = `start-${Math.random().toString(36).slice(2, 8)}`;
+
 const routes = [
-  { k: 'New project', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: '/contact', cta: 'home_router_project', glyph: 'identity', label: 'Start a project' },
-  { k: 'Packaging brief', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: 'home_router_brief', glyph: 'sku', label: 'Open the brief tool' },
+  { k: 'New project', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: projectHref, cta: `${ctaPrefix}_project`, glyph: 'identity', label: 'Start a project' },
+  { k: 'Packaging brief', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: `${ctaPrefix}_brief`, glyph: 'sku', label: 'Open the brief tool' },
   { k: 'Quick question', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, glyph: 'chat', label: 'WhatsApp Khizar' },
 ];
 ---
-<section class="section section--night on-night start" aria-labelledby="start-title">
+<section class="section section--night on-night start" aria-labelledby={uid}>
   <div class="container">
     <div class="start__head">
-      <p class="label start__k" data-reveal><ColourBar /> 08 · Start</p>
-      <h2 id="start-title" class="start__title" data-reveal-lines>Start where it <em>makes sense.</em></h2>
-      <p class="start__intro" data-reveal style="--i:1">Khizar replies personally, usually within one working day.</p>
+      <p class="label start__k" data-reveal><ColourBar /> {label}</p>
+      <h2 id={uid} class="start__title" data-reveal-lines set:html={title} />
+      <p class="start__intro" data-reveal style="--i:1">{intro}</p>
     </div>
     <ul role="list" class="start__grid">
       {routes.map((r, i) => (
@@ -33,7 +53,7 @@ const routes = [
           </a>
         </li>
       ))}
-      <li class="start__item" data-reveal style="--i:3">
+      <li class="start__item start__item--email" data-reveal style="--i:3">
         <div class="start__card start__card--email">
           <span class="start__glyph"><Pictogram name="browser" size="md" /></span>
           <span class="start__name">Email</span>
@@ -74,7 +94,9 @@ const routes = [
   .start__copy:hover, .start__copy:focus-visible { border-color: var(--on-night); }
   @media (max-width: 1100px) { .start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) {
-    .start__head { margin-bottom: var(--s-6); }
+    .start__head { margin-bottom: var(--s-5); gap: var(--s-3); }
+    /* The footer directly below repeats the email with a copy button. */
+    .start__item--email { display: none; }
     .start__grid { grid-template-columns: 1fr; gap: var(--s-3); }
     .start__card { grid-template-columns: auto 1fr; grid-template-rows: auto; column-gap: var(--s-4); row-gap: var(--s-1); padding: var(--s-4); }
     .start__glyph { grid-row: 1 / span 3; }
