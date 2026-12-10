@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Package, CalendarCheck, Store, Fingerprint, PenTool, MonitorSmartphone, Camera, TrendingUp } from '@lucide/astro';
+import { ArrowUpRight, Clock, Package, CalendarCheck, Store, Fingerprint, PenTool, MonitorSmartphone, Camera, TrendingUp } from '@lucide/astro';
 import { PROOF } from '../../data/site';
 
 const icons = [Package, CalendarCheck, Store, Fingerprint];
@@ -24,6 +24,10 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     <i class="hero__sheen"></i>
   </div>
   <div class="container hero__inner">
+    <p class="hero__time" data-intro>
+      <Clock class="icon" aria-hidden="true" />
+      <span>Gujranwala, Pakistan · <time data-pkt>UTC+5</time> PKT</span>
+    </p>
     <p class="hero__eyebrow label" data-intro>
       <span class="hero__pulse" aria-hidden="true"></span> Founder-led creative studio
     </p>
@@ -86,8 +90,8 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   /* Dark hero that fills exactly one screen on every device, sits under the
      floating header, and has a living gradient in the brand plates. */
   .hero {
-    /* "Creating digital growth." is ~9.93em wide in Outfit; 10.2 leaves a small safety margin */
-    --title: min(5.75rem, calc((100vw - 2 * var(--gutter)) / 10.2));
+    /* "Creating digital growth." is ~9.8em wide in Outfit at this tracking; 9.95 leaves a small margin */
+    --title: min(6.25rem, calc((100vw - 2 * var(--gutter)) / 9.95));
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -118,7 +122,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     will-change: transform;
     /* pointer parallax, set from the script below (desktop only) */
     translate: calc(var(--mx, 0) * var(--depth, 1) * 1vmax) calc(var(--my, 0) * var(--depth, 1) * 1vmax);
-    transition: translate 1.2s var(--ease-out);
+    transition: translate 0.8s var(--ease-out);
   }
   .hero__blob--a { --depth: 2.2; width: 44vmax; height: 44vmax; left: -16vmax; top: -14vmax; background: radial-gradient(circle at 40% 40%, var(--vermilion), color-mix(in srgb, var(--vermilion) 30%, transparent) 70%); }
   .hero__blob--b { --depth: -1.8; width: 42vmax; height: 42vmax; right: -16vmax; top: 4%; background: radial-gradient(circle at 60% 40%, var(--cobalt), color-mix(in srgb, var(--cobalt) 25%, transparent) 70%); opacity: 0.55; }
@@ -130,11 +134,11 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgb(255 255 255 / 0.05) 40deg, transparent 90deg, transparent 200deg, rgb(255 255 255 / 0.04) 240deg, transparent 290deg);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__blob--a { animation: blob-a 16s ease-in-out infinite; }
-    .hero__blob--b { animation: blob-b 19s ease-in-out infinite; }
-    .hero__blob--c { animation: blob-c 14s ease-in-out infinite; }
-    .hero__blob--d { animation: blob-d 11s ease-in-out infinite; }
-    .hero__sheen { animation: sheen 28s linear infinite; }
+    .hero__blob--a { animation: blob-a 8s ease-in-out infinite; }
+    .hero__blob--b { animation: blob-b 9.5s ease-in-out infinite; }
+    .hero__blob--c { animation: blob-c 7s ease-in-out infinite; }
+    .hero__blob--d { animation: blob-d 5.5s ease-in-out infinite; }
+    .hero__sheen { animation: sheen 12s linear infinite; }
   }
   @keyframes blob-a {
     0%, 100% { transform: translate(0, 0) scale(1); }
@@ -159,6 +163,14 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   /* ---- Content: everything centred ------------------------------------- */
   .hero__inner { display: grid; justify-items: center; text-align: center; gap: clamp(1rem, 0.3rem + 2.2vh, 1.75rem); width: 100%; }
 
+  .hero__time {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: min(0.8125rem, 3.3vw); color: var(--on-night-soft); letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+    margin-bottom: -0.35rem;
+  }
+  .hero__time :global(.icon) { width: 0.95em; height: 0.95em; color: var(--vermilion); }
+  .hero__time time { color: var(--on-night); font-weight: 600; }
   .hero__eyebrow {
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.3rem 0.7rem 0.3rem 0.6rem;
@@ -167,7 +179,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     background: rgb(255 255 255 / 0.06);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     color: var(--on-night);
-    font-size: 0.6875rem;
+    font-size: min(0.6875rem, 2.9vw);
     letter-spacing: 0.12em;
   }
   .hero__pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--vermilion); flex: none; }
@@ -180,7 +192,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   @keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
 
   /* Title: always exactly two lines; the size follows the screen width. */
-  .hero__title { color: var(--on-night); font-size: var(--title); line-height: 1.02; letter-spacing: -0.045em; max-width: none; }
+  .hero__title { color: var(--on-night); font-size: var(--title); line-height: 1.02; letter-spacing: -0.05em; max-width: none; }
   .hero__title .line-mask { white-space: nowrap; }
   .hero__title .line-mask > span { display: inline-block; }
   /* room inside the mask for the growth curve */
@@ -244,6 +256,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 18px 40px -18px rgb(0 0 0 / 0.7);
     transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease-out);
   }
+  .hero__float.is-clash, .hero__spark.is-clash { visibility: hidden; }
   .hero__float:hover { border-color: rgb(255 255 255 / 0.35); background: linear-gradient(140deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 70%); }
   .hero__float:focus-visible { outline: 2px solid var(--on-night); outline-offset: 3px; }
   .hero__float-icon {
@@ -257,8 +270,8 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   .hero__float-text small { font-size: 0.75rem; color: var(--on-night-soft); }
   .hero__float--tl { left: clamp(1.5rem, 4vw, 5rem); top: calc(var(--header-h) + 10%); }
   .hero__float--tr { right: clamp(1.5rem, 4vw, 5rem); top: calc(var(--header-h) + 16%); }
-  .hero__float--bl { left: clamp(1.5rem, 4.5vw, 6rem); bottom: 34%; }
-  .hero__float--br { right: clamp(1.5rem, 5vw, 6.5rem); bottom: 27%; }
+  .hero__float--bl { left: clamp(1.5rem, 4vw, 5rem); bottom: 13%; }
+  .hero__float--br { right: clamp(1.5rem, 4vw, 5rem); bottom: 17%; }
   .hero__spark {
     position: absolute; right: clamp(9rem, 17vw, 20rem); top: calc(var(--header-h) + 6%);
     display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
@@ -277,11 +290,11 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     .hero__float { padding: 0.4rem; border-radius: 0.9rem; }
     .hero__float-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hero__float-icon { width: 2rem; height: 2rem; border-radius: 0.6rem; }
-    .hero__float--tl { left: 7%; top: calc(var(--header-h) + 5%); }
-    .hero__float--tr { right: 10%; top: calc(var(--header-h) + 9%); }
-    .hero__float--bl { left: 12%; bottom: 13%; top: auto; }
-    .hero__float--br { right: 8%; bottom: 16%; }
-    .hero__spark { right: auto; left: 30%; top: calc(var(--header-h) + 12%); width: 2rem; height: 2rem; }
+    .hero__float--tl { left: 7%; top: calc(var(--header-h) + 3.5%); }
+    .hero__float--tr { right: 9%; top: calc(var(--header-h) + 6%); }
+    .hero__float--bl { left: 11%; bottom: 5.5rem; top: auto; }
+    .hero__float--br { right: 9%; bottom: 7.75rem; }
+    .hero__spark { right: auto; left: 36%; top: calc(var(--header-h) + 2.5%); width: 2rem; height: 2rem; }
     .hero__spark :global(.icon) { width: 0.95rem; height: 0.95rem; }
   }
   @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
@@ -302,7 +315,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   .hero__ribbon ul { display: flex; align-items: center; flex: none; }
   .hero__ribbon li {
     display: flex; align-items: center; gap: 1.25rem; padding-right: 1.25rem;
-    font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+    font-size: min(0.75rem, 3.1vw); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
     color: var(--on-night-soft);
   }
   .hero__ribbon li::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); opacity: 0.8; }
@@ -313,7 +326,9 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
 
   @media (max-width: 760px) {
     /* on phones the title uses (almost) the full screen width */
-    .hero { --title: calc((100vw - 2rem) / 10.2); }
+    .hero { --title: calc((100vw - 24px) / 9.95); }
+    /* the title is wider than the padded container: centre it on the full screen width */
+    .hero__title { width: 100vw; margin-inline: calc(50% - 50vw); }
   }
   @media (max-width: 760px) {
     .hero { padding-top: calc(var(--header-h) + 0.5rem); }
@@ -325,9 +340,14 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     .hero__ctas .btn { min-height: 2.5rem; padding: 0.45rem 1rem; white-space: nowrap; }
     .hero__proof { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: var(--s-3) var(--s-5); width: 100%; }
     .hero__proof li { justify-content: flex-start; }
-    .hero__proof-icon { width: 2rem; height: 2rem; }
-    .hero__proof-text { display: grid; font-size: 0.8125rem; }
-    .hero__proof-text strong { font-size: 1.0625rem; line-height: 1.1; }
+    .hero__proof-icon { width: min(2rem, 8.5vw); height: min(2rem, 8.5vw); }
+    .hero__proof { gap: min(0.75rem, 3vw) min(1.25rem, 5vw); }
+    .hero__proof-text { display: grid; font-size: min(0.8125rem, 3.4vw); }
+    .hero__proof-text strong { font-size: min(1.0625rem, 4.4vw); line-height: 1.1; }
+    /* Subheading: always two lines, even with a larger phone text size.
+       The text is ~41.4em long, so (width / 22.5) keeps it to two lines. */
+    .hero__sub { max-width: none; font-size: min(clamp(0.9375rem, 0.85rem + 0.45vw, 1.1875rem), calc((100vw - 32px) / 22.5)); }
+    .hero__ctas .btn { font-size: min(var(--fs-small), 3.6vw); }
   }
   @media (max-width: 340px) {
     .hero__ctas { flex-wrap: wrap; }
@@ -341,6 +361,40 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
 </style>
 
 <script>
+  // Live Pakistan time (PKT, UTC+5) above the eyebrow.
+  const pkt = document.querySelector<HTMLElement>('[data-pkt]');
+  if (pkt) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' });
+    const tick = () => { const d = new Date(); pkt.textContent = fmt.format(d); pkt.setAttribute('datetime', d.toISOString()); };
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  // Hide any floating bubble that would sit on top of text (larger phone text
+  // sizes, short screens). Checked against the resting position.
+  const floats = [...document.querySelectorAll<HTMLElement>('.hero__float, .hero__spark')];
+  const blocks = [...document.querySelectorAll<HTMLElement>('.hero__time, .hero__eyebrow, .hero__title .line-mask > span, .hero__sub, .hero__ctas, .hero__proof li, .hero__ribbon, .site-header')];
+  const clash = () => {
+    const pad = 6;
+    const rects = blocks.map((b) => b.getBoundingClientRect());
+    for (const f of floats) {
+      if (!f.offsetParent) continue;
+      // resting box (ignores the bobbing animation), plus the 10px it bobs upwards
+      const h = (f.offsetParent as HTMLElement).getBoundingClientRect();
+      const left = h.left + f.offsetLeft, top = h.top + f.offsetTop - 10;
+      const right = left + f.offsetWidth, bottom = h.top + f.offsetTop + f.offsetHeight;
+      const hit = rects.some((b) => left - pad < b.right && right + pad > b.left && top - pad < b.bottom && bottom + pad > b.top);
+      f.classList.toggle('is-clash', hit);
+    }
+  };
+  clash();
+  document.fonts?.ready.then(clash);
+  // the intro slides the text in; measure again once it has settled
+  setTimeout(clash, 1900);
+  addEventListener('resize', clash, { passive: true });
+  const inner = document.querySelector('.hero__inner');
+  if (inner && 'ResizeObserver' in window) new ResizeObserver(() => clash()).observe(inner);
+
   // Pointer parallax on the gradient (desktop, motion allowed). The blobs drift
   // a little against the cursor so the background feels alive.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
