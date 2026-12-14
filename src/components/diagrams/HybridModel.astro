@@ -33,6 +33,7 @@ const pts = specialists.map((s) => ({ ...s, x: cx + R * Math.cos((s.angle * Math
     <text x={cx} y={cy - 6} text-anchor="middle" class="hy-core-t">Khizar</text>
     <text x={cx} y={cy + 16} text-anchor="middle" class="hy-core-s">DIRECTION &amp; CONTACT</text>
   </svg>
+  <ul role="list" class="hybrid__list" aria-hidden="true">{specialists.map((sp) => <li>{sp.label}</li>)}</ul>
 </figure>
 <style>
   .hybrid svg { width: 100%; height: auto; overflow: visible; }
@@ -48,6 +49,15 @@ const pts = specialists.map((s) => ({ ...s, x: cx + R * Math.cos((s.angle * Math
   .hy-core-s { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; fill: var(--vermilion); }
   @media (prefers-reduced-motion: no-preference) {
     .hy-orbit { animation: spin 60s linear infinite; transform-origin: 300px 260px; }
+  }
+  .hybrid__list { display: none; }
+  @media (max-width: 600px) {
+    .hy-label { display: none; }
+    .hy-ai-t { font-size: 17px; }
+    .hy-core-t { font-size: 30px; transform: translateY(8px); }
+    .hy-core-s { display: none; }
+    .hybrid__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: var(--s-4); }
+    .hybrid__list li { font-size: var(--fs-small); padding: 0.3rem 0.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); }
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>

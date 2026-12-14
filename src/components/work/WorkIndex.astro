@@ -186,6 +186,10 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
     .wrow__year { display: none; }
     .wrow__go { grid-area: go; }
     .wrow__name { font-size: var(--fs-body); }
+    .wbar__filters { width: 100%; flex-wrap: nowrap; flex-direction: column; align-items: stretch; }
+    .wseg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+    .wseg::-webkit-scrollbar { display: none; }
+    .wseg button { flex: none; }
   }
 </style>
 
