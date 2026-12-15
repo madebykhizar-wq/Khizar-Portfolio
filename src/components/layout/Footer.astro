@@ -74,6 +74,9 @@ const GROUPS: { title: string; links: FLink[] }[] = [
 
 <style>
   .site-footer { padding-top: var(--section); overflow: hidden; }
+  /* When the page ends on a dark band (the Start section), it and the footer
+     share one background: don't double the gap between them. */
+  :global(main:has(> .section--night:last-child)) + .site-footer { padding-top: calc(var(--section) * 0.5); }
   .site-footer__top {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);

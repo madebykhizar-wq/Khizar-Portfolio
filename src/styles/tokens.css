@@ -102,7 +102,7 @@
   --s-8: 5rem;      /* 80 */
   --s-9: var(--s-8);  /* legacy */
   --s-10: var(--s-8); /* legacy */
-  --section: clamp(3rem, 2.4rem + 2.6vw, 5rem); /* 48 → 80px */
+  --section: clamp(3rem, 1.6667rem + 5.926vw, 7rem); /* 48 → 112px: section padding, phone → desktop */
 
   /* ---- Layout ---- */
   --max: 1440px;

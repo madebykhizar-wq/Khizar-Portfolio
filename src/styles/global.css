@@ -132,7 +132,13 @@ p { text-wrap: pretty; }
   padding-inline: var(--gutter);
 }
 .section { padding-block: var(--section); position: relative; }
-.section--tight { padding-block: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); }
+.section--tight { padding-block: clamp(2.5rem, 1.6667rem + 3.7037vw, 5rem); } /* 40 → 80px */
+/* Two sections on the same background read as one band: keep a single
+   section gap between them instead of doubling it. */
+.section:not(.section--paper2, .section--night) + .section:not(.section--paper2, .section--night),
+.section--paper2 + .section--paper2,
+.section--night + .section--night,
+:is(.page-hero:not(.section--night), .ab-hero) + .section:not(.section--paper2, .section--night) { padding-top: 0; }
 .section--paper2 { background: var(--paper-2); }
 .section--night {
   background: var(--night);
@@ -156,7 +162,7 @@ p { text-wrap: pretty; }
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--s-5) var(--col-gap);
   align-items: end;
-  margin-bottom: clamp(1.25rem, 0.8rem + 2.6vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 0.9167rem + 2.5926vw, 4rem); /* 24 → 64px */
 }
 .section-head__slug { grid-column: 1 / -1; }
 .section-head__title { grid-column: 1 / span 8; }
