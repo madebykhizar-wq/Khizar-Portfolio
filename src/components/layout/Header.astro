@@ -24,7 +24,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     </nav>
 
     <div class="site-header__actions">
-      <a href="/contact" class="btn btn--accent site-header__cta" data-cta="header_start_project">
+      <a href="/contact" class="btn btn--accent site-header__cta" data-cta="header_start_project" data-magnetic>
         <span>Start a project</span><ArrowUpRight class="icon" aria-hidden="true" />
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
@@ -124,7 +124,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .site-header.is-menu-open .menu-toggle { background: var(--on-night); color: var(--ink); }
   /* Over a dark hero (home): light text until the glass capsule appears */
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) { color: var(--on-night); }
-  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) :global(.logo__sub) { opacity: 0.85; }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) :global(.logo__sub) { color: var(--on-night-soft); }
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-nav a[aria-current='page'] { color: var(--vermilion); }
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle { border-color: var(--glass-24); }
   .site-header__brand { display: flex; align-items: center; text-decoration: none; padding-block: 0.75rem; margin-block: -0.75rem; }

@@ -22,7 +22,7 @@ const shapes = ['wide', 'tall', 'square', 'square', 'tall'];
       return (
         <li class:list={['wshow__item', `wshow__item--${shape}`]}>
           <a class="wshow__link" href={`/work/${p.slug}`} data-cta={`home_work_${p.slug}`} data-cursor="View">
-            <div class="wshow__media" data-reveal="image">
+            <div class="wshow__media" data-reveal="image" data-tilt="5">
               <Media media={leadImage(p)} alt={`${p.title}: ${d.sector}`} sizes={shape === 'wide' ? '(min-width: 900px) 92vw, 100vw' : '(min-width: 900px) 46vw, 100vw'} eager={i === 0} />
             </div>
             <div class="wshow__cap">
@@ -48,12 +48,12 @@ const shapes = ['wide', 'tall', 'square', 'square', 'tall'];
   .wshow__item--wide { grid-column: 1 / -1; }
   .wshow__item:nth-child(even):not(.wshow__item--wide) { margin-top: clamp(0rem, 8vw, 8rem); }
   .wshow__link { display: grid; gap: var(--s-4); text-decoration: none; color: inherit; }
-  .wshow__media { position: relative; overflow: hidden; border-radius: var(--radius-l); background: var(--paper-3); aspect-ratio: 4 / 5; }
+  .wshow__media { position: relative; overflow: hidden; border-radius: var(--radius-l); background: var(--paper-3); aspect-ratio: 4 / 5; box-shadow: 0 40px 70px -45px rgb(var(--ink-rgb) / 0.6); }
   .wshow__item--wide .wshow__media { aspect-ratio: 21 / 9; }
   .wshow__item--square .wshow__media { aspect-ratio: 1; }
   .wshow__media :global(img), .wshow__media :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 1.2s var(--ease-out); }
   .wshow__link:hover .wshow__media :global(img), .wshow__link:focus-visible .wshow__media :global(img) { transform: scale(1.05); }
-  .wshow__cap { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .wshow__cap { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: var(--s-4); padding: var(--s-2) var(--s-2) 0; }
   .wshow__name { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); letter-spacing: -0.035em; line-height: 1; transition: color var(--dur-2); }
   .wshow__link:hover .wshow__name, .wshow__link:focus-visible .wshow__name { color: var(--vermilion-ink); }
   .wshow__no { color: var(--vermilion-ink); }

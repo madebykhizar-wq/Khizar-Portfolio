@@ -156,8 +156,8 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
 <style>
   .pb__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .pb__aside { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-  .pb__how { display: grid; border-top: 1px solid var(--line); }
-  .pb__how li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .pb__how { display: grid; }
+  .pb__how li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-4) 0; }
   .pb__how .label { color: var(--vermilion-ink); }
   .pb__disc { display: flex; gap: 0.6rem; font-size: var(--fs-small); padding: var(--s-4); border: 1px dashed var(--line-strong); }
   .pb__disc :global(.icon) { color: var(--ochre-ink); margin-top: 0.15rem; }
@@ -178,7 +178,7 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
   @keyframes spin { to { transform: rotate(360deg); } }
   .pb__result { display: grid; gap: var(--s-6); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--ink); }
   .pb__result[hidden] { display: none; }
-  .pb__result section { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .pb__result section { display: grid; gap: var(--s-3); padding-top: var(--s-5); }
   .pb__result h3.label { color: var(--vermilion-ink); }
   .pb__rhead :global(.tags li) { font-size: var(--fs-small); }
   .pb__rhead { display: grid; gap: var(--s-3); }
@@ -193,7 +193,7 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
   .pb__risks { display: grid; gap: 0.6rem; }
   .pb__risks > :global(div) { padding: var(--s-4); border-left: 3px solid var(--ochre); background: var(--paper-2); display: grid; gap: 0.25rem; }
   .pb__discl { font-size: var(--fs-small); }
-  .pb__actions { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .pb__actions { padding-top: var(--s-5); }
   @media (max-width: 960px) {
     .pb__aside, .pb__main { grid-column: 1 / -1; position: static; }
   }

@@ -52,7 +52,7 @@ const [lead, ...rest] = posts;
   .ins-lead__go { position: absolute; top: clamp(2rem, 1rem + 4vw, 4.5rem); right: clamp(2rem, 1rem + 4vw, 4.5rem); width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--vermilion); color: var(--ink); transition: transform var(--dur-2) var(--ease-out); }
   .ins-lead:hover .ins-lead__go { transform: rotate(45deg); }
   .ins-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); margin-top: var(--col-gap); }
-  .ins-list a { display: grid; gap: var(--s-3); padding: var(--s-6) 0; border-top: 1px solid var(--ink); text-decoration: none; align-content: start; height: 100%; }
+  .ins-list a { display: grid; gap: var(--s-3); padding: var(--s-6) 0; text-decoration: none; align-content: start; height: 100%; }
   .ins-list a:hover h2 { color: var(--vermilion-ink); }
   .ins-note { margin-top: var(--s-7); max-width: 60ch; }
   @media (max-width: 860px) { .ins-list { grid-template-columns: 1fr; } .ins-lead__go { display: none; } }
