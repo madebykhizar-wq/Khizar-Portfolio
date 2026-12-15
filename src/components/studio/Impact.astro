@@ -1,0 +1,74 @@
+---
+import Icon from '../ui/Icon.astro';
+import Pattern from './Pattern.astro';
+import { IMPACT } from '../../data/studio';
+// Decorative bar rhythm for the 450+ card (illustrative, not data).
+const bars = [22, 30, 26, 38, 34, 46, 52, 48, 62, 70, 66, 82, 90, 100];
+---
+<section class="k-sec k-impact" id="impact" aria-labelledby="impact-title">
+  <div class="k-wrap">
+    <div class="k-head k-head--split">
+      <div class="k-head__lead">
+        <p class="k-eyebrow" data-reveal>{IMPACT.eyebrow}</p>
+        <h2 id="impact-title" class="k-h2" data-reveal style="--d:.06s">Creative experience. <span class="k-serif">Practical expertise.</span></h2>
+      </div>
+      <p class="k-lede" data-reveal style="--d:.12s">{IMPACT.text}</p>
+    </div>
+
+    <div class="k-impact__grid">
+      <article class="k-feat" data-reveal aria-labelledby="feat-title">
+        <div class="k-feat__art" aria-hidden="true"><Pattern variant="waves" lines={34} seed={5} /></div>
+        <p class="k-feat__label">Featured Highlight</p>
+        <p class="k-feat__value" aria-hidden="true">{IMPACT.featured.value}</p>
+        <h3 id="feat-title"><span class="k-sr">{IMPACT.featured.value} </span>{IMPACT.featured.title}</h3>
+        <p class="k-feat__text">{IMPACT.featured.text}</p>
+        <div class="k-feat__bars" aria-hidden="true">
+          {bars.map((h, i) => <span style={`--h:${h}%;--i:${i}`}></span>)}
+        </div>
+      </article>
+
+      <ul class="k-stats">
+        {IMPACT.highlights.map((h, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <strong>{h.value}</strong>
+            <span>{h.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="k-impact__cta" data-reveal>
+      <a href={IMPACT.cta.href} class="k-btn k-btn--ghost">{IMPACT.cta.label} <Icon name="ArrowUpRight" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .k-impact__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.25rem; margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .k-feat { position: relative; overflow: hidden; display: grid; align-content: end; gap: 0.9rem; min-height: 30rem; padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: var(--r-lg); border: 1px solid var(--k-line); background: radial-gradient(100% 100% at 100% 0%, #27292c, #0d0d0e 70%); isolation: isolate; }
+  .k-feat__art { position: absolute; inset: 0; z-index: -1; opacity: 0.35; mask-image: linear-gradient(200deg, #000, transparent 65%); }
+  .k-feat__label { position: absolute; top: clamp(1.75rem, 3vw, 2.75rem); left: clamp(1.75rem, 3vw, 2.75rem); font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--k-soft); }
+  .k-feat__value { font-family: var(--f-display); font-weight: 600; font-size: clamp(5rem, 12vw, 9.5rem); letter-spacing: -0.06em; line-height: 0.85; color: var(--k-white); }
+  .k-feat h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .k-feat__text { max-width: 30rem; font-size: 0.98rem; }
+  .k-feat__bars { position: absolute; right: clamp(1.75rem, 3vw, 2.75rem); top: clamp(1.75rem, 3vw, 2.75rem); display: flex; align-items: flex-end; gap: 5px; height: 6.5rem; }
+  .k-feat__bars span { width: 7px; height: var(--h); border-radius: 2px; background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.25)); transform-origin: bottom; }
+  .k-motion .k-feat:not(.is-in) .k-feat__bars span { transform: scaleY(0); }
+  .k-feat__bars span { transition: transform 0.9s var(--ease); transition-delay: calc(0.3s + var(--i) * 0.04s); }
+
+  .k-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .k-stats li { display: grid; align-content: space-between; gap: 2rem; padding: 1.75rem; border-radius: var(--r-lg); border: 1px solid var(--k-line); background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 60%); transition: border-color 0.4s var(--ease); }
+  .k-stats li:hover { border-color: var(--k-line-2); }
+  .k-stats strong { font-family: var(--f-display); font-weight: 600; font-size: clamp(2.2rem, 3.6vw, 3rem); color: var(--k-white); letter-spacing: -0.04em; line-height: 1; }
+  .k-stats span { font-size: 0.92rem; color: var(--k-soft); line-height: 1.4; }
+  .k-impact__cta { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+
+  @media (max-width: 900px) {
+    .k-impact__grid { grid-template-columns: 1fr; }
+    .k-feat { min-height: 26rem; }
+  }
+  @media (max-width: 420px) {
+    .k-stats { grid-template-columns: 1fr; }
+    .k-feat__bars { height: 4rem; }
+  }
+</style>

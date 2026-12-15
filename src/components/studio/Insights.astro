@@ -1,0 +1,58 @@
+---
+import Icon from '../ui/Icon.astro';
+import Pattern from './Pattern.astro';
+import { INSIGHTS_BLOCK } from '../../data/studio';
+const art = ['facets', 'waves', 'rings'] as const;
+---
+<section class="k-sec k-sec--alt k-ins" id="insights" aria-labelledby="ins-title">
+  <div class="k-wrap">
+    <div class="k-head k-head--split">
+      <div class="k-head__lead">
+        <p class="k-eyebrow" data-reveal>{INSIGHTS_BLOCK.eyebrow}</p>
+        <h2 id="ins-title" class="k-h2" data-reveal style="--d:.06s">Ideas, insights and <span class="k-serif">creative perspectives.</span></h2>
+      </div>
+      <div class="k-ins__intro" data-reveal style="--d:.12s">
+        <p class="k-lede">{INSIGHTS_BLOCK.text}</p>
+        <a href={INSIGHTS_BLOCK.cta.href} class="k-link">{INSIGHTS_BLOCK.cta.label} <Icon name="ArrowUpRight" /></a>
+      </div>
+    </div>
+
+    <ul class="k-posts">
+      {INSIGHTS_BLOCK.articles.map((a, i) => (
+        <li data-reveal style={`--d:${i * 0.08}s`}>
+          <a href={INSIGHTS_BLOCK.cta.href} class="k-post" aria-labelledby={`post-${i}`}>
+            <div class="k-post__media" aria-hidden="true">
+              <Pattern variant={art[i]} lines={i === 2 ? 30 : 40} seed={i + 7} />
+              <span class="k-post__mark">MBK.</span>
+            </div>
+            <div class="k-post__meta">
+              <span>{a.category}</span>
+              <span class="k-post__soon">Article coming soon</span>
+            </div>
+            <h3 id={`post-${i}`}>{a.title}</h3>
+            <p>{a.text}</p>
+            <span class="k-post__more">Read article <Icon name="ArrowUpRight" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .k-ins__intro { display: grid; gap: 1.4rem; justify-items: start; }
+  .k-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .k-post { display: grid; gap: 1rem; align-content: start; height: 100%; }
+  .k-post__media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); border: 1px solid var(--k-line); background: radial-gradient(100% 100% at 20% 0%, #2a2c2f, #0d0d0e 70%); display: grid; place-items: center; }
+  .k-post__media :global(.k-pattern) { position: absolute; inset: 0; opacity: 0.45; transition: transform 1.2s var(--ease), opacity 0.6s var(--ease); }
+  .k-post:hover .k-post__media :global(.k-pattern) { transform: scale(1.08); opacity: 0.75; }
+  .k-post__mark { position: relative; font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.05em; color: var(--k-white); padding: 0.9rem 1.2rem; border-radius: 10px; background: rgba(17, 17, 17, 0.7); border: 1px solid var(--k-line-2); backdrop-filter: blur(6px); }
+  .k-post__meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--k-soft); }
+  .k-post__soon { color: var(--k-muted); letter-spacing: 0.1em; }
+  .k-post h3 { font-size: clamp(1.3rem, 1.8vw, 1.55rem); font-weight: 500; line-height: 1.2; transition: color 0.3s var(--ease); }
+  .k-post p { font-size: 0.95rem; }
+  .k-post__more { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.3rem; color: var(--k-white); font-weight: 500; font-size: 0.92rem; }
+  .k-post__more :global(svg) { width: 1rem; height: 1rem; transition: transform 0.35s var(--ease); }
+  .k-post:hover .k-post__more :global(svg) { transform: translate(2px, -2px); }
+  @media (max-width: 960px) { .k-posts { grid-template-columns: 1fr; max-width: 34rem; } }
+</style>

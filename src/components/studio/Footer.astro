@@ -1,0 +1,75 @@
+---
+import Mark from './Mark.astro';
+import Icon from '../ui/Icon.astro';
+import { FOOTER_BLOCK } from '../../data/studio';
+import { SITE } from '../../data/site';
+const year = new Date().getFullYear();
+const social = [
+  { label: 'Behance', href: SITE.social.behance },
+  { label: 'LinkedIn', href: SITE.social.linkedin },
+  { label: 'Instagram', href: SITE.social.instagram },
+  { label: 'Facebook', href: SITE.social.facebook },
+];
+---
+<footer class="k-foot">
+  <div class="k-wrap">
+    <div class="k-foot__top">
+      <div class="k-foot__brand">
+        <a href="/" class="k-foot__logo"><Mark /></a>
+        <p>{FOOTER_BLOCK.description}</p>
+        <div class="k-foot__contact">
+          <a href={`mailto:${SITE.email}`}><Icon name="Mail" /> {SITE.email}</a>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="MessageCircle" /> {SITE.phoneDisplay}</a>
+          <span><Icon name="MapPin" /> {SITE.location.city}, {SITE.location.country}</span>
+        </div>
+      </div>
+      {FOOTER_BLOCK.groups.map((g) => (
+        <nav class="k-foot__col" aria-label={g.title}>
+          <p class="k-foot__title">{g.title}</p>
+          <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+
+    <p class="k-foot__giant" aria-hidden="true">MBK<span>.</span></p>
+
+    <div class="k-foot__bottom">
+      <p>© {year} MBK — Made By Khizar. All rights reserved.</p>
+      <ul class="k-foot__social">
+        {social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+      <ul class="k-foot__legal">
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .k-foot { position: relative; overflow: hidden; padding-top: clamp(4rem, 8vw, 6rem); background: var(--k-ink); border-top: 1px solid var(--k-line); }
+  .k-foot__top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); }
+  .k-foot__brand { display: grid; gap: 1.4rem; align-content: start; justify-items: start; }
+  .k-foot__brand > p { max-width: 24rem; font-size: 0.95rem; }
+  .k-foot__contact { display: grid; gap: 0.6rem; font-size: 0.92rem; }
+  .k-foot__contact a, .k-foot__contact span { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--k-soft); }
+  .k-foot__contact a:hover { color: var(--k-white); }
+  .k-foot__contact :global(svg) { width: 1rem; height: 1rem; color: var(--k-grey); }
+  .k-foot__title { margin-bottom: 1.1rem; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--k-muted); }
+  .k-foot__col ul { display: grid; gap: 0.7rem; }
+  .k-foot__col a { font-size: 0.95rem; color: var(--k-soft); transition: color 0.3s var(--ease); }
+  .k-foot__col a:hover { color: var(--k-white); }
+
+  .k-foot__giant { margin-top: clamp(3rem, 6vw, 5rem); font-family: var(--f-display); font-weight: 700; font-size: clamp(6rem, 25vw, 22rem); letter-spacing: -0.07em; line-height: 0.78; color: rgba(255, 255, 255, 0.05); text-align: center; user-select: none; }
+  .k-foot__giant span { color: rgba(255, 255, 255, 0.12); }
+
+  .k-foot__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.75rem; margin-top: 2rem; border-top: 1px solid var(--k-line); font-size: 0.85rem; color: var(--k-muted); }
+  .k-foot__social, .k-foot__legal { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .k-foot__bottom a:hover { color: var(--k-white); }
+
+  @media (max-width: 900px) {
+    .k-foot__top { grid-template-columns: 1fr 1fr; }
+    .k-foot__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) { .k-foot__top { grid-template-columns: 1fr; } }
+</style>

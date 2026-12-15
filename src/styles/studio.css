@@ -1,0 +1,136 @@
+/* =====================================================================
+   MBK STUDIO — dark monochrome system (brand identity, Dec 2026)
+   Palette from the brand board: Black #111111 · Charcoal #242629 ·
+   Grey #777B80 · Soft Grey #D9DADD · White #FFFFFF.
+   Type: Outfit (display, geometric) + Inter (body) + Instrument Serif
+   italic (editorial accent) + Pinyon Script (signature accent, sparingly).
+   ===================================================================== */
+
+:root {
+  --k-black: #111111;
+  --k-ink: #0b0b0c;
+  --k-charcoal: #242629;
+  --k-charcoal-2: #1a1b1d;
+  --k-grey: #777b80;
+  --k-soft: #d9dadd;
+  --k-white: #ffffff;
+  --k-text: #c9cacd;          /* body on black: 11.9:1 */
+  --k-muted: #9a9da2;         /* small labels on black: 7.2:1 */
+  --k-line: rgba(255, 255, 255, 0.1);
+  --k-line-2: rgba(255, 255, 255, 0.18);
+
+  --f-display: 'Outfit Variable', 'Inter Variable', system-ui, sans-serif;
+  --f-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+
+  --wrap: 82rem;
+  --gut: clamp(1.25rem, 4vw, 3.5rem);
+  --sec: clamp(5rem, 10vw, 8.5rem);
+  --r: 14px;
+  --r-lg: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body.mbk {
+  margin: 0;
+  background: var(--k-black);
+  color: var(--k-text);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.mbk img, .mbk svg { display: block; max-width: 100%; }
+.mbk a { color: inherit; text-decoration: none; }
+.mbk h1, .mbk h2, .mbk h3, .mbk h4 { margin: 0; color: var(--k-white); font-family: var(--f-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; }
+.mbk p { margin: 0; }
+.mbk ul, .mbk ol { margin: 0; padding: 0; list-style: none; }
+.mbk ::selection { background: var(--k-white); color: var(--k-black); }
+.mbk :focus-visible { outline: 2px solid var(--k-white); outline-offset: 3px; border-radius: 4px; }
+
+.k-skip { position: absolute; left: 1rem; top: -4rem; z-index: 200; padding: 0.7rem 1rem; background: var(--k-white); color: var(--k-black); border-radius: 8px; font-weight: 600; }
+.k-skip:focus { top: 1rem; }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.k-wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gut); }
+.k-sec { padding-block: var(--sec); position: relative; }
+.k-sec--alt { background: var(--k-ink); }
+.k-sec + .k-sec:not(.k-sec--alt):not(.k-sec--flush) { border-top: 1px solid var(--k-line); }
+
+/* ---- Eyebrow & section head ---- */
+.k-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.9rem;
+  font-family: var(--f-body); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--k-soft);
+}
+.k-eyebrow::before { content: ''; width: 2.6rem; height: 1px; background: currentColor; opacity: 0.7; }
+.k-eyebrow b { font-weight: 500; color: var(--k-muted); letter-spacing: 0.1em; }
+
+.k-head { display: grid; gap: 1.4rem; max-width: 46rem; }
+.k-head--split { max-width: none; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; gap: 2rem 4rem; }
+.k-head--split .k-head__lead { display: grid; gap: 1.4rem; }
+.k-h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); }
+.k-lede { font-size: clamp(1rem, 1.25vw, 1.125rem); color: var(--k-text); max-width: 38rem; }
+.k-serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.k-script { font-family: var(--f-script); font-weight: 400; letter-spacing: 0; line-height: 1; }
+@media (max-width: 860px) { .k-head--split { grid-template-columns: 1fr; } }
+
+/* ---- Buttons ---- */
+.k-btn {
+  --bg: var(--k-white); --fg: var(--k-black); --bd: var(--k-white);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0.8rem 1.6rem; border-radius: 8px;
+  background: var(--bg); color: var(--fg) !important; border: 1px solid var(--bd);
+  font-family: var(--f-body); font-size: 0.98rem; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
+  cursor: pointer; transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.k-btn svg { width: 1.05rem; height: 1.05rem; transition: transform 0.35s var(--ease); }
+.k-btn:hover svg { transform: translate(2px, -2px); }
+.k-btn:hover { --bg: var(--k-soft); --bd: var(--k-soft); }
+.k-btn--ghost { --bg: transparent; --fg: var(--k-white); --bd: var(--k-line-2); }
+.k-btn--ghost:hover { --bg: var(--k-white); --fg: var(--k-black); --bd: var(--k-white); }
+.k-btn--sm { min-height: 2.6rem; padding: 0.5rem 1.15rem; font-size: 0.9rem; }
+
+.k-link {
+  display: inline-flex; align-items: center; gap: 0.55rem; color: var(--k-white);
+  font-weight: 500; font-size: 0.98rem; padding-bottom: 0.25rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+.k-link svg { width: 1rem; height: 1rem; transition: transform 0.35s var(--ease); }
+.k-link:hover { background-size: 30% 1px; }
+.k-link:hover svg { transform: translate(2px, -2px); }
+
+/* Round arrow chip used on cards */
+.k-chip {
+  display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none;
+  border-radius: 50%; border: 1px solid var(--k-line-2); color: var(--k-white);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.k-chip svg { width: 1.05rem; height: 1.05rem; }
+
+.mbk .icon { width: 1.25rem; height: 1.25rem; flex: none; }
+
+/* ---- Reveal on scroll (armed only with JS + motion allowed) ---- */
+.k-motion [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+.k-motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---- Cookie consent ---- */
+.k-consent {
+  position: fixed; z-index: 150; left: 1rem; bottom: 1rem; max-width: 26rem;
+  display: grid; gap: 1rem; padding: 1.25rem;
+  background: rgba(26, 27, 29, 0.96); backdrop-filter: blur(12px);
+  border: 1px solid var(--k-line-2); border-radius: var(--r);
+  font-size: 0.875rem; line-height: 1.5; color: var(--k-text);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.k-consent a { color: var(--k-white); text-decoration: underline; text-underline-offset: 3px; }
+.k-consent__actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.k-consent[hidden] { display: none; }
+@media (max-width: 560px) { .k-consent { right: 0.75rem; left: 0.75rem; bottom: 0.75rem; max-width: none; } }

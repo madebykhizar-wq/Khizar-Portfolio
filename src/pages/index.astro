@@ -1,67 +1,28 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HomeHero from '../components/home/HomeHero.astro';
-import BrandMarquee from '../components/home/BrandMarquee.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
-import DivisionGrid from '../components/home/DivisionGrid.astro';
-import IndustryList from '../components/home/IndustryList.astro';
-import ProcessCards from '../components/home/ProcessCards.astro';
-import WorkShowcase from '../components/work/WorkShowcase.astro';
-import WorkReel from '../components/work/WorkReel.astro';
-import FounderNote from '../components/home/FounderNote.astro';
-import StartRouter from '../components/home/StartRouter.astro';
-import { caseStudies, getProjects } from '../lib/projects';
+import StudioLayout from '../layouts/StudioLayout.astro';
+import Hero from '../components/studio/Hero.astro';
+import About from '../components/studio/About.astro';
+import Services from '../components/studio/Services.astro';
+import Work from '../components/studio/Work.astro';
+import Process from '../components/studio/Process.astro';
+import Industries from '../components/studio/Industries.astro';
+import Impact from '../components/studio/Impact.astro';
+import Insights from '../components/studio/Insights.astro';
+import Cta from '../components/studio/Cta.astro';
 import { webPage } from '../lib/schema';
 
-const title = 'Made By Khizar — Brand, Packaging & Web Studio, Pakistan';
+const title = 'MBK — Made By Khizar | Creative & Digital Studio';
 const description =
-  'Founder-led studio for brand identity, FMCG packaging, websites, SEO and content. For manufacturers, exporters and product brands in Pakistan and beyond.';
-
-// Home is the short version of the site: every section answers one
-// question (see docs/DESIGN_STRATEGY.md §5). Longer material lives on
-// /about, /services and /insights.
-const work = (await caseStudies()).slice(0, 5);
-const total = (await getProjects()).length;
+  'MBK (Made By Khizar) is a creative and digital studio helping businesses build distinctive brands, meaningful digital experiences, and impactful content through strategy, creativity, and technology.';
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/', title, description)]}>
-  <HomeHero />
-  <BrandMarquee />
-
-  <section class="section" aria-labelledby="work-title">
-    <div class="container">
-      <SectionHead slug="Selected work" index="03" title="Work that had to perform <em>in the real world.</em>" id="work-title" />
-      <div class="home-work"><WorkShowcase projects={work} total={total} /></div>
-    </div>
-  </section>
-
-  <WorkReel />
-
-  <section class="section section--paper2" aria-labelledby="divisions-title">
-    <div class="container">
-      <SectionHead slug="What we do" index="04" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" />
-      <div class="home-div"><DivisionGrid /></div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="process-title">
-    <div class="container">
-      <SectionHead slug="How we work" index="05" title="Five stages, <em>no guesswork.</em>" id="process-title" />
-      <ProcessCards />
-    </div>
-  </section>
-
-  <section class="section section--paper2" aria-labelledby="industries-title">
-    <div class="container">
-      <SectionHead slug="Industries" index="06" title="Built for businesses that <em>make, move and sell things.</em>" id="industries-title" />
-      <IndustryList />
-    </div>
-  </section>
-
-  <FounderNote />
-  <StartRouter label="08 · Start" ctaPrefix="home_router" />
-</BaseLayout>
-
-<style>
-  .home-work { margin-top: var(--s-6); }
-  .home-div { margin-top: var(--s-7); }
-</style>
+<StudioLayout title={title} description={description} schema={[webPage('/', title, description)]}>
+  <!-- 01 Hero --><Hero />
+  <!-- 02 About --><About />
+  <!-- 03 Services --><Services />
+  <!-- 04 Featured work --><Work />
+  <!-- 05 Process --><Process />
+  <!-- 06 Industries --><Industries />
+  <!-- 07 Client impact --><Impact />
+  <!-- 08 Insights --><Insights />
+  <!-- 09 Let's work together --><Cta />
+</StudioLayout>

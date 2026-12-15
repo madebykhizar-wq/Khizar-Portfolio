@@ -1,0 +1,59 @@
+---
+/**
+ * Brand pattern: generated line art in the spirit of the MBK brand board
+ * (flowing wave lines, architectural facets, lens rings). Pure SVG, no
+ * images, so it stays crisp and weighs a few KB.
+ */
+interface Props { variant?: 'waves' | 'facets' | 'rings' | 'ribbon'; class?: string; lines?: number; seed?: number; }
+const { variant = 'waves', class: cls = '', lines = 46, seed = 1 } = Astro.props;
+
+const W = 800, H = 600;
+const r = (n: number) => Math.round(n * 10) / 10;
+let paths: string[] = [];
+
+if (variant === 'waves' || variant === 'ribbon') {
+  for (let i = 0; i < lines; i++) {
+    const t = i / (lines - 1);
+    const pts: string[] = [];
+    for (let x = -40; x <= W + 40; x += 20) {
+      const k = x / W;
+      const amp = variant === 'ribbon' ? 90 + 160 * t : 60 + 120 * Math.sin(t * Math.PI);
+      const y = (variant === 'ribbon' ? H * 0.15 + t * H * 0.55 : H * 0.1 + t * H * 0.8)
+        + Math.sin(k * Math.PI * (1.4 + seed * 0.2) + t * 2.4 + seed) * amp * (0.35 + k * 0.65)
+        + Math.cos(k * Math.PI * 3 + t * 5) * 12;
+      pts.push(`${r(x)},${r(y)}`);
+    }
+    paths.push('M' + pts.join(' L'));
+  }
+} else if (variant === 'facets') {
+  for (let i = 0; i < lines; i++) {
+    const x = -200 + i * ((W + 400) / lines);
+    paths.push(`M${r(x)},${H} L${r(x + 380)},0`);
+  }
+  for (let i = 0; i < 14; i++) {
+    const y = 40 + i * 44;
+    paths.push(`M${r(W * 0.45 + i * 6)},${r(y)} L${W},${r(y - 120)}`);
+  }
+} else {
+  for (let i = 0; i < lines / 2; i++) {
+    const rr = 18 + i * 14;
+    paths.push(`M${W * 0.62 - rr},${H * 0.48} a${rr},${rr} 0 1,0 ${rr * 2},0 a${rr},${rr} 0 1,0 ${-rr * 2},0`);
+  }
+}
+const gid = `pg-${variant}-${seed}`;
+---
+<svg class:list={['k-pattern', `k-pattern--${variant}`, cls]} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.05" />
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke={`url(#${gid})`} stroke-width="1" vector-effect="non-scaling-stroke">
+    {paths.map((d) => <path d={d} vector-effect="non-scaling-stroke" />)}
+  </g>
+</svg>
+<style>
+  .k-pattern { width: 100%; height: 100%; }
+</style>

@@ -1,0 +1,20 @@
+---
+/** MBK wordmark: "MBK." set in the display face, per the brand logo system. */
+interface Props { sub?: boolean; class?: string; }
+const { sub = true, class: cls = '' } = Astro.props;
+---
+<span class:list={['k-mark', cls]}>
+  <span class="k-mark__word">MBK<span class="k-mark__dot">.</span></span>
+  {sub && <span class="k-mark__sub" aria-hidden="true">Made by Khizar</span>}
+  <span class="k-sr">Made By Khizar, home</span>
+</span>
+<style>
+  .k-mark { display: inline-flex; align-items: center; gap: 1rem; color: var(--k-white); }
+  .k-mark__word { font-family: var(--f-display); font-weight: 700; font-size: 1.85rem; letter-spacing: -0.05em; line-height: 1; }
+  .k-mark__dot { margin-left: 0.04em; }
+  .k-mark__sub {
+    padding-left: 1rem; border-left: 1px solid var(--k-line-2);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--k-soft); line-height: 1.9;
+  }
+  @media (max-width: 520px) { .k-mark__sub { display: none; } }
+</style>

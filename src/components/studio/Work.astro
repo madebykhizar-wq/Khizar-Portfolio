@@ -1,0 +1,95 @@
+---
+import Icon from '../ui/Icon.astro';
+import Pattern from './Pattern.astro';
+import data from '../../../public/content/projects.json';
+import { WORK_INTRO, STUDIO_PROJECTS } from '../../data/studio';
+
+type Raw = { slug: string; cover?: string; thumbnail?: string; images?: string[] };
+const raw = (data as { projects: Raw[] }).projects;
+const projects = STUDIO_PROJECTS.map((p) => {
+  const r = p.slug ? raw.find((x) => x.slug === p.slug) : undefined;
+  return { ...p, image: p.image || r?.cover || r?.images?.[0] || r?.thumbnail, href: r ? `/work/${p.slug}` : WORK_INTRO.cta.href };
+});
+---
+<section class="k-sec k-sec--alt k-work" id="work" aria-labelledby="work-title">
+  <div class="k-wrap">
+    <div class="k-head k-head--split">
+      <div class="k-head__lead">
+        <p class="k-eyebrow" data-reveal>{WORK_INTRO.eyebrow}</p>
+        <h2 id="work-title" class="k-h2" data-reveal style="--d:.06s">Creative work. <span class="k-serif">Meaningful impact.</span></h2>
+      </div>
+      <div class="k-work__intro" data-reveal style="--d:.12s">
+        <p class="k-lede">{WORK_INTRO.text}</p>
+        <a href={WORK_INTRO.cta.href} class="k-link">{WORK_INTRO.cta.label} <Icon name="ArrowUpRight" /></a>
+      </div>
+    </div>
+
+    <ol class="k-proj">
+      {projects.map((p, i) => (
+        <li class:list={['k-proj__item', i === 0 && 'is-wide']} data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+          <a href={p.href} class="k-proj__card" aria-labelledby={`proj-${p.n}`}>
+            <div class="k-proj__media">
+              {p.image ? (
+                <img src={p.image} alt={`${p.client} project visual`} loading="lazy" decoding="async" />
+              ) : (
+                <div class="k-proj__ph" aria-hidden="true">
+                  <Pattern variant={i % 2 ? 'facets' : 'waves'} lines={40} seed={i + 3} />
+                  <span class="k-proj__ph-name">{p.client}</span>
+                  <span class="k-proj__ph-note">Visuals coming soon</span>
+                </div>
+              )}
+              <span class="k-proj__n">{p.n}</span>
+            </div>
+            <div class="k-proj__info">
+              <p class="k-proj__cat">{p.category}</p>
+              <h3 id={`proj-${p.n}`}><span class="k-proj__client">{p.client}</span>{p.headline}</h3>
+              <p class="k-proj__text">{p.text}</p>
+              <div class="k-proj__foot">
+                <ul class="k-proj__svc" aria-label="Services">
+                  {p.services.map((s) => <li>{s}</li>)}
+                </ul>
+                <span class="k-chip"><Icon name="ArrowUpRight" /></span>
+              </div>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .k-work__intro { display: grid; gap: 1.4rem; justify-items: start; }
+  .k-proj { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.25rem, 2.5vw, 2rem); margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .k-proj__item.is-wide { grid-column: 1 / -1; }
+  .k-proj__card { display: grid; gap: 1.5rem; height: 100%; }
+  .is-wide .k-proj__card { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+  .k-proj__media { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; background: var(--k-charcoal); border: 1px solid var(--k-line); }
+  .is-wide .k-proj__media { aspect-ratio: 16 / 10; }
+  .k-proj__media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) contrast(1.05) brightness(0.92); transition: transform 1.1s var(--ease), filter 0.8s var(--ease); }
+  .k-proj__card:hover .k-proj__media img { transform: scale(1.045); filter: grayscale(0) contrast(1) brightness(1); }
+  .k-proj__n { position: absolute; top: 1rem; left: 1rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(11, 11, 12, 0.7); backdrop-filter: blur(8px); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--k-white); border: 1px solid var(--k-line-2); }
+
+  .k-proj__ph { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 0.6rem; background: radial-gradient(90% 90% at 30% 20%, #26282b, #0c0c0d 75%); }
+  .k-proj__ph :global(.k-pattern) { position: absolute; inset: 0; opacity: 0.5; transition: transform 1.4s var(--ease); }
+  .k-proj__card:hover .k-proj__ph :global(.k-pattern) { transform: scale(1.06) rotate(-1deg); }
+  .k-proj__ph-name { position: relative; font-family: var(--f-display); font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.6rem); letter-spacing: -0.04em; color: var(--k-white); line-height: 1; }
+  .k-proj__ph-note { position: relative; font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--k-muted); }
+
+  .k-proj__info { display: grid; gap: 0.85rem; align-content: start; }
+  .k-proj__cat { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--k-muted); }
+  .k-proj__info h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); font-weight: 500; line-height: 1.15; }
+  .is-wide .k-proj__info h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .k-proj__client { display: block; margin-bottom: 0.35rem; font-weight: 700; }
+  .k-proj__text { font-size: 0.97rem; max-width: 36rem; }
+  .k-proj__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--k-line); }
+  .k-proj__svc { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.82rem; color: var(--k-soft); }
+  .k-proj__svc li + li::before { content: '/'; margin-right: 0.9rem; color: var(--k-grey); }
+  .k-proj__card:hover .k-chip { background: var(--k-white); color: var(--k-black); border-color: var(--k-white); transform: rotate(45deg); }
+
+  @media (max-width: 860px) {
+    .k-proj { grid-template-columns: 1fr; }
+    .is-wide .k-proj__card { grid-template-columns: 1fr; }
+    .is-wide .k-proj__media { aspect-ratio: 4 / 3; }
+  }
+</style>

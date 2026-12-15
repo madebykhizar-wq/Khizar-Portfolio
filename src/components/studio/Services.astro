@@ -1,0 +1,75 @@
+---
+import Icon from '../ui/Icon.astro';
+import Pattern from './Pattern.astro';
+import { SERVICES_INTRO, STUDIO_SERVICES } from '../../data/studio';
+const iconName = { layers: 'Layers', monitor: 'Monitor', play: 'CirclePlay' } as const;
+const art = ['waves', 'facets', 'rings'] as const;
+---
+<section class="k-sec k-services" id="services" aria-labelledby="services-title">
+  <div class="k-wrap">
+    <div class="k-head k-head--split">
+      <div class="k-head__lead">
+        <p class="k-eyebrow" data-reveal>{SERVICES_INTRO.eyebrow}</p>
+        <h2 id="services-title" class="k-h2" data-reveal style="--d:.06s">Creative solutions across brand, digital <span class="k-serif">and content.</span></h2>
+      </div>
+      <p class="k-lede" data-reveal style="--d:.12s">{SERVICES_INTRO.text}</p>
+    </div>
+
+    <div class="k-svc">
+      {STUDIO_SERVICES.map((s, i) => (
+        <article class="k-svc__card" data-reveal style={`--d:${i * 0.08}s`} aria-labelledby={`svc-${s.n}`}>
+          <div class="k-svc__art" aria-hidden="true"><Pattern variant={art[i]} lines={i === 2 ? 36 : 44} seed={i + 1} /></div>
+          <div class="k-svc__top">
+            <span class="k-svc__icon"><Icon name={iconName[s.icon]} /></span>
+            <span class="k-svc__n">{s.n}</span>
+          </div>
+          <div class="k-svc__body">
+            <p class="k-svc__name">{s.name}</p>
+            <h3 id={`svc-${s.n}`}>{s.headline}</h3>
+            <p class="k-svc__text">{s.text}</p>
+            <ul class="k-svc__list">
+              {s.items.map((it) => <li>{it}</li>)}
+            </ul>
+            <a href={s.cta.href} class="k-svc__cta">
+              <span>{s.cta.label}</span>
+              <span class="k-chip"><Icon name="ArrowUpRight" /></span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .k-svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .k-svc__card {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 2rem;
+    min-height: 40rem; padding: 2rem; border-radius: var(--r-lg);
+    border: 1px solid var(--k-line); background: linear-gradient(180deg, #17181a 0%, #0e0e0f 100%);
+    transition: border-color 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .k-svc__card:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-4px); }
+  .k-svc__art { position: absolute; z-index: -1; inset: 0 0 auto; height: 46%; opacity: 0.55; transition: opacity 0.6s var(--ease), transform 1.2s var(--ease); mask-image: linear-gradient(180deg, #000 30%, transparent); }
+  .k-svc__card:hover .k-svc__art { opacity: 0.85; transform: scale(1.04); }
+  .k-svc__top { position: relative; display: flex; justify-content: space-between; align-items: center; }
+  .k-svc__icon { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 12px; border: 1px solid var(--k-line-2); background: rgba(17, 17, 17, 0.6); backdrop-filter: blur(6px); color: var(--k-white); }
+  .k-svc__icon :global(svg) { width: 1.4rem; height: 1.4rem; }
+  .k-svc__n { font-size: 0.8rem; letter-spacing: 0.14em; color: var(--k-muted); }
+  .k-svc__body { display: flex; flex-direction: column; gap: 1rem; margin-top: auto; }
+  .k-svc__name { font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--k-soft); }
+  .k-svc__body h3 { font-size: clamp(1.6rem, 2.3vw, 2rem); }
+  .k-svc__text { font-size: 0.95rem; }
+  .k-svc__list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+  .k-svc__list li { padding: 0.32rem 0.75rem; border: 1px solid var(--k-line); border-radius: 999px; font-size: 0.78rem; color: var(--k-soft); line-height: 1.4; }
+  .k-svc__cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--k-line); color: var(--k-white); font-weight: 500; }
+  .k-svc__cta::after { content: ''; position: absolute; inset: 0; }
+  .k-svc__card { isolation: isolate; }
+  .k-svc__card:hover .k-chip { background: var(--k-white); color: var(--k-black); border-color: var(--k-white); transform: rotate(45deg); }
+
+  @media (max-width: 1080px) {
+    .k-svc { grid-template-columns: 1fr; }
+    .k-svc__card { min-height: 0; }
+    .k-svc__art { height: 100%; mask-image: linear-gradient(90deg, transparent 30%, #000); left: 40%; }
+  }
+</style>

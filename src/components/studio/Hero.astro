@@ -1,0 +1,129 @@
+---
+import Icon from '../ui/Icon.astro';
+import Pattern from './Pattern.astro';
+import { HERO } from '../../data/studio';
+const stack = ['Branding', 'Packaging', 'Digital', 'Content'];
+---
+<section class="k-hero" aria-labelledby="hero-title">
+  <div class="k-hero__light" aria-hidden="true"></div>
+  <div class="k-wrap k-hero__grid">
+    <div class="k-hero__copy">
+      <p class="k-eyebrow" data-reveal>{HERO.eyebrow}</p>
+      <h1 id="hero-title" class="k-hero__title" data-reveal style="--d:.08s">
+        <span>{HERO.headline[0]}</span>
+        <span>{HERO.headline[1]}</span>
+      </h1>
+      <p class="k-hero__text" data-reveal style="--d:.16s">{HERO.text}</p>
+      <div class="k-hero__ctas" data-reveal style="--d:.24s">
+        <a href={HERO.primary.href} class="k-btn">{HERO.primary.label} <Icon name="ArrowUpRight" /></a>
+        <a href={HERO.secondary.href} class="k-btn k-btn--ghost">{HERO.secondary.label}</a>
+      </div>
+    </div>
+
+    <div class="k-hero__art" aria-hidden="true" data-reveal style="--d:.2s">
+      <div class="k-scene">
+        <div class="k-scene__glow"></div>
+        <div class="k-screen">
+          <Pattern variant="ribbon" lines={60} seed={2} class="k-screen__waves" />
+          <span class="k-screen__mark">MBK.</span>
+          <span class="k-screen__script k-script">made by Khizar</span>
+        </div>
+        <div class="k-screen__base"></div>
+        <ul class="k-stack">
+          {stack.map((s, i) => <li style={`--i:${i}`}>{s}</li>)}
+        </ul>
+        <div class="k-scene__desk"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="k-wrap">
+    <ul class="k-trust" aria-label="Studio at a glance">
+      {HERO.trust.map((t, i) => (
+        <li data-reveal style={`--d:${0.06 * i}s`}>
+          <strong>{t.value}</strong>
+          <span>{t.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="k-marquee" aria-label="What we work on">
+    <div class="k-marquee__track">
+      {[0, 1].map((dup) => (
+        <ul aria-hidden={dup ? 'true' : undefined}>
+          {HERO.keywords.concat(HERO.keywords).map((w) => (
+            <li>{w}<span class="k-marquee__sep">/</span></li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .k-hero { position: relative; padding-top: clamp(8rem, 14vw, 10.5rem); overflow: hidden; background: radial-gradient(120% 80% at 75% 20%, #1d1e21 0%, var(--k-black) 55%); }
+  .k-hero__light { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(40rem 26rem at 72% 30%, rgba(255, 244, 222, 0.08), transparent 70%); }
+  .k-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .k-hero__copy { display: grid; gap: 1.8rem; justify-items: start; }
+  .k-hero__title { font-size: clamp(3.1rem, 7.4vw, 6.4rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
+  .k-hero__title span { display: block; }
+  .k-hero__text { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--k-soft); max-width: 33rem; }
+  .k-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.4rem; }
+
+  /* ---- Art: a quiet desk scene built in CSS ---- */
+  .k-hero__art { position: relative; }
+  .k-scene { position: relative; aspect-ratio: 1.08; }
+  .k-scene__glow { position: absolute; width: 70%; aspect-ratio: 1; right: 0; top: -12%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 238, 205, 0.16), transparent 62%); filter: blur(6px); }
+  .k-screen {
+    position: absolute; left: 6%; right: 18%; top: 12%; aspect-ratio: 16 / 10.4;
+    border-radius: 14px 14px 6px 6px; overflow: hidden;
+    background: radial-gradient(120% 120% at 30% 10%, #2a2c30, #0d0d0e 70%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 0 6px #171819, 0 0 0 7px rgba(255, 255, 255, 0.08), 0 60px 90px -30px rgba(0, 0, 0, 0.9);
+    transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
+    display: grid; place-items: center;
+  }
+  .k-screen__waves { position: absolute; inset: 0; opacity: 0.85; }
+  .k-screen__mark { position: relative; font-family: var(--f-display); font-weight: 700; color: #fff; font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.06em; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.7); }
+  .k-screen__script { position: absolute; left: 7%; top: 9%; font-size: clamp(1.2rem, 2vw, 1.7rem); color: rgba(255, 255, 255, 0.75); }
+  .k-screen__base { position: absolute; left: 1%; right: 12%; top: calc(12% + (76% * 10.4 / 16) + 2%); height: 3.2%; border-radius: 2px 2px 14px 14px; background: linear-gradient(#3a3c40, #161718); transform: perspective(1400px) rotateY(-9deg); box-shadow: 0 30px 40px -12px rgba(0, 0, 0, 0.9); }
+  .k-stack { position: absolute; right: 0; bottom: 4%; width: 30%; display: grid; gap: 4px; }
+  .k-stack li {
+    padding: 0.55rem 0.85rem; font-size: clamp(0.7rem, 0.9vw, 0.82rem); color: var(--k-soft);
+    background: linear-gradient(100deg, #26282b, #141516); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 3px; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.8);
+    transform: translateX(calc(var(--i) * -6px));
+  }
+  .k-scene__desk { position: absolute; left: -20%; right: -20%; bottom: 0; height: 22%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 60%); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+  /* ---- Trust row ---- */
+  .k-trust { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--k-line); }
+  .k-trust li { display: grid; gap: 0.35rem; padding: 2rem 1.5rem 2rem 0; }
+  .k-trust li + li { padding-left: 2rem; border-left: 1px solid var(--k-line); }
+  .k-trust strong { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--k-white); letter-spacing: -0.03em; line-height: 1; }
+  .k-trust span { font-size: 0.92rem; color: var(--k-muted); line-height: 1.4; }
+
+  /* ---- Keyword marquee ---- */
+  .k-marquee { border-block: 1px solid var(--k-line); overflow: hidden; padding-block: 1.3rem; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .k-marquee__track { display: flex; width: max-content; animation: k-marq 40s linear infinite; }
+  .k-marquee ul { display: flex; }
+  .k-marquee li { display: flex; align-items: center; font-family: var(--f-display); font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; color: var(--k-white); white-space: nowrap; }
+  .k-marquee li:nth-child(even) { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--k-soft); }
+  .k-marquee__sep { margin-inline: 2rem; color: var(--k-grey); font-family: var(--f-body); font-style: normal; font-weight: 300; }
+  @keyframes k-marq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .k-marquee__track { animation: none; } }
+
+  @media (max-width: 960px) {
+    .k-hero__grid { grid-template-columns: 1fr; }
+    .k-hero__art { max-width: 36rem; width: 100%; justify-self: center; }
+    .k-trust { grid-template-columns: repeat(2, 1fr); }
+    .k-trust li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .k-trust li:nth-child(n + 3) { border-top: 1px solid var(--k-line); }
+  }
+  @media (max-width: 520px) {
+    .k-trust li { padding: 1.4rem 0.8rem 1.4rem 0; }
+    .k-trust li + li { padding-left: 1rem; }
+    .k-trust li:nth-child(3) { padding-left: 0; }
+  }
+</style>

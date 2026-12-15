@@ -1,0 +1,58 @@
+---
+import Icon from '../ui/Icon.astro';
+import { PROCESS } from '../../data/studio';
+const icons = ['Search', 'Compass', 'PenTool', 'PackageCheck'];
+---
+<section class="k-sec k-process" id="process" aria-labelledby="process-title">
+  <div class="k-wrap">
+    <div class="k-head k-head--split">
+      <div class="k-head__lead">
+        <p class="k-eyebrow" data-reveal>{PROCESS.eyebrow}</p>
+        <h2 id="process-title" class="k-h2" data-reveal style="--d:.06s">A clear, strategic and <span class="k-serif">creative process.</span></h2>
+      </div>
+      <p class="k-lede" data-reveal style="--d:.12s">{PROCESS.text}</p>
+    </div>
+
+    <ol class="k-steps">
+      {PROCESS.steps.map((s, i) => (
+        <li class="k-step" data-reveal style={`--d:${i * 0.1}s`}>
+          <div class="k-step__rail" aria-hidden="true"><span class="k-step__dot">{s.n}</span></div>
+          <span class="k-step__icon" aria-hidden="true"><Icon name={icons[i]} /></span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="k-process__cta" data-reveal>
+      <a href={PROCESS.cta.href} class="k-btn">{PROCESS.cta.label} <Icon name="ArrowUpRight" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .k-steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .k-step { display: grid; align-content: start; gap: 1rem; }
+  .k-step__rail { position: relative; height: 2.8rem; margin-bottom: 0.75rem; }
+  .k-step__rail::before { content: ''; position: absolute; left: 0; right: -1.25rem; top: 50%; border-top: 1px dashed var(--k-line-2); }
+  .k-step:last-child .k-step__rail::before { right: 0; }
+  .k-step__dot { position: relative; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--k-charcoal); border: 1px solid var(--k-line-2); font-size: 0.8rem; color: var(--k-white); letter-spacing: 0.04em; transition: background 0.4s var(--ease), color 0.4s var(--ease); }
+  .k-step:hover .k-step__dot { background: var(--k-white); color: var(--k-black); }
+  .k-step__icon { color: var(--k-soft); }
+  .k-step__icon :global(svg) { width: 1.6rem; height: 1.6rem; }
+  .k-step h3 { font-size: clamp(1.4rem, 2vw, 1.7rem); text-transform: none; }
+  .k-step p { font-size: 0.95rem; max-width: 18rem; }
+  .k-process__cta { margin-top: clamp(3rem, 5vw, 4rem); }
+
+  @media (max-width: 960px) {
+    .k-steps { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
+    .k-step:nth-child(2) .k-step__rail::before { right: 0; }
+  }
+  @media (max-width: 560px) {
+    .k-steps { grid-template-columns: 1fr; }
+    .k-step { grid-template-columns: auto 1fr; column-gap: 1.25rem; row-gap: 0.4rem; }
+    .k-step__rail { grid-row: span 3; height: auto; margin: 0; width: 2.8rem; }
+    .k-step__rail::before { left: 50%; right: auto; top: 0; bottom: -2.5rem; border-top: 0; border-left: 1px dashed var(--k-line-2); }
+    .k-step:last-child .k-step__rail::before { display: none; }
+  }
+</style>

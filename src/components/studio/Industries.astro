@@ -1,0 +1,45 @@
+---
+import Icon from '../ui/Icon.astro';
+import { INDUSTRIES_BLOCK } from '../../data/studio';
+const icons = ['ShoppingBasket', 'UtensilsCrossed', 'Factory', 'ShoppingBag', 'Cpu', 'Shirt', 'HeartPulse', 'Car'];
+---
+<section class="k-sec k-sec--alt k-ind" id="industries" aria-labelledby="ind-title">
+  <div class="k-wrap k-ind__grid">
+    <div class="k-ind__head">
+      <p class="k-eyebrow" data-reveal>{INDUSTRIES_BLOCK.eyebrow}</p>
+      <h2 id="ind-title" class="k-h2" data-reveal style="--d:.06s">Creative support for <span class="k-serif">diverse</span> business sectors.</h2>
+      <p class="k-lede" data-reveal style="--d:.12s">{INDUSTRIES_BLOCK.text}</p>
+    </div>
+    <ul class="k-ind__list">
+      {INDUSTRIES_BLOCK.list.map((name, i) => (
+        <li data-reveal style={`--d:${(i % 2) * 0.06}s`}>
+          <span class="k-ind__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="k-ind__name">{name}</span>
+          <span class="k-ind__icon" aria-hidden="true"><Icon name={icons[i]} /></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .k-ind__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .k-ind__head { display: grid; gap: 1.4rem; position: sticky; top: 7rem; }
+  .k-ind__list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--k-line); }
+  .k-ind__list li { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1.6rem 1rem 1.6rem 0; border-bottom: 1px solid var(--k-line); overflow: hidden; }
+  .k-ind__list li:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--k-line); }
+  .k-ind__list li::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent); transform: translateX(-101%); transition: transform 0.6s var(--ease); }
+  .k-ind__list li:hover::before { transform: none; }
+  .k-ind__n { font-size: 0.75rem; color: var(--k-muted); letter-spacing: 0.08em; }
+  .k-ind__name { font-family: var(--f-display); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; color: var(--k-white); letter-spacing: -0.015em; line-height: 1.25; }
+  .k-ind__icon { color: var(--k-grey); transition: color 0.4s var(--ease), transform 0.4s var(--ease); }
+  .k-ind__list li:hover .k-ind__icon { color: var(--k-white); transform: scale(1.1); }
+  @media (max-width: 900px) {
+    .k-ind__grid { grid-template-columns: 1fr; }
+    .k-ind__head { position: static; }
+  }
+  @media (max-width: 560px) {
+    .k-ind__list { grid-template-columns: 1fr; }
+    .k-ind__list li:nth-child(even) { padding-left: 0; border-left: 0; }
+  }
+</style>
