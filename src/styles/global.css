@@ -476,5 +476,3 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes line-up { from { transform: translateY(110%); } }
 
-/* WCAG 2.2.2: the hero's pause button stops every looping animation site-wide */
-.is-still :is(.hero__blob, .hero__sheen, .hero__pulse, .hero__float, .hero__spark, .hero__ribbon-track, .marquee__track, .hy-orbit), .is-still .hero__pulse::after { animation-play-state: paused !important; }

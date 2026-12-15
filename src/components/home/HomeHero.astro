@@ -75,11 +75,6 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
     <span class="hero__spark" aria-hidden="true"><TrendingUp class="icon" /></span>
   </nav>
 
-  <button type="button" class="hero__still" data-still aria-label="Pause animations">
-    <svg class="hero__still-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9" /></svg>
-    <svg class="hero__still-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
-  </button>
-
   <div class="hero__ribbon" aria-hidden="true">
     <div class="hero__ribbon-track">
       {[0, 1].map(() => (
@@ -306,19 +301,6 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   @keyframes float-in { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
 
   /* ---- Glass service ribbon --------------------------------------------- */
-  .hero__still {
-    position: absolute; right: var(--gutter); bottom: calc(clamp(0.9rem, 0.6rem + 1vh, 1.5rem) + 0.21rem); z-index: 3;
-    width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.22); background: var(--night); color: var(--on-night-soft); box-shadow: 0 0 0 0.5rem var(--night);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer;
-    transition: color var(--dur-1), border-color var(--dur-1);
-  }
-  .hero__still:hover { color: var(--on-night); border-color: rgba(255, 255, 255, 0.4); }
-  .hero__still svg { width: 0.85rem; height: 0.85rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .hero__still-play { display: none; }
-  :global(.is-still) .hero__still-pause { display: none; }
-  :global(.is-still) .hero__still-play { display: block; fill: currentColor; }
-  @media (prefers-reduced-motion: reduce) { .hero__still { display: none; } }
   .hero__ribbon {
     position: absolute; left: 0; right: 0; bottom: clamp(0.9rem, 0.6rem + 1vh, 1.5rem);
     overflow: hidden; pointer-events: none;
@@ -379,19 +361,6 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
 </style>
 
 <script>
-  // Pause / play every looping animation (WCAG 2.2.2). Remembered per browser.
-  const still = document.querySelector<HTMLButtonElement>('[data-still]');
-  if (still) {
-    const root = document.documentElement;
-    const sync = () => still.setAttribute('aria-label', root.classList.contains('is-still') ? 'Play animations' : 'Pause animations');
-    sync();
-    still.addEventListener('click', () => {
-      const on = root.classList.toggle('is-still');
-      try { localStorage.setItem('mbk-motion-paused', on ? '1' : '0'); } catch {}
-      sync();
-    });
-  }
-
   // Live Pakistan time (PKT, UTC+5) above the eyebrow.
   const pkt = document.querySelector<HTMLElement>('[data-pkt]');
   if (pkt) {
