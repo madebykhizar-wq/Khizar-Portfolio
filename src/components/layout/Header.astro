@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, ArrowRight, MessageCircle } from '@lucide/astro';
 import Logo from '../ui/Logo.astro';
 import { NAV, SITE } from '../../data/site';
 import { DIVISIONS, SERVICES } from '../../data/services';
@@ -24,6 +24,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     </nav>
 
     <div class="site-header__actions">
+      <a href={SITE.whatsappMessage} class="site-header__wa" target="_blank" rel="noopener" aria-label="WhatsApp Khizar (opens in a new tab)">
+        <MessageCircle class="icon" aria-hidden="true" /><span>WhatsApp</span>
+      </a>
       <a href="/contact" class="btn btn--accent site-header__cta" data-cta="header_start_project" data-magnetic>
         <span>Start a project</span><ArrowUpRight class="icon" aria-hidden="true" />
       </a>
@@ -38,11 +41,11 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     <div class="container mobile-menu__inner">
       <nav aria-label="Mobile">
         <ol role="list" class="mobile-menu__list">
-          <li><a href="/" aria-current={current === '/' ? 'page' : undefined}><span class="label">00</span>Home</a></li>
+          <li><a href="/" aria-current={current === '/' ? 'page' : undefined}><span class="label">00</span><span class="mm-name">Home</span><ArrowRight class="mm-arrow" aria-hidden="true" /></a></li>
           {NAV.map((item, i) => (
             <li style={`--i:${i + 1}`}>
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                <span class="label">{String(i + 1).padStart(2, '0')}</span>{item.label}
+                <span class="label">{String(i + 1).padStart(2, '0')}</span><span class="mm-name">{item.label}</span><ArrowRight class="mm-arrow" aria-hidden="true" />
               </a>
             </li>
           ))}
@@ -63,9 +66,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       </div>
       <div class="mobile-menu__foot">
         <a class="btn btn--accent" href="/contact">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
-        <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <a class="link" href={SITE.whatsappMessage} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--ghost mm-wa" href={SITE.whatsappMessage} target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp</a>
       </div>
+      <a class="mobile-menu__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
   </div>
 </header>
@@ -125,26 +128,34 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   /* Over a dark hero (home): light text until the glass capsule appears */
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) { color: var(--on-night); }
   :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) :global(.logo__sub) { color: var(--on-night-soft); }
-  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-nav a[aria-current='page'] { color: var(--vermilion); }
-  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle { border-color: var(--glass-24); }
+    :global(body:has(.hero--dark)) .site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle { border-color: var(--glass-24); }
   .site-header__brand { display: flex; align-items: center; text-decoration: none; padding-block: 0.75rem; margin-block: -0.75rem; }
-  .site-nav ul { display: flex; gap: clamp(1rem, 0.2rem + 1.6vw, 2.25rem); list-style: none; padding: 0; }
+  /* Desktop nav: one glass pill, the current page sits in a solid inner pill */
+  .site-nav ul {
+    display: flex; gap: 0.15rem; list-style: none; padding: 0.3rem; border-radius: var(--radius-pill);
+    background: rgb(var(--ink-rgb) / 0.05); box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.07);
+  }
   .site-nav a {
-    position: relative;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: var(--fs-body);
-    padding: 0.5rem 0;
+    display: block; text-decoration: none; font-weight: 500; font-size: var(--fs-small);
+    padding: 0.5rem 1rem; border-radius: var(--radius-pill);
+    transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
   }
-  .site-nav a::after {
-    content: '';
-    position: absolute; left: 0; right: 0; bottom: 0.2rem;
-    height: 1.5px; background: currentColor;
-    transform: scaleX(0); transform-origin: right;
-    transition: transform var(--dur-2) var(--ease-out);
+  .site-nav a:hover { background: rgb(var(--ink-rgb) / 0.06); }
+  .site-nav a[aria-current='page'] {
+    background: #fff; color: var(--ink);
+    box-shadow: 0 1px 2px rgb(var(--ink-rgb) / 0.1), 0 6px 14px -8px rgb(var(--ink-rgb) / 0.35);
   }
-  .site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
-  .site-nav a[aria-current='page'] { color: var(--vermilion-ink); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-nav ul { background: var(--glass-08); box-shadow: inset 0 0 0 1px var(--glass-12); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-nav a:hover { background: var(--glass-12); }
+  .site-header__wa {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill); font-size: var(--fs-small); font-weight: 500; text-decoration: none;
+    box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.12); transition: background-color var(--dur-2) var(--ease-out);
+  }
+  .site-header__wa .icon { width: 1rem; height: 1rem; color: var(--success); }
+  .site-header__wa:hover { background: rgb(var(--ink-rgb) / 0.06); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-header__wa { box-shadow: inset 0 0 0 1px var(--glass-24); }
+  :global(body:has(.hero--dark)) .site-header:not(.is-scrolled) .site-header__wa .icon { color: #5fd38a; }
   .site-header__actions { display: flex; align-items: center; gap: var(--s-3); }
   .site-header__cta { min-height: 2.5rem; padding: 0.45rem 1rem; font-size: var(--fs-small); }
 
@@ -199,9 +210,16 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     line-height: 1.1;
     letter-spacing: -0.03em;
     text-decoration: none;
-    padding-block: 0.3rem;
-    border-bottom: 1px solid var(--glass-08);
+    padding: 0.4rem 0.9rem; border-radius: var(--radius-m);
+    transition: background-color var(--dur-2) var(--ease-out);
   }
+  .mobile-menu__list { display: grid; gap: 0.2rem; }
+  .mm-name { flex: 1; }
+  .mobile-menu__list :global(.mm-arrow) { width: 1.1rem; height: 1.1rem; align-self: center; opacity: 0.45; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .mobile-menu__list a:hover, .mobile-menu__list a:focus-visible { background: var(--glass-08); }
+  .mobile-menu__list a:hover :global(.mm-arrow) { transform: translateX(4px); opacity: 1; }
+  .mobile-menu__list a[aria-current='page'] { background: var(--glass-08); box-shadow: inset 0 0 0 1px var(--glass-12); }
+  .mobile-menu__list a[aria-current='page'] :global(.mm-arrow) { opacity: 1; color: var(--vermilion); }
   .mobile-menu__list .label { font-size: var(--fs-label); color: var(--on-night-soft); }
   .mobile-menu__list a[aria-current='page'] { color: var(--vermilion); }
   .mobile-menu__services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); font-size: var(--fs-small); }
@@ -215,14 +233,23 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .mobile-menu__services a { display: inline-block; padding-block: 0.15rem; }
   .mobile-menu__services a { color: var(--on-night-soft); text-decoration: none; }
   .mobile-menu__services a:hover { color: var(--on-night); }
-  .mobile-menu__foot { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+  .mobile-menu__services > div { padding: var(--s-3); border-radius: var(--radius-m); background: var(--glass-04, rgb(255 255 255 / 0.04)); box-shadow: inset 0 0 0 1px var(--glass-08); }
+  .mobile-menu__foot { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); align-items: center; }
+  .mobile-menu__foot .btn { justify-content: center; }
+  .mobile-menu .mm-wa { --btn-fg: var(--on-night); --btn-bd: var(--glass-24); color: var(--on-night); }
+  .mobile-menu .mm-wa::before { background: var(--on-night); }
+  .mobile-menu .mm-wa:hover, .mobile-menu .mm-wa:focus-visible { color: var(--ink); }
+  .mm-wa .icon { color: #5fd38a; }
+  .mobile-menu__mail { justify-self: start; color: var(--on-night-soft); font-size: var(--fs-small); }
   .mobile-menu__foot .btn { --btn-fg: var(--ink); }
   .mobile-menu .btn--accent::before { background: var(--on-night); }
 
   @media (prefers-reduced-motion: reduce) {
     .site-header, .mobile-menu.is-open, .mobile-menu.is-open * { animation: none !important; transition: none !important; }
   }
+  @media (max-width: 1240px) { .site-header__wa span { display: none; } .site-header__wa { padding-inline: 0.7rem; } }
   @media (max-width: 1080px) {
+    .site-header__wa { display: none; }
     .site-nav { display: none; }
     .menu-toggle { display: inline-flex; }
   }

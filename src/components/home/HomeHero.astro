@@ -34,10 +34,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
 
     <h1 class="hero__title display" id="hero-title">
       <span class="line-mask" style="--i:0"><span>Building brands.</span></span>
-      <span class="line-mask hero__line2" style="--i:1"><span>Creating <em class="hero__growth">digital growth.<svg class="hero__curve" viewBox="0 0 300 34" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="none">
-        <path class="hero__curve-line" pathLength="1" d="M3 31 L 62 22 L 88 28 L 150 14 L 176 20 L 240 7 L 262 12 L 294 2" />
-        <path class="hero__curve-head" pathLength="1" d="M281.7 -0.9 L 296 1.4 L 285.5 11.5" />
-      </svg></em></span></span>
+      <span class="line-mask hero__line2" style="--i:1"><span>Creating <em class="hero__growth"><span>digital growth.</span></em></span></span>
     </h1>
 
     <p class="hero__sub" data-intro style="--i:3">
@@ -91,7 +88,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
      floating header, and has a living gradient in the brand plates. */
   .hero {
     /* "Creating digital growth." is ~9.8em wide in Outfit at this tracking; 9.95 leaves a small margin */
-    --title: min(6.25rem, calc((100vw - 2 * var(--gutter)) / 9.95));
+    --title: min(6.25rem, calc((100vw - 2 * var(--gutter)) / 10.6));
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -195,20 +192,21 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
   .hero__title { color: var(--on-night); font-size: var(--title); line-height: 1.02; letter-spacing: -0.05em; max-width: none; }
   .hero__title .line-mask { white-space: nowrap; }
   .hero__title .line-mask > span { display: inline-block; }
-  /* room inside the mask for the growth curve */
-  .hero__title .hero__line2 { padding-bottom: 0.95em; margin-bottom: -0.6em; }
-  .hero__growth { position: relative; display: inline-block; color: var(--vermilion); font-style: normal; }
-  .hero__curve {
-    position: absolute; left: 0.02em; right: 0.1em; top: 100%; margin-top: -0.04em;
-    width: calc(100% - 0.12em); height: 0.8em; overflow: visible;
+  /* The key words sit in a solid vermilion block, like a highlighted label */
+  .hero__title .hero__line2 { padding: 0.08em 0 0.22em; margin-top: -0.04em; }
+  .hero__growth {
+    position: relative; display: inline-block; margin-left: 0.04em; padding: 0.02em 0.16em 0.1em;
+    border-radius: 0.16em; font-style: normal;
+    background: linear-gradient(180deg, #ef5a3c 0%, var(--vermilion) 55%, #cf3a1f 100%);
+    box-shadow: inset 0 0.03em 0 rgb(255 255 255 / 0.35), inset 0 -0.04em 0 rgb(0 0 0 / 0.12), 0 0.18em 0.45em -0.12em rgb(228 71 42 / 0.55);
+    transform-origin: left center;
   }
-  .hero__curve path { stroke: var(--vermilion); stroke-width: max(2px, calc(var(--title) * 0.05)); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .js-motion .hero__curve-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: curve-draw 1.1s var(--ease-out) 0.9s forwards; }
-  .js-motion .hero__curve-head { stroke-dasharray: 1; stroke-dashoffset: 1; animation: curve-draw 0.35s var(--ease-out) 1.85s forwards; }
-  @keyframes curve-draw { to { stroke-dashoffset: 0; } }
+  .hero .hero__title em.hero__growth, .hero .hero__title em.hero__growth span { color: #fff; }
+  .js-motion .hero__growth { animation: growth-in 0.9s var(--ease-out) 0.55s both; }
+  @keyframes growth-in { from { clip-path: inset(0 100% 0 0 round 0.16em); } to { clip-path: inset(0 0 0 0 round 0.16em); } }
 
   .hero__sub {
-    margin-top: max(0.4rem, calc(var(--title) * 0.22)); /* clear the growth curve */
+    margin-top: max(0.4rem, calc(var(--title) * 0.08));
     max-width: 40ch;
     font-size: clamp(0.9375rem, 0.85rem + 0.45vw, 1.1875rem);
     line-height: 1.45;
@@ -326,7 +324,7 @@ const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Produ
 
   @media (max-width: 760px) {
     /* on phones the title uses (almost) the full screen width */
-    .hero { --title: calc((100vw - 24px) / 9.95); }
+    .hero { --title: calc((100vw - 24px) / 10.6); }
     /* the title is wider than the padded container: centre it on the full screen width */
     .hero__title { width: 100vw; margin-inline: calc(50% - 50vw); }
   }
