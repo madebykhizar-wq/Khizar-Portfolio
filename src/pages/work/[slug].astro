@@ -318,7 +318,7 @@ const nextData = next.entry.data;
   .cs-sticky {
     position: fixed; z-index: 40; right: var(--gutter); bottom: max(var(--s-4), env(safe-area-inset-bottom));
     display: flex; align-items: center; gap: var(--s-4); padding: 0.4rem 0.4rem 0.4rem 1.1rem;
-    background: var(--ink); color: var(--paper); border: 1px solid rgb(255 255 255 / 0.14); border-radius: var(--radius-pill); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    background: var(--ink); color: var(--paper); border: 1px solid var(--glass-12); border-radius: var(--radius-pill); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
     transform: translateY(150%); opacity: 0; transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2);
   }
   .cs-sticky.is-on { transform: none; opacity: 1; }

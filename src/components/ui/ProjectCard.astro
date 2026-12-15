@@ -23,7 +23,7 @@ const d = project.entry.data;
 <style>
   .pcard__link { display: grid; gap: var(--s-5); text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .pcard__media { aspect-ratio: 4 / 3; background: var(--paper-3); transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out); }
-  .pcard__link:hover .pcard__media, .pcard__link:focus-visible .pcard__media { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgb(20 18 16 / 0.45); }
+  .pcard__link:hover .pcard__media, .pcard__link:focus-visible .pcard__media { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgb(var(--ink-rgb) / 0.45); }
   .pcard__link:active .pcard__media { transform: translateY(-2px) scale(0.99); transition-duration: 160ms; }
   .pcard--lg .pcard__media { aspect-ratio: 16 / 11; }
   .pcard__img { width: 100%; height: 100%; overflow: hidden; }

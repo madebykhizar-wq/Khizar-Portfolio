@@ -23,8 +23,8 @@ import { SITE } from '../../data/site';
       position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter);
       bottom: max(var(--s-3), env(safe-area-inset-bottom));
       display: flex; gap: var(--s-2); padding: var(--s-2);
-      background: rgb(20 19 17 / 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--radius-pill);
+      background: rgb(var(--ink-rgb) / 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-12); border-radius: var(--radius-pill);
       box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
       transform: translateY(160%); transition: transform var(--dur-3) var(--ease-out);
     }
@@ -33,7 +33,7 @@ import { SITE } from '../../data/site';
     .sab__start { flex: 1; justify-content: center; min-height: 2.75rem; }
     .sab__wa {
       flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
-      color: var(--on-night); border: 1px solid rgb(255 255 255 / 0.2);
+      color: var(--on-night); border: 1px solid var(--glass-24);
     }
     .sab__wa:hover, .sab__wa:focus-visible { border-color: var(--on-night); }
   }

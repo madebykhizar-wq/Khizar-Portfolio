@@ -33,6 +33,15 @@
   --on-night: #efe9de;
   --on-night-soft: #a9a193;   /* 7:1 on night */
   --night-line: #34302a;
+  /* Glass on dark surfaces (hero, header over the hero, sticky bar) */
+  --ink-rgb: 22 19 15;
+  --glass-04: rgb(255 255 255 / 0.04);
+  --glass-08: rgb(255 255 255 / 0.08);
+  --glass-12: rgb(255 255 255 / 0.12);
+  --glass-16: rgb(255 255 255 / 0.16);
+  --glass-24: rgb(255 255 255 / 0.24);
+  --glass-36: rgb(255 255 255 / 0.36);
+  --glass-72: rgb(255 255 255 / 0.72);
 
   --vermilion: #e4472a;
   --vermilion-ink: #b3351b;   /* 5.6:1 on paper */
@@ -100,6 +109,7 @@
   /* ---- Shape ---- */
   --radius-s: 4px;
   --radius-m: 10px;
+  --radius-l: 1rem;   /* glass cards */
   --radius-pill: 999px;
 
   /* ---- Motion (see §8 of the strategy) ---- */

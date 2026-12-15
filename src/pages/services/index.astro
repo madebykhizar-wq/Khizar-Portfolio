@@ -65,7 +65,7 @@ const itemList = {
         </ul>
         <div class="svcx-caps">
           <p class="label label--muted">Also within this division</p>
-          <ul role="list" class="svcx-caps__list">{d.capabilities.map((c) => <li>{c}</li>)}</ul>
+          <ul role="list" class="chips">{d.capabilities.map((c) => <li class="chip">{c}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -111,9 +111,6 @@ const itemList = {
   .svcx-item:hover .svcx-item__name { color: var(--vermilion-ink); }
   .section--night .svcx-item:hover .svcx-item__name { color: var(--vermilion); }
   .svcx-caps { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
-  .svcx-caps__list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .svcx-caps__list li { font-size: var(--fs-small); padding: 0.3rem 0.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); }
-  .section--night .svcx-caps__list li { border-color: var(--night-line); }
   @media (max-width: 960px) {
     .svcx-eco__copy, .svcx-eco__diagram { grid-column: 1 / -1; }
     .svcx-item { grid-template-columns: 3rem 1fr; }

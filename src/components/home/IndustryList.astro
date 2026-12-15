@@ -47,7 +47,7 @@ import { INDUSTRIES } from '../../data/industries';
   .ind__go :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
 
   @media (hover: hover) {
-    .ind__card:hover { transform: translateY(-6px); border-color: var(--ink); box-shadow: 0 22px 34px -26px rgba(22, 19, 15, 0.55); }
+    .ind__card:hover { transform: translateY(-6px); border-color: var(--ink); box-shadow: 0 22px 34px -26px rgb(var(--ink-rgb) / 0.55); }
     .ind__card:hover .ind__picto { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
     .ind__card:hover .ind__go :global(.icon) { transform: translate(3px, -3px); }
   }
