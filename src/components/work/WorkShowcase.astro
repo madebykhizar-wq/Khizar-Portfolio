@@ -1,0 +1,107 @@
+---
+/**
+ * Image-led work showcase for the home page. One wide lead project, then a
+ * staggered two-column grid. Each card: large cover with a clip reveal,
+ * slow zoom on hover and a cursor label ("View") on fine pointers.
+ * Text is kept to name, sector and year.
+ */
+import { ArrowUpRight } from '@lucide/astro';
+import Media from '../ui/Media.astro';
+import { leadImage } from '../../lib/projects';
+import type { Project } from '../../lib/projects';
+
+interface Props { projects: Project[]; total: number }
+const { projects, total } = Astro.props;
+const shapes = ['wide', 'tall', 'square', 'square', 'tall'];
+---
+<div class="wshow" data-cursor-zone>
+  <ol role="list" class="wshow__grid">
+    {projects.map((p, i) => {
+      const d = p.entry.data;
+      const shape = shapes[i % shapes.length];
+      return (
+        <li class:list={['wshow__item', `wshow__item--${shape}`]}>
+          <a class="wshow__link" href={`/work/${p.slug}`} data-cta={`home_work_${p.slug}`} data-cursor="View">
+            <div class="wshow__media" data-reveal="image">
+              <Media media={leadImage(p)} alt={`${p.title}: ${d.sector}`} sizes={shape === 'wide' ? '(min-width: 900px) 92vw, 100vw' : '(min-width: 900px) 46vw, 100vw'} eager={i === 0} />
+            </div>
+            <div class="wshow__cap">
+              <span class="wshow__no label">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="wshow__name">{p.title}</h3>
+              <span class="wshow__meta label label--muted">{d.sector} · {p.year}</span>
+            </div>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+  <a class="wshow__all" href="/work" data-cta="home_work_all">
+    <span>All work</span><span class="wshow__count">({total})</span>
+    <ArrowUpRight class="icon" aria-hidden="true" />
+  </a>
+  <span class="wshow__cursor" aria-hidden="true" data-view-tag>View</span>
+</div>
+
+<style>
+  .wshow { position: relative; }
+  .wshow__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
+  .wshow__item--wide { grid-column: 1 / -1; }
+  .wshow__item:nth-child(even):not(.wshow__item--wide) { margin-top: clamp(0rem, 8vw, 8rem); }
+  .wshow__link { display: grid; gap: var(--s-4); text-decoration: none; color: inherit; }
+  .wshow__media { position: relative; overflow: hidden; border-radius: var(--radius-l); background: var(--paper-3); aspect-ratio: 4 / 5; }
+  .wshow__item--wide .wshow__media { aspect-ratio: 21 / 9; }
+  .wshow__item--square .wshow__media { aspect-ratio: 1; }
+  .wshow__media :global(img), .wshow__media :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .wshow__link:hover .wshow__media :global(img), .wshow__link:focus-visible .wshow__media :global(img) { transform: scale(1.05); }
+  .wshow__cap { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: var(--s-4); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .wshow__name { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); letter-spacing: -0.035em; line-height: 1; transition: color var(--dur-2); }
+  .wshow__link:hover .wshow__name, .wshow__link:focus-visible .wshow__name { color: var(--vermilion-ink); }
+  .wshow__no { color: var(--vermilion-ink); }
+  .wshow__all {
+    display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; margin-top: var(--s-8, 5rem);
+    font-family: var(--font-display); font-size: clamp(2.5rem, 1.5rem + 5vw, 6rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1;
+    text-decoration: none; color: var(--ink); transition: color var(--dur-2);
+  }
+  .wshow__all .icon { width: 0.6em; height: 0.6em; transition: transform var(--dur-2) var(--ease-out); }
+  .wshow__all:hover { color: var(--vermilion-ink); }
+  .wshow__all:hover .icon { transform: rotate(45deg); }
+  .wshow__count { font-size: 0.35em; color: var(--stone); letter-spacing: 0; }
+
+  /* Cursor label: follows the pointer over project images (fine pointers only) */
+  .wshow__cursor {
+    position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
+    width: 5.5rem; height: 5.5rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--vermilion); color: var(--ink); font-weight: 600; font-size: var(--fs-small);
+    transform: translate3d(var(--cx, -200px), var(--cy, -200px), 0) translate(-50%, -50%) scale(var(--cs, 0));
+    transition: transform 0.35s var(--ease-out);
+  }
+  @media (max-width: 760px) {
+    .wshow__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+    .wshow__item:nth-child(even):not(.wshow__item--wide) { margin-top: 0; }
+    .wshow__item--wide .wshow__media, .wshow__media { aspect-ratio: 4 / 3; }
+    .wshow__cursor { display: none; }
+  }
+</style>
+
+<script>
+  // Cursor label over project images
+  const zone = document.querySelector<HTMLElement>('[data-cursor-zone]');
+  const dot = zone?.querySelector<HTMLElement>('[data-view-tag]');
+  if (zone && dot && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = -200, y = -200, tx = -200, ty = -200, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+      dot.style.setProperty('--cx', `${x}px`); dot.style.setProperty('--cy', `${y}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    zone.querySelectorAll<HTMLElement>('[data-cursor]').forEach((el) => {
+      const media = el.querySelector<HTMLElement>('.wshow__media');
+      media?.addEventListener('pointerenter', () => dot.style.setProperty('--cs', '1'));
+      media?.addEventListener('pointerleave', () => dot.style.setProperty('--cs', '0'));
+    });
+    zone.addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+  }
+</script>

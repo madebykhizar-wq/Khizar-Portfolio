@@ -90,3 +90,12 @@ export async function getProjects(): Promise<Project[]> {
 
 export const caseStudies = async () => (await getProjects()).filter((p) => p.entry.data.caseStudy);
 export const archive = async () => (await getProjects()).filter((p) => !p.entry.data.caseStudy);
+
+/**
+ * Lead image for image-led layouts (home showcase, division cards). Some
+ * covers are text slides, so a stronger gallery shot can be named here.
+ */
+const LEAD_IMAGES: Record<string, string> = {
+  bioxy: '/assets/projects/bioxy/9.jpg',
+};
+export const leadImage = (p: Project): Media => (LEAD_IMAGES[p.slug] ? resolveMedia(LEAD_IMAGES[p.slug]) : p.cover);

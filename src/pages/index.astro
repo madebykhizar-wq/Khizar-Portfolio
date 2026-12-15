@@ -6,7 +6,8 @@ import SectionHead from '../components/ui/SectionHead.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
 import IndustryList from '../components/home/IndustryList.astro';
 import ProcessTimeline from '../components/diagrams/ProcessTimeline.astro';
-import WorkIndex from '../components/work/WorkIndex.astro';
+import WorkShowcase from '../components/work/WorkShowcase.astro';
+import WorkReel from '../components/work/WorkReel.astro';
 import FounderNote from '../components/home/FounderNote.astro';
 import StartRouter from '../components/home/StartRouter.astro';
 import { caseStudies, getProjects } from '../lib/projects';
@@ -29,23 +30,23 @@ const total = (await getProjects()).length;
   <section class="section" aria-labelledby="work-title">
     <div class="container">
       <SectionHead slug="Selected work" index="03" title="Work that had to perform <em>in the real world.</em>" id="work-title" />
-      <div class="home-work">
-        <WorkIndex projects={work} headingLevel="p" headingId="work-count" action={{ href: '/work', label: `All work (${total})` }} />
-      </div>
+      <div class="home-work"><WorkShowcase projects={work} total={total} /></div>
     </div>
   </section>
 
+  <WorkReel />
+
   <section class="section section--paper2" aria-labelledby="divisions-title">
     <div class="container">
-      <SectionHead slug="What we do" index="04" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" intro="Each division can be hired on its own. They work best together." />
+      <SectionHead slug="What we do" index="04" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" />
       <div class="home-div"><DivisionGrid /></div>
     </div>
   </section>
 
   <section class="section section--night" aria-labelledby="process-title">
     <div class="container">
-      <SectionHead slug="How we work" index="05" title="Five stages, <em>no guesswork.</em>" id="process-title" intro="From a logo refresh to a full website, every engagement follows the same path, so you always know what happens next." />
-      <ProcessTimeline />
+      <SectionHead slug="How we work" index="05" title="Five stages, <em>no guesswork.</em>" id="process-title" />
+      <ProcessTimeline compact />
     </div>
   </section>
 

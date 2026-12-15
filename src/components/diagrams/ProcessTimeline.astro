@@ -5,6 +5,8 @@
  * stage lists the concrete deliverables it produces.
  */
 import { PROCESS } from '../../data/services';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
 ---
 <div class="proc" data-progress-root>
   <div class="proc__rail" aria-hidden="true"><span class="proc__base"></span><span class="proc__line" data-progress></span></div>
@@ -13,13 +15,13 @@ import { PROCESS } from '../../data/services';
       <li class="proc__step" data-progress-step data-reveal style={`--i:${i}`}>
         <span class="proc__node" aria-hidden="true"><span>{p.n}</span></span>
         <h3 class="proc__name">{p.name}</h3>
-        <p class="proc__body">{p.body}</p>
-        <div class="proc__out">
+        {!compact && <p class="proc__body">{p.body}</p>}
+        {!compact && <div class="proc__out">
           <p class="label">You receive</p>
           <ul role="list">
             {p.deliverables.map((d) => <li>{d}</li>)}
           </ul>
-        </div>
+        </div>}
       </li>
     ))}
   </ol>
