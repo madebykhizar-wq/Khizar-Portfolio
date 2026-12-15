@@ -2,21 +2,49 @@
 /**
  * Founder note: who you will actually work with. The quote is Khizar's own
  * published wording from the About page; keep the two in step.
+ *
+ * Image side is a small "studio desk": the portrait, with three process
+ * shots from real projects around it (sketch → construction grid → print),
+ * slightly turned, drifting gently and tilting to the touch.
  */
 import { Picture } from 'astro:assets';
 import { ArrowUpRight } from '@lucide/astro';
 import portrait from '../../assets/khizar-hayat.jpg';
-import CropFrame from '../brand/CropFrame.astro';
+import Media from '../ui/Media.astro';
 import Register from '../brand/Register.astro';
 import { SITE } from '../../data/site';
+import { getProjects, resolveMedia, type Media as MediaT } from '../../lib/projects';
+
+const projects = await getProjects();
+const fromGallery = (slug: string, i: number): MediaT | undefined => projects.find((p) => p.slug === slug)?.gallery[i];
+
+// Process shots: label is shown on the card, so keep it short and true
+const PROCESS: { media: MediaT | undefined; label: string; cls: string }[] = [
+  { media: fromGallery('minimal-mark', 4), label: 'Sketch · Staks', cls: 'a' },
+  { media: resolveMedia('/assets/projects/bioxy/6.jpg'), label: 'Palette · Bioxy', cls: 'b' },
+  { media: resolveMedia('/assets/projects/bioxy/13.jpg'), label: 'Print · Bioxy', cls: 'c' },
+];
 ---
 <section class="section section--paper2 founder" aria-labelledby="founder-title">
   <div class="container founder__grid">
-    <CropFrame class="founder__photo">
-      <div class="founder__img" data-reveal="image">
-        <Picture src={portrait} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 30vw, 60vw" formats={['avif', 'webp']} />
+    <div class="founder__desk">
+      <div class="founder__photo" data-tilt="6">
+        <div class="founder__img" data-reveal="image">
+          <Picture src={portrait} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 30vw, 70vw" formats={['avif', 'webp']} />
+        </div>
+        <span class="founder__tag"><span class="founder__dot" aria-hidden="true"></span>{SITE.founderRole}</span>
       </div>
-    </CropFrame>
+      {PROCESS.map((p) => (
+        <figure class:list={['founder__shot', `founder__shot--${p.cls}`]} aria-hidden="true">
+          <div class="founder__shot-in" data-tilt="10">
+            {p.media
+              ? <Media media={p.media} alt="" widths={[240, 400]} sizes="(min-width: 960px) 14vw, 34vw" />
+              : <span class="founder__ph">Image</span>}
+            <figcaption>{p.label}</figcaption>
+          </div>
+        </figure>
+      ))}
+    </div>
     <div class="founder__copy">
       <p class="label label--muted" data-reveal><span>07</span> · Who you work with</p>
       <h2 id="founder-title" class="visually-hidden">A note from the founder</h2>
@@ -33,22 +61,57 @@ import { SITE } from '../../data/site';
 </section>
 
 <style>
-  .founder__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: center; }
-  :global(.founder__photo) { grid-column: 2 / span 4; aspect-ratio: 4 / 5; background: var(--paper-3); }
-  .founder__img { width: 100%; height: 100%; overflow: hidden; }
+  .founder__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); align-items: center; }
+
+  /* ---- Studio desk -------------------------------------------------------- */
+  .founder__desk { grid-column: 1 / span 6; position: relative; padding: 9% 14% 11% 12%; }
+  .founder__photo {
+    position: relative; z-index: 2; aspect-ratio: 4 / 5; border-radius: var(--radius-l); overflow: hidden;
+    background: var(--paper-3); box-shadow: 0 50px 80px -45px rgb(var(--ink-rgb) / 0.65);
+  }
+  .founder__img { width: 100%; height: 100%; }
   .founder__img :global(img), .founder__img :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .founder__tag {
+    position: absolute; left: var(--s-3); bottom: var(--s-3); z-index: 3;
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.85rem; border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.72); color: var(--ink); font-size: var(--fs-small); font-weight: 600;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 10px 24px -14px rgb(var(--ink-rgb) / 0.5);
+  }
+  .founder__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--vermilion); box-shadow: 0 0 0 3px rgb(228 71 42 / 0.2); }
+
+  .founder__shot { position: absolute; margin: 0; width: 34%; z-index: 3; }
+  .founder__shot-in {
+    position: relative; border-radius: var(--radius-m); overflow: hidden; background: var(--paper);
+    padding: 0.4rem 0.4rem 0; box-shadow: 0 30px 50px -28px rgb(var(--ink-rgb) / 0.6), 0 2px 6px -2px rgb(var(--ink-rgb) / 0.15);
+  }
+  .founder__shot-in :global(img), .founder__shot-in :global(picture) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius-m) - 0.3rem); }
+  .founder__shot figcaption { padding: 0.45rem 0.2rem 0.5rem; font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+  .founder__ph { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--paper-3); color: var(--stone); font-size: var(--fs-small); }
+  /* Positions: sketch top-left, grid right, print bottom-left */
+  .founder__shot--a { top: 0; left: 0; rotate: -7deg; }
+  .founder__shot--b { top: 40%; right: -2%; rotate: 6deg; z-index: 3; }
+  .founder__shot--c { bottom: 0; left: 4%; rotate: 4deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .founder__shot { animation: desk-drift 9s ease-in-out infinite alternate; }
+    .founder__shot--b { animation-delay: -3s; animation-duration: 11s; }
+    .founder__shot--c { animation-delay: -6s; animation-duration: 10s; }
+  }
+  @keyframes desk-drift { from { translate: 0 0; } to { translate: 0 -12px; } }
+
+  /* ---- Copy ---------------------------------------------------------------- */
   .founder__copy { grid-column: 7 / -1; display: grid; gap: var(--s-5); justify-items: start; }
   .founder__quote { margin: 0; }
   .founder__quote p { font-family: var(--font-display); font-size: var(--fs-heading); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: pretty; }
   .founder__sig { display: grid; gap: var(--s-1); }
   .founder__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 700; letter-spacing: -0.02em; }
+
   @media (max-width: 900px) {
-    .founder__grid { grid-template-columns: 7rem minmax(0, 1fr); align-items: start; }
-    :global(.founder__photo) { grid-column: 1; }
-    .founder__copy { grid-column: 2; gap: var(--s-4); }
+    .founder__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+    .founder__desk { grid-column: 1; width: min(100%, 30rem); margin-inline: auto; padding: 10% 16% 12% 12%; }
+    .founder__copy { grid-column: 1; gap: var(--s-4); }
     .founder__quote p { font-size: var(--fs-subhead); line-height: 1.3; }
-  }
-  @media (max-width: 480px) {
-    .founder__grid { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .founder__shot { width: 38%; }
+    .founder__shot figcaption { font-size: 0.6rem; }
   }
 </style>
