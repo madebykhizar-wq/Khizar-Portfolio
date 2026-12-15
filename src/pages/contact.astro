@@ -94,7 +94,7 @@ const steps = [
                   <p class="field__error" id="e-name" data-error-for="name"></p>
                 </div>
                 <div class="field">
-                  <label for="f-email">Business email <span class="req" aria-hidden="true">*</span></label>
+                  <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
                   <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" />
                   <p class="field__error" id="e-email" data-error-for="email"></p>
                 </div>
@@ -279,11 +279,11 @@ const steps = [
       const fd = new FormData(form);
       const errs: Record<string, string> = {};
       const v = (k: string) => String(fd.get(k) || '').trim();
-      if (v('name').length < 2) errs.name = 'Please enter your name.';
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) errs.email = 'Please enter a valid email address.';
-      if (v('company').length < 2) errs.company = 'Please enter your company or brand name.';
-      if (!v('service')) errs.service = 'Please choose the service you need.';
-      if (v('message').length < 20) errs.message = 'Please tell us a little more (at least 20 characters).';
+      if (v('name').length < 2) errs.name = 'Enter your name.';
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) errs.email = 'Enter an email address like name@company.com.';
+      if (v('company').length < 2) errs.company = 'Enter your company or brand name.';
+      if (!v('service')) errs.service = 'Choose the service you need.';
+      if (v('message').length < 20) errs.message = 'Add a little more detail — at least 20 characters.';
       return errs;
     };
     const show = (kind: 'success' | 'error' | 'info', html: string) => {
@@ -299,7 +299,8 @@ const steps = [
       if (Object.keys(errs).length) {
         Object.entries(errs).forEach(([k, m]) => setError(k, m));
         form.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
-        show('error', 'Please check the highlighted fields.');
+        const n = Object.keys(errs).length;
+        show('error', n === 1 ? 'One field needs fixing — see the note under it.' : `${n} fields need fixing — see the notes under them.`);
         return;
       }
       submit.disabled = true;
