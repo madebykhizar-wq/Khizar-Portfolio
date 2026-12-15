@@ -93,9 +93,18 @@ export const archive = async () => (await getProjects()).filter((p) => !p.entry.
 
 /**
  * Lead image for image-led layouts (home showcase, division cards). Some
- * covers are text slides, so a stronger gallery shot can be named here.
+ * covers are text slides or low resolution, so a stronger image can be named
+ * here. `fit: 'contain'` shows the whole image (e.g. a wide logo on a tall
+ * card) on `bg`, a colour matched to the image's own background.
  */
-const LEAD_IMAGES: Record<string, string> = {
-  bioxy: '/assets/projects/bioxy/9.jpg',
+const LEAD_IMAGES: Record<string, { src: string; fit?: 'cover' | 'contain'; bg?: string }> = {
+  bioxy: { src: '/assets/projects/bioxy/9.jpg' },
+  synvora: {
+    src: 'https://ahmmjhubfwhazewptrad.supabase.co/storage/v1/object/public/site-assets/uploads/1791200846181-4b8r6y.jpg',
+    fit: 'contain',
+    bg: '#09090b',
+  },
 };
-export const leadImage = (p: Project): Media => (LEAD_IMAGES[p.slug] ? resolveMedia(LEAD_IMAGES[p.slug]) : p.cover);
+export const leadImage = (p: Project): Media => (LEAD_IMAGES[p.slug] ? resolveMedia(LEAD_IMAGES[p.slug].src) : p.cover);
+export const leadFit = (p: Project): 'cover' | 'contain' => LEAD_IMAGES[p.slug]?.fit ?? 'cover';
+export const leadBg = (p: Project): string | undefined => LEAD_IMAGES[p.slug]?.bg;
