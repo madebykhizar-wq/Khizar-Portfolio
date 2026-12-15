@@ -7,7 +7,7 @@ import { SITE } from '../data/site';
 import { breadcrumbs, webPage } from '../lib/schema';
 
 const title = 'Contact — Start a Project with Made By Khizar';
-const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp, you will hear back from Khizar directly.';
+const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp. You will hear back from Khizar directly.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 const budgets = [
@@ -118,7 +118,7 @@ const steps = [
               <select class="select" id="f-service" name="service" required aria-describedby="e-service">
                 <option value="">Choose a service…</option>
                 {SERVICES.map((s) => <option value={s.slug}>{s.name}</option>)}
-                <option value="not-sure">Not sure yet, need advice</option>
+                <option value="not-sure">Not sure yet (need advice)</option>
               </select>
               <p class="field__error" id="e-service" data-error-for="service"></p>
             </div>

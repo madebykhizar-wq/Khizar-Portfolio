@@ -475,4 +475,3 @@ html.lenis, html.lenis body { height: auto; }
 .js-motion .hero .line-mask > span { animation: line-up 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 100ms + 60ms); }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes line-up { from { transform: translateY(110%); } }
-

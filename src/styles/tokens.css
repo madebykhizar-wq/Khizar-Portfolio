@@ -34,6 +34,7 @@
   --on-night-soft: #a9a193;   /* 7:1 on night */
   --night-line: #34302a;
   /* Glass on dark surfaces (hero, header over the hero, sticky bar) */
+  --success: #2f7a46;
   --ink-rgb: 22 19 15;
   --glass-04: rgb(255 255 255 / 0.04);
   --glass-08: rgb(255 255 255 / 0.08);
