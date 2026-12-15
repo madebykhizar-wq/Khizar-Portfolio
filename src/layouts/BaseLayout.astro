@@ -60,6 +60,8 @@ const fullSchema = [organization(), person(), website(), ...schema];
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="ambient" data-ambient aria-hidden="true"></canvas>
+    <div class="scroll-dieline" aria-hidden="true"></div>
     <Header />
     <main id="main" tabindex="-1">
       <slot />
@@ -69,6 +71,9 @@ const fullSchema = [organization(), person(), website(), ...schema];
     <CookieConsent />
     <script>
       import '../scripts/site';
+      // Ambient background loads after first paint so it never competes with content
+      const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 400));
+      idle(() => import('../scripts/ambient'));
     </script>
   </body>
 </html>
