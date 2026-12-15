@@ -46,7 +46,7 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
   <PageHero
     eyebrow="Free tool · Packaging Intelligence"
     title="Packaging strategy <em>before production.</em>"
-    intro="Answer a few questions about your product and get a structured packaging brief — shelf strategy, front-of-pack hierarchy, production risks and a pre-print checklist. A useful starting point for your team, printer or designer."
+    intro="Answer a few questions about your product and get a structured packaging brief: shelf strategy, front-of-pack hierarchy, production risks and a pre-print checklist. A useful starting point for your team, printer or designer."
     crumbs={crumbs}
   />
 
@@ -57,7 +57,7 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
         <ol role="list" class="pb__how">
           <li><span class="label">01</span>Describe the product, format and market.</li>
           <li><span class="label">02</span>The brief is drafted with AI assistance using MBK’s packaging framework.</li>
-          <li><span class="label">03</span>Copy or download it — and review it with a specialist before print.</li>
+          <li><span class="label">03</span>Copy or download it, and review it with a specialist before print.</li>
         </ol>
         <p class="pb__disc muted"><TriangleAlert class="icon" aria-hidden="true" /> AI-assisted guidance only. It is not legal, regulatory or print certification. Always confirm requirements with your compliance team and printer.</p>
       </aside>
@@ -284,7 +284,7 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
     set('disclaimer', b.disclaimer);
   }
 
-  const asText = (b: Brief) => `PACKAGING INTELLIGENCE BRIEF — ${b.product_name}
+  const asText = (b: Brief) => `PACKAGING INTELLIGENCE BRIEF: ${b.product_name}
 Category: ${b.category} | Format: ${b.pack_format}
 Market: ${b.market_region} | Price tier: ${b.price_tier}
 
@@ -292,7 +292,7 @@ POSITIONING
 ${b.executive_summary}
 
 FRONT-OF-PACK HIERARCHY
-${(b.pdp_hierarchy || []).map((h: Brief) => `${h.level}. ${h.element} — ${h.purpose} (${h.visual_treatment})`).join('\n')}
+${(b.pdp_hierarchy || []).map((h: Brief) => `${h.level}. ${h.element}, ${h.purpose} (${h.visual_treatment})`).join('\n')}
 
 SHELF STRATEGY
 Differentiation: ${b.shelf_strategy?.visual_differentiation}
@@ -308,7 +308,7 @@ STUDIO PERSPECTIVE
 ${b.studio_creative_angle}
 
 ${b.disclaimer}
-Generated with Made By Khizar — https://www.madebykhizar.com/tools/packaging-brief`;
+Generated with Made By Khizar: https://www.madebykhizar.com/tools/packaging-brief`;
 
   $('[data-pb-copy]').addEventListener('click', async (e) => {
     if (!brief) return;
@@ -318,7 +318,7 @@ Generated with Made By Khizar — https://www.madebykhizar.com/tools/packaging-b
       label.textContent = 'Copied';
       setTimeout(() => (label.textContent = 'Copy brief'), 1800);
     } catch {
-      label.textContent = 'Copy blocked — use download';
+      label.textContent = 'Copy blocked. Use download.';
     }
   });
   $('[data-pb-download]').addEventListener('click', () => {

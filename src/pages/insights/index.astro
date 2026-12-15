@@ -14,7 +14,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 const [lead, ...rest] = posts;
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/insights', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
-  <PageHero eyebrow="Insights" title="Notes from <em>the studio floor.</em>" intro="Written from real projects and roles — packaging lines, agency briefs, retail shelves and websites. No filler, no keyword stuffing." crumbs={crumbs} />
+  <PageHero eyebrow="Insights" title="Notes from <em>the studio floor.</em>" intro="Written from real projects and roles: packaging lines, agency briefs, retail shelves and websites. No filler, no keyword stuffing." crumbs={crumbs} />
   <section class="section">
     <div class="container">
       {lead && (
@@ -38,7 +38,7 @@ const [lead, ...rest] = posts;
           </li>
         ))}
       </ul>
-      <p class="ins-note muted">More articles are added as they are written — on brand strategy, packaging, manufacturing and B2B marketing, websites, SEO, video and content.</p>
+      <p class="ins-note muted">More articles are added as they are written: on brand strategy, packaging, manufacturing and B2B marketing, websites, SEO, video and content.</p>
     </div>
   </section>
   <CtaBand />

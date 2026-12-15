@@ -24,11 +24,11 @@ export const INDUSTRIES: Industry[] = [
       'Brand identity, corporate websites, catalogues and factory video for manufacturers and exporters in Pakistan selling to local and international buyers.',
     headline: 'For manufacturers whose capability is bigger than <em>their presentation.</em>',
     intro:
-      'Factories in Pakistan make products for some of the world’s best-known brands — yet many present themselves with an old logo, a PDF catalogue and a website nobody updates. Buyers judge capability before they visit. We help manufacturers present theirs.',
+      'Factories in Pakistan make products for some of the world’s best-known brands, yet many present themselves with an old logo, a PDF catalogue and a website nobody updates. Buyers judge capability before they visit. We help manufacturers present theirs.',
     icon: 'Factory',
     realities: [
       { title: 'Buyers decide remotely', body: 'Importers shortlist suppliers from websites, catalogues and video long before a factory audit.' },
-      { title: 'Technical products, plain questions', body: 'Buyers want capacity, certifications, MOQ and lead times — quickly and clearly.' },
+      { title: 'Technical products, plain questions', body: 'Buyers want capacity, certifications, MOQ and lead times, quickly and clearly.' },
       { title: 'Many decision-makers', body: 'Owners, sales teams and agents all need the same consistent materials.' },
     ],
     howWeHelp: [
@@ -55,7 +55,7 @@ export const INDUSTRIES: Industry[] = [
     realities: [
       { title: 'Shelf is the battlefield', body: 'Shoppers decide in seconds, so hierarchy, colour blocking and variant clarity matter more than decoration.' },
       { title: 'Ranges keep growing', body: 'New flavours, sizes and promos must slot into a system without redesigning every time.' },
-      { title: 'Print realities', body: 'Flexible films, cartons and labels each print differently — artwork must be built for it.' },
+      { title: 'Print realities', body: 'Flexible films, cartons and labels each print differently, so artwork must be built for it.' },
     ],
     howWeHelp: [
       { service: 'packaging-design', body: 'Range architecture and print-ready packaging that holds together across every SKU.' },

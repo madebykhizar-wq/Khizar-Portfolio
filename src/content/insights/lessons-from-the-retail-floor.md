@@ -7,9 +7,9 @@ division: growth
 readingTime: 5 min read
 ---
 
-Before most of my packaging work, I spent time on the shop floor — as a sales associate in FMCG retail and later as a merchandiser responsible for keeping more than a hundred SKUs stocked and visible in a hypermarket. It was not design work. It turned out to be some of the most useful design training I have had.
+Before most of my packaging work, I spent time on the shop floor, as a sales associate in FMCG retail and later as a merchandiser responsible for keeping more than a hundred SKUs stocked and visible in a hypermarket. It was not design work. It turned out to be some of the most useful design training I have had.
 
-## 1. Shoppers do not read — they recognise
+## 1. Shoppers do not read, they recognise
 
 Almost nobody reads a pack in a supermarket aisle. People scan for a colour, a shape or a logo they already know. If your pack changes its main colour or logo position between variants, you make recognition harder for your own customers.
 
@@ -31,4 +31,4 @@ Shelf strips, wobblers, stands and end-cap displays are often the last brand mes
 
 ## Bringing it back to the studio
 
-These lessons shape how MBK approaches every packaging and brand project: test at shelf distance, design for imperfect conditions, make variants easy to tell apart and plan for promotions from the start. Good design is not only what looks right on a presentation slide — it is what still works on a crowded shelf on a busy Saturday.
+These lessons shape how MBK approaches every packaging and brand project: test at shelf distance, design for imperfect conditions, make variants easy to tell apart and plan for promotions from the start. Good design is not only what looks right on a presentation slide. It is what still works on a crowded shelf on a busy Saturday.

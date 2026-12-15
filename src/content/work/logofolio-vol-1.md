@@ -3,7 +3,7 @@ title: Logofolio Vol. 1
 order: 3
 summary: A curated collection of logo marks, symbols and logotypes for independent businesses and consumer brands.
 sector: Selected marks
-engagement: Collection — selected logo work
+engagement: Collection · selected logo work
 divisions: [brand]
 services: [brand-identity]
 industries: [professional-services, ecommerce-retail]

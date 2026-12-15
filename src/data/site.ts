@@ -72,8 +72,8 @@ export const PROOF = [
   {
     value: '25+',
     short: 'Identity systems',
-    label: 'Brand identity systems delivered', // VERIFY — carried over from the previous site
-    source: 'Previous website statistic — owner to confirm',
+    label: 'Brand identity systems delivered', // VERIFY, carried over from the previous site
+    source: 'Previous website statistic, owner to confirm',
   },
 ] as const;
 
@@ -99,18 +99,18 @@ export const BRANDS_WORKED_ON = [
 
 export const CAREER = [
   {
-    role: 'Graphic Designer — FMCG packaging',
+    role: 'Graphic Designer · FMCG packaging',
     org: 'Gujranwala Food Industries (Pvt.) Ltd',
     period: 'Aug 2023 – May 2026',
     place: 'Gujranwala',
     note: 'Led packaging and creative design for 450+ product SKUs in a high-volume confectionery manufacturing environment; developed packaging systems for retail shelf impact and scalability; worked with marketing and sales teams.',
   },
   {
-    role: 'Graphic Designer — brand identity',
+    role: 'Graphic Designer · brand identity',
     org: 'Pistowl Digital',
     period: 'Sep 2023 – Aug 2024',
     place: 'Gujranwala',
-    note: 'Designed brand identity systems — logos, colour systems and guidelines — for multiple businesses at a digital marketing agency.',
+    note: 'Designed brand identity systems (logos, colour systems and guidelines) for multiple businesses at a digital marketing agency.',
   },
   {
     role: 'Graphic Designer',
@@ -124,10 +124,10 @@ export const CAREER = [
     org: 'Majid Al Futtaim (Carrefour Hypermarket)',
     period: 'Jan 2023 – Jul 2023',
     place: 'Gujranwala',
-    note: 'Managed merchandising for 150+ SKUs and in-store displays — first-hand exposure to how shoppers actually choose products on shelf.',
+    note: 'Managed merchandising for 150+ SKUs and in-store displays, which gave first-hand exposure to how shoppers actually choose products on shelf.',
   },
   {
-    role: 'Sales Associate — FMCG retail',
+    role: 'Sales Associate · FMCG retail',
     org: 'Al-Fatah Shopping Malls',
     period: 'Mar 2022 – Dec 2022',
     place: 'Gujranwala',

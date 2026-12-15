@@ -7,7 +7,7 @@ import { SITE } from '../data/site';
 import { breadcrumbs, webPage } from '../lib/schema';
 
 const title = 'Contact — Start a Project with Made By Khizar';
-const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp — you will hear back from Khizar directly.';
+const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp, you will hear back from Khizar directly.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 const budgets = [
@@ -34,7 +34,7 @@ const steps = [
   { t: 'You send the brief', b: 'A few lines is enough. Attachments can follow by email.' },
   { t: 'Khizar replies', b: 'Usually within one working day, with questions or a time to talk.' },
   { t: 'Discovery call', b: '30–45 minutes on goals, scope, timing and budget.' },
-  { t: 'Proposal', b: 'A clear scope, timeline and fee — before any work starts.' },
+  { t: 'Proposal', b: 'A clear scope, timeline and fee, before any work starts.' },
 ];
 ---
 <BaseLayout title={title} description={description} stickyBar={false} schema={[webPage('/contact', title, description, 'ContactPage'), breadcrumbs(crumbs)]}>
@@ -49,7 +49,7 @@ const steps = [
         <div class="ct__intro">
           <p class="label ct__eyebrow" data-reveal><span class="dot" aria-hidden="true"></span>Start a project</p>
           <h1 data-reveal-lines>Tell us what <em>you’re building.</em></h1>
-          <p class="lead" data-reveal style="--i:2">Share a few details and you will hear back from Khizar directly — not a sales team.</p>
+          <p class="lead" data-reveal style="--i:2">Share a few details and you will hear back from Khizar directly, not a sales team.</p>
 
           <ol role="list" class="ct__steps" data-reveal style="--i:3">
             {steps.map((s, i) => (
@@ -118,7 +118,7 @@ const steps = [
               <select class="select" id="f-service" name="service" required aria-describedby="e-service">
                 <option value="">Choose a service…</option>
                 {SERVICES.map((s) => <option value={s.slug}>{s.name}</option>)}
-                <option value="not-sure">Not sure yet — need advice</option>
+                <option value="not-sure">Not sure yet, need advice</option>
               </select>
               <p class="field__error" id="e-service" data-error-for="service"></p>
             </div>
@@ -283,14 +283,14 @@ const steps = [
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) errs.email = 'Enter an email address like name@company.com.';
       if (v('company').length < 2) errs.company = 'Enter your company or brand name.';
       if (!v('service')) errs.service = 'Choose the service you need.';
-      if (v('message').length < 20) errs.message = 'Add a little more detail — at least 20 characters.';
+      if (v('message').length < 20) errs.message = 'Add a little more detail (at least 20 characters).';
       return errs;
     };
     const show = (kind: 'success' | 'error' | 'info', html: string) => {
       status.dataset.kind = kind;
       status.innerHTML = html;
     };
-    const fallback = `Please email <a href="mailto:madebykhizar@gmail.com">madebykhizar@gmail.com</a> or <a href="https://wa.me/923420255825" target="_blank" rel="noopener">message us on WhatsApp</a> — your details are still in the form, so you can copy them.`;
+    const fallback = `Please email <a href="mailto:madebykhizar@gmail.com">madebykhizar@gmail.com</a> or <a href="https://wa.me/923420255825" target="_blank" rel="noopener">message us on WhatsApp</a>. Your details are still in the form, so you can copy them.`;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -300,7 +300,7 @@ const steps = [
         Object.entries(errs).forEach(([k, m]) => setError(k, m));
         form.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
         const n = Object.keys(errs).length;
-        show('error', n === 1 ? 'One field needs fixing — see the note under it.' : `${n} fields need fixing — see the notes under them.`);
+        show('error', n === 1 ? 'One field needs fixing. See the note under it.' : `${n} fields need fixing. See the notes under them.`);
         return;
       }
       submit.disabled = true;
@@ -321,7 +321,7 @@ const steps = [
           }
           form.reset();
           if (started) started.value = String(Date.now());
-          show('success', '<strong>Thank you — your enquiry has been sent.</strong> Khizar will reply to your email, usually within one working day.');
+          show('success', '<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply to your email, usually within one working day.');
           submitLabel.textContent = 'Sent';
           return;
         }

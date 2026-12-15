@@ -19,7 +19,7 @@ export const DIVISIONS: Division[] = [
     short: 'Brand',
     promise: 'Look like the business you already are.',
     summary:
-      'Strategy, identity and packaging systems that make an established business look as credible as it is — on the shelf, in the boardroom and in a buyer’s inbox.',
+      'Strategy, identity and packaging systems that make an established business look as credible as it is: on the shelf, in the boardroom and in a buyer’s inbox.',
     capabilities: [
       'Brand strategy',
       'Brand identity & logo design',
@@ -38,7 +38,7 @@ export const DIVISIONS: Division[] = [
     short: 'Digital',
     promise: 'Turn your website into your best salesperson.',
     summary:
-      'Corporate websites, e-commerce and landing pages designed around how buyers evaluate you — fast, findable and built to produce qualified enquiries.',
+      'Corporate websites, e-commerce and landing pages designed around how buyers evaluate you: fast, findable and built to produce qualified enquiries.',
     capabilities: [
       'Corporate & business websites',
       'Landing pages',
@@ -57,7 +57,7 @@ export const DIVISIONS: Division[] = [
     short: 'Growth',
     promise: 'Show the work behind the product.',
     summary:
-      'Video, photography and social content that show your factory, products and people — planned as a system so every piece supports visibility and enquiries.',
+      'Video, photography and social content that show your factory, products and people, planned as a system so every piece supports visibility and enquiries.',
     capabilities: [
       'Corporate, product & factory video',
       'Product photography & videography',
@@ -85,7 +85,7 @@ export interface Service {
   problems: { title: string; body: string }[];
   approach: { step: string; body: string }[];
   deliverables: string[];
-  outcomes: string[]; // what it helps with — never guarantees
+  outcomes: string[]; // what it helps with, never guarantees
   relatedWork: string[]; // work slugs
   related: string[]; // service slugs
   faqs: { q: string; a: string }[];
@@ -102,7 +102,7 @@ export const SERVICES: Service[] = [
       'Brand strategy, logo design, identity systems and guidelines for manufacturers, product brands and established companies in Pakistan and beyond.',
     headline: 'Brand identity that makes an established business <em>look established.</em>',
     intro:
-      'Many good companies have outgrown their brand. The product is strong, the factory runs well, the client list is real — but the logo, colours and materials were put together years ago and no longer match the business. We build identity systems that close that gap.',
+      'Many good companies have outgrown their brand. The product is strong, the factory runs well, the client list is real, but the logo, colours and materials were put together years ago and no longer match the business. We build identity systems that close that gap.',
     icon: 'Fingerprint',
     whoFor: [
       'Manufacturers and exporters preparing for new markets or distributors',
@@ -116,7 +116,7 @@ export const SERVICES: Service[] = [
       { title: 'No rules to hand over', body: 'Printers, agencies and new staff guess at colours and logo use because nothing is written down.' },
     ],
     approach: [
-      { step: 'Positioning', body: 'Workshop and research to agree who you serve, what you are known for and how you differ — in plain language.' },
+      { step: 'Positioning', body: 'Workshop and research to agree who you serve, what you are known for and how you differ, in plain language.' },
       { step: 'Identity concept', body: 'Logo, typography, colour and graphic language explored as a system, presented in real applications, not on blank slides.' },
       { step: 'System build', body: 'Lock-ups, colour specifications for print and screen, templates and the key touchpoints you use every week.' },
       { step: 'Guidelines & handover', body: 'Practical guidelines and organised master files so suppliers and teams apply the brand correctly.' },
@@ -139,7 +139,7 @@ export const SERVICES: Service[] = [
     relatedWork: ['bioxy', 'synvora', 'logofolio-vol-1', 'minimal-mark'],
     related: ['packaging-design', 'website-design-development', 'content-social-media'],
     faqs: [
-      { q: 'Can you keep our existing logo?', a: 'Yes. If the logo still carries recognition, we refine it and build the missing system around it — colours, typography, graphic language and rules — instead of starting over.' },
+      { q: 'Can you keep our existing logo?', a: 'Yes. If the logo still carries recognition, we refine it and build the missing system around it (colours, typography, graphic language and rules) instead of starting over.' },
       { q: 'How long does a brand identity project take?', a: 'A focused identity typically runs 3–6 weeks depending on the number of applications and decision-makers. The proposal sets out the schedule before work starts.' },
       { q: 'Do we get editable source files?', a: 'Yes. You receive organised master files in standard formats so your team and suppliers can work with them.' },
     ],
@@ -154,7 +154,7 @@ export const SERVICES: Service[] = [
       'FMCG packaging, labels and multi-SKU systems by a designer with 450+ in-house SKUs. Print-ready artwork for Pakistan and export markets.',
     headline: 'Packaging built for the shelf, the printer <em>and the range.</em>',
     intro:
-      'Packaging is where most product businesses spend the most and plan the least. Khizar has designed packaging for 450+ product SKUs inside a high-volume food manufacturer and worked the retail floor himself — so MBK designs for how products are actually printed, stocked and chosen.',
+      'Packaging is where most product businesses spend the most and plan the least. Khizar has designed packaging for 450+ product SKUs inside a high-volume food manufacturer and worked the retail floor himself, so MBK designs for how products are actually printed, stocked and chosen.',
     icon: 'Package',
     whoFor: [
       'FMCG, food and confectionery manufacturers with growing ranges',
@@ -169,7 +169,7 @@ export const SERVICES: Service[] = [
     ],
     approach: [
       { step: 'Category & shelf audit', body: 'Competitor packs, retail context, pack formats and legal panel requirements reviewed before design.' },
-      { step: 'Pack architecture', body: 'A front-of-pack hierarchy and SKU system — brand, variant, claims, size — that scales across the range.' },
+      { step: 'Pack architecture', body: 'A front-of-pack hierarchy and SKU system (brand, variant, claims, size) that scales across the range.' },
       { step: 'Design & mock-ups', body: 'Concepts on real die-lines with realistic 3D mock-ups and shelf simulations.' },
       { step: 'Artwork & print support', body: 'Print-ready artwork on supplier die-lines with colour specs, and support during proofing.' },
     ],
@@ -191,7 +191,7 @@ export const SERVICES: Service[] = [
     relatedWork: ['bioxy', 'logofolio-vol-1'],
     related: ['brand-identity', 'video-production', 'ecommerce-development'],
     faqs: [
-      { q: 'Can you work with our existing printer and die-lines?', a: 'Yes — that is the preferred route. Share your supplier’s die-lines and specifications early so artwork is prepared to their requirements.' },
+      { q: 'Can you work with our existing printer and die-lines?', a: 'Yes, that is the preferred route. Share your supplier’s die-lines and specifications early so artwork is prepared to their requirements.' },
       { q: 'Do you handle legal text and regulatory checks?', a: 'We lay out the mandatory information you provide and flag common gaps, but final regulatory approval must come from your compliance team or local authority.' },
       { q: 'Can you design a full range at once?', a: 'Yes. Designing the system first and then rolling it out across SKUs is usually faster and more consistent than designing packs one by one.' },
     ],
@@ -258,7 +258,7 @@ export const SERVICES: Service[] = [
       'E-commerce stores for product and FMCG brands: product pages, catalogue structure, checkout and product photography built to sell.',
     headline: 'Online stores where the product <em>does the selling.</em>',
     intro:
-      'Good e-commerce is good merchandising. MBK designs stores where product pages, photography, packaging and copy work together — and where buyers trust you enough to check out.',
+      'Good e-commerce is good merchandising. MBK designs stores where product pages, photography, packaging and copy work together, and where buyers trust you enough to check out.',
     icon: 'ShoppingBag',
     whoFor: [
       'Product brands moving from marketplaces to their own store',
@@ -344,7 +344,7 @@ export const SERVICES: Service[] = [
     relatedWork: [],
     related: ['website-design-development', 'content-social-media', 'ecommerce-development'],
     faqs: [
-      { q: 'Can you guarantee first-page rankings?', a: 'No — and you should be wary of anyone who does. We improve the factors you control and report honestly on progress.' },
+      { q: 'Can you guarantee first-page rankings?', a: 'No, and you should be wary of anyone who does. We improve the factors you control and report honestly on progress.' },
       { q: 'How long until SEO shows results?', a: 'Technical fixes can show impact within weeks; competitive content usually takes several months. It depends on your market and starting point.' },
     ],
   },
@@ -358,7 +358,7 @@ export const SERVICES: Service[] = [
       'Corporate films, factory and product videos, product photography and reels for manufacturers and product brands, planned for web, sales and social.',
     headline: 'Let buyers see the factory, the product <em>and the people.</em>',
     intro:
-      'Video and photography are the fastest way to prove capability to someone who cannot visit. MBK plans, directs and edits corporate, factory and product content — working with trusted specialist crews where a project needs them.',
+      'Video and photography are the fastest way to prove capability to someone who cannot visit. MBK plans, directs and edits corporate, factory and product content, working with trusted specialist crews where a project needs them.',
     icon: 'Clapperboard',
     whoFor: [
       'Manufacturers showing capacity and quality to buyers and importers',
@@ -407,7 +407,7 @@ export const SERVICES: Service[] = [
       'Content strategy, social media creative, SEO content and lead-generation creative for manufacturers, FMCG and product brands.',
     headline: 'Content that sounds like a company <em>worth buying from.</em>',
     intro:
-      'Posting more is not a strategy. MBK plans content around what your buyers need to believe before they contact you — then produces consistent, on-brand creative every month.',
+      'Posting more is not a strategy. MBK plans content around what your buyers need to believe before they contact you, then produces consistent, on-brand creative every month.',
     icon: 'Megaphone',
     whoFor: [
       'Businesses with inconsistent or irregular social presence',
