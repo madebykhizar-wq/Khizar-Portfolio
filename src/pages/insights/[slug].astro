@@ -16,7 +16,7 @@ const { post } = Astro.props as { post: CollectionEntry<'insights'> };
 const { Content } = await render(post);
 const d = post.data;
 const path = `/insights/${post.id}`;
-const title = `${d.title} | Made By Khizar Insights`;
+const title = `${d.title} | Made By Khizar`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name: d.title, path }];
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const division = DIVISIONS.find((x) => x.key === d.division)!;

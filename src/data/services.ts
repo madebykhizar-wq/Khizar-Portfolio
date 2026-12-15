@@ -99,7 +99,7 @@ export const SERVICES: Service[] = [
     navName: 'Brand identity',
     title: 'Brand Identity & Logo Design Studio in Pakistan | Made By Khizar',
     metaDescription:
-      'Brand strategy, logo design, identity systems and brand guidelines for manufacturers, product brands and established companies in Pakistan, the GCC, UK and beyond.',
+      'Brand strategy, logo design, identity systems and guidelines for manufacturers, product brands and established companies in Pakistan and beyond.',
     headline: 'Brand identity that makes an established business <em>look established.</em>',
     intro:
       'Many good companies have outgrown their brand. The product is strong, the factory runs well, the client list is real — but the logo, colours and materials were put together years ago and no longer match the business. We build identity systems that close that gap.',
@@ -151,7 +151,7 @@ export const SERVICES: Service[] = [
     navName: 'Packaging design',
     title: 'Packaging Design & FMCG Packaging Systems, Pakistan | Made By Khizar',
     metaDescription:
-      'FMCG packaging design, label design and multi-SKU packaging systems by a designer with 450+ product SKUs of in-house FMCG experience. Print-ready artwork for Pakistan and export markets.',
+      'FMCG packaging, labels and multi-SKU systems by a designer with 450+ in-house SKUs. Print-ready artwork for Pakistan and export markets.',
     headline: 'Packaging built for the shelf, the printer <em>and the range.</em>',
     intro:
       'Packaging is where most product businesses spend the most and plan the least. Khizar has designed packaging for 450+ product SKUs inside a high-volume food manufacturer and worked the retail floor himself — so MBK designs for how products are actually printed, stocked and chosen.',
@@ -203,7 +203,7 @@ export const SERVICES: Service[] = [
     navName: 'Websites',
     title: 'Corporate Website Design & Development, Pakistan | Made By Khizar',
     metaDescription:
-      'Corporate and business websites, landing pages and website redesigns for manufacturers, exporters and B2B companies. Fast, search-ready and designed to produce qualified enquiries.',
+      'Corporate websites, landing pages and redesigns for manufacturers, exporters and B2B firms. Fast, search-ready and built to bring qualified enquiries.',
     headline: 'Websites that answer a buyer’s questions <em>before they ask.</em>',
     intro:
       'For B2B buyers, distributors and importers, your website is the first factory visit. MBK designs and builds corporate websites that explain what you make, prove you can deliver and make it easy to start a conversation.',
@@ -255,7 +255,7 @@ export const SERVICES: Service[] = [
     navName: 'E-commerce',
     title: 'E-commerce Website Design & Development | Made By Khizar',
     metaDescription:
-      'E-commerce stores for product brands and FMCG businesses: product pages, catalogue structure, checkout and product photography that sell. Pakistan and international markets.',
+      'E-commerce stores for product and FMCG brands: product pages, catalogue structure, checkout and product photography built to sell.',
     headline: 'Online stores where the product <em>does the selling.</em>',
     intro:
       'Good e-commerce is good merchandising. MBK designs stores where product pages, photography, packaging and copy work together — and where buyers trust you enough to check out.',
@@ -305,7 +305,7 @@ export const SERVICES: Service[] = [
     navName: 'SEO',
     title: 'SEO Services for Manufacturers & B2B Companies | Made By Khizar',
     metaDescription:
-      'Technical, on-page, local and international SEO for manufacturers, exporters and service businesses. Honest, foundations-first search work — no ranking guarantees.',
+      'Technical, on-page, local and international SEO for manufacturers, exporters and service firms. Foundations first, no ranking guarantees.',
     headline: 'Be findable by the buyers <em>already searching for you.</em>',
     intro:
       'Most B2B websites lose search visibility to basic, fixable problems: slow pages, missing structure, thin product content and no local signals. MBK fixes the foundations first, then builds useful content around what your buyers search for.',
@@ -355,7 +355,7 @@ export const SERVICES: Service[] = [
     navName: 'Video & photo',
     title: 'Corporate, Factory & Product Video Production, Pakistan | Made By Khizar',
     metaDescription:
-      'Corporate films, factory and product videos, product photography and short-form video for manufacturers and product brands. Planned for websites, sales decks and social media.',
+      'Corporate films, factory and product videos, product photography and reels for manufacturers and product brands, planned for web, sales and social.',
     headline: 'Let buyers see the factory, the product <em>and the people.</em>',
     intro:
       'Video and photography are the fastest way to prove capability to someone who cannot visit. MBK plans, directs and edits corporate, factory and product content — working with trusted specialist crews where a project needs them.',
@@ -404,7 +404,7 @@ export const SERVICES: Service[] = [
     navName: 'Content & social',
     title: 'Content Strategy & Social Media Creative for B2B Brands | Made By Khizar',
     metaDescription:
-      'Content strategy, social media creative and management, SEO content and lead-generation creative for manufacturers, FMCG and product brands in Pakistan and abroad.',
+      'Content strategy, social media creative, SEO content and lead-generation creative for manufacturers, FMCG and product brands.',
     headline: 'Content that sounds like a company <em>worth buying from.</em>',
     intro:
       'Posting more is not a strategy. MBK plans content around what your buyers need to believe before they contact you — then produces consistent, on-brand creative every month.',

@@ -47,7 +47,7 @@ export const INDUSTRIES: Industry[] = [
     short: 'FMCG & food',
     title: 'FMCG & Food Packaging Design and Branding, Pakistan | Made By Khizar',
     metaDescription:
-      'Packaging systems, brand identity, product photography and social content for FMCG, food and confectionery brands — from a designer with 450+ FMCG SKUs of experience.',
+      'Packaging systems, identity, product photography and social content for FMCG, food and confectionery brands, from a designer with 450+ FMCG SKUs.',
     headline: 'For FMCG and food brands that need to win <em>three metres from the shelf.</em>',
     intro:
       'FMCG is where Khizar learned the craft: packaging for 450+ product SKUs at a high-volume confectionery manufacturer, plus time on the retail floor watching shoppers choose. MBK brings that inside knowledge to food and FMCG brands of every size.',
