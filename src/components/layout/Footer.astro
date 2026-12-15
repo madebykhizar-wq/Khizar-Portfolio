@@ -74,7 +74,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
-  <p class="site-footer__giant" aria-hidden="true">Made By Khizar</p>
+  <p class="site-footer__giant" aria-hidden="true" data-text="Made By Khizar"></p>
 </footer>
 
 <style>
@@ -133,6 +133,9 @@ const year = new Date().getFullYear();
     user-select: none;
     font-weight: 400;
   }
+  /* Drawn from data-text so the low-contrast decorative wordmark is not
+     page text (it is aria-hidden; this keeps contrast checkers accurate). */
+  .site-footer__giant::before { content: attr(data-text); }
   @media (max-width: 1080px) {
     .site-footer__top { grid-template-columns: 1fr; }
   }
