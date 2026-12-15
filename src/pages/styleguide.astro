@@ -24,12 +24,15 @@ const colours = [
   { name: 'ochre', hex: '#d59a2b', role: 'Content & Growth division, highlights' },
 ];
 const type = [
-  { token: 'display', px: '40 → 72', use: 'Hero, page and case study titles', sample: 'Building brands.' },
-  { token: 'heading', px: '28 → 40', use: 'Section titles', sample: 'Selected work' },
-  { token: 'subhead', px: '18 → 22', use: 'Card titles, leads, statements', sample: 'Packaging that wins the shelf' },
-  { token: 'body', px: '15 → 16', use: 'Running text', sample: 'Brand, packaging, websites and content for established businesses, built to win buyers.' },
-  { token: 'small', px: '13 → 14', use: 'Meta, chips, footer links', sample: 'Gujranwala, Pakistan · 2025 · Packaging' },
-  { token: 'label', px: '11 → 12', use: 'Eyebrows, table heads (uppercase)', sample: 'Founder-led creative studio' },
+  { token: 'display', px: '44 → 76', use: 'Big statements, case study “next” titles', sample: 'Building brands.' },
+  { token: 'h1', px: '36 → 64', use: 'H1: page titles (one per page)', sample: 'Everything a growing business needs' },
+  { token: 'heading', px: '28 → 44', use: 'H2: section titles', sample: 'Selected work' },
+  { token: 'subhead', px: '20 → 24', use: 'H3: card titles, sub-sections', sample: 'Packaging that wins the shelf' },
+  { token: 'h4', px: '18 → 20', use: 'H4: small headings, list titles', sample: 'What you receive' },
+  { token: 'lead', px: '18 → 21', use: 'Intro paragraph under a title', sample: 'Brand, packaging, websites and content, planned as one system.' },
+  { token: 'body', px: '16 → 17', use: 'Running text and form fields (16px minimum on phones)', sample: 'Brand, packaging, websites and content for established businesses, built to win buyers.' },
+  { token: 'small', px: '14 → 15', use: 'Meta, chips, buttons, footer links', sample: 'Gujranwala, Pakistan · 2025 · Packaging' },
+  { token: 'label', px: '12', use: 'Eyebrows, captions, table heads (uppercase); smallest text allowed', sample: 'Founder-led creative studio' },
 ];
 const space = [
   ['s-1', 4], ['s-2', 8], ['s-3', 12], ['s-4', 16], ['s-5', 24], ['s-6', 32], ['s-7', 48], ['s-8', 80],
@@ -188,6 +191,9 @@ const motion = [
   .sg-type__sample--display { font: 700 var(--fs-display)/1 var(--font-display); letter-spacing: -0.045em; }
   .sg-type__sample--heading { font: 600 var(--fs-heading)/1.05 var(--font-display); letter-spacing: -0.03em; }
   .sg-type__sample--subhead { font: 600 var(--fs-subhead)/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .sg-type__sample--h1 { font: 700 var(--fs-h1)/1.05 var(--font-display); letter-spacing: -0.04em; }
+  .sg-type__sample--h4 { font: 600 var(--fs-h4)/1.3 var(--font-sans); letter-spacing: -0.01em; }
+  .sg-type__sample--lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
   .sg-type__sample--body { font-size: var(--fs-body); max-width: 60ch; }
   .sg-type__sample--small { font-size: var(--fs-small); color: var(--stone); }
   .sg-type__sample--label { font: 500 var(--fs-label) var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; }

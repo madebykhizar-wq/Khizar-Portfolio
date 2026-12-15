@@ -64,25 +64,28 @@
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: var(--font-display);
 
-  /* Type scale: five sizes plus one meta size (see docs/DESIGN_STRATEGY.md §3.4).
-     Fluid from 360px to 1440px. Use these tokens only; the legacy names
-     below are aliases so older components keep working. */
-  --fs-label: clamp(0.6875rem, 0.67rem + 0.08vw, 0.75rem);     /* 11 → 12px  eyebrows, table heads */
-  --fs-small: clamp(0.8125rem, 0.8rem + 0.06vw, 0.875rem);     /* 13 → 14px  meta, chips, footer */
-  --fs-body: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);         /* 15 → 16px  running text */
-  --fs-subhead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);   /* 18 → 22px  card titles, leads */
-  --fs-heading: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);       /* 28 → 40px  section titles */
-  --fs-display: clamp(2.5rem, 1.83rem + 2.96vw, 4.5rem);       /* 40 → 72px  hero, case study title */
+  /* Type scale, mobile-first (phone 360px → desktop 1440px, fluid between).
+     Follows the common product-site rules: 16px minimum body on phones
+     (no iOS input zoom), 12px minimum for any text, each heading level a
+     clear step above the next (about 1.25× on phones, 1.4× on desktop).
+       caption/label 12 · small 14→15 · body 16→17 · lead 18→21
+       h4 18→20 · h3 20→24 · h2 28→44 · h1 36→64 · display 44→76      */
+  --fs-label: 0.75rem;                                          /* 12px       eyebrows, captions, table heads */
+  --fs-small: clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem); /* 14 → 15px  meta, chips, buttons, footer */
+  --fs-body: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);      /* 16 → 17px  running text, inputs */
+  --fs-lead: clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem);  /* 18 → 21px  intro paragraphs */
+  --fs-h4: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);      /* 18 → 20px  small headings */
+  --fs-subhead: clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);   /* 20 → 24px  h3, card titles */
+  --fs-heading: clamp(1.75rem, 1.4167rem + 1.4815vw, 2.75rem);  /* 28 → 44px  h2, section titles */
+  --fs-h1: clamp(2.25rem, 1.6667rem + 2.5926vw, 4rem);          /* 36 → 64px  page titles */
+  --fs-display: clamp(2.75rem, 2.0833rem + 2.963vw, 4.75rem);   /* 44 → 76px  big statements */
 
-  /* Legacy aliases */
+  /* Aliases */
   --fs-mono: var(--fs-label);
   --fs-sm: var(--fs-small);
   --fs-base: var(--fs-body);
-  --fs-lead: var(--fs-subhead);
-  --fs-h4: var(--fs-subhead);
   --fs-h3: var(--fs-subhead);
   --fs-h2: var(--fs-heading);
-  --fs-h1: var(--fs-heading);
 
   --lh-tight: 0.96;
   --lh-snug: 1.12;

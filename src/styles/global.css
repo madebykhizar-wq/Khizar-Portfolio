@@ -76,15 +76,15 @@ h1, h2, h3, .display, .h1, .h2, .h3 {
   letter-spacing: -0.045em;
   font-weight: 700;
 }
-h1, .h1 { font-size: var(--fs-heading); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700; }
-h2, .h2 { font-size: var(--fs-heading); line-height: 1.04; letter-spacing: -0.035em; }
-h3, .h3 { font-size: var(--fs-subhead); line-height: 1.12; }
+h1, .h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; }
+h2, .h2 { font-size: var(--fs-heading); line-height: 1.1; letter-spacing: -0.035em; }
+h3, .h3 { font-size: var(--fs-subhead); line-height: 1.2; letter-spacing: -0.02em; }
 h4, .h4 {
   font-family: var(--font-sans);
-  font-size: var(--fs-subhead);
+  font-size: var(--fs-h4);
   font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 em, .em { font-style: italic; }
 /* Accent words inside a headline: same family, brand colour, no italic */
@@ -94,7 +94,7 @@ em, .em { font-style: italic; }
 .section--night .accent, .on-night .accent { color: var(--vermilion); }
 
 .lead {
-  font-size: var(--fs-subhead);
+  font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--ink-2);
   max-width: 46ch;
