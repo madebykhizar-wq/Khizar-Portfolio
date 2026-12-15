@@ -317,7 +317,7 @@ a.chip:hover, a.chip:focus-visible { border-color: var(--ink); background: var(-
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0; list-style: none; }
 .breadcrumbs li { display: inline-flex; align-items: center; gap: 0.35rem; }
 .breadcrumbs li + li::before { content: '/'; color: var(--line-strong); }
-.breadcrumbs a { text-decoration: none; color: var(--stone); }
+.breadcrumbs a { text-decoration: none; color: var(--stone); display: inline-flex; align-items: center; min-height: 1.5rem; padding-block: 0.25rem; }
 .breadcrumbs a:hover { color: var(--ink); }
 .breadcrumbs [aria-current] { color: var(--ink); }
 .section--night .breadcrumbs a { color: var(--on-night-soft); }
@@ -475,3 +475,6 @@ html.lenis, html.lenis body { height: auto; }
 .js-motion .hero .line-mask > span { animation: line-up 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 100ms + 60ms); }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes line-up { from { transform: translateY(110%); } }
+
+/* WCAG 2.2.2: the hero's pause button stops every looping animation site-wide */
+.is-still :is(.hero__blob, .hero__sheen, .hero__pulse, .hero__float, .hero__spark, .hero__ribbon-track, .marquee__track, .hy-orbit), .is-still .hero__pulse::after { animation-play-state: paused !important; }

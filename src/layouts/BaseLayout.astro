@@ -42,6 +42,7 @@ const fullSchema = [organization(), person(), website(), ...schema];
         var h = d.documentElement;
         h.classList.remove('no-js');
         h.classList.add('js');
+        try { if (localStorage.getItem('mbk-motion-paused') === '1') h.classList.add('is-still'); } catch (e) {}
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           h.classList.add('js-motion');
           setTimeout(function () { if (!window.__mbkReady) h.classList.remove('js-motion'); }, 2500);
