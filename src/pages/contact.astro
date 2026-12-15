@@ -292,6 +292,31 @@ const steps = [
     };
     const fallback = `Please email <a href="mailto:madebykhizar@gmail.com">madebykhizar@gmail.com</a> or <a href="https://wa.me/923420255825" target="_blank" rel="noopener">message us on WhatsApp</a>. Your details are still in the form, so you can copy them.`;
 
+    // Backup route: while the Resend key is not set on the server, send the
+    // enquiry through FormSubmit to the studio inbox (the route the old site
+    // used), so enquiries never stop arriving. Spam traps are checked first.
+    const sendViaFormSubmit = async (p: Record<string, unknown>): Promise<boolean | 'spam'> => {
+      if (String(p.fax || '').trim() || Date.now() - Number(p.started_at || 0) < 3000) return 'spam';
+      const fd = new FormData();
+      for (const k of ['name', 'email', 'company', 'website', 'service', 'budget', 'timeline', 'message', 'page']) {
+        if (p[k]) fd.append(k, String(p[k]));
+      }
+      fd.append('_subject', `New project enquiry from ${String(p.name || 'website visitor')}`);
+      fd.append('_replyto', String(p.email || ''));
+      fd.append('_template', 'table');
+      fd.append('_captcha', 'false');
+      const r = await fetch('https://formsubmit.co/ajax/madebykhizar@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+      const j = await r.json().catch(() => ({}));
+      return r.ok && String((j as { success?: unknown }).success) !== 'false';
+    };
+    const sent = (p: Record<string, unknown>, spam = false) => {
+      if (!spam) track('generate_lead', { event_category: 'Inquiry', event_label: String(p.service || 'General Inquiry'), value: 1 });
+      form.reset();
+      if (started) started.value = String(Date.now());
+      show('success', '<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply to your email, usually within one working day.');
+      submitLabel.textContent = 'Sent';
+    };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       ['name', 'email', 'company', 'website', 'service', 'message'].forEach((k) => setError(k, ''));
@@ -329,7 +354,9 @@ const steps = [
           Object.entries(json.fields as Record<string, string>).forEach(([k, m]) => setError(k, m));
           show('error', 'Please check the highlighted fields.');
         } else if (json.error === 'not_configured') {
-          show('error', `<strong>Our online form isn’t connected yet.</strong> ${fallback}`);
+          const r = await sendViaFormSubmit(payload).catch(() => false);
+          if (r) { sent(payload, r === 'spam'); return; }
+          show('error', `<strong>We couldn’t send your enquiry.</strong> ${fallback}`);
         } else if (res.status === 429) {
           show('error', `<strong>Too many attempts.</strong> ${fallback}`);
         } else {
