@@ -5,7 +5,7 @@ import BrandMarquee from '../components/home/BrandMarquee.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
 import IndustryList from '../components/home/IndustryList.astro';
-import ProcessTimeline from '../components/diagrams/ProcessTimeline.astro';
+import ProcessCards from '../components/home/ProcessCards.astro';
 import WorkShowcase from '../components/work/WorkShowcase.astro';
 import WorkReel from '../components/work/WorkReel.astro';
 import FounderNote from '../components/home/FounderNote.astro';
@@ -43,14 +43,14 @@ const total = (await getProjects()).length;
     </div>
   </section>
 
-  <section class="section section--night" aria-labelledby="process-title">
+  <section class="section" aria-labelledby="process-title">
     <div class="container">
       <SectionHead slug="How we work" index="05" title="Five stages, <em>no guesswork.</em>" id="process-title" />
-      <ProcessTimeline compact />
+      <ProcessCards />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="industries-title">
+  <section class="section section--paper2" aria-labelledby="industries-title">
     <div class="container">
       <SectionHead slug="Industries" index="06" title="Built for businesses that <em>make, move and sell things.</em>" id="industries-title" />
       <IndustryList />
