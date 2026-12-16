@@ -31,7 +31,7 @@ src/
   content/work/*.md     → case-study narratives (challenge, strategy, outcomes…)
   content/insights/*.md → articles
   pages/                → one file per route (services/[slug], work/[slug] etc. are generated)
-  components/           → layout, UI, home sections and the SVG diagrams
+  components/           → layout, UI, home and work sections
   styles/tokens.css     → colours, type scale, spacing, motion (Mono)
   styles/global.css     → base, type, buttons, forms, shared list patterns, motion states
   scripts/              → analytics (consent-aware GA4) and motion presets (motion.ts)
