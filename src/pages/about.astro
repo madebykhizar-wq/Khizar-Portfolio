@@ -28,7 +28,7 @@ const principles = [
       <h1 class="h1 ab-hero__title" data-reveal-lines>Khizar Hayat, <em>the person behind the studio.</em></h1>
       <div class="ab-hero__grid">
         <figure class="ab-hero__photo">
-          <div class="frame ab-hero__img">
+          <div class="frame ab-hero__img" style={`aspect-ratio:${portrait.width} / ${portrait.height}`}>
             <Photo media={{ local: portrait, src: portrait.src }} alt="Portrait of Khizar Hayat, founder of Made By Khizar" widths={[400, 700, 1000]} sizes="(min-width: 960px) 40vw, 100vw" eager />
           </div>
           <figcaption class="label label--muted">Gujranwala, Pakistan</figcaption>
@@ -121,7 +121,7 @@ const principles = [
   .ab-hero__title { max-width: 13ch; }
   .ab-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); }
   .ab-hero__photo { grid-column: 1 / span 5; display: grid; gap: var(--s-3); }
-  .ab-hero__img { aspect-ratio: 4 / 5; }
+  .ab-hero__img { background: transparent; }
   .ab-hero__copy { grid-column: 7 / -1; display: grid; gap: var(--s-6); align-content: start; }
   .ab-hero__copy .lead { max-width: 30ch; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem); line-height: 1.2; letter-spacing: -0.025em; }
 

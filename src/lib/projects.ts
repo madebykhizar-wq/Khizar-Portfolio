@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import remoteSizes from '../data/image-sizes.json';
 
 /**
  * Projects = media/metadata from public/content/projects.json (exported by
@@ -30,7 +31,18 @@ export interface Media {
   local?: ImageMetadata;
   /** Fallback/remote URL. */
   src: string;
+  /** Pixel size of the file (local metadata, or measured by scripts/image-sizes.mjs). */
+  w?: number;
+  h?: number;
 }
+
+/** CSS aspect-ratio for a media item's own shape, e.g. "2800 / 1575". */
+export const ratio = (m?: Media) => (m?.w && m?.h ? `${m.w} / ${m.h}` : undefined);
+/** Inline style that sizes a box to the image's own shape (no crop, no letterbox). */
+export const ratioStyle = (m?: Media, extra = '') => {
+  const r = ratio(m);
+  return [r && `aspect-ratio:${r}`, extra].filter(Boolean).join(';') || undefined;
+};
 
 export interface Project {
   slug: string;
@@ -54,7 +66,9 @@ const localImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/pr
 export function resolveMedia(src: string): Media {
   const clean = (src || '').trim();
   const match = clean.startsWith('/assets/projects/') ? localImages[`/src${clean}`] : undefined;
-  return match ? { local: match.default, src: clean } : { src: clean };
+  if (match) return { local: match.default, src: clean, w: match.default.width, h: match.default.height };
+  const size = (remoteSizes as Record<string, { w: number; h: number }>)[clean];
+  return size ? { src: clean, w: size.w, h: size.h } : { src: clean };
 }
 
 function readRaw(): RawProject[] {

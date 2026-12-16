@@ -4,7 +4,7 @@
  * asymmetric grid. Images wipe in and drift (parallax) on scroll.
  */
 import Photo from '../ui/Photo.astro';
-import { leadImage, leadFit, leadBg, type Project } from '../../lib/projects';
+import { leadImage, ratioStyle, type Project } from '../../lib/projects';
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
 const shapes = ['a', 'b', 'c'];
@@ -15,10 +15,8 @@ const shapes = ['a', 'b', 'c'];
     return (
       <li class:list={['wf__item', `wf__item--${shapes[i]}`]}>
         <a class="wf__link" href={`/work/${p.slug}`} data-cta={`home_work_${p.slug}`}>
-          <div class="frame wf__media" data-reveal="image" style={leadBg(p) ? `background:${leadBg(p)}` : undefined}>
-            <div class="wf__par" data-parallax="10">
-              <Photo media={leadImage(p)} fit={leadFit(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
-            </div>
+          <div class="frame wf__media" data-reveal="image" style={ratioStyle(leadImage(p))}>
+            <Photo media={leadImage(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
             <span class="wf__view label" aria-hidden="true">View case ↗</span>
           </div>
           <div class="wf__cap">
@@ -34,13 +32,11 @@ const shapes = ['a', 'b', 'c'];
 <style>
   .wf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 2rem + 4vw, 7rem) var(--col-gap); }
   .wf__item--a { grid-column: 1 / span 7; }
-  .wf__item--b { grid-column: 9 / -1; margin-top: 30%; }
+  .wf__item--b { grid-column: 8 / -1; margin-top: 18%; }
   .wf__item--c { grid-column: 3 / span 6; }
   .wf__link { display: grid; gap: var(--s-3); }
-  .wf__media { aspect-ratio: 4 / 5; }
-  .wf__item--a .wf__media { aspect-ratio: 5 / 4; }
-  .wf__par { position: absolute; inset: 0; }
-  .wf__par :global(img) { width: 100%; height: 100%; }
+  /* Each image box takes the image's own ratio (inline style): no crop, no gaps */
+  .wf__media { background: transparent; }
   .wf__view {
     position: absolute; left: var(--s-4); bottom: var(--s-4);
     padding: 0.5rem 0.8rem; background: var(--lime); color: var(--black);

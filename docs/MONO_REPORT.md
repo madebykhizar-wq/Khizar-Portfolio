@@ -159,3 +159,17 @@ This replaces "bold colours everywhere" (§5).
   - Brands without a logo keep their wordmark.
   - The section is black and white at rest; the lime band was already removed in §6.
 - **Verified:** all 11 logos in both copies of the loop load and render with a non-zero size at 1440 px and 390 px.
+
+## 9. Fix — project images at their own size and shape (16 Dec 2026)
+
+- **Cause:** image boxes had fixed shapes (1:1 index thumbs; 4:3, 16:10, 16:9 and 4:5 gallery, card, photo-band and portrait boxes; an 80vh cover) filled with `object-fit: cover`, which crops. `contain` inside fixed boxes left empty bars. Parallax also scaled images up by about 20%, cropping their edges.
+- **Fix:**
+  - **Measured sizes:** `scripts/image-sizes.mjs` reads the real pixel size of every remote project image (26 on Supabase, 4 on Behance) into `src/data/image-sizes.json`. It runs before every build (`prebuild`) and never fails it. Local images use their own metadata.
+  - **Every box takes its image's own ratio:** `Media` carries `w`/`h` and sets `width`/`height` on remote images (no layout shift), and `ratioStyle()` gives each box an `aspect-ratio` matching its image. This applies to featured work, project cards, work-index thumbs, the cursor preview, case-study covers, galleries, the photo band and both portraits.
+  - **Layout:** case-study galleries and image grids use masonry columns (2 on desktop, 1 on phones) with equal gutters. Covers keep their shape and are capped at 88% of the screen height for tall images (width shrinks, centred).
+  - **Removed:** parallax scaling and hover zoom on project images, since both cropped.
+- **Kept:** black and white at rest, colour on hover or touch, lazy loading (only covers load eagerly) and the reveal wipes.
+- **Verified:** 112 project images on home, /work, all five case studies and /about, at 1440 px and 390 px. Every one loaded and its box matches the image's own ratio within 2%.
+- **Intentionally still cropped:**
+  - **Background images:** the home hero reel and the "Next project" hover image are full-bleed backgrounds, so cover-cropping is the design there.
+  - **Index thumbs on phones:** they are narrow (88 px) but now show the whole image.

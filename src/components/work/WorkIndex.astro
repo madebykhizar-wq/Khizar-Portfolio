@@ -8,7 +8,7 @@
  */
 import { getImage } from 'astro:assets';
 import Media from '../ui/Media.astro';
-import type { Project } from '../../lib/projects';
+import { ratio, ratioStyle, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
 
@@ -74,10 +74,11 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
             class="wx__link"
             href={r.href}
             data-preview-src={r.preview || undefined}
+            data-preview-ratio={ratio(r.p.thumb)}
             {...(r.external && r.href ? { target: '_blank', rel: 'noopener' } : {})}
           >
             <span class="wx__no label label--muted">{String(i + 1).padStart(2, '0')}</span>
-            <span class="wx__thumb frame" aria-hidden="true"><Media media={r.p.thumb} alt="" sizes="96px" widths={[160, 320]} /></span>
+            <span class="wx__thumb frame" aria-hidden="true" style={ratioStyle(r.p.thumb)}><Media media={r.p.thumb} alt="" sizes="96px" widths={[160, 320]} /></span>
             <span class="wx__title">
               <span class="wx__name">{r.p.title}</span>
               <span class="wx__kind label label--muted">{r.kind}</span>
@@ -139,7 +140,7 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
     .wx__head { display: none; }
     .wx__link { grid-template-columns: 5.5rem minmax(0, 1fr) auto; grid-template-areas: 'thumb title year' 'thumb sector sector'; gap: var(--s-1) var(--s-4); align-items: start; }
     .wx__no, .wx__services { display: none; }
-    .wx__thumb { display: block; grid-area: thumb; aspect-ratio: 1; }
+    .wx__thumb { display: block; grid-area: thumb; align-self: start; background: transparent; }
     .wx__title { grid-area: title; }
     .wx__sector { grid-area: sector; color: var(--muted); }
     .wx__year { grid-area: year; }

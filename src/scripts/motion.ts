@@ -399,8 +399,12 @@ function initPreview() {
     const xTo = gsap.quickTo(box, 'x', { duration: 0.6, ease: 'power3.out' });
     const yTo = gsap.quickTo(box, 'y', { duration: 0.6, ease: 'power3.out' });
     let shown = false;
-    const show = (src: string) => {
-      if (img.getAttribute('src') !== src) img.src = src;
+    const show = (src: string, ratio?: string) => {
+      if (img.getAttribute('src') !== src) {
+        img.src = src;
+        // The preview takes the image's own shape (no crop, no letterbox).
+        box.style.aspectRatio = ratio || '';
+      }
       if (!shown) {
         shown = true;
         gsap.to(box, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'expo.out', overwrite: 'auto' });
@@ -416,7 +420,7 @@ function initPreview() {
       xTo(e.clientX);
       yTo(e.clientY);
       const item = (e.target as HTMLElement).closest<HTMLElement>('[data-preview-src]');
-      if (item?.dataset.previewSrc) show(item.dataset.previewSrc);
+      if (item?.dataset.previewSrc) show(item.dataset.previewSrc, item.dataset.previewRatio);
       else if (shown) hide();
     });
     list.addEventListener('pointerleave', hide);

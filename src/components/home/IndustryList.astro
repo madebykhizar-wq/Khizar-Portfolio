@@ -6,7 +6,7 @@
  */
 import { getImage } from 'astro:assets';
 import { INDUSTRIES } from '../../data/industries';
-import { getProjects, resolveMedia, type Media as MediaT } from '../../lib/projects';
+import { getProjects, resolveMedia, ratio, type Media as MediaT } from '../../lib/projects';
 
 interface Props { headingLevel?: 'h2' | 'h3' }
 const { headingLevel = 'h3' } = Astro.props;
@@ -23,12 +23,12 @@ const IMAGES: Record<string, MediaT | undefined> = {
   'professional-services': fromGallery('logofolio-vol-1', 1),
 };
 const src = async (m?: MediaT) => (!m ? undefined : m.local ? (await getImage({ src: m.local, width: 720, format: 'webp' })).src : m.src);
-const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: await src(IMAGES[ind.slug]) })));
+const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: await src(IMAGES[ind.slug]), ratio: ratio(IMAGES[ind.slug]) })));
 ---
 <ol role="list" class="il" data-preview>
-  {rows.map(({ ind, preview }, i) => (
+  {rows.map(({ ind, preview, ratio: r }, i) => (
     <li data-reveal>
-      <a href={`/industries/${ind.slug}`} class="il__row" data-preview-src={preview}>
+      <a href={`/industries/${ind.slug}`} class="il__row" data-preview-src={preview} data-preview-ratio={r}>
         <span class="label label--muted il__n">{String(i + 1).padStart(2, '0')}</span>
         <H class="il__name">{ind.name}</H>
         <span class="il__tp muted">{ind.touchpoints.slice(0, 3).join(' · ')}</span>

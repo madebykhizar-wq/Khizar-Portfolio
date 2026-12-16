@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Media from '../../components/ui/Media.astro';
 import Photo from '../../components/ui/Photo.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { caseStudies, resolveMedia, leadImage, leadFit, leadBg, type Project } from '../../lib/projects';
+import { caseStudies, resolveMedia, leadImage, ratioStyle, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
 import { SITE } from '../../data/site';
@@ -63,6 +63,9 @@ const story = [
 const credits = d.credits.length ? d.credits : [{ role: 'Strategy, design & art direction', name: 'Khizar Hayat, Made By Khizar' }];
 const industryNames = industries.map((i) => i.name);
 const nextData = next.entry.data;
+const coverMedia = leadImage(project);
+// Cover keeps its own shape; very tall covers are capped to the screen height (width shrinks, centred).
+const coverStyle = ratioStyle(coverMedia, coverMedia.w && coverMedia.h ? `--r:${(coverMedia.w / coverMedia.h).toFixed(4)}` : '');
 const n = (i: number) => String(i + 1).padStart(2, '0');
 let sec = 0;
 const nx = () => n(sec++);
@@ -93,12 +96,12 @@ const nx = () => n(sec++);
     </header>
 
     <figure class="cs-cover">
-      <div class="frame cs-cover__img" data-reveal="image" style={leadBg(project) ? `background:${leadBg(project)}` : undefined}>
-        <div class="cs-cover__par" data-parallax="10">
+      <div class="container">
+        <div class="frame cs-cover__img" data-reveal="image" style={coverStyle}>
           {d.coverVideo ? (
             <video src={d.coverVideo} poster={project.cover.src} muted loop playsinline autoplay preload="metadata" aria-label={`${project.title}: cover film`}></video>
           ) : (
-            <Photo media={leadImage(project)} fit={leadFit(project)} alt={`${project.title}: key visual`} eager sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} />
+            <Photo media={coverMedia} alt={`${project.title}: key visual`} eager sizes="(min-width: 1600px) 1504px, 100vw" widths={[640, 960, 1280, 1600, 2000]} />
           )}
         </div>
       </div>
@@ -150,7 +153,7 @@ const nx = () => n(sec++);
               </div>
               <div class:list={['cs-gal__imgs', `cs-gal__imgs--${Math.min(c.images.length, 4)}`]}>
                 {c.images.map((m, i) => (
-                  <div class="frame cs-gal__img" data-reveal="image">
+                  <div class="frame cs-gal__img" data-reveal="image" style={ratioStyle(m)}>
                     <Photo media={m} alt={`${project.title} — ${c.heading} (${i + 1})`} sizes="(min-width: 900px) 45vw, 100vw" />
                   </div>
                 ))}
@@ -167,8 +170,8 @@ const nx = () => n(sec++);
           <div class="rowhead label"><h2 id="more-h" class="label"><span class="idx">{nx()}</span> Gallery</h2><span class="label--muted">{leftovers.length} images</span></div>
           <div class="cs-more">
             {leftovers.map((m, i) => (
-              <div class="frame cs-more__img" data-reveal="image">
-                <Photo media={m} alt={`${project.title} — image ${i + 1}`} sizes="(min-width: 900px) 50vw, 100vw" fit="contain" />
+              <div class="frame cs-more__img" data-reveal="image" style={ratioStyle(m)}>
+                <Photo media={m} alt={`${project.title} — image ${i + 1}`} sizes="(min-width: 900px) 50vw, 100vw" />
               </div>
             ))}
           </div>
@@ -245,9 +248,9 @@ const nx = () => n(sec++);
   .cs-meta__svc { grid-column: 1 / -1; }
   .cs-meta__list { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
 
-  .cs-cover__img { height: clamp(22rem, 80vh, 56rem); }
-  .cs-cover__par { position: absolute; inset: 0; }
-  .cs-cover__par :global(img), .cs-cover__par video { width: 100%; height: 100%; object-fit: cover; }
+  /* Natural shape; capped at 88% of the screen height for tall covers */
+  .cs-cover__img { width: min(100%, calc(88svh * var(--r, 1.7778))); margin-inline: auto; background: transparent; }
+  .cs-cover__img video { width: 100%; height: 100%; object-fit: contain; }
 
   .cs-brief__v { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; max-width: 26ch; }
 
@@ -260,15 +263,12 @@ const nx = () => n(sec++);
 
   .cs-gal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); padding-block: var(--s-7); border-top: 1px solid var(--rule); }
   .cs-gal__text { grid-column: 1 / span 4; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; }
-  .cs-gal__imgs { grid-column: 5 / -1; display: grid; gap: var(--col-gap); grid-template-columns: 1fr 1fr; }
-  .cs-gal__imgs--1 { grid-template-columns: 1fr; }
-  .cs-gal__imgs--3 > :first-child { grid-column: 1 / -1; }
-  .cs-gal__img { aspect-ratio: 4 / 3; }
-  .cs-gal__imgs--1 .cs-gal__img, .cs-gal__imgs--3 > :first-child { aspect-ratio: 16 / 10; }
+  /* Masonry columns: every image keeps its own shape, equal gutters */
+  .cs-gal__imgs { grid-column: 5 / -1; columns: 2; column-gap: var(--col-gap); }
+  .cs-gal__imgs--1 { columns: 1; }
+  .cs-gal__img, .cs-more__img { break-inside: avoid; margin-bottom: var(--col-gap); background: transparent; }
 
-  .cs-more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
-  .cs-more__img { aspect-ratio: 4 / 3; }
-  .cs-more__img:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .cs-more { columns: 2; column-gap: var(--col-gap); }
 
   .cs-facts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .cs-fact .rowhead { margin-bottom: var(--s-5); }
@@ -302,8 +302,7 @@ const nx = () => n(sec++);
   @media (max-width: 960px) {
     .cs-hero__sum, .cs-meta, .cs-obj, .cs-story__main, .cs-gal__text, .cs-gal__imgs { grid-column: 1 / -1; position: static; }
     .cs-facts__grid { grid-template-columns: 1fr; }
-    .cs-gal__imgs, .cs-more { grid-template-columns: 1fr; }
-    .cs-more__img:nth-child(3n + 1) { aspect-ratio: 4 / 3; }
+    .cs-gal__imgs, .cs-more { columns: 1; }
   }
   @media (max-width: 760px) { .cs-sticky { display: none; } }
 </style>

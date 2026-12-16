@@ -1,17 +1,16 @@
 ---
 import Photo from './Photo.astro';
 import type { Project } from '../../lib/projects';
-import { leadImage, leadFit, leadBg } from '../../lib/projects';
+import { leadImage, ratioStyle } from '../../lib/projects';
 interface Props { project: Project; size?: 'lg' | 'md' | 'sm'; eager?: boolean; index?: number; headingLevel?: 'h2' | 'h3'; }
 const { project, size = 'md', eager = false, index = 0, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 const d = project.entry.data;
-const fit = leadFit(project);
 ---
 <article class:list={['pcard', `pcard--${size}`]}>
   <a href={`/work/${project.slug}`} class="pcard__link" data-cta={`card_${project.slug}`}>
-    <div class="frame pcard__media" data-reveal="image" style={leadBg(project) ? `background:${leadBg(project)}` : undefined}>
-      <Photo media={leadImage(project)} fit={fit} alt={`${project.title}: ${d.sector} project by Made By Khizar`} eager={eager} sizes={size === 'lg' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 50vw, 100vw'} />
+    <div class="frame pcard__media" data-reveal="image" style={ratioStyle(leadImage(project))}>
+      <Photo media={leadImage(project)} alt={`${project.title}: ${d.sector} project by Made By Khizar`} eager={eager} sizes={size === 'lg' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 50vw, 100vw'} />
     </div>
     <div class="pcard__meta">
       <span class="label label--muted">{String(index + 1).padStart(2, '0')}</span>
@@ -22,9 +21,7 @@ const fit = leadFit(project);
 </article>
 <style>
   .pcard__link { display: grid; gap: var(--s-3); }
-  .pcard__media { aspect-ratio: 4 / 3; }
-  .pcard__media :global(img) { transition: transform 1.2s var(--ease-out); }
-  .pcard__link:hover .pcard__media :global(img) { transform: scale(1.04); }
+  .pcard__media { background: transparent; }
   .pcard__meta { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: baseline; border-top: 1px solid var(--rule); padding-top: var(--s-3); }
   .pcard__title { font-stretch: var(--wide); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
   @media (max-width: 560px) { .pcard__sec { grid-column: 2; } }

@@ -14,7 +14,7 @@ import { SITE } from '../../data/site';
     <h2 id="stm-title" class="visually-hidden">A note from the founder</h2>
     <div class="stm__grid">
       <figure class="stm__photo">
-        <div class="frame stm__img" data-reveal="image">
+        <div class="frame stm__img" data-reveal="image" style={`aspect-ratio:${portrait.width} / ${portrait.height}`}>
           <Photo media={{ local: portrait, src: portrait.src }} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 26vw, 60vw" />
         </div>
         <figcaption class="label label--muted">{SITE.founder} — {SITE.location.city}</figcaption>
@@ -31,7 +31,7 @@ import { SITE } from '../../data/site';
 <style>
   .stm__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: start; }
   .stm__photo { grid-column: 1 / span 3; display: grid; gap: var(--s-3); }
-  .stm__img { aspect-ratio: 4 / 5; }
+  .stm__img { background: transparent; }
   .stm__quote { grid-column: 5 / -1; }
   .stm__quote p { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; text-wrap: pretty; }
   .stm__foot { margin-top: var(--s-6); }
