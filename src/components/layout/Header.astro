@@ -159,7 +159,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .mmenu__inner { display: grid; gap: var(--s-7); padding-block: var(--s-6) var(--s-7); }
   .mmenu__list li { border-bottom: 1px solid var(--rule); }
   .mmenu__list a { display: flex; align-items: baseline; gap: var(--s-4); padding-block: 0.6rem; min-height: 44px; }
-  .mmenu__name { font-stretch: var(--wide); font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+  .mmenu__name { font-stretch: var(--wide); font-size: clamp(1.875rem, 8vw, 4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
   .mmenu__list a[aria-current='page'] .mmenu__name { font-weight: 300; font-stretch: 100%; }
   .mmenu.is-open .mmenu__list li { animation: intro-rise 0.8s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms + 200ms); }
   .mmenu__services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
@@ -172,8 +172,12 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     .hnav { display: none; }
     .menu-toggle { display: inline-flex; }
   }
+  /* The cookie banner must not cover the open menu. */
+  :global(.site-header.is-menu-open ~ .consent) { display: none; }
   @media (max-width: 560px) {
     .hbar__cta { display: none; }
+    .menu-toggle { gap: 0.5rem; font-size: 0.6875rem; }
+    .menu-toggle__bars { width: 18px; }
     .mmenu__services { grid-template-columns: 1fr 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
