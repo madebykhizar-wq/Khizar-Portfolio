@@ -1,5 +1,5 @@
 ---
-import Media from './Media.astro';
+import Photo from './Photo.astro';
 import type { Project } from '../../lib/projects';
 import { leadImage, leadFit, leadBg } from '../../lib/projects';
 interface Props { project: Project; size?: 'lg' | 'md' | 'sm'; eager?: boolean; index?: number; headingLevel?: 'h2' | 'h3'; }
@@ -11,7 +11,7 @@ const fit = leadFit(project);
 <article class:list={['pcard', `pcard--${size}`]}>
   <a href={`/work/${project.slug}`} class="pcard__link" data-cta={`card_${project.slug}`}>
     <div class="frame pcard__media" data-reveal="image" style={leadBg(project) ? `background:${leadBg(project)}` : undefined}>
-      <Media media={leadImage(project)} fit={fit} alt={`${project.title}: ${d.sector} project by Made By Khizar`} eager={eager} sizes={size === 'lg' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 50vw, 100vw'} />
+      <Photo media={leadImage(project)} fit={fit} alt={`${project.title}: ${d.sector} project by Made By Khizar`} eager={eager} sizes={size === 'lg' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 50vw, 100vw'} />
     </div>
     <div class="pcard__meta">
       <span class="label label--muted">{String(index + 1).padStart(2, '0')}</span>

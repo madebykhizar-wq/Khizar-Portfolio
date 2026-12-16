@@ -280,7 +280,6 @@ a.chip:hover { background: var(--fg); color: var(--bg); border-color: var(--fg);
 .section--dark .frame { background: #111; }
 .frame picture { display: block; width: 100%; height: 100%; }
 .frame img, .frame video { width: 100%; height: 100%; object-fit: cover; }
-.mono-img img { filter: grayscale(1) contrast(1.05); }
 
 /* =====================================================================
    Forms
@@ -444,3 +443,14 @@ a.chip:hover { background: var(--fg); color: var(--bg); border-color: var(--fg);
   .nlist li, .deliv li { grid-template-columns: 2.25rem 1fr; }
   .rowhead { flex-wrap: wrap; }
 }
+
+/* =====================================================================
+   Photography: greyscale → colour (components/ui/Photo.astro)
+   ===================================================================== */
+.duo { position: relative; display: block; width: 100%; height: 100%; }
+.duo__grey, .duo__col { display: block; width: 100%; height: 100%; }
+.duo__col { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-in-out); }
+.duo__grey img { filter: grayscale(1) contrast(1.06); }
+.duo picture { display: block; width: 100%; height: 100%; }
+.duo img { width: 100%; height: 100%; object-fit: cover; }
+.duo.is-colour .duo__col, a:hover .duo__col, .duo:hover .duo__col { clip-path: inset(0 0 0 0); }

@@ -6,6 +6,7 @@ import SectionHead from '../components/ui/SectionHead.astro';
 import WorkFeatured from '../components/work/WorkFeatured.astro';
 import WorkIndex from '../components/work/WorkIndex.astro';
 import Statement from '../components/home/Statement.astro';
+import PhotoBand from '../components/home/PhotoBand.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
 import IndustryList from '../components/home/IndustryList.astro';
@@ -34,6 +35,8 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
       </div>
     </div>
   </section>
+
+  <PhotoBand />
 
   <section class="section section--flush-top" aria-labelledby="divisions-title">
     <div class="container">

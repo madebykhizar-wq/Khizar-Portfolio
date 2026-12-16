@@ -45,7 +45,7 @@ Branch: `redesign/mono-studio` · Researched 16 December 2026 · Replaces the wa
 | `--grey-light` | `#ebebeb` | image placeholders, hover fills |
 | rules | `currentColor` at 16% | 1px hairlines; adapts on light and dark |
 
-No accents, no gradients, no shadows. Portraits are shown in greyscale; project imagery keeps its own colour.
+No accents, no gradients, no shadows in the UI. Photography is real only (project images and Khizar's portrait). It is shown large, sits in greyscale and wipes to full colour as it crosses mid-screen or on hover (`components/ui/Photo.astro`).
 
 ### Type
 Two families, self-hosted with @fontsource (no Google request):

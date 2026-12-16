@@ -137,7 +137,7 @@ function initFades() {
 
 function initImages() {
   for (const el of gsap.utils.toArray<HTMLElement>('[data-reveal="image"]')) {
-    const media = el.querySelector('img, video');
+    const media = el.querySelector('[data-duo]') || el.querySelector('img, video');
     ScrollTrigger.create({
       trigger: el,
       start: 'top 92%',
@@ -179,7 +179,7 @@ function initCounters() {
 function initParallax() {
   for (const el of gsap.utils.toArray<HTMLElement>('[data-parallax]')) {
     const amount = Math.min(12, Math.abs(Number(el.dataset.parallax || 8)));
-    const media = el.querySelector('img, video') || el;
+    const media = el.querySelector('[data-duo]') || el.querySelector('img, video') || el;
     gsap.set(media, { scale: 1 + amount / 50 });
     gsap.fromTo(media, { yPercent: -amount / 2 }, {
       yPercent: amount / 2, ease: 'none',
@@ -219,6 +219,13 @@ function initRotators() {
       window.clearInterval(timer);
       if (!document.hidden) timer = window.setInterval(step, 2200);
     });
+  }
+}
+
+/** Photos ([data-duo]) wipe from greyscale to colour while they sit mid-screen. */
+function initDuo() {
+  for (const el of gsap.utils.toArray<HTMLElement>('[data-duo]')) {
+    ScrollTrigger.create({ trigger: el, start: 'top 70%', end: 'bottom 30%', toggleClass: 'is-colour' });
   }
 }
 
@@ -310,6 +317,7 @@ export function initMotion() {
   initParallax();
   initScrubWords();
   initRotators();
+  initDuo();
   initHero();
   initHScroll();
   initPreview();

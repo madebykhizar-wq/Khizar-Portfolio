@@ -1,0 +1,57 @@
+---
+/**
+ * Full-bleed photographic moment: real images from the BIOXY case study
+ * (src/assets/projects/bioxy), shown large in greyscale and wiping to colour
+ * as they cross the middle of the screen. No stock imagery.
+ */
+import Photo from '../ui/Photo.astro';
+import { resolveMedia } from '../../lib/projects';
+
+const hero = resolveMedia('/assets/projects/bioxy/9.jpg');
+const pair = [
+  { m: resolveMedia('/assets/projects/bioxy/10.jpg'), alt: 'BIOXY app icon on a phone home screen', cap: 'App icon' },
+  { m: resolveMedia('/assets/projects/bioxy/13.jpg'), alt: 'BIOXY business cards in navy and light grey', cap: 'Stationery' },
+];
+---
+<section class="pband" aria-labelledby="pband-title">
+  <a class="pband__hero" href="/work/bioxy" data-cta="home_photo_bioxy">
+    <div class="frame pband__frame" data-reveal="image">
+      <div class="pband__par" data-parallax="12">
+        <Photo media={hero} alt="BIOXY wordmark over a photograph of a woman in a yoga pose facing green hills" sizes="100vw" widths={[640, 1024, 1600, 2400]} />
+      </div>
+    </div>
+    <span class="container pband__cap">
+      <span class="label pband__chip"><span class="idx">In use</span> BIOXY — health &amp; wellness identity</span>
+      <span class="label pband__chip">View case study ↗</span>
+    </span>
+  </a>
+  <div class="container pband__row">
+    <h2 id="pband-title" class="visually-hidden">BIOXY identity in use</h2>
+    {pair.map((p, i) => (
+      <figure class:list={['pband__fig', `pband__fig--${i}`]}>
+        <div class="frame pband__small" data-reveal="image">
+          <Photo media={p.m} alt={p.alt} sizes="(min-width: 860px) 50vw, 100vw" widths={[480, 800, 1200, 1600]} />
+        </div>
+        <figcaption class="label label--muted">{String(i + 2).padStart(2, '0')} — {p.cap} · BIOXY</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<style>
+  .pband { padding-bottom: var(--section); }
+  .pband__hero { position: relative; display: block; }
+  .pband__frame { height: clamp(26rem, 92vh, 62rem); }
+  .pband__par { position: absolute; inset: 0; }
+  .pband__cap { position: absolute; left: 0; right: 0; bottom: var(--s-5); display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+  .pband__chip { background: var(--white); color: var(--black); padding: 0.55rem 0.8rem; }
+  .pband__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: var(--col-gap); }
+  .pband__fig { display: grid; gap: var(--s-3); align-self: start; }
+  .pband__fig--0 { grid-column: 1 / span 7; }
+  .pband__fig--1 { grid-column: 8 / -1; margin-top: 18%; }
+  .pband__small { aspect-ratio: 16 / 10; }
+  .pband__fig--1 .pband__small { aspect-ratio: 4 / 5; }
+  @media (max-width: 860px) {
+    .pband__fig--0, .pband__fig--1 { grid-column: 1 / -1; margin-top: 0; }
+    .pband__fig--1 .pband__small { aspect-ratio: 16 / 10; }
+  }
+</style>

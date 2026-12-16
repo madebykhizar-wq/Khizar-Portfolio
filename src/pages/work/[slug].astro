@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Media from '../../components/ui/Media.astro';
+import Photo from '../../components/ui/Photo.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import { caseStudies, resolveMedia, leadImage, leadFit, leadBg, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
@@ -97,7 +98,7 @@ const nx = () => n(sec++);
           {d.coverVideo ? (
             <video src={d.coverVideo} poster={project.cover.src} muted loop playsinline autoplay preload="metadata" aria-label={`${project.title}: cover film`}></video>
           ) : (
-            <Media media={leadImage(project)} fit={leadFit(project)} alt={`${project.title}: key visual`} eager sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} />
+            <Photo media={leadImage(project)} fit={leadFit(project)} alt={`${project.title}: key visual`} eager sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} />
           )}
         </div>
       </div>
@@ -150,7 +151,7 @@ const nx = () => n(sec++);
               <div class:list={['cs-gal__imgs', `cs-gal__imgs--${Math.min(c.images.length, 4)}`]}>
                 {c.images.map((m, i) => (
                   <div class="frame cs-gal__img" data-reveal="image">
-                    <Media media={m} alt={`${project.title} — ${c.heading} (${i + 1})`} sizes="(min-width: 900px) 45vw, 100vw" />
+                    <Photo media={m} alt={`${project.title} — ${c.heading} (${i + 1})`} sizes="(min-width: 900px) 45vw, 100vw" />
                   </div>
                 ))}
               </div>
@@ -167,7 +168,7 @@ const nx = () => n(sec++);
           <div class="cs-more">
             {leftovers.map((m, i) => (
               <div class="frame cs-more__img" data-reveal="image">
-                <Media media={m} alt={`${project.title} — image ${i + 1}`} sizes="(min-width: 900px) 50vw, 100vw" fit="contain" />
+                <Photo media={m} alt={`${project.title} — image ${i + 1}`} sizes="(min-width: 900px) 50vw, 100vw" fit="contain" />
               </div>
             ))}
           </div>

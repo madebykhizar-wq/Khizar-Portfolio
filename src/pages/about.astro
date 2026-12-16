@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import Photo from '../components/ui/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
@@ -28,8 +28,8 @@ const principles = [
       <h1 class="h1 ab-hero__title" data-reveal-lines>Khizar Hayat, <em>the person behind the studio.</em></h1>
       <div class="ab-hero__grid">
         <figure class="ab-hero__photo">
-          <div class="frame mono-img ab-hero__img">
-            <Picture src={portrait} alt="Portrait of Khizar Hayat, founder of Made By Khizar" widths={[400, 700, 1000]} sizes="(min-width: 960px) 40vw, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+          <div class="frame ab-hero__img">
+            <Photo media={{ local: portrait, src: portrait.src }} alt="Portrait of Khizar Hayat, founder of Made By Khizar" widths={[400, 700, 1000]} sizes="(min-width: 960px) 40vw, 100vw" eager />
           </div>
           <figcaption class="label label--muted">Gujranwala, Pakistan</figcaption>
         </figure>

@@ -8,7 +8,7 @@
 The warm "Press Proof" look (paper, vermilion/cobalt/ochre, crop marks, registration plates, ambient colour lights) is replaced with a strict **black-and-white studio system**. All content, routes, SEO and integrations are the same.
 
 ### Design system
-- **Colour:** `#000`, `#fff`, `#767676` (secondary text, passes AA on both), `#ebebeb` (placeholders). Rules are `currentColor` at 16%. No accent colours anywhere; the only colour is project imagery. The founder portrait is shown in greyscale.
+- **Colour:** `#000`, `#fff`, `#767676` (secondary text, passes AA on both), `#ebebeb` (placeholders). Rules are `currentColor` at 16%. No accent colours anywhere in the UI; the only colour is real photography (see §2.5).
 - **Type:** Archivo variable (width + weight axes) for display and body, Geist Mono for labels. Self-hosted through `@fontsource-variable`. Headlines are set wide (125%) and heavy; `<em>` in headlines turns light and normal width, so emphasis comes from contrast, not italics or colour. On phones under 480px the display width drops to 112% so long words fit.
 - **Grid and signature:** 12 columns and 1px rules. Every section opens with a mono label row such as `(01) Selected work ……… 7 projects`.
 - **Files:** `src/styles/tokens.css` and `src/styles/global.css` are rewritten. Shared list patterns (`.nlist`, `.cols3`, `.steps`, `.deliv`, `.outc`, `.rel`, `.pgrid`) live in `global.css`.
@@ -47,7 +47,13 @@ Line-mask headline reveals, clip-path image wipes with an inner scale, 1px rules
 2. **Emphasis by weight, not italic or colour.** The data already marks emphasis with `<em>` in headlines; it renders as light (300) normal-width type.
 3. **The header blends rather than switching themes.** `mix-blend-mode: difference` on the fixed header removes the scroll and theme logic. Over colourful images it inverts colour briefly, which is accepted as part of the look.
 4. **The header is no longer a separate view-transition layer.** A blended element snapshotted on its own would show white on white during a transition, so it now moves with the page.
-5. **Greyscale portrait; project images stay in colour.** This follows the brief ("no colour except real project imagery").
+5. **Photography: greyscale that wipes to full colour.** A follow-up note from the owner, relayed by the parent session, asked for realistic photography as large, high-quality moments, with free choice between greyscale-to-colour and true colour.
+   - **Choice:** greyscale-to-colour, because it reads more premium inside the strict black-and-white UI. Each photo sits in greyscale and wipes to full colour (clip-path, bottom → top, 1.1s) while it is in the middle third of the screen, or on hover.
+   - **How:** `src/components/ui/Photo.astro` stacks a greyscale layer and a colour layer that share the same source, so the browser downloads the file once. Only clip-path animates.
+   - **Where:** home featured work, a new full-bleed **photo band** on home (`components/home/PhotoBand.astro`: BIOXY images 9, 10 and 13 from `src/assets`, with parallax), project cards, case-study covers, galleries and image grids, and Khizar's portrait on home and /about.
+   - **Without JS** the colour shows on hover. Under reduced motion the change is instant.
+   - Cursor previews and the "Next project" image stay in true colour.
+   - No stock or invented photos are used.
 6. **Case-study covers use the stronger "lead image".** These are already defined in `lib/projects.ts` (BIOXY's stored cover is a text slide). `og:image` and JSON-LD still use the stored cover.
 7. **Pinned horizontal process only on desktop with motion.** Phones and reduced-motion get a plain stacked list.
 8. **No custom cursor.** The pointer stays native; previews follow it. This also keeps the existing SEO test (no `custom-cursor`) meaningful.

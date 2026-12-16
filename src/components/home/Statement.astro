@@ -4,7 +4,7 @@
  * ([data-scrub-words]). The quote is Khizar's own published wording from
  * the About page; keep the two in step.
  */
-import { Picture } from 'astro:assets';
+import Photo from '../ui/Photo.astro';
 import portrait from '../../assets/khizar-hayat.jpg';
 import { SITE } from '../../data/site';
 ---
@@ -14,8 +14,8 @@ import { SITE } from '../../data/site';
     <h2 id="stm-title" class="visually-hidden">A note from the founder</h2>
     <div class="stm__grid">
       <figure class="stm__photo">
-        <div class="frame mono-img stm__img" data-reveal="image">
-          <Picture src={portrait} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 26vw, 60vw" formats={['avif', 'webp']} />
+        <div class="frame stm__img" data-reveal="image">
+          <Photo media={{ local: portrait, src: portrait.src }} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 26vw, 60vw" />
         </div>
         <figcaption class="label label--muted">{SITE.founder} — {SITE.location.city}</figcaption>
       </figure>

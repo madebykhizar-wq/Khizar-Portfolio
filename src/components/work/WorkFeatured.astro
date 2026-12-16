@@ -3,7 +3,7 @@
  * Featured work on the home page: three large image cards in an offset,
  * asymmetric grid. Images wipe in and drift (parallax) on scroll.
  */
-import Media from '../ui/Media.astro';
+import Photo from '../ui/Photo.astro';
 import { leadImage, leadFit, leadBg, type Project } from '../../lib/projects';
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
@@ -17,7 +17,7 @@ const shapes = ['a', 'b', 'c'];
         <a class="wf__link" href={`/work/${p.slug}`} data-cta={`home_work_${p.slug}`}>
           <div class="frame wf__media" data-reveal="image" style={leadBg(p) ? `background:${leadBg(p)}` : undefined}>
             <div class="wf__par" data-parallax="10">
-              <Media media={leadImage(p)} fit={leadFit(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
+              <Photo media={leadImage(p)} fit={leadFit(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
             </div>
             <span class="wf__view label" aria-hidden="true">View case ↗</span>
           </div>
