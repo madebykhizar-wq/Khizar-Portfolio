@@ -3,53 +3,33 @@ import { getBrands } from '../../lib/brands';
 const brands = await getBrands();
 // Two copies make the loop seamless; the second is hidden from screen readers.
 ---
-<section class="marquee" aria-labelledby="marquee-title">
-  <div class="container marquee__head">
-    <h2 id="marquee-title" class="label label--muted">Brands Khizar has created work for</h2>
+<section class="bm" aria-labelledby="bm-title">
+  <div class="container bm__head">
+    <h2 id="bm-title" class="label">Brands Khizar has created work for</h2>
+    <span class="label label--muted">Directly, in-house or through an agency role</span>
   </div>
-  <div class="marquee__viewport">
-    <div class="marquee__track">
-      {[0, 1].map((copy) => (
-        <ul role="list" class="marquee__list" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {brands.map((b) => (
-            <li class="marquee__item">
-              {b.logo ? (
-                <img src={b.logo} alt={copy === 0 ? b.name : ''} loading="lazy" decoding="async" width="140" height="48" />
-              ) : (
-                <span class="marquee__word">{b.name}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
+  <div class="mq bm__mq" style="--mq-dur:45s">
+    {[0, 1].map((copy) => (
+      <ul role="list" class="mq__track bm__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {brands.map((b) => (
+          <li class="bm__item">
+            {b.logo ? (
+              <img src={b.logo} alt={copy === 0 ? b.name : ''} loading="lazy" decoding="async" width="140" height="48" />
+            ) : (
+              <span class="bm__word">{b.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))}
   </div>
 </section>
-
 <style>
-  .marquee { padding-block: var(--s-6) var(--s-7); border-block: 1px solid var(--line); background: var(--paper-2); overflow: hidden; }
-  .marquee__head { margin-bottom: var(--s-5); text-align: center; }
-  .marquee__head .label { justify-content: center; }
-  .marquee__viewport {
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-  .marquee__viewport:hover .marquee__track { animation-play-state: paused; }
-  .marquee__list { display: flex; align-items: center; gap: clamp(2.5rem, 2rem + 3vw, 4.5rem); padding-right: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
-  .marquee__item { flex: none; display: flex; align-items: center; height: 3rem; }
-  .marquee__item img {
-    height: 100%; width: auto; max-width: 9rem; object-fit: contain;
-    filter: grayscale(1) contrast(1.1); opacity: 0.72; mix-blend-mode: multiply;
-    transition: filter var(--dur-2), opacity var(--dur-2);
-  }
-  .marquee__item:hover img { filter: none; opacity: 1; }
-  .marquee__word { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-subhead); letter-spacing: -0.03em; color: var(--ink-2); white-space: nowrap; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee__track { animation: none; width: auto; }
-    .marquee__list[aria-hidden] { display: none; }
-    .marquee__list { flex-wrap: wrap; justify-content: center; padding-inline: var(--gutter); row-gap: var(--s-4); }
-  }
+  .bm { border-block: 1px solid var(--rule); padding-block: var(--s-5); }
+  .bm__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .bm__mq { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .bm__item { display: flex; align-items: center; height: 4rem; padding-inline: clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .bm__item img { width: auto; max-width: 140px; max-height: 44px; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: 0.8; mix-blend-mode: multiply; }
+  .bm__word { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.04em; white-space: nowrap; }
+  .bm__item + .bm__item::before { content: ''; }
 </style>

@@ -1,14 +1,13 @@
 ---
 /**
- * Closing call to action on inner pages. Renders the intent-routed start
- * block (new project, packaging brief, WhatsApp, email) so every page ends
- * the same way; the title stays page-specific.
+ * Closing call to action on inner pages: the intent-routed start block, so
+ * every page ends the same way; the title stays page-specific.
  */
 import StartRouter from '../home/StartRouter.astro';
 interface Props { title?: string; text?: string; service?: string; cta?: string; }
 const {
   title = 'Have a brand worth <em>building properly?</em>',
-  text = 'Tell us where the business is going. Khizar replies personally, usually within one working day.',
+  text = 'Khizar replies personally, usually within one working day.',
   service,
   cta = 'cta_band',
 } = Astro.props;

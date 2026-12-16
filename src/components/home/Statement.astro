@@ -1,0 +1,42 @@
+---
+/**
+ * Founder statement on black. Each word lights up as it scrolls past
+ * ([data-scrub-words]). The quote is Khizar's own published wording from
+ * the About page; keep the two in step.
+ */
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/khizar-hayat.jpg';
+import { SITE } from '../../data/site';
+---
+<section class="section section--dark stm" aria-labelledby="stm-title">
+  <div class="container">
+    <div class="rowhead label" data-reveal><span><span class="idx">03</span><span>Who you work with</span></span><span class="label--muted">{SITE.founderRole}</span></div>
+    <h2 id="stm-title" class="visually-hidden">A note from the founder</h2>
+    <div class="stm__grid">
+      <figure class="stm__photo">
+        <div class="frame mono-img stm__img" data-reveal="image">
+          <Picture src={portrait} alt={`Portrait of ${SITE.founder}, founder of Made By Khizar`} widths={[320, 560, 800]} sizes="(min-width: 960px) 26vw, 60vw" formats={['avif', 'webp']} />
+        </div>
+        <figcaption class="label label--muted">{SITE.founder} — {SITE.location.city}</figcaption>
+      </figure>
+      <blockquote class="stm__quote">
+        <p data-scrub-words>“I started MBK to give established businesses something I rarely saw in Pakistan: one senior creative partner who understands the factory, the shelf, the screen and the sales conversation, and connects them.”</p>
+        <footer class="stm__foot">
+          <a class="link label" href="/about" data-cta="home_founder_story">The full story <span class="arr" aria-hidden="true">→</span></a>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+<style>
+  .stm__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: start; }
+  .stm__photo { grid-column: 1 / span 3; display: grid; gap: var(--s-3); }
+  .stm__img { aspect-ratio: 4 / 5; }
+  .stm__quote { grid-column: 5 / -1; }
+  .stm__quote p { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; text-wrap: pretty; }
+  .stm__foot { margin-top: var(--s-6); }
+  @media (max-width: 860px) {
+    .stm__photo { grid-column: 1 / span 7; }
+    .stm__quote { grid-column: 1 / -1; }
+  }
+</style>

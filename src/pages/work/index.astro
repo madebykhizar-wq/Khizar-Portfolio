@@ -1,10 +1,10 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import WorkIndex from '../../components/work/WorkIndex.astro';
+import WorkFeatured from '../../components/work/WorkFeatured.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { getProjects } from '../../lib/projects';
+import { caseStudies, getProjects } from '../../lib/projects';
 import { SITE } from '../../data/site';
 import { breadcrumbs, webPage } from '../../lib/schema';
 
@@ -15,17 +15,24 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }];
 // Case studies first, then the archive, each in editorial order.
 const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
+const featured = (await caseStudies()).slice(0, 3);
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/work', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
-  <PageHero eyebrow="Selected work" title="Work that had to hold up <em>off the screen.</em>" intro="Identity systems, guidelines, logo design and campaign creative. Every project here is real; where details are limited, we say so rather than fill the gaps." crumbs={crumbs} />
+  <PageHero eyebrow={`Selected work — ${all.length} projects`} index="W" title="Work that had to hold up <em>off the screen.</em>" intro="Identity systems, guidelines, logo design and campaign creative. Every project here is real; where details are limited, we say so rather than fill the gaps." crumbs={crumbs} />
 
-  <section class="section windex-sec" aria-labelledby="index-title">
+  <section class="section section--flush-top" aria-labelledby="index-title">
     <div class="container">
       <WorkIndex projects={ordered} filters />
-
       <div class="wmore">
-        <a class="btn btn--ghost" href={SITE.social.behance} target="_blank" rel="noopener">Full portfolio on Behance <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        <a class="btn btn--ghost" href={SITE.social.behance} target="_blank" rel="noopener">Full portfolio on Behance <span class="arr arr--ne" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-labelledby="feat-title">
+    <div class="container">
+      <div class="rowhead label"><h2 id="feat-title" class="label">In pictures</h2><span class="label--muted">Featured case studies</span></div>
+      <WorkFeatured projects={featured} />
     </div>
   </section>
 
@@ -33,6 +40,5 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 </BaseLayout>
 
 <style>
-  .windex-sec { padding-top: var(--s-6); }
-  .wmore { margin-top: var(--s-7); display: flex; justify-content: center; }
+  .wmore { margin-top: var(--s-6); }
 </style>

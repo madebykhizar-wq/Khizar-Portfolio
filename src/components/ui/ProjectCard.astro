@@ -1,44 +1,31 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
 import Media from './Media.astro';
 import type { Project } from '../../lib/projects';
+import { leadImage, leadFit, leadBg } from '../../lib/projects';
 interface Props { project: Project; size?: 'lg' | 'md' | 'sm'; eager?: boolean; index?: number; headingLevel?: 'h2' | 'h3'; }
 const { project, size = 'md', eager = false, index = 0, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 const d = project.entry.data;
+const fit = leadFit(project);
 ---
-<article class:list={['pcard', `pcard--${size}`]} data-reveal style={`--i:${index % 3}`}>
-  <a href={`/work/${project.slug}`} class="pcard__link">
-    <div class="pcard__media crop"><div class="pcard__img" data-reveal="image">
-      <Media media={project.cover} alt={`${project.title} — ${d.sector} project by Made By Khizar`} eager={eager} sizes={size === 'lg' ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} />
-    </div></div>
+<article class:list={['pcard', `pcard--${size}`]}>
+  <a href={`/work/${project.slug}`} class="pcard__link" data-cta={`card_${project.slug}`}>
+    <div class="frame pcard__media" data-reveal="image" style={leadBg(project) ? `background:${leadBg(project)}` : undefined}>
+      <Media media={leadImage(project)} fit={fit} alt={`${project.title}: ${d.sector} project by Made By Khizar`} eager={eager} sizes={size === 'lg' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 50vw, 100vw'} />
+    </div>
     <div class="pcard__meta">
-      <p class="label label--muted"><span>{d.sector}</span><span aria-hidden="true">/</span><span>{project.year}</span></p>
+      <span class="label label--muted">{String(index + 1).padStart(2, '0')}</span>
       <H class="pcard__title">{project.title}</H>
-      <p class="pcard__sum">{d.summary}</p>
-      <span class="pcard__cta">View case study <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></span>
+      <span class="label label--muted pcard__sec">{d.sector} · {project.year}</span>
     </div>
   </a>
 </article>
 <style>
-  .pcard__link { display: grid; gap: var(--s-5); text-decoration: none; -webkit-tap-highlight-color: transparent; }
-  .pcard__media { aspect-ratio: 4 / 3; background: var(--paper-3); transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out); }
-  .pcard__link:hover .pcard__media, .pcard__link:focus-visible .pcard__media { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgb(var(--ink-rgb) / 0.45); }
-  .pcard__link:active .pcard__media { transform: translateY(-2px) scale(0.99); transition-duration: 160ms; }
-  .pcard--lg .pcard__media { aspect-ratio: 16 / 11; }
-  .pcard__img { width: 100%; height: 100%; overflow: hidden; }
-  .pcard__img :global(img), .pcard__img :global(picture) { width: 100%; height: 100%; display: block; }
-  .pcard__img :global(img) { transition: transform 1.2s var(--ease-out); }
-  .pcard__link:hover .pcard__media :global(img), .pcard__link:focus-visible .pcard__media :global(img) { transform: scale(1.05); }
-  .pcard__meta { display: grid; gap: 0.5rem; }
-  .pcard__title { font-size: var(--fs-subhead); }
-  .pcard--lg .pcard__title { font-size: var(--fs-heading); }
-  .pcard__sum { color: var(--stone); max-width: 52ch; font-size: var(--fs-body); }
-  @media (max-width: 640px) { .pcard__sum { display: none; } .pcard__link { gap: var(--s-4); } }
-  .pcard__cta { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-body); margin-top: 0.25rem; }
-  .pcard__cta .icon { transition: transform var(--dur-2) var(--ease-out); }
-  .pcard__link:focus-visible .pcard__cta,
-  .pcard__link:hover .pcard__cta { color: var(--vermilion-ink); }
-  .pcard__link:hover .pcard__cta .icon, .pcard__link:focus-visible .pcard__cta .icon { transform: translate(3px, -3px); }
-  @media (hover: none) { .pcard__link:active .pcard__media :global(img) { transform: scale(1.03); } }
+  .pcard__link { display: grid; gap: var(--s-3); }
+  .pcard__media { aspect-ratio: 4 / 3; }
+  .pcard__media :global(img) { transition: transform 1.2s var(--ease-out); }
+  .pcard__link:hover .pcard__media :global(img) { transform: scale(1.04); }
+  .pcard__meta { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: baseline; border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+  .pcard__title { font-stretch: var(--wide); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  @media (max-width: 560px) { .pcard__sec { grid-column: 2; } }
 </style>

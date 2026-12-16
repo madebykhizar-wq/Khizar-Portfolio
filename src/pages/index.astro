@@ -3,12 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import BrandMarquee from '../components/home/BrandMarquee.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
+import WorkFeatured from '../components/work/WorkFeatured.astro';
+import WorkIndex from '../components/work/WorkIndex.astro';
+import Statement from '../components/home/Statement.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
-import IndustryList from '../components/home/IndustryList.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
-import WorkShowcase from '../components/work/WorkShowcase.astro';
-import WorkReel from '../components/work/WorkReel.astro';
-import FounderNote from '../components/home/FounderNote.astro';
+import IndustryList from '../components/home/IndustryList.astro';
 import StartRouter from '../components/home/StartRouter.astro';
 import { caseStudies, getProjects } from '../lib/projects';
 import { webPage } from '../lib/schema';
@@ -17,11 +17,9 @@ const title = 'Made By Khizar — Brand, Packaging & Web Studio, Pakistan';
 const description =
   'Founder-led studio for brand identity, FMCG packaging, websites, SEO and content. For manufacturers, exporters and product brands in Pakistan and beyond.';
 
-// Home is the short version of the site: every section answers one
-// question (see docs/DESIGN_STRATEGY.md §5). Longer material lives on
-// /about, /services and /insights.
-const work = (await caseStudies()).slice(0, 5);
-const total = (await getProjects()).length;
+const featured = (await caseStudies()).slice(0, 3);
+const all = await getProjects();
+const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/', title, description)]}>
   <HomeHero />
@@ -29,39 +27,35 @@ const total = (await getProjects()).length;
 
   <section class="section" aria-labelledby="work-title">
     <div class="container">
-      <SectionHead slug="Selected work" index="03" title="Work that had to perform <em>in the real world.</em>" id="work-title" />
-      <div class="home-work"><WorkShowcase projects={work} total={total} /></div>
+      <SectionHead index="01" slug="Selected work" note={`${all.length} projects`} title="Work that had to perform <em>in the real world.</em>" id="work-title" intro="Identity systems, packaging and campaign creative for businesses that sell on shelves, in showrooms and online." />
+      <WorkFeatured projects={featured} />
+      <div class="home-index">
+        <WorkIndex projects={ordered} headingId="home-index" headingLevel="h3" action={{ href: '/work', label: 'All work' }} />
+      </div>
     </div>
   </section>
 
-  <WorkReel />
-
-  <section class="section section--paper2" aria-labelledby="divisions-title">
+  <section class="section section--flush-top" aria-labelledby="divisions-title">
     <div class="container">
-      <SectionHead slug="What we do" index="04" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" />
-      <div class="home-div"><DivisionGrid /></div>
+      <SectionHead index="02" slug="What we do" note="Three divisions" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" intro="Hire one on its own or all three together. Planned as one system, so identity, packaging, website and content stop pulling in different directions." />
+      <DivisionGrid />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="process-title">
-    <div class="container">
-      <SectionHead slug="How we work" index="05" title="Five stages, <em>no guesswork.</em>" id="process-title" />
-      <ProcessCards />
-    </div>
-  </section>
+  <Statement />
 
-  <section class="section section--paper2" aria-labelledby="industries-title">
+  <ProcessCards index="04" />
+
+  <section class="section section--flush-top" aria-labelledby="industries-title">
     <div class="container">
-      <SectionHead slug="Industries" index="06" title="Built for businesses that <em>make, move and sell things.</em>" id="industries-title" />
+      <SectionHead index="05" slug="Industries" note="Who we work with" title="For businesses that <em>make, move and sell things.</em>" id="industries-title" />
       <IndustryList />
     </div>
   </section>
 
-  <FounderNote />
-  <StartRouter label="08 · Start" ctaPrefix="home_router" />
+  <StartRouter label="06 · Start" ctaPrefix="home_router" />
 </BaseLayout>
 
 <style>
-  .home-work { margin-top: var(--s-6); }
-  .home-div { margin-top: var(--s-7); }
+  .home-index { margin-top: clamp(4rem, 3rem + 5vw, 9rem); }
 </style>

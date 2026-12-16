@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
@@ -11,49 +10,45 @@ const description = 'Practical, experience-based articles on brand strategy, FMC
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }];
 const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const [lead, ...rest] = posts;
 ---
+
 <BaseLayout title={title} description={description} schema={[webPage('/insights', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
-  <PageHero eyebrow="Insights" title="Notes from <em>the studio floor.</em>" intro="Written from real projects and roles: packaging lines, agency briefs, retail shelves and websites. No filler, no keyword stuffing." crumbs={crumbs} />
-  <section class="section">
+  <PageHero eyebrow="Insights" index="N" title="Notes from <em>the studio floor.</em>" intro="Written from real projects and roles: packaging lines, agency briefs, retail shelves and websites. No filler, no keyword stuffing." crumbs={crumbs} />
+  <section class="section section--flush-top" aria-labelledby="ins-title">
     <div class="container">
-      {lead && (
-        <a href={`/insights/${lead.id}`} class="ins-lead" data-reveal>
-          <span class="div-chip" data-division={lead.data.division}>{lead.data.topic}</span>
-          <h2 class="ins-lead__title">{lead.data.title}</h2>
-          <p class="lead">{lead.data.description}</p>
-          <span class="label label--muted">{fmt(lead.data.published)} · {lead.data.readingTime}</span>
-          <span class="ins-lead__go" aria-hidden="true"><ArrowUpRight class="icon" /></span>
-        </a>
-      )}
-      <ul role="list" class="ins-list">
-        {rest.map((p, i) => (
-          <li data-reveal style={`--i:${i}`}>
-            <a href={`/insights/${p.id}`}>
-              <span class="div-chip" data-division={p.data.division}>{p.data.topic}</span>
-              <h2 class="h3">{p.data.title}</h2>
-              <p class="muted">{p.data.description}</p>
-              <span class="label label--muted">{fmt(p.data.published)} · {p.data.readingTime}</span>
+      <div class="rowhead label"><h2 id="ins-title" class="label">All articles <span class="label--muted">({posts.length})</span></h2><span class="label--muted">Newest first</span></div>
+      <ol role="list" class="ins">
+        {posts.map((p, i) => (
+          <li data-reveal>
+            <a class:list={['ins__row', i === 0 && 'ins__row--lead']} href={`/insights/${p.id}`}>
+              <span class="label label--muted ins__meta"><time datetime={p.data.published.toISOString()}>{fmt(p.data.published)}</time><span>{p.data.topic}</span><span>{p.data.readingTime}</span></span>
+              <h3 class="ins__title">{p.data.title}</h3>
+              <p class="ins__desc muted">{p.data.description}</p>
+              <span class="ins__go label">Read <span class="arr" aria-hidden="true">→</span></span>
             </a>
           </li>
         ))}
-      </ul>
+      </ol>
       <p class="ins-note muted">More articles are added as they are written: on brand strategy, packaging, manufacturing and B2B marketing, websites, SEO, video and content.</p>
     </div>
   </section>
   <CtaBand />
 </BaseLayout>
+
 <style>
-  .ins-lead { display: grid; gap: var(--s-4); padding: clamp(2rem, 1rem + 4vw, 4.5rem); background: var(--night); color: var(--on-night); text-decoration: none; position: relative; }
-  .ins-lead .lead { color: var(--on-night-soft); max-width: 60ch; }
-  .ins-lead .label--muted { color: var(--on-night-soft); }
-  .ins-lead__title { font-size: var(--fs-heading); max-width: 20ch; transition: color var(--dur-2); }
-  .ins-lead:hover .ins-lead__title { color: var(--vermilion); }
-  .ins-lead__go { position: absolute; top: clamp(2rem, 1rem + 4vw, 4.5rem); right: clamp(2rem, 1rem + 4vw, 4.5rem); width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--vermilion); color: var(--ink); transition: transform var(--dur-2) var(--ease-out); }
-  .ins-lead:hover .ins-lead__go { transform: rotate(45deg); }
-  .ins-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); margin-top: var(--col-gap); }
-  .ins-list a { display: grid; gap: var(--s-3); padding: var(--s-6) 0; text-decoration: none; align-content: start; height: 100%; }
-  .ins-list a:hover h2 { color: var(--vermilion-ink); }
-  .ins-note { margin-top: var(--s-7); max-width: 60ch; }
-  @media (max-width: 860px) { .ins-list { grid-template-columns: 1fr; } .ins-lead__go { display: none; } }
+  .ins { border-top: 1px solid var(--rule-strong); }
+  .ins > li { border-bottom: 1px solid var(--rule); }
+  .ins__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3) var(--col-gap); padding-block: clamp(1.5rem, 1rem + 2vw, 3rem); align-items: start; }
+  .ins__meta { grid-column: 1 / span 3; display: grid; gap: var(--s-1); padding-top: 0.4em; }
+  .ins__title { grid-column: 4 / span 6; font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; line-height: 1.02; transition: transform var(--dur-3) var(--ease-out); }
+  .ins__row--lead .ins__title { font-size: clamp(1.75rem, 1rem + 3vw, 4rem); letter-spacing: -0.045em; }
+  .ins__desc { grid-column: 4 / span 6; max-width: 56ch; }
+  .ins__go { grid-column: 11 / -1; grid-row: 1; justify-self: end; padding-top: 0.4em; }
+  .ins__row:hover .ins__title { transform: translateX(0.5rem); }
+  .ins-note { margin-top: var(--s-6); max-width: 60ch; }
+  @media (max-width: 860px) {
+    .ins__meta, .ins__title, .ins__desc { grid-column: 1 / -1; }
+    .ins__meta { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+    .ins__go { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+  }
 </style>

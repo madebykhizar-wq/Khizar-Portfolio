@@ -6,40 +6,26 @@
  * banner is open, and on pages that opt out (contact).
  * Analytics: the WhatsApp link is tracked by href; Start sends cta_click.
  */
-import { ArrowUpRight, MessageCircle } from '@lucide/astro';
 import { SITE } from '../../data/site';
 ---
 <div class="sab" data-sab hidden>
-  <a class="btn btn--accent sab__start" href="/contact" data-cta="sticky_bar_start">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
-  <a class="sab__wa" href={SITE.whatsappMessage} target="_blank" rel="noopener" aria-label="WhatsApp Khizar (opens in a new tab)">
-    <MessageCircle class="icon" aria-hidden="true" />
-  </a>
+  <a class="btn sab__start" href="/contact" data-cta="sticky_bar_start">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
+  <a class="btn btn--ghost sab__wa" href={SITE.whatsappMessage} target="_blank" rel="noopener" aria-label="WhatsApp Khizar (opens in a new tab)">WhatsApp</a>
 </div>
 
 <style>
-  .sab { display: none; }
-  @media (max-width: 900px) {
-    .sab {
-      position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter);
-      bottom: max(var(--s-3), env(safe-area-inset-bottom));
-      display: flex; gap: var(--s-2); padding: var(--s-2);
-      background: rgb(var(--ink-rgb) / 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-12); border-radius: var(--radius-pill);
-      box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
-      transform: translateY(160%); transition: transform var(--dur-3) var(--ease-out);
-    }
-    .sab[hidden] { display: none; }
-    .sab.is-on { transform: none; }
-    .sab__start { flex: 1; justify-content: center; min-height: 2.75rem; }
-    .sab__wa {
-      flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
-      color: var(--on-night); border: 1px solid var(--glass-24);
-    }
-    .sab__wa:hover, .sab__wa:focus-visible { border-color: var(--on-night); }
+  .sab {
+    position: fixed; z-index: 90; left: 0.75rem; right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr auto; gap: 0;
+    background: var(--white);
+    border: 1px solid var(--black);
+    transform: translateY(150%);
+    transition: transform var(--dur-3) var(--ease-out);
   }
-  @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-    .sab { transition: none; }
-  }
+  .sab.is-on { transform: none; }
+  .sab .btn { border: 0; min-height: 3.25rem; }
+  .sab__wa { border-left: 1px solid var(--black) !important; }
+  @media (min-width: 761px) { .sab { display: none; } }
 </style>
 
 <script>

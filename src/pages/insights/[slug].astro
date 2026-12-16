@@ -1,6 +1,5 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
@@ -35,39 +34,46 @@ const article = {
   inLanguage: 'en',
 };
 ---
+
 <BaseLayout title={title} description={d.description} type="article" published={d.published} schema={[webPage(path, d.title, d.description), article, breadcrumbs(crumbs)]}>
   <article class="art">
     <header class="container art__head">
       <Breadcrumbs items={crumbs} />
-      <p class="div-chip art__chip" data-division={d.division}>{d.topic}</p>
-      <h1 class="art__title" data-reveal-lines>{d.title}</h1>
-      <p class="lead art__lead">{d.description}</p>
-      <p class="label label--muted art__meta">By Khizar Hayat · <time datetime={d.published.toISOString()}>{fmt(d.published)}</time> · {d.readingTime}</p>
+      <p class="label art__eyebrow"><span class="idx">{d.topic}</span> {d.readingTime}</p>
+      <h1 class="h1 art__title" data-reveal-lines>{d.title}</h1>
+      <div class="art__sub">
+        <p class="label label--muted art__meta">By Khizar Hayat<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time></p>
+        <p class="lead art__lead" data-reveal>{d.description}</p>
+      </div>
     </header>
     <div class="container art__body">
-      <div class="prose"><Content /></div>
       <aside class="art__aside">
         <p class="label label--muted">Related services</p>
         <ul role="list">
-          {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+          {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name}</a></li>)}
         </ul>
-        <a class="btn btn--accent" href="/contact">Discuss a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        <a class="btn btn--sm" href="/contact" data-cta="article_discuss">Discuss a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
       </aside>
+      <div class="prose art__prose"><Content /></div>
     </div>
   </article>
   <CtaBand />
 </BaseLayout>
+
 <style>
-  .art__head { display: grid; gap: var(--s-4); padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--s-7); }
-  .art__chip { margin-top: var(--s-6); }
-  .art__title { font-size: var(--fs-h1); max-width: 18ch; }
-  .art__lead { max-width: 52ch; }
-  .art__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); padding-block: var(--s-8) var(--section); }
-  .art__body .prose { grid-column: 1 / span 8; }
-  .art__aside { grid-column: 10 / -1; display: grid; gap: var(--s-4); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-  .art__aside ul { display: grid; gap: 0.6rem; }
+  .art__head { padding-top: calc(var(--header-h) + var(--s-4)); }
+  .art__eyebrow { margin-top: clamp(2rem, 1rem + 5vw, 6rem); margin-bottom: var(--s-5); }
+  .art__title { max-width: 18ch; font-size: clamp(2.25rem, 1.4rem + 3.8vw, 5.5rem); }
+  .art__sub { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); }
+  .art__meta { grid-column: 1 / span 3; }
+  .art__lead { grid-column: 4 / span 7; max-width: 40ch; }
+  .art__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); padding-block: var(--section); }
+  .art__aside { grid-column: 1 / span 3; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; font-size: var(--fs-small); }
+  .art__aside .btn { justify-self: start; margin-top: var(--s-3); }
+  .art__prose { grid-column: 4 / span 7; font-size: var(--fs-body); }
+  .art__prose :global(p:first-child) { font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.01em; }
   @media (max-width: 960px) {
-    .art__body .prose, .art__aside { grid-column: 1 / -1; }
-    .art__aside { position: static; }
+    .art__meta, .art__lead, .art__prose, .art__aside { grid-column: 1 / -1; position: static; }
+    .art__aside { order: 2; border-top: 1px solid var(--rule-strong); padding-top: var(--s-4); }
   }
 </style>

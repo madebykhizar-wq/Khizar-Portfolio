@@ -1,14 +1,12 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
-import Icon from '../../components/ui/Icon.astro';
-import Ecosystem from '../../components/diagrams/Ecosystem.astro';
-import ProcessTimeline from '../../components/diagrams/ProcessTimeline.astro';
+import DivisionGrid from '../../components/home/DivisionGrid.astro';
+import ProcessCards from '../../components/home/ProcessCards.astro';
 import Engagements from '../../components/home/Engagements.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { DIVISIONS, SERVICES } from '../../data/services';
+import { SERVICES, getDivision } from '../../data/services';
 import { breadcrumbs, webPage } from '../../lib/schema';
 
 const title = 'Services — Brand, Packaging, Websites, SEO & Content | Made By Khizar';
@@ -22,97 +20,64 @@ const itemList = {
 <BaseLayout title={title} description={description} schema={[webPage('/services', title, description, 'CollectionPage'), breadcrumbs(crumbs), itemList]}>
   <PageHero
     eyebrow="Services"
+    index="S"
     title="Everything a growing business needs to <em>look, sell and grow</em> like a leader."
     intro="Brand & Creative, Website & Digital Experience and Content & Growth: three divisions planned as one system, so your identity, packaging, website and content finally work together."
     crumbs={crumbs}
   />
 
-  <section class="section" aria-labelledby="eco-title-s">
-    <div class="container svcx-eco">
-      <div class="svcx-eco__copy">
-        <SectionHead slug="How it connects" title="Three divisions, <em>one outcome.</em>" id="eco-title-s" />
-        <p class="lead">Each division can be hired on its own. Together they remove the gaps between the people who design your brand, build your website and produce your content.</p>
-      </div>
-      <div class="svcx-eco__diagram"><Ecosystem /></div>
+  <section class="section section--flush-top" aria-labelledby="svc-all">
+    <div class="container">
+      <SectionHead index="01" slug="All services" note={`${SERVICES.length} services`} title="Seven services, <em>one point of contact.</em>" id="svc-all" />
+      <ol role="list" class="sx">
+        {SERVICES.map((s, i) => (
+          <li data-reveal>
+            <a class="sx__row" href={`/services/${s.slug}`}>
+              <span class="label label--muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="sx__name">{s.name}</span>
+              <span class="sx__desc muted">{s.metaDescription}</span>
+              <span class="label sx__div">{getDivision(s.division).short} <span class="arr" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  {DIVISIONS.map((d) => (
-    <section class:list={['section', 'svcx-div', d.key === 'digital' ? 'section--paper2' : '']} id={d.key} aria-labelledby={`svcx-${d.key}`}>
-      <div class="container">
-        <div class="svcx-div__head">
-          <p class="div-chip" data-division={d.key}>Division {d.index}</p>
-          <h2 id={`svcx-${d.key}`} data-reveal-lines>{d.name}</h2>
-          <p class="lead" data-reveal style="--i:1">{d.summary}</p>
-        </div>
-        <ul role="list" class="svcx-list">
-          {d.services.map((slug, i) => {
-            const s = SERVICES.find((x) => x.slug === slug)!;
-            return (
-              <li data-reveal style={`--i:${i}`}>
-                <a href={`/services/${s.slug}`} class="svcx-item">
-                  <span class="svcx-item__icon"><Icon name={s.icon} /></span>
-                  <span class="svcx-item__body">
-                    <span class="svcx-item__name">{s.name}</span>
-                    <span class="svcx-item__intro">{s.metaDescription}</span>
-                    <span class="svcx-item__deliv">{s.deliverables.slice(0, 4).join(' · ')}</span>
-                  </span>
-                  <span class="svcx-item__go"><ArrowUpRight class="icon" aria-hidden="true" /></span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <div class="svcx-caps">
-          <p class="label label--muted">Also within this division</p>
-          <ul role="list" class="chips">{d.capabilities.map((c) => <li class="chip">{c}</li>)}</ul>
-        </div>
-      </div>
-    </section>
-  ))}
-
-  <section class="section section--night" id="process" aria-labelledby="process-title-s">
+  <section class="section section--flush-top" id="divisions" aria-labelledby="svc-div">
     <div class="container">
-      <SectionHead slug="Process" title="Discover → Strategize → Create → <em>Launch → Optimize</em>" id="process-title-s" />
-      <ProcessTimeline />
+      <SectionHead index="02" slug="Divisions" note="How it connects" title="Three divisions, <em>one outcome.</em>" id="svc-div" intro="Each division can be hired on its own. Together they remove the gaps between the people who design your brand, build your website and produce your content." />
+      <DivisionGrid showCaps />
     </div>
   </section>
 
-  <section class="section section--paper2" aria-labelledby="engage-title-s">
+  <div class="section--dark" id="process">
+    <ProcessCards index="03" title="Discover → Strategize → Create → <em>Launch → Optimize</em>" />
+  </div>
+
+  <section class="section" aria-labelledby="engage-title-s">
     <div class="container">
-      <SectionHead slug="Ways to work" title="Engagement <em>models.</em>" id="engage-title-s" />
+      <SectionHead index="04" slug="Ways to work" title="Engagement <em>models.</em>" id="engage-title-s" />
       <Engagements />
     </div>
   </section>
 
   <CtaBand />
 </BaseLayout>
+
 <style>
-  .svcx-eco { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: center; }
-  .svcx-eco__copy { grid-column: 1 / span 8; }
-  .svcx-eco__copy :global(.section-head__title) { grid-column: 1 / -1; }
-  .svcx-eco__diagram { grid-column: 1 / -1; margin-top: var(--s-5); }
-  .svcx-div__head { display: grid; gap: var(--s-4); max-width: 52rem; margin-bottom: var(--s-7); }
-  .section--night .svcx-list, .section--night .svcx-list li { border-color: var(--night-line); }
-  .svcx-item { display: grid; grid-template-columns: 4rem 1fr 3rem; gap: var(--s-5); padding: var(--s-6) 0; text-decoration: none; align-items: start; }
-  .svcx-item__icon { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--vermilion-soft); color: var(--vermilion-ink); }
-  .svcx-div#digital .svcx-item__icon { background: var(--cobalt-soft); color: var(--cobalt-ink); }
-  .svcx-div#growth .svcx-item__icon { background: var(--night-3); color: var(--ochre); }
-  .svcx-item__body { display: grid; gap: 0.5rem; }
-  .svcx-item__name { font-family: var(--font-display); font-size: var(--fs-subhead); letter-spacing: -0.025em; line-height: 1.1; }
-  .svcx-item__intro { color: var(--stone); max-width: 62ch; }
-  .section--night .svcx-item__intro { color: var(--on-night-soft); }
-  .svcx-item__deliv { font-size: var(--fs-small); color: var(--stone); }
-  .section--night .svcx-item__deliv { color: var(--on-night-soft); }
-  .svcx-item__go { width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; transition: transform var(--dur-2) var(--ease-out), background var(--dur-2); }
-  .svcx-item:hover .svcx-item__go { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); transform: rotate(45deg); }
-  .svcx-item:hover .svcx-item__name { color: var(--vermilion-ink); }
-  .section--night .svcx-item:hover .svcx-item__name { color: var(--vermilion); }
-  .svcx-caps { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
-  @media (max-width: 960px) {
-    .svcx-eco__copy, .svcx-eco__diagram { grid-column: 1 / -1; }
-    .svcx-item { grid-template-columns: 3rem 1fr; }
-    .svcx-item__icon { width: 3rem; height: 3rem; }
-    .svcx-item__go { display: none; }
+  .sx { border-top: 1px solid var(--rule-strong); }
+  .sx > li { border-bottom: 1px solid var(--rule); }
+  .sx__row {
+    display: grid; grid-template-columns: 3.5rem minmax(0, 6fr) minmax(0, 5fr) 6rem;
+    gap: var(--col-gap); align-items: baseline; padding-block: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+  }
+  .sx__name { font-stretch: var(--wide); font-weight: 750; font-size: clamp(1.5rem, 1rem + 2vw, 3rem); letter-spacing: -0.045em; line-height: 1; transition: transform var(--dur-3) var(--ease-out); }
+  .sx__row:hover .sx__name { transform: translateX(0.5rem); }
+  .sx__desc { font-size: var(--fs-small); }
+  .sx__div { justify-self: end; white-space: nowrap; }
+  @media (max-width: 860px) {
+    .sx__row { grid-template-columns: 2.25rem 1fr; row-gap: var(--s-2); }
+    .sx__desc, .sx__div { grid-column: 2; justify-self: start; }
   }
 </style>

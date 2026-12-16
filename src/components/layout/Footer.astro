@@ -1,6 +1,4 @@
 ---
-import { ArrowUpRight, Copy, Mail, MessageCircle, Plus } from '@lucide/astro';
-import Logo from '../ui/Logo.astro';
 import { SITE } from '../../data/site';
 import { SERVICES } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
@@ -21,46 +19,36 @@ const GROUPS: { title: string; links: FLink[] }[] = [
   ] },
 ];
 ---
-<footer class="site-footer section--night on-night" id="site-footer">
+<footer class="site-footer on-dark" id="site-footer">
   <div class="container">
-    <div class="site-footer__top">
-      <div class="site-footer__pitch">
-        <p class="label label--muted"><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Made By Khizar · MBK</p>
-        <p class="site-footer__statement">Building brands.<br /><em>Creating digital growth.</em></p>
-        <div class="site-footer__contact">
-          <a class="site-footer__email" href={`mailto:${SITE.email}`}><Mail class="icon" aria-hidden="true" />{SITE.email}</a>
-          <button type="button" class="copy-btn" data-copy-email={SITE.email}>
-            <Copy class="icon icon--sm" aria-hidden="true" /><span data-copy-label>Copy email</span>
-          </button>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--accent" href="/contact">Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
-          <a class="btn btn--ghost" href={SITE.whatsappMessage} target="_blank" rel="noopener"><MessageCircle class="icon" aria-hidden="true" /> WhatsApp</a>
-        </div>
+    <div class="sf__top">
+      <p class="label label--muted">Have a project in mind?</p>
+      <a class="sf__big" href="/contact" data-cta="footer_lets_talk">
+        <span class="sf__big-t">Let’s talk</span><span class="sf__big-arr" aria-hidden="true">↗</span>
+      </a>
+      <div class="sf__contact">
+        <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <button type="button" class="link sf__copy" data-copy-email={SITE.email}><span data-copy-label>Copy email</span></button>
+        <a class="link" href={SITE.whatsappMessage} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a>
       </div>
-
-      <nav class="site-footer__cols" aria-label="Footer">
-        {GROUPS.map((g) => (
-          <details class="fgroup" name="footer-links">
-            <summary>
-              <span class="fgroup__title">{g.title}</span>
-              <span class="fgroup__count" aria-hidden="true">{g.links.length}</span>
-              <span class="fgroup__icon" aria-hidden="true"><Plus class="icon icon--sm" /></span>
-            </summary>
-            <ul role="list">
-              {g.links.map((l) => (
-                <li><a href={l.href} {...(l.ext ? { target: '_blank', rel: 'noopener me' } : {})}>{l.label}</a></li>
-              ))}
-            </ul>
-          </details>
-        ))}
-      </nav>
     </div>
 
-    <div class="site-footer__base">
-      <a href="/" class="site-footer__logo"><Logo /></a>
-      <p class="muted">Founder-led studio based in {SITE.location.city}, {SITE.location.country}. Working with businesses in Pakistan and internationally.</p>
-      <ul role="list" class="site-footer__legal">
+    <nav class="sf__cols" aria-label="Footer">
+      {GROUPS.map((g) => (
+        <div class="sf__col">
+          <h2 class="label label--muted">{g.title}</h2>
+          <ul role="list">
+            {g.links.map((l) => (
+              <li><a href={l.href} {...(l.ext ? { target: '_blank', rel: 'noopener me' } : {})}>{l.label}{l.ext && <span class="visually-hidden"> (opens in a new tab)</span>}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="sf__base">
+      <p class="muted sf__about">Founder-led studio based in {SITE.location.city}, {SITE.location.country}. Working with businesses in Pakistan and internationally.</p>
+      <ul role="list" class="sf__legal">
         <li>© {year} {SITE.name}</li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms</a></li>
@@ -69,119 +57,57 @@ const GROUPS: { title: string; links: FLink[] }[] = [
       </ul>
     </div>
   </div>
-  <p class="site-footer__giant" aria-hidden="true" data-text="Made By Khizar"></p>
+  <div class="sf__giant" aria-hidden="true">
+    <div class="mq" style="--mq-dur:60s">
+      {[0, 1].map(() => <div class="mq__track"><span>Made By Khizar —&nbsp;</span><span>Building brands —&nbsp;</span><span>Creating digital growth —&nbsp;</span></div>)}
+    </div>
+  </div>
 </footer>
 
 <style>
   .site-footer { padding-top: var(--section); overflow: hidden; }
-  /* When the page ends on a dark band (the Start section), it and the footer
-     share one background: don't double the gap between them. */
-  :global(main:has(> .section--night:last-child)) + .site-footer { padding-top: calc(var(--section) * 0.5); }
-  .site-footer__top {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
-    gap: var(--s-7) var(--col-gap);
-    padding-bottom: var(--s-7);
+  .sf__top { display: grid; gap: var(--s-5); padding-bottom: var(--section); }
+  .sf__big {
+    display: inline-flex; align-items: baseline; gap: 0.15em; width: fit-content;
+    font-stretch: var(--wide); font-weight: 800; font-size: var(--fs-mega);
+    letter-spacing: -0.05em; line-height: 0.9;
+  }
+  .sf__big-t { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size var(--dur-3) var(--ease-out); padding-bottom: 0.04em; }
+  .sf__big:hover .sf__big-t { background-size: 100% 2px; }
+  .sf__big-arr { font-weight: 300; font-stretch: 100%; transition: transform var(--dur-3) var(--ease-out); }
+  .sf__big:hover .sf__big-arr { transform: translate(0.08em, -0.08em) rotate(45deg); }
+  .sf__contact { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); font-size: var(--fs-lead); }
+  .sf__copy { color: var(--muted); }
 
+  .sf__cols {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap);
+    padding-block: var(--s-6) var(--s-8);
+    border-top: 1px solid var(--rule);
   }
-  .site-footer__pitch { display: grid; gap: var(--s-5); align-content: start; }
-  .site-footer__statement {
-    font-family: var(--font-display);
-    font-size: var(--fs-heading);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    font-weight: 700;
-  }
-  .site-footer__statement em { color: var(--vermilion); font-style: normal; }
-  .site-footer__contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
-  .site-footer__email { display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--fs-subhead); text-decoration: none; border-bottom: 1px solid var(--night-line); padding-bottom: 0.2rem; }
-  .site-footer__email:hover { border-color: var(--vermilion); }
-  .copy-btn {
-    display: inline-flex; align-items: center; gap: 0.45rem;
-    font-family: var(--font-mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--on-night-soft);
-    min-height: 2.75rem; padding-inline: 0.5rem;
-  }
-  .copy-btn:hover { color: var(--on-night); }
-  /* Link groups: a simple accordion, one group open at a time */
-  .site-footer__cols { display: grid; gap: 0.5rem; align-content: start; }
-  .fgroup { border-radius: var(--radius-m); background: var(--glass-04, rgb(255 255 255 / 0.04)); box-shadow: inset 0 0 0 1px var(--glass-08); transition: background-color var(--dur-2) var(--ease-out); }
-  .fgroup[open] { background: var(--glass-08); }
-  .fgroup summary {
-    display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.5rem 0.6rem 0.5rem 1.1rem;
-    cursor: pointer; list-style: none; border-radius: inherit;
-    font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 500; letter-spacing: -0.01em;
-  }
-  .fgroup summary::-webkit-details-marker { display: none; }
-  .fgroup summary:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
-  .fgroup__title { flex: 1; }
-  .fgroup__count { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--on-night-soft); }
-  .fgroup__icon {
-    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
-    background: var(--glass-08); transition: rotate 0.3s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s;
-  }
-  .fgroup[open] .fgroup__icon { rotate: 45deg; background: var(--vermilion); color: var(--ink); }
-  .fgroup summary:hover .fgroup__icon { background: var(--glass-12); }
-  .fgroup[open] summary:hover .fgroup__icon { background: var(--vermilion); }
-  .fgroup ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.15rem 1.1rem 1.1rem; margin: 0; }
-  .fgroup a {
-    display: inline-block; padding: 0.45rem 0.85rem; border-radius: var(--radius-pill);
-    background: var(--glass-08); color: var(--on-night-soft); text-decoration: none; font-size: var(--fs-small);
-    transition: background-color var(--dur-2), color var(--dur-2);
-  }
-  .fgroup a:hover, .fgroup a:focus-visible { background: var(--on-night); color: var(--ink); }
-  /* Smooth open/close where the browser supports animating details */
-  @supports selector(::details-content) {
-    .fgroup { interpolate-size: allow-keywords; }
-    .fgroup::details-content { block-size: 0; overflow: hidden; transition: block-size 0.35s var(--ease-out), content-visibility 0.35s allow-discrete; }
-    .fgroup[open]::details-content { block-size: auto; }
-  }
-  @media (prefers-reduced-motion: reduce) { .fgroup::details-content { transition: none; } }
-  .site-footer__base {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: var(--s-5);
-    align-items: center;
-    padding-block: var(--s-6);
+  .sf__col ul { margin-top: var(--s-4); display: grid; }
+  .sf__col a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-small); color: var(--muted); transition: color var(--dur-1); }
+  .sf__col a:hover { color: var(--fg); }
+
+  .sf__base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4);
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--rule);
     font-size: var(--fs-small);
   }
-  .site-footer__logo { text-decoration: none; }
-  .site-footer__legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; padding: 0; color: var(--on-night-soft); }
-  .site-footer__legal a, .site-footer__legal button { color: var(--on-night-soft); text-decoration: none; font-size: var(--fs-small); padding-block: 0.4rem; }
-  .site-footer__legal a:hover, .site-footer__legal button:hover { color: var(--on-night); }
-  .site-footer__giant {
-    font-family: var(--font-display);
-    font-size: clamp(4rem, 15.5vw, 17rem);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    white-space: nowrap;
-    color: var(--night-3);
-    text-align: center;
-    margin-bottom: -0.12em;
-    user-select: none;
-    font-weight: 400;
+  .sf__about { max-width: 46ch; }
+  .sf__legal { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); align-items: center; }
+  .sf__legal a, .sf__legal button { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+  .sf__legal a:hover, .sf__legal button:hover { color: var(--fg); }
+
+  .sf__giant {
+    font-stretch: var(--wide); font-weight: 800; letter-spacing: -0.05em; line-height: 0.82;
+    font-size: clamp(5rem, 18vw, 20rem); white-space: nowrap;
+    padding-bottom: 0.04em;
+    color: var(--fg);
   }
-  /* Drawn from data-text so the low-contrast decorative wordmark is not
-     page text (it is aria-hidden; this keeps contrast checkers accurate). */
-  .site-footer__giant::before { content: attr(data-text); }
-  @media (max-width: 1080px) {
-    .site-footer__top { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 720px) {
-    .site-footer__base { grid-template-columns: 1fr; }
-  }
-  /* Phones: the CTA band above already asks, so the footer becomes a compact index */
-  @media (max-width: 640px) {
-    .site-footer { padding-top: 2rem; }
-    .site-footer__pitch > .label, .site-footer__statement, .site-footer__pitch .btn-row, .site-footer__base > p { display: none; }
-    .site-footer__top { gap: 1.25rem; padding-bottom: 1.25rem; }
-    .site-footer__email { font-size: var(--fs-body); gap: 0.5rem; }
-    .site-footer__email .icon { width: 1rem; height: 1rem; }
-    .copy-btn { min-height: 2.25rem; }
-    .fgroup summary { min-height: 3rem; font-size: var(--fs-body); }
-    .site-footer__base { gap: 0.6rem; padding-block: 1.25rem; }
-    .site-footer__legal { gap: 0 0.9rem; }
-    .site-footer__legal li, .site-footer__legal a, .site-footer__legal button { font-size: var(--fs-label); }
-    .site-footer__giant { font-size: 15vw; }
+
+  @media (max-width: 860px) {
+    .sf__cols { grid-template-columns: 1fr 1fr; }
+    .sf__col a { min-height: 44px; }
   }
 </style>

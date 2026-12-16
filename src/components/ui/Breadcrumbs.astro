@@ -2,10 +2,18 @@
 interface Props { items: { name: string; path: string }[]; }
 const { items } = Astro.props;
 ---
-<nav class="breadcrumbs label" aria-label="Breadcrumb">
+<nav class="crumbs label" aria-label="Breadcrumb">
   <ol>
     {items.map((it, i) => (
       <li>{i === items.length - 1 ? <span aria-current="page">{it.name}</span> : <a href={it.path}>{it.name}</a>}</li>
     ))}
   </ol>
 </nav>
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 0 0.5rem; color: var(--muted); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; transition: color var(--dur-1); }
+  .crumbs a:hover { color: var(--fg); }
+  .crumbs [aria-current] { color: var(--fg); max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>

@@ -1,134 +1,70 @@
 /* =====================================================================
-   MBK DESIGN TOKENS
-   ---------------------------------------------------------------------
-   Concept: "Press Proof" — the studio's visual language borrows from the
-   print-production world Khizar comes from (dielines, crop marks,
-   registration targets, process-colour swatches) and sets it in a warm,
-   editorial, gallery-like frame.
-
-   Palette roles
-   - paper / ink ............ warm editorial base (≈ 60%)
-   - night ................. dark statement sections (≈ 25%)
-   - vermilion ............. signature accent — CTAs, emphasis, Brand division
-   - cobalt ................ Website & Digital division
-   - ochre ................. Content & Growth division
-   Small text never uses the bright accents; use the *-ink variants, which
-   pass WCAG AA (≥4.5:1) on paper.
+   MBK "MONO" DESIGN TOKENS  (see docs/MONO_DESIGN.md)
+   Pure black and white, two greys, 1px rules. Imagery is the only colour.
    ===================================================================== */
 
 :root {
   /* ---- Colour ---- */
-  --paper: #f3eee5;
-  --paper-2: #ebe4d7;
-  --paper-3: #e1d8c8;
-  --ink: #16130f;
-  --ink-2: #2b2722;
-  --stone: #686155;          /* 5.4:1 on paper */
-  --line: #d3c9b8;
-  --line-strong: #b9ad99;
+  --black: #000;
+  --white: #fff;
+  --grey: #767676;        /* secondary text: 4.54:1 on white, 4.62:1 on black */
+  --grey-light: #ebebeb;  /* placeholders, hover fills */
 
-  --night: #12110f;
-  --night-2: #1c1a17;
-  --night-3: #27241f;
-  --on-night: #efe9de;
-  --on-night-soft: #a9a193;   /* 7:1 on night */
-  --night-line: #34302a;
-  /* Glass on dark surfaces (hero, header over the hero, sticky bar) */
-  --success: #2f7a46;
-  --ink-rgb: 22 19 15;
-  --glass-04: rgb(255 255 255 / 0.04);
-  --glass-08: rgb(255 255 255 / 0.08);
-  --glass-12: rgb(255 255 255 / 0.12);
-  --glass-16: rgb(255 255 255 / 0.16);
-  --glass-24: rgb(255 255 255 / 0.24);
-  --glass-36: rgb(255 255 255 / 0.36);
-  --glass-72: rgb(255 255 255 / 0.72);
-
-  --vermilion: #e4472a;
-  --vermilion-ink: #b3351b;   /* 5.6:1 on paper */
-  --vermilion-soft: #f6d3c7;
-  --cobalt: #3049d1;
-  --cobalt-ink: #2a3fb6;      /* 7:1 on paper */
-  --cobalt-soft: #d3d9f6;
-  --ochre: #d59a2b;
-  --ochre-ink: #8a5f10;       /* 5.2:1 on paper */
-  --ochre-soft: #f1dfb8;
-
-  /* Division mapping */
-  --div-brand: var(--vermilion);
-  --div-digital: var(--cobalt);
-  --div-growth: var(--ochre);
+  --bg: var(--white);
+  --fg: var(--black);
+  --muted: var(--grey);
+  --rule: color-mix(in srgb, currentColor 16%, transparent);
+  --rule-strong: currentColor;
 
   /* ---- Type ---- */
-  --font-display: 'Outfit Variable', 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-display);
+  --font-sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --wide: 125%;   /* font-stretch for display type */
 
-  /* Type scale, mobile-first (phone 360px → desktop 1440px, fluid between).
-     Follows the common product-site rules: 16px minimum body on phones
-     (no iOS input zoom), 12px minimum for any text, each heading level a
-     clear step above the next (about 1.25× on phones, 1.4× on desktop).
-       caption/label 12 · small 14→15 · body 16→17 · lead 18→21
-       h4 18→20 · h3 20→24 · h2 28→44 · h1 36→64 · display 44→76      */
-  --fs-label: 0.75rem;                                          /* 12px       eyebrows, captions, table heads */
-  --fs-small: clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem); /* 14 → 15px  meta, chips, buttons, footer */
-  --fs-body: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);      /* 16 → 17px  running text, inputs */
-  --fs-lead: clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem);  /* 18 → 21px  intro paragraphs */
-  --fs-h4: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);      /* 18 → 20px  small headings */
-  --fs-subhead: clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);   /* 20 → 24px  h3, card titles */
-  --fs-heading: clamp(1.75rem, 1.4167rem + 1.4815vw, 2.75rem);  /* 28 → 44px  h2, section titles */
-  --fs-h1: clamp(2.25rem, 1.6667rem + 2.5926vw, 4rem);          /* 36 → 64px  page titles */
-  --fs-display: clamp(2.75rem, 2.0833rem + 2.963vw, 4.75rem);   /* 44 → 76px  big statements */
+  /* Fluid scale, 360px → 1440px */
+  --fs-mono: 0.75rem;                                          /* 12 */
+  --fs-small: clamp(0.875rem, 0.854rem + 0.093vw, 0.9375rem);  /* 14 → 15 */
+  --fs-body: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);        /* 16 → 18 */
+  --fs-lead: clamp(1.1875rem, 1.083rem + 0.463vw, 1.5rem);     /* 19 → 24 */
+  --fs-h4: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);       /* 18 → 22 */
+  --fs-h3: clamp(1.375rem, 1.167rem + 0.926vw, 2rem);          /* 22 → 32 */
+  --fs-h2: clamp(2.125rem, 1.292rem + 3.704vw, 4.5rem);        /* 34 → 72 */
+  --fs-h1: clamp(2.75rem, 1.5rem + 5.556vw, 7.5rem);           /* 44 → 120 */
+  --fs-mega: clamp(3.5rem, 1.333rem + 9.63vw, 12.5rem);        /* 56 → 200 */
 
-  /* Aliases */
-  --fs-mono: var(--fs-label);
-  --fs-sm: var(--fs-small);
-  --fs-base: var(--fs-body);
-  --fs-h3: var(--fs-subhead);
-  --fs-h2: var(--fs-heading);
+  --lh-tight: 0.92;
+  --lh-snug: 1.08;
+  --lh-body: 1.55;
 
-  --lh-tight: 0.96;
-  --lh-snug: 1.12;
-  --lh-body: 1.6;
-
-  /* ---- Space (4px base, 8 steps) ---- */
-  --s-1: 0.25rem;   /*  4 */
-  --s-2: 0.5rem;    /*  8 */
-  --s-3: 0.75rem;   /* 12 */
-  --s-4: 1rem;      /* 16 */
-  --s-5: 1.5rem;    /* 24 */
-  --s-6: 2rem;      /* 32 */
-  --s-7: 3rem;      /* 48 */
-  --s-8: 5rem;      /* 80 */
-  --s-9: var(--s-8);  /* legacy */
-  --s-10: var(--s-8); /* legacy */
-  --section: clamp(3rem, 1.6667rem + 5.926vw, 7rem); /* 48 → 112px: section padding, phone → desktop */
+  /* ---- Space ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 5rem;
+  --s-9: 8rem;
+  --section: clamp(4.5rem, 2.833rem + 7.407vw, 10rem);   /* 72 → 160 */
 
   /* ---- Layout ---- */
-  --max: 1440px;
-  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
-  --col-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
-  --header-h: 4.5rem; /* 3.75rem on phones, below */
+  --max: 1600px;
+  --gutter: clamp(1rem, 0.333rem + 2.963vw, 3rem);       /* 16 → 48 */
+  --col-gap: clamp(0.75rem, 0.333rem + 1.852vw, 2rem);
+  --header-h: 4.5rem;
 
-  /* ---- Shape ---- */
-  --radius-s: 4px;
-  --radius-m: 10px;
-  --radius-l: 1rem;   /* glass cards */
-  --radius-pill: 999px;
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 640ms;
+  --dur-4: 960ms;
 
-  /* ---- Motion (see §8 of the strategy) ---- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* expo out: everything entering */
-  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);  /* expo in-out: covers, transitions */
-  --dur-1: 150ms;   /* hover colour, press */
-  --dur-2: 300ms;   /* small UI, chips, menu items */
-  --dur-3: 600ms;   /* reveals, image moves */
-  --dur-4: 900ms;   /* page transitions, hero intro */
-  --stagger: 60ms;
-  --register-offset: 6px; /* "into register" plate offset */
-  --focus: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
+  --focus-ring: 2px solid currentColor;
 }
 
-/* Phones: a slimmer floating header */
 @media (max-width: 760px) {
   :root { --header-h: 3.75rem; }
 }

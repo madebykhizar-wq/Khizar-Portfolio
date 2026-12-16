@@ -1,147 +1,56 @@
 ---
 /**
- * Home "How we work" as an infographic: five staggered cards that climb from
- * Discover to Optimize, joined by a dotted track with live nodes. Each card
- * carries a real icon, the stage body and the deliverables it produces (all
- * from PROCESS, nothing invented). The last stage is the highlighted card and
- * holds the only link, to the full process on /services.
+ * Five-stage process. On desktop the section pins and the track scrolls
+ * sideways with the page ([data-hscroll]); on phones it is a plain stack.
  */
-import { Search, Compass, PenTool, Rocket, TrendingUp, Check, CircleCheck, ArrowUpRight } from '@lucide/astro';
 import { PROCESS } from '../../data/services';
-
-const ICONS = { Discover: Search, Strategize: Compass, Create: PenTool, Launch: Rocket, Optimize: TrendingUp } as const;
-const last = PROCESS.length - 1;
+interface Props { title?: string; index?: string }
+const { title = 'Five stages, <em>no guesswork.</em>', index = '05' } = Astro.props;
 ---
-<ol class="pc" role="list">
-  {PROCESS.map((p, i) => {
-    const Icon = ICONS[p.name];
-    const hl = i === last;
-    return (
-      <li class:list={['pc__stage', hl && 'pc__stage--hl']} style={`--i:${i}; --rise:${last - i}`}>
-        <span class="pc__node" aria-hidden="true"></span>
-        <span class="pc__stem" aria-hidden="true"></span>
-        <article class="pc__card" data-tilt="6" data-reveal style={`--i:${i}`}>
-          <div class="pc__top">
-            <span class="pc__icon" aria-hidden="true">
-              <Icon size={24} stroke-width={1.6} />
-              <span class="pc__badge"><Check size={11} stroke-width={3} /></span>
-            </span>
-            <span class="pc__chip">Stage {p.n}</span>
-          </div>
-          <h3 class="pc__name"><span class="pc__n">{p.n}</span> {p.name}</h3>
+<section class="pc" data-hscroll aria-labelledby="pc-title">
+  <div class="container pc__head">
+    <div class="rowhead label" data-reveal><span><span class="idx">{index}</span><span>How we work</span></span><span class="label--muted">Discover → Optimize</span></div>
+    <h2 id="pc-title" class="h2" data-reveal-lines set:html={title} />
+  </div>
+  <div class="pc__viewport">
+    <ol role="list" class="pc__track" data-hscroll-track>
+      {PROCESS.map((p) => (
+        <li class="pc__card">
+          <span class="pc__n" aria-hidden="true">{p.n}</span>
+          <h3 class="pc__name">{p.name}</h3>
           <p class="pc__body">{p.body}</p>
-          <ul class="pc__rows" role="list" aria-label={`${p.name} deliverables`}>
-            {p.deliverables.map((d) => (
-              <li class="pc__row"><CircleCheck size={16} stroke-width={2} aria-hidden="true" /><span>{d}</span></li>
-            ))}
+          <ul role="list" class="pc__del">
+            {p.deliverables.map((x) => <li>{x}</li>)}
           </ul>
-          {hl && (
-            <a class="pc__more" href="/services#process">
-              <span>See the full process</span>
-              <span class="pc__arrow" aria-hidden="true"><ArrowUpRight size={16} stroke-width={2} /></span>
-            </a>
-          )}
-        </article>
-      </li>
-    );
-  })}
-</ol>
-
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
 <style>
-  .pc {
-    --step: 2.25rem;          /* how much each stage rises above the one before */
-    --node: 0.875rem;
-    --track: 1.25rem;          /* distance from the top of a stage to the track line */
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--col-gap);
-    margin-top: var(--s-7); align-items: start;
-  }
-  .pc__stage { position: relative; padding-top: calc(var(--track) * 2 + var(--rise) * var(--step)); }
+  .pc { padding-block: var(--section); overflow: hidden; }
+  .pc__head { margin-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+  .pc__head .h2 { max-width: 14ch; }
+  .pc__viewport { padding-inline: var(--gutter); max-width: var(--max); margin-inline: auto; }
+  .pc__track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); }
+  .pc__card { display: grid; align-content: start; gap: var(--s-4); padding: var(--s-5) var(--s-5) var(--s-6) 0; }
+  .pc__card + .pc__card { border-left: 1px solid var(--rule); padding-left: var(--s-5); }
+  .pc__n { font-stretch: var(--wide); font-weight: 300; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
+  .pc__name { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; line-height: 1; }
+  .pc__body { color: var(--muted); }
+  .pc__del { display: grid; gap: var(--s-1); font-size: var(--fs-small); border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+  .pc__del li::before { content: '— '; }
 
-  /* ---- Dotted track, nodes and stems -------------------------------------- */
-  .pc__node {
-    position: absolute; z-index: 2; top: calc(var(--track) - var(--node) / 2); left: 50%; translate: -50% 0;
-    width: var(--node); height: var(--node); border-radius: 50%;
-    background: var(--paper); box-shadow: 0 0 0 2px var(--vermilion), 0 0 0 6px rgb(228 71 42 / 0.12);
+  /* Desktop with motion: a wide track that the pinned section slides */
+  @media (min-width: 1024px) {
+    :global(.js-motion) .pc { padding-bottom: var(--s-8); }
+    :global(.js-motion) .pc__viewport { max-width: none; padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); padding-right: var(--gutter); }
+    :global(.js-motion) .pc__track { display: flex; width: max-content; }
+    :global(.js-motion) .pc__card { width: clamp(22rem, 30vw, 30rem); min-height: 26rem; }
   }
-  .pc__stage--hl .pc__node { background: var(--vermilion); }
-  .pc__stem {
-    position: absolute; top: var(--track); bottom: calc(100% - var(--track) * 2 - var(--rise) * var(--step)); left: 50%;
-    border-left: 2px dotted rgb(var(--ink-rgb) / 0.28);
-  }
-  .pc__stage:not(:last-child)::after {
-    content: ''; position: absolute; top: calc(var(--track) - 1px); left: 50%; width: calc(100% + var(--col-gap));
-    border-top: 2px dotted rgb(var(--ink-rgb) / 0.28);
-  }
-
-  /* ---- Card ---------------------------------------------------------------- */
-  .pc__card {
-    position: relative; height: 100%; display: flex; flex-direction: column; gap: var(--s-3);
-    padding: var(--s-4); border-radius: var(--radius-l);
-    background: rgb(255 255 255 / 0.78);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9), 0 30px 60px -36px rgb(var(--ink-rgb) / 0.45), 0 2px 6px -2px rgb(var(--ink-rgb) / 0.08);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  }
-  .pc__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-2); }
-  .pc__icon {
-    position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: var(--radius-m);
-    background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.06);
-  }
-  .pc__badge {
-    position: absolute; right: -0.35rem; bottom: -0.35rem; display: grid; place-items: center;
-    width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--vermilion); color: #fff;
-    box-shadow: 0 0 0 3px #fff;
-  }
-  .pc__chip {
-    padding: 0.3rem 0.7rem; border-radius: var(--radius-pill); background: var(--paper-2);
-    font: 600 var(--fs-label) / 1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
-  }
-  .pc__name { margin: 0; font: 600 var(--fs-subhead) / 1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
-  .pc__n { color: var(--vermilion-ink); font-weight: 500; }
-  .pc__body { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
-  .pc__rows { display: grid; gap: 0.4rem; margin: auto 0 0; padding: var(--s-2) 0 0; }
-  .pc__row {
-    display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-m);
-    background: var(--paper); font-size: var(--fs-small); line-height: 1.35; color: var(--ink);
-  }
-  .pc__row :global(svg) { flex: none; margin-top: 0.05rem; color: var(--vermilion-ink); }
-
-  /* ---- Highlighted final stage -------------------------------------------- */
-  .pc__stage--hl .pc__card { background: var(--vermilion); box-shadow: 0 34px 70px -34px rgb(228 71 42 / 0.75); }
-  .pc__stage--hl :is(.pc__name, .pc__n, .pc__body) { color: var(--ink); }
-  .pc__stage--hl .pc__icon { background: rgb(255 255 255 / 0.9); }
-  .pc__stage--hl .pc__badge { background: var(--ink); box-shadow: 0 0 0 3px var(--vermilion); }
-  .pc__stage--hl .pc__chip { background: rgb(var(--ink-rgb) / 0.12); color: var(--ink); }
-  .pc__stage--hl .pc__row { background: rgb(255 255 255 / 0.22); }
-  .pc__stage--hl .pc__row :global(svg) { color: var(--ink); }
-  .pc__more {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
-    margin-top: var(--s-2); padding: 0.35rem 0.35rem 0.35rem 0.9rem; border-radius: var(--radius-pill);
-    background: var(--ink); color: var(--paper); font-weight: 600; font-size: var(--fs-small); text-decoration: none;
-  }
-  .pc__arrow {
-    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
-    background: var(--paper); color: var(--ink); transition: rotate 0.3s var(--ease-out, ease);
-  }
-  .pc__more:hover .pc__arrow, .pc__more:focus-visible .pc__arrow { rotate: 45deg; }
-
-  /* ---- Motion: a pulse travels along the nodes ---------------------------- */
-  @media (prefers-reduced-motion: no-preference) {
-    .pc__node::after {
-      content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--vermilion);
-      animation: pc-pulse 5s ease-out infinite; animation-delay: calc(var(--i) * 0.6s); opacity: 0;
-    }
-  }
-  @keyframes pc-pulse { 0% { scale: 1; opacity: 0.9; } 22%, 100% { scale: 2.8; opacity: 0; } }
-
-  /* ---- Smaller screens: one column with the track on the left -------------- */
-  @media (max-width: 1100px) {
-    .pc { grid-template-columns: 1fr; gap: var(--s-4); max-width: 38rem; margin-inline: auto; }
-    .pc__stage { padding: 0 0 0 2.25rem; }
-    .pc__node { top: 1.6rem; left: calc(var(--node) / 2 + 1px); }
-    .pc__stem { display: none; }
-    .pc__stage:not(:last-child)::after {
-      top: 1.6rem; left: calc(var(--node) / 2 + 1px); width: 0; height: calc(100% + var(--s-4));
-      border-top: 0; border-left: 2px dotted rgb(var(--ink-rgb) / 0.28);
-    }
+  @media (max-width: 1023px) {
+    .pc__track { grid-template-columns: 1fr; }
+    .pc__card, .pc__card + .pc__card { border-left: 0; padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); grid-template-columns: 4rem 1fr; }
+    .pc__n { font-size: var(--fs-h3); grid-row: span 3; }
   }
 </style>

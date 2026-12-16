@@ -1,80 +1,55 @@
 ---
 /**
- * Image-led three-division overview for the home page: a project image,
- * the promise and links to the service pages. The long illustrated panels
- * live in Divisions.astro.
+ * The three divisions as large numbered rows: name, promise, the services
+ * inside each, and the wider capabilities. Used on home and /services.
  */
-import { ArrowUpRight } from '@lucide/astro';
 import { DIVISIONS, SERVICES } from '../../data/services';
-import Media from '../ui/Media.astro';
-import { getProjects, leadImage } from '../../lib/projects';
-
-// One real project image per division. A missing image falls back to a
-// labelled placeholder box so a photo can be dropped in later.
-const projects = await getProjects();
-const pick = (slug: string) => {
-  const p = projects.find((x) => x.slug === slug);
-  return p ? leadImage(p) : undefined;
-};
-const IMAGES: Record<string, ReturnType<typeof pick>> = {
-  brand: pick('bioxy'),
-  digital: pick('personal-portfolio') ?? pick('synvora'),
-  growth: pick('40-social-media-posts') ?? pick('hyundai-gujranwala'),
-};
+interface Props { headingLevel?: 'h2' | 'h3'; showCaps?: boolean }
+const { headingLevel = 'h3', showCaps = false } = Astro.props;
+const H = headingLevel;
 ---
-<ul role="list" class="dgrid">
-  {DIVISIONS.map((d, i) => (
-    <li class:list={['dgrid__item', `dgrid__item--${d.key}`]} data-reveal style={`--i:${i}`}>
-      <article class="glass" data-tilt="6" aria-labelledby={`dg-${d.key}`}>
-        <div class="dgrid__media" data-reveal="image">
-          {IMAGES[d.key]
-            ? <Media media={IMAGES[d.key]!} alt="" widths={[480, 800]} sizes="(min-width: 960px) 30vw, 100vw" />
-            : <div class="dgrid__ph"><span>Image: {d.name}</span></div>}
-        </div>
-        <p class="dgrid__k label"><span class="dgrid__no">{d.index}</span><span class="div-chip" data-division={d.key}>Division</span></p>
-        <h3 class="dgrid__name" id={`dg-${d.key}`}>{d.name}</h3>
-        <p class="dgrid__promise">{d.promise}</p>
-        <div class="dgrid__links">
-          {d.services.map((slug) => {
-            const s = SERVICES.find((x) => x.slug === slug)!;
-            return <a class="dgrid__pill" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></a>;
-          })}
-        </div>
-      </article>
+<ol role="list" class="dg">
+  {DIVISIONS.map((d) => (
+    <li class="dg__row" id={`div-${d.key}`}>
+      <span class="dg__n" data-reveal aria-hidden="true">{d.index}</span>
+      <div class="dg__main">
+        <H class="dg__name" data-reveal-lines>{d.name}</H>
+        <p class="dg__promise" data-reveal>{d.promise}</p>
+        <p class="muted dg__sum" data-reveal>{d.summary}</p>
+        {showCaps && <ul role="list" class="tags dg__caps" data-reveal>{d.capabilities.map((c) => <li>{c}</li>)}</ul>}
+      </div>
+      <ul role="list" class="dg__svc" data-reveal>
+        {d.services.map((slug) => {
+          const s = SERVICES.find((x) => x.slug === slug)!;
+          return <li><a href={`/services/${s.slug}`}><span>{s.name}</span><span class="arr" aria-hidden="true">→</span></a></li>;
+        })}
+      </ul>
     </li>
   ))}
-</ul>
-
+</ol>
 <style>
-  .dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
-  .dgrid__item { --plate: var(--div-brand); padding-top: 0; }
-  .dgrid__item--digital { --plate: var(--div-digital); }
-  .dgrid__item--growth { --plate: var(--div-growth); }
-  .dgrid__item article { display: grid; gap: var(--s-3); align-content: start; height: 100%; padding: var(--s-3) var(--s-3) var(--s-5); grid-template-rows: auto auto auto auto 1fr auto; }
-  .dgrid__k { display: flex; align-items: center; gap: var(--s-3); color: var(--stone); }
-  .dgrid__no { font-weight: 600; color: var(--ink); }
-  .dgrid__name { font-size: var(--fs-subhead); font-weight: 700; letter-spacing: -0.02em; }
-  .dgrid__promise { font-family: var(--font-display); font-weight: 500; color: var(--ink-2); }
-  .dgrid__media { aspect-ratio: 4 / 5; border-radius: var(--radius-l); overflow: hidden; background: var(--paper-3); margin-bottom: var(--s-3); }
-  .dgrid__media :global(img), .dgrid__media :global(picture) { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.9s var(--ease-out); }
-  .dgrid__item:hover .dgrid__media :global(img) { transform: scale(1.05); }
-  .dgrid__ph { height: 100%; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: inherit; color: var(--stone); font-family: var(--font-mono); font-size: var(--fs-small); }
-  .dgrid__k, .dgrid__name, .dgrid__promise, .dgrid__links { padding-inline: var(--s-3); }
-  .dgrid__links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: var(--s-2); }
-  .dgrid__pill {
-    display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.25rem; padding: 0.35rem 0.85rem;
-    border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.55); color: var(--ink); text-decoration: none;
-    font-size: var(--fs-small); font-weight: 600; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.08), 0 4px 10px -6px rgb(var(--ink-rgb) / 0.3);
-    transition: background var(--dur-2), color var(--dur-2), transform var(--dur-2) var(--ease-out);
+  .dg { border-top: 1px solid var(--rule-strong); }
+  .dg__row {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap);
+    padding-block: clamp(2rem, 1.25rem + 3vw, 4.5rem);
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: var(--header-h);
   }
-  .dgrid__pill:hover, .dgrid__pill:focus-visible { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+  .dg__n { grid-column: 1 / span 2; font-stretch: var(--wide); font-weight: 300; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
+  .dg__main { grid-column: 3 / span 6; display: grid; gap: var(--s-4); align-content: start; }
+  .dg__name { font-stretch: var(--wide); font-weight: 800; font-size: var(--fs-h2); letter-spacing: -0.045em; line-height: 0.92; }
+  .dg__promise { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
+  .dg__sum { max-width: 52ch; }
+  .dg__caps { margin-top: var(--s-2); }
+  .dg__svc { grid-column: 10 / -1; align-self: end; border-top: 1px solid var(--rule-strong); }
+  .dg__svc a {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s-3);
+    min-height: 52px; border-bottom: 1px solid var(--rule); font-weight: 500;
+    transition: padding var(--dur-2) var(--ease-out);
+  }
+  .dg__svc a:hover { padding-left: var(--s-2); }
   @media (max-width: 960px) {
-    .dgrid { grid-template-columns: 1fr; gap: var(--s-6); }
-  }
-  @media (max-width: 640px) {
-    .dgrid__media { aspect-ratio: 16 / 10; }
-    .dgrid { gap: var(--s-5); }
-    .dgrid__item { padding-top: var(--s-4); }
-    .dgrid__item article { gap: var(--s-3); }
+    .dg__n { grid-column: 1 / -1; }
+    .dg__main, .dg__svc { grid-column: 1 / -1; }
   }
 </style>

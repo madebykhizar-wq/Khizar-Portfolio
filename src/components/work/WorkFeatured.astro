@@ -1,0 +1,58 @@
+---
+/**
+ * Featured work on the home page: three large image cards in an offset,
+ * asymmetric grid. Images wipe in and drift (parallax) on scroll.
+ */
+import Media from '../ui/Media.astro';
+import { leadImage, leadFit, leadBg, type Project } from '../../lib/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+const shapes = ['a', 'b', 'c'];
+---
+<ol role="list" class="wf">
+  {projects.slice(0, 3).map((p, i) => {
+    const d = p.entry.data;
+    return (
+      <li class:list={['wf__item', `wf__item--${shapes[i]}`]}>
+        <a class="wf__link" href={`/work/${p.slug}`} data-cta={`home_work_${p.slug}`}>
+          <div class="frame wf__media" data-reveal="image" style={leadBg(p) ? `background:${leadBg(p)}` : undefined}>
+            <div class="wf__par" data-parallax="10">
+              <Media media={leadImage(p)} fit={leadFit(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
+            </div>
+            <span class="wf__view label" aria-hidden="true">View case ↗</span>
+          </div>
+          <div class="wf__cap">
+            <span class="label label--muted">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="wf__name">{p.title}</h3>
+            <span class="label label--muted">{d.sector} · {p.year}</span>
+          </div>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+<style>
+  .wf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 2rem + 4vw, 7rem) var(--col-gap); }
+  .wf__item--a { grid-column: 1 / span 7; }
+  .wf__item--b { grid-column: 9 / -1; margin-top: 30%; }
+  .wf__item--c { grid-column: 3 / span 6; }
+  .wf__link { display: grid; gap: var(--s-3); }
+  .wf__media { aspect-ratio: 4 / 5; }
+  .wf__item--a .wf__media { aspect-ratio: 5 / 4; }
+  .wf__par { position: absolute; inset: 0; }
+  .wf__par :global(img) { width: 100%; height: 100%; }
+  .wf__view {
+    position: absolute; left: var(--s-4); bottom: var(--s-4);
+    padding: 0.5rem 0.8rem; background: var(--white); color: var(--black);
+    transform: translateY(150%); transition: transform var(--dur-3) var(--ease-out);
+  }
+  .wf__link:hover .wf__view, .wf__link:focus-visible .wf__view { transform: none; }
+  .wf__cap { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: baseline; border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+  .wf__name { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.04em; line-height: 1; }
+  @media (max-width: 860px) {
+    .wf__item--a, .wf__item--b, .wf__item--c { grid-column: 1 / -1; margin-top: 0; }
+    .wf__item--b { margin-left: 18%; }
+    .wf__cap { grid-template-columns: 2rem 1fr; }
+    .wf__cap > :last-child { grid-column: 2; }
+  }
+</style>
