@@ -1,0 +1,70 @@
+---
+/**
+ * Kinetic headline. Splits a short HTML string (plain text, <em>…</em> and
+ * <br>) into words and letters on the server, so there is no layout shift
+ * and nothing waits for JavaScript.
+ *
+ * Accessibility: the element gets aria-label with the plain text and the
+ * letter spans are aria-hidden (the pattern GSAP SplitText uses).
+ * Search engines read the letters as normal words (no spaces are inserted
+ * inside a word).
+ *
+ *   mode="auto"   letters rise on page load (CSS only; use above the fold)
+ *   mode="scroll" letters rise when the heading enters the viewport (motion.ts)
+ *   mode="none"   split for hover waves only
+ */
+interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div';
+  html: string;
+  mode?: 'auto' | 'scroll' | 'none';
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+const { as: Tag = 'h2', html, mode = 'scroll', class: cls, id, ...rest } = Astro.props;
+
+const decode = (s: string) =>
+  s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&rsquo;|&#8217;/g, '’').replace(/&lsquo;/g, '‘').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+type Tok = { type: 'text' | 'em' | 'br'; text?: string };
+const toks: Tok[] = [];
+let inEm = false;
+for (const part of html.split(/(<em>|<\/em>|<br\s*\/?>)/i)) {
+  if (!part) continue;
+  if (/^<em>$/i.test(part)) inEm = true;
+  else if (/^<\/em>$/i.test(part)) inEm = false;
+  else if (/^<br/i.test(part)) toks.push({ type: 'br' });
+  else toks.push({ type: inEm ? 'em' : 'text', text: decode(part.replace(/<[^>]+>/g, '')) });
+}
+const plain = toks.map((t) => (t.type === 'br' ? ' ' : t.text)).join('').replace(/\s+/g, ' ').trim();
+
+let c = 0;
+type Word = { chars: { ch: string; i: number }[] };
+type Seg = { type: 'text' | 'em' | 'br'; words: (Word | ' ')[] };
+const segs: Seg[] = toks.map((t) => {
+  if (t.type === 'br') return { type: 'br', words: [] };
+  const words: (Word | ' ')[] = [];
+  for (const piece of (t.text || '').split(/(\s+)/)) {
+    if (!piece) continue;
+    if (/^\s+$/.test(piece)) words.push(' ');
+    else words.push({ chars: [...piece].map((ch) => ({ ch, i: c++ })) });
+  }
+  return { type: t.type, words };
+});
+const modeClass = mode === 'none' ? '' : `kt--${mode}`;
+// Headings take an aria-label (their accessible name); other elements get a
+// visually hidden copy of the text, since aria-label is not allowed on them.
+const isHeading = /^h[1-6]$/.test(Tag);
+---
+<Tag class:list={['kt', modeClass, cls]} id={id} aria-label={isHeading ? plain : undefined} {...rest}>
+  {!isHeading && <span class="visually-hidden">{plain}</span>}
+  {segs.map((s) => {
+    if (s.type === 'br') return <br />;
+    const inner = s.words.map((w) =>
+      w === ' ' ? ' ' : (
+        <span class="kt-w" aria-hidden="true">{w.chars.map((x) => <span class="kt-c" style={`--c:${x.i}`}>{x.ch}</span>)}</span>
+      ),
+    );
+    return s.type === 'em' ? <em>{inner}</em> : <Fragment>{inner}</Fragment>;
+  })}
+</Tag>

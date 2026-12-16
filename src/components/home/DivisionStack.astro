@@ -1,0 +1,93 @@
+---
+/**
+ * The three divisions as sticky colour panels that stack while you scroll:
+ * volt (Brand), ultra (Digital), pink (Growth). Each panel is a full colour
+ * block with its own text colours, so contrast never depends on motion.
+ * With reduced motion or on short screens they simply follow each other.
+ */
+import { ArrowUpRight } from '@lucide/astro';
+import Media from '../ui/Media.astro';
+import Kinetic from '../kinetic/Kinetic.astro';
+import { DIVISIONS, SERVICES } from '../../data/services';
+import { getProjects, leadImage } from '../../lib/projects';
+
+const projects = await getProjects();
+const pick = (slug: string) => {
+  const p = projects.find((x) => x.slug === slug);
+  return p ? leadImage(p) : undefined;
+};
+const IMAGES: Record<string, ReturnType<typeof pick>> = {
+  brand: pick('bioxy'),
+  digital: pick('personal-portfolio') ?? pick('synvora'),
+  growth: pick('40-social-media-posts') ?? pick('hyundai-gujranwala'),
+};
+const THEME: Record<string, string> = { brand: 'volt', digital: 'ultra', growth: 'pink' };
+---
+<section class="dstack" aria-labelledby="divisions-title">
+  <div class="dstack__head" data-theme="chalk">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-head__slug tag" data-reveal="pop"><span class="tag__no">02</span><span>What we do</span></p>
+        <Kinetic as="h2" id="divisions-title" html="Three divisions. <em>One connected studio.</em>" class="section-head__title" />
+      </div>
+    </div>
+  </div>
+  <ol role="list" class="dstack__list">
+    {DIVISIONS.map((d, i) => (
+      <li class="dpanel" data-theme={THEME[d.key]} style={`--i:${i}`}>
+        <article class="container dpanel__in" aria-labelledby={`dv-${d.key}`}>
+          <div class="dpanel__copy">
+            <p class="dpanel__k"><span class="dpanel__no">{d.index}</span><span class="label">Division</span></p>
+            <h3 class="dpanel__name" id={`dv-${d.key}`}>{d.name}</h3>
+            <p class="dpanel__promise">{d.promise}</p>
+            <p class="dpanel__sum">{d.summary}</p>
+            <div class="dpanel__links">
+              {d.services.map((slug) => {
+                const s = SERVICES.find((x) => x.slug === slug)!;
+                return <a class="chip" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></a>;
+              })}
+            </div>
+          </div>
+          <div class="dpanel__media">
+            {IMAGES[d.key] && <Media media={IMAGES[d.key]!} alt="" widths={[480, 800, 1100]} sizes="(min-width: 960px) 42vw, 100vw" />}
+            <ul role="list" class="dpanel__caps" aria-label={`${d.name} capabilities`}>
+              {d.capabilities.slice(0, 5).map((c, j) => <li style={`--r:${(j % 2 ? 1 : -1) * (2 + j)}deg`}>{c}</li>)}
+            </ul>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .dstack__head { padding-top: var(--section); padding-bottom: var(--s-4); }
+  .dstack__head .section-head { margin-bottom: 0; }
+  .dpanel { position: relative; border-top: 3px solid var(--ink); }
+  .dpanel__in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-6) var(--col-gap); align-items: center; padding-block: clamp(3rem, 2rem + 5vw, 6.5rem); }
+  .dpanel__copy { display: grid; gap: var(--s-4); align-content: start; }
+  .dpanel__k { display: flex; align-items: center; gap: 0.8rem; }
+  .dpanel__no { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: clamp(3rem, 2rem + 4vw, 6rem); line-height: 0.8; letter-spacing: -0.05em; }
+  .dpanel__name { font-size: clamp(2.4rem, 1.4rem + 4vw, 5.5rem); line-height: 0.88; letter-spacing: -0.045em; font-stretch: 78%; }
+  .dpanel__promise { font-family: var(--font-display); font-weight: 700; font-stretch: 90%; font-size: var(--fs-subhead); line-height: 1.1; letter-spacing: -0.02em; }
+  .dpanel__sum { max-width: 52ch; color: var(--fg-soft); }
+  .dpanel__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--s-2); }
+  .dpanel__links .chip { gap: 0.35rem; background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .dpanel__links .chip:hover { background: var(--bg); color: var(--fg); }
+  .dpanel__media { position: relative; aspect-ratio: 5 / 4; border: 3px solid var(--ink); border-radius: var(--radius-l); overflow: visible; background: var(--ink); box-shadow: var(--shadow-pop-lg); transform: rotate(calc(var(--i) * 1.5deg - 1.5deg)); }
+  .dpanel__media > :global(picture), .dpanel__media > :global(img) { display: block; width: 100%; height: 100%; border-radius: calc(var(--radius-l) - 3px); overflow: hidden; }
+  .dpanel__media :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--radius-l) - 3px); }
+  .dpanel__caps { position: absolute; left: -1.5rem; bottom: -1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 90%; }
+  .dpanel__caps li { padding: 0.35rem 0.8rem; border-radius: var(--radius-pill); background: var(--chalk); color: var(--ink); border: 2px solid var(--ink); font-size: var(--fs-label); font-weight: 700; transform: rotate(var(--r)); }
+  /* Stacking: each panel sticks while the next slides over it */
+  @media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .dpanel { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; }
+    .dpanel__in { width: 100%; }
+  }
+  @media (max-width: 899px) {
+    .dpanel__in { grid-template-columns: 1fr; }
+    .dpanel__media { order: -1; aspect-ratio: 16 / 10; margin-inline: 0.5rem; }
+    .dpanel__caps { left: -0.5rem; bottom: -1rem; }
+    .dpanel__caps li:nth-child(n+4) { display: none; }
+    .dpanel__copy { margin-top: var(--s-4); }
+  }
+</style>

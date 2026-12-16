@@ -22,23 +22,19 @@ import { SITE } from '../../data/site';
     .sab {
       position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter);
       bottom: max(var(--s-3), env(safe-area-inset-bottom));
-      display: flex; gap: var(--s-2); padding: var(--s-2);
-      background: rgb(var(--ink-rgb) / 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-12); border-radius: var(--radius-pill);
-      box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
-      transform: translateY(160%); transition: transform var(--dur-3) var(--ease-out);
+      display: flex; gap: var(--s-2); padding: 0.4rem;
+      background: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-pill);
+      box-shadow: 4px 4px 0 0 var(--volt);
+      transform: translateY(170%) rotate(3deg); transition: transform 600ms var(--ease-spring);
+      --btn-hover: var(--pink); --btn-hover-fg: var(--ink);
     }
     .sab[hidden] { display: none; }
     .sab.is-on { transform: none; }
-    .sab__start { flex: 1; justify-content: center; min-height: 2.75rem; }
+    .sab__start { flex: 1; justify-content: center; min-height: 3rem; }
     .sab__wa {
-      flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
-      color: var(--on-night); border: 1px solid var(--glass-24);
+      flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+      color: var(--ink); background: var(--pink);
     }
-    .sab__wa:hover, .sab__wa:focus-visible { border-color: var(--on-night); }
-  }
-  @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-    .sab { transition: none; }
   }
 </style>
 
@@ -47,7 +43,7 @@ import { SITE } from '../../data/site';
   if (bar) {
     bar.hidden = false;
     // Sections that already offer a way to start: hide the bar while they show.
-    const ends = document.querySelectorAll('.cta, .start, #site-footer, .cs-next, [data-sab-hide]');
+    const ends = document.querySelectorAll('.cta, .start, #site-footer, .cs-next, [data-sab-hide], .home-hero');
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));

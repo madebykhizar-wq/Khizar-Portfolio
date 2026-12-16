@@ -1,0 +1,28 @@
+---
+/**
+ * Rotating circular-text sticker (decorative, aria-hidden). Spins slowly with
+ * CSS and a little faster with scroll ([data-scroll-spin]).
+ */
+interface Props { text: string; color?: 'volt' | 'pink' | 'ultra' | 'chalk' | 'ink'; class?: string; center?: 'star' | 'arrow' | 'mark'; spin?: boolean; }
+const { text, color = 'volt', class: cls, center = 'star', spin = true } = Astro.props;
+const id = `stk-${Math.random().toString(36).slice(2, 8)}`;
+const fg = color === 'ultra' || color === 'ink' ? 'var(--chalk)' : 'var(--ink)';
+---
+<span class:list={['sticker', cls]} aria-hidden="true" style={`--sb:var(--${color});--sf:${fg}`}>
+  <svg viewBox="0 0 200 200" class:list={['sticker__ring', spin && 'spin']}>
+    <defs><path id={id} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+    <circle cx="100" cy="100" r="97" fill="var(--sb)" stroke="var(--ink)" stroke-width="4" />
+    <text fill="var(--sf)"><textPath href={`#${id}`} textLength="462" lengthAdjust="spacing">{text}</textPath></text>
+  </svg>
+  <svg viewBox="0 0 100 100" class="sticker__center">
+    {center === 'star' && <path fill="var(--sf)" d="M50 6l10 30 32-2-26 19 11 31-27-19-27 19 11-31L8 34l32 2z" />}
+    {center === 'arrow' && <path fill="none" stroke="var(--sf)" stroke-width="10" stroke-linecap="round" d="M30 70L70 30M38 30h32v32" />}
+    {center === 'mark' && <circle cx="50" cy="50" r="18" fill="var(--sf)" />}
+  </svg>
+</span>
+<style>
+  .sticker { position: relative; display: block; aspect-ratio: 1; pointer-events: none; user-select: none; }
+  .sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .sticker__ring text { font-family: var(--font-display); font-weight: 800; font-stretch: 80%; font-size: 21px; letter-spacing: 1px; text-transform: uppercase; }
+  .sticker__center { transform: scale(0.42); }
+</style>

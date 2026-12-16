@@ -1,0 +1,37 @@
+---
+/**
+ * Decorative floating shapes (aria-hidden). Positions come from the parent
+ * via the class names; each shape floats with CSS and follows the pointer
+ * inside a [data-pointer-zone] (motion.ts, fine pointers only).
+ */
+interface Props { set?: 'a' | 'b' | 'c'; }
+const { set = 'a' } = Astro.props;
+---
+<div class:list={['shapes', `shapes--${set}`]} aria-hidden="true">
+  <span class="shp shp--star" data-depth="1.6"><svg class="spin-slow" viewBox="0 0 100 100"><path fill="var(--pink)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" d="M50 3l9 30 31-11-19 27 27 17-32 3 3 32-19-25-19 25 3-32-32-3 27-17L10 22l31 11z"/></svg></span>
+  <span class="shp shp--blob" data-depth="-1.1"><svg class="float-b" viewBox="0 0 100 100"><path fill="var(--ultra)" stroke="var(--ink)" stroke-width="3" d="M80 16c15 14 19 42 6 60S46 100 27 88 1 52 11 31 65 2 80 16z"/></svg></span>
+  <span class="shp shp--ring" data-depth="2.2"><svg class="float-a" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="var(--volt)" stroke-width="16"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="50" cy="50" r="26" fill="none" stroke="var(--ink)" stroke-width="3"/></svg></span>
+  <span class="shp shp--squig" data-depth="0.8"><svg class="wobble" viewBox="0 0 120 40"><path fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" d="M8 20c12-16 22-16 26 0s14 16 26 0 22-16 26 0 14 16 26 0"/><path fill="none" stroke="var(--pink)" stroke-width="6" stroke-linecap="round" d="M8 20c12-16 22-16 26 0s14 16 26 0 22-16 26 0 14 16 26 0"/></svg></span>
+</div>
+<style>
+  .shapes { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .shp { position: absolute; display: block; }
+  .shp svg { width: 100%; height: auto; overflow: visible; }
+  .shapes--a .shp--star { width: clamp(4rem, 2rem + 8vw, 10rem); right: 6%; top: 18%; }
+  .shapes--a .shp--blob { width: clamp(5rem, 3rem + 9vw, 12rem); right: 18%; bottom: -3rem; }
+  .shapes--a .shp--ring { width: clamp(3.5rem, 2rem + 5vw, 7rem); right: 32%; top: 10%; }
+  .shapes--a .shp--squig { width: clamp(5rem, 3rem + 6vw, 9rem); right: 4%; bottom: 22%; }
+  .shapes--b .shp--star { width: clamp(4rem, 2rem + 6vw, 8rem); left: 52%; bottom: 8%; }
+  .shapes--b .shp--blob { width: clamp(5rem, 3rem + 8vw, 11rem); right: -2rem; top: 12%; }
+  .shapes--b .shp--ring { width: clamp(3rem, 2rem + 4vw, 6rem); right: 26%; top: 6%; }
+  .shapes--b .shp--squig { display: none; }
+  .shapes--c .shp--star { width: clamp(3.5rem, 2rem + 5vw, 7rem); right: 8%; bottom: 12%; }
+  .shapes--c .shp--blob { display: none; }
+  .shapes--c .shp--ring { width: clamp(3rem, 2rem + 4vw, 6rem); right: 22%; top: 14%; }
+  .shapes--c .shp--squig { width: clamp(5rem, 3rem + 5vw, 8rem); right: 3%; top: 30%; }
+  @media (max-width: 760px) {
+    .shapes .shp--ring, .shapes .shp--squig { display: none; }
+    .shapes--a .shp--star { top: auto; bottom: 1rem; right: 1rem; width: 4rem; }
+    .shapes--a .shp--blob { right: -2.5rem; top: 5.5rem; bottom: auto; width: 5rem; }
+  }
+</style>

@@ -15,17 +15,11 @@ const { withWordmark = true, class: cls = '' } = Astro.props;
   )}
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.7rem; color: inherit; }
-  .logo__mark { width: 2.1rem; height: auto; color: var(--vermilion); flex: none; transition: transform var(--dur-2) var(--ease-out); }
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; }
+  .logo__mark { width: 2rem; height: auto; color: currentColor; flex: none; transition: transform 500ms var(--ease-spring); }
   .logo__word { display: grid; line-height: 1; }
-  .logo__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 700; letter-spacing: -0.03em; }
-  /* Tagline: quiet, sentence case, led by a small vermilion dot */
-  .logo__sub {
-    display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.35rem;
-    font-family: var(--font-sans); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.01em; line-height: 1;
-    color: var(--ink-2);
-  }
-  .logo__sub::before { content: ''; width: 0.38rem; height: 0.38rem; border-radius: 50%; background: var(--vermilion); flex: none; }
-  :global(.on-night) .logo__sub, :global(.section--night) .logo__sub { color: var(--on-night-soft); }
-  a:hover .logo__mark { transform: rotate(-6deg) scale(1.04); }
+  .logo__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; font-stretch: 85%; letter-spacing: -0.03em; }
+  .logo__sub { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 500; line-height: 1; opacity: 0.85; }
+  a:hover .logo__mark { transform: rotate(-12deg) scale(1.12); }
+  @media (max-width: 420px) { .logo__sub { display: none; } }
 </style>

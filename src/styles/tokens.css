@@ -1,134 +1,178 @@
 /* =====================================================================
-   MBK DESIGN TOKENS
+   MBK DESIGN TOKENS — "Shelf Shout" (kinetic studio)
    ---------------------------------------------------------------------
-   Concept: "Press Proof" — the studio's visual language borrows from the
-   print-production world Khizar comes from (dielines, crop marks,
-   registration targets, process-colour swatches) and sets it in a warm,
-   editorial, gallery-like frame.
+   Loud on purpose, contrast first. One signature colour (volt), a dark
+   base (ink, violet-black), a light base (chalk, cool lilac-white) and two
+   section colours (ultra, pink). Every section declares one theme with
+   data-theme; the theme sets fg/bg/accent tokens below.
 
-   Palette roles
-   - paper / ink ............ warm editorial base (≈ 60%)
-   - night ................. dark statement sections (≈ 25%)
-   - vermilion ............. signature accent — CTAs, emphasis, Brand division
-   - cobalt ................ Website & Digital division
-   - ochre ................. Content & Growth division
-   Small text never uses the bright accents; use the *-ink variants, which
-   pass WCAG AA (≥4.5:1) on paper.
+   Contrast (WCAG 2.x):
+     ink on chalk 17.4 · chalk on ink 17.4 · volt on ink 16.4 · ink on volt 16.4
+     ultra on chalk 6.6 · chalk on ultra 6.6 · volt on ultra 6.2 · ultra on volt 6.2
+     ink on pink 6.9 · pink on ink 6.9
+   Never: ink or pink on ultra, chalk or ultra on pink, pink text on chalk.
+   See docs/KINETIC_DESIGN.md §2.1.
    ===================================================================== */
 
 :root {
-  /* ---- Colour ---- */
-  --paper: #f3eee5;
-  --paper-2: #ebe4d7;
-  --paper-3: #e1d8c8;
-  --ink: #16130f;
-  --ink-2: #2b2722;
-  --stone: #686155;          /* 5.4:1 on paper */
-  --line: #d3c9b8;
-  --line-strong: #b9ad99;
+  /* ---- Palette ---- */
+  --ink: #120d26;
+  --ink-2: #1d173a;        /* raised surface on ink */
+  --ink-3: #2a2350;
+  --chalk: #f6f4ff;
+  --chalk-2: #ebe7fb;      /* raised surface on chalk */
+  --volt: #d4ff3a;
+  --volt-2: #c3f01f;
+  --ultra: #4423ff;
+  --ultra-2: #3417e0;
+  --pink: #ff5cc8;
+  --pink-2: #f548bb;
+  --mute-on-light: #5b5675; /* 6.4:1 on chalk, 6.0 on volt */
+  --mute-on-dark: #b3add2;  /* 8.6:1 on ink */
+  --ink-rgb: 18 13 38;
+  --success: #0f7a3d;
+  --danger: #c4002f;        /* 5.9:1 on chalk */
 
-  --night: #12110f;
-  --night-2: #1c1a17;
-  --night-3: #27241f;
-  --on-night: #efe9de;
-  --on-night-soft: #a9a193;   /* 7:1 on night */
-  --night-line: #34302a;
-  /* Glass on dark surfaces (hero, header over the hero, sticky bar) */
-  --success: #2f7a46;
-  --ink-rgb: 22 19 15;
+  /* Division codes */
+  --div-brand: var(--volt);
+  --div-digital: var(--ultra);
+  --div-growth: var(--pink);
+
+  /* ---- Type ---- */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-sans);
+
+  /* Mobile-first fluid scale (360px → 1440px). */
+  --fs-label: 0.75rem;                                            /* 12      eyebrows, tags */
+  --fs-small: clamp(0.875rem, 0.85rem + 0.11vw, 0.9375rem);       /* 14→15   meta, buttons */
+  --fs-body: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);            /* 16→17   running text */
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.37vw, 1.375rem);         /* 18→22   intros */
+  --fs-h4: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);            /* 18→20 */
+  --fs-subhead: clamp(1.375rem, 1.21rem + 0.74vw, 1.875rem);      /* 22→30   h3, card titles */
+  --fs-heading: clamp(2.25rem, 1.42rem + 3.7vw, 5rem);            /* 36→80   h2 */
+  --fs-h1: clamp(3rem, 1.75rem + 5.6vw, 7.5rem);                  /* 48→120  page titles */
+  --fs-display: clamp(3.25rem, 1.2rem + 9.2vw, 10.5rem);          /* 52→168  hero */
+  --fs-mega: clamp(4rem, 0.6rem + 15vw, 16rem);                   /* footer wordmark */
+  --fs-h3: var(--fs-subhead);
+  --fs-h2: var(--fs-heading);
+  --fs-sm: var(--fs-small);
+  --fs-base: var(--fs-body);
+  --fs-mono: var(--fs-label);
+
+  --lh-tight: 0.86;
+  --lh-snug: 1.05;
+  --lh-body: 1.55;
+  --stretch-display: 78%;   /* Bricolage width axis: condensed display */
+  --stretch-heading: 86%;
+
+  /* ---- Space ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 5rem;
+  --s-9: var(--s-8);
+  --s-10: var(--s-8);
+  --section: clamp(4rem, 2.3rem + 7.4vw, 9rem); /* 64 → 144 */
+
+  /* ---- Layout ---- */
+  --max: 1520px;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --col-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  --header-h: 4.75rem;
+
+  /* ---- Shape ---- */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+  --radius: var(--radius-m);
+  --radius-pill: 999px;
+  --bd: 2px;
+  --shadow-pop: 6px 6px 0 0 var(--ink);
+  --shadow-pop-lg: 10px 10px 0 0 var(--ink);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* expo out: entrances */
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);   /* expo in-out: covers */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* elastic overshoot: hovers */
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 600ms;
+  --dur-4: 950ms;
+  --stagger: 70ms;
+  --char-stagger: 18ms;
+
+  /* ---- Legacy aliases (older component code) ---- */
+  --paper: var(--chalk);
+  --paper-2: var(--chalk-2);
+  --paper-3: var(--chalk-2);
+  --night: var(--ink);
+  --night-2: var(--ink-2);
+  --night-3: var(--ink-3);
+  --on-night: var(--chalk);
+  --on-night-soft: var(--mute-on-dark);
+  --night-line: rgb(246 244 255 / 0.18);
+  --stone: var(--mute-on-light);
+  --line: rgb(var(--ink-rgb) / 0.14);
+  --line-strong: rgb(var(--ink-rgb) / 0.32);
+  --vermilion: var(--volt);
+  --vermilion-ink: var(--ultra);
+  --vermilion-soft: var(--volt);
+  --cobalt: var(--ultra);
+  --cobalt-ink: var(--ultra);
+  --ochre: var(--pink);
+  --ochre-ink: var(--ultra);
   --glass-04: rgb(255 255 255 / 0.04);
   --glass-08: rgb(255 255 255 / 0.08);
   --glass-12: rgb(255 255 255 / 0.12);
   --glass-16: rgb(255 255 255 / 0.16);
   --glass-24: rgb(255 255 255 / 0.24);
-  --glass-36: rgb(255 255 255 / 0.36);
-  --glass-72: rgb(255 255 255 / 0.72);
-
-  --vermilion: #e4472a;
-  --vermilion-ink: #b3351b;   /* 5.6:1 on paper */
-  --vermilion-soft: #f6d3c7;
-  --cobalt: #3049d1;
-  --cobalt-ink: #2a3fb6;      /* 7:1 on paper */
-  --cobalt-soft: #d3d9f6;
-  --ochre: #d59a2b;
-  --ochre-ink: #8a5f10;       /* 5.2:1 on paper */
-  --ochre-soft: #f1dfb8;
-
-  /* Division mapping */
-  --div-brand: var(--vermilion);
-  --div-digital: var(--cobalt);
-  --div-growth: var(--ochre);
-
-  /* ---- Type ---- */
-  --font-display: 'Outfit Variable', 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-display);
-
-  /* Type scale, mobile-first (phone 360px → desktop 1440px, fluid between).
-     Follows the common product-site rules: 16px minimum body on phones
-     (no iOS input zoom), 12px minimum for any text, each heading level a
-     clear step above the next (about 1.25× on phones, 1.4× on desktop).
-       caption/label 12 · small 14→15 · body 16→17 · lead 18→21
-       h4 18→20 · h3 20→24 · h2 28→44 · h1 36→64 · display 44→76      */
-  --fs-label: 0.75rem;                                          /* 12px       eyebrows, captions, table heads */
-  --fs-small: clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem); /* 14 → 15px  meta, chips, buttons, footer */
-  --fs-body: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);      /* 16 → 17px  running text, inputs */
-  --fs-lead: clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem);  /* 18 → 21px  intro paragraphs */
-  --fs-h4: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);      /* 18 → 20px  small headings */
-  --fs-subhead: clamp(1.25rem, 1.1667rem + 0.3704vw, 1.5rem);   /* 20 → 24px  h3, card titles */
-  --fs-heading: clamp(1.75rem, 1.4167rem + 1.4815vw, 2.75rem);  /* 28 → 44px  h2, section titles */
-  --fs-h1: clamp(2.25rem, 1.6667rem + 2.5926vw, 4rem);          /* 36 → 64px  page titles */
-  --fs-display: clamp(2.75rem, 2.0833rem + 2.963vw, 4.75rem);   /* 44 → 76px  big statements */
-
-  /* Aliases */
-  --fs-mono: var(--fs-label);
-  --fs-sm: var(--fs-small);
-  --fs-base: var(--fs-body);
-  --fs-h3: var(--fs-subhead);
-  --fs-h2: var(--fs-heading);
-
-  --lh-tight: 0.96;
-  --lh-snug: 1.12;
-  --lh-body: 1.6;
-
-  /* ---- Space (4px base, 8 steps) ---- */
-  --s-1: 0.25rem;   /*  4 */
-  --s-2: 0.5rem;    /*  8 */
-  --s-3: 0.75rem;   /* 12 */
-  --s-4: 1rem;      /* 16 */
-  --s-5: 1.5rem;    /* 24 */
-  --s-6: 2rem;      /* 32 */
-  --s-7: 3rem;      /* 48 */
-  --s-8: 5rem;      /* 80 */
-  --s-9: var(--s-8);  /* legacy */
-  --s-10: var(--s-8); /* legacy */
-  --section: clamp(3rem, 1.6667rem + 5.926vw, 7rem); /* 48 → 112px: section padding, phone → desktop */
-
-  /* ---- Layout ---- */
-  --max: 1440px;
-  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
-  --col-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
-  --header-h: 4.5rem; /* 3.75rem on phones, below */
-
-  /* ---- Shape ---- */
-  --radius-s: 4px;
-  --radius-m: 10px;
-  --radius-l: 1rem;   /* glass cards */
-  --radius-pill: 999px;
-
-  /* ---- Motion (see §8 of the strategy) ---- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* expo out: everything entering */
-  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);  /* expo in-out: covers, transitions */
-  --dur-1: 150ms;   /* hover colour, press */
-  --dur-2: 300ms;   /* small UI, chips, menu items */
-  --dur-3: 600ms;   /* reveals, image moves */
-  --dur-4: 900ms;   /* page transitions, hero intro */
-  --stagger: 60ms;
-  --register-offset: 6px; /* "into register" plate offset */
-  --focus: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
+  --focus: 0 0 0 3px var(--chalk), 0 0 0 6px var(--ultra);
 }
 
-/* Phones: a slimmer floating header */
 @media (max-width: 760px) {
-  :root { --header-h: 3.75rem; }
+  :root { --header-h: 4rem; --shadow-pop: 4px 4px 0 0 var(--ink); --shadow-pop-lg: 6px 6px 0 0 var(--ink); }
+}
+
+/* ---- Themes: every section picks one ---------------------------------- */
+/* fg/bg, a softer fg for secondary text, an accent for small text/links,
+   the highlight block used by <em> in headings, rules and card surfaces. */
+:root, [data-theme='chalk'], .t-chalk {
+  --bg: var(--chalk); --fg: var(--ink); --fg-soft: var(--mute-on-light);
+  --accent: var(--ultra); --em-fg: var(--ink); --em-bg: var(--volt);
+  --rule: rgb(var(--ink-rgb) / 0.16); --card: #fff; --card-fg: var(--ink);
+  --btn-bg: var(--ink); --btn-fg: var(--chalk); --btn-hover: var(--ultra); --btn-hover-fg: var(--chalk);
+  --pop: var(--ink); --focus-c: var(--ultra);
+}
+[data-theme='ink'], .t-ink {
+  --bg: var(--ink); --fg: var(--chalk); --fg-soft: var(--mute-on-dark);
+  --accent: var(--volt); --em-fg: var(--ink); --em-bg: var(--volt);
+  --rule: rgb(246 244 255 / 0.18); --card: var(--ink-2); --card-fg: var(--chalk);
+  --btn-bg: var(--volt); --btn-fg: var(--ink); --btn-hover: var(--pink); --btn-hover-fg: var(--ink);
+  --pop: var(--volt); --focus-c: var(--volt);
+}
+[data-theme='volt'], .t-volt {
+  --bg: var(--volt); --fg: var(--ink); --fg-soft: var(--mute-on-light);
+  --accent: var(--ultra); --em-fg: var(--chalk); --em-bg: var(--ultra);
+  --rule: rgb(var(--ink-rgb) / 0.22); --card: var(--chalk); --card-fg: var(--ink);
+  --btn-bg: var(--ink); --btn-fg: var(--volt); --btn-hover: var(--ultra); --btn-hover-fg: var(--chalk);
+  --pop: var(--ink); --focus-c: var(--ink);
+}
+[data-theme='ultra'], .t-ultra {
+  --bg: var(--ultra); --fg: var(--chalk); --fg-soft: #e4defe;
+  --accent: var(--volt); --em-fg: var(--ink); --em-bg: var(--volt);
+  --rule: rgb(246 244 255 / 0.3); --card: var(--chalk); --card-fg: var(--ink);
+  --btn-bg: var(--volt); --btn-fg: var(--ink); --btn-hover: var(--chalk); --btn-hover-fg: var(--ink);
+  --pop: var(--ink); --focus-c: var(--volt);
+}
+[data-theme='pink'], .t-pink {
+  --bg: var(--pink); --fg: var(--ink); --fg-soft: var(--ink);
+  --accent: var(--ink); --em-fg: var(--chalk); --em-bg: var(--ink);
+  --rule: rgb(var(--ink-rgb) / 0.28); --card: var(--chalk); --card-fg: var(--ink);
+  --btn-bg: var(--ink); --btn-fg: var(--chalk); --btn-hover: var(--volt); --btn-hover-fg: var(--ink);
+  --pop: var(--ink); --focus-c: var(--ink);
 }

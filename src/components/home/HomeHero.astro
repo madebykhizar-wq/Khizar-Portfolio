@@ -1,411 +1,140 @@
 ---
-import { ArrowUpRight, Clock, Package, CalendarCheck, Store, Fingerprint, PenTool, MonitorSmartphone, Camera, TrendingUp } from '@lucide/astro';
-import { PROOF } from '../../data/site';
+/**
+ * Home hero: the signature volt screen. The headline is real HTML text set
+ * huge and condensed; its letters rise on load with CSS only (no JS wait,
+ * so it is also the LCP). Around it a looping motion graphic: a spinning
+ * sticker, orbiting shapes and a word rotator naming what MBK makes.
+ */
+import { ArrowUpRight, ArrowDown } from '@lucide/astro';
+import Kinetic from '../kinetic/Kinetic.astro';
+import Sticker from '../kinetic/Sticker.astro';
+import { PROOF, SITE } from '../../data/site';
 
-const icons = [Package, CalendarCheck, Store, Fingerprint];
-
-// Floating glass cards around the title (large screens only): what the studio does.
-const floats = [
-  { pos: 'tl', icon: PenTool, title: 'Brand identity', note: 'Strategy · logo · guidelines', href: '/services/brand-identity', tone: 'vermilion' },
-  { pos: 'tr', icon: Package, title: 'Packaging', note: 'FMCG systems · labels', href: '/services/packaging-design', tone: 'ochre' },
-  { pos: 'bl', icon: MonitorSmartphone, title: 'Websites', note: 'Sites · e-commerce · SEO', href: '/services/website-design-development', tone: 'cobalt' },
-  { pos: 'br', icon: Camera, title: 'Content', note: 'Video · photo · social', href: '/services/content-social-media', tone: 'vermilion' },
-];
-
-// Glass ribbon along the bottom of the hero (every screen size).
-const ribbon = ['Brand strategy', 'Logo & identity', 'Packaging systems', 'Product labels', 'Websites', 'E-commerce', 'SEO', 'Video & photo', 'Content & social', 'Campaign creative'];
+const words = ['packaging', 'identities', 'websites', 'content', 'campaigns'];
+const tones = ['pink', 'ultra', 'ink', 'pink', 'ultra'];
 ---
-<section class="hero hero--dark section--night on-night" aria-labelledby="hero-title" data-hero>
-  <div class="hero__bg" aria-hidden="true">
-    <i class="hero__blob hero__blob--a"></i>
-    <i class="hero__blob hero__blob--b"></i>
-    <i class="hero__blob hero__blob--c"></i>
-    <i class="hero__blob hero__blob--d"></i>
-    <i class="hero__sheen"></i>
+<section class="home-hero" data-theme="volt" aria-labelledby="hero-title" data-pointer-zone>
+  <div class="hh-gfx" aria-hidden="true">
+    <span class="hh-shape hh-shape--blob" data-depth="-1.2"><svg class="float-b" viewBox="0 0 100 100"><path fill="var(--ultra)" stroke="var(--ink)" stroke-width="2.5" d="M80 16c15 14 19 42 6 60S46 100 27 88 1 52 11 31 65 2 80 16z"/></svg></span>
+    <span class="hh-shape hh-shape--star" data-depth="1.8"><svg class="spin-slow" viewBox="0 0 100 100"><path fill="var(--pink)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" d="M50 3l9 30 31-11-19 27 27 17-32 3 3 32-19-25-19 25 3-32-32-3 27-17L10 22l31 11z"/></svg></span>
+    <span class="hh-shape hh-shape--pill" data-depth="0.9"><span class="hh-pill float-a">450+ SKUs</span></span>
+    <span class="hh-shape hh-shape--ring" data-depth="2.4"><svg class="float-a" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="var(--chalk)" stroke="var(--ink)" stroke-width="3"/><circle cx="50" cy="50" r="22" fill="var(--ink)"/></svg></span>
+    <span class="hh-orbit"><i></i><i></i><i></i></span>
   </div>
-  <div class="container hero__inner">
-    <p class="hero__time" data-intro>
-      <Clock class="icon" aria-hidden="true" />
-      <span>Gujranwala, Pakistan · <time data-pkt>UTC+5</time> PKT</span>
-    </p>
-    <p class="hero__eyebrow label" data-intro>
-      <span class="hero__pulse" aria-hidden="true"></span> Founder-led creative studio
-    </p>
 
-    <h1 class="hero__title display" id="hero-title">
-      <span class="line-mask" style="--i:0"><span>Building brands.</span></span>
-      <span class="line-mask hero__line2" style="--i:1"><span>Creating <em class="hero__growth"><span>digital growth.</span></em></span></span>
-    </h1>
+  <div class="container hh-in">
+    <p class="tag hh-eyebrow" data-intro><span class="hh-live" aria-hidden="true"></span>Founder-led creative studio · {SITE.location.city}, Pakistan</p>
 
-    <p class="hero__sub" data-intro style="--i:3">
-      Brand, packaging, websites and content for established businesses, built to win buyers.
-    </p>
+    <Kinetic as="h1" id="hero-title" html="Building brands.<br>Creating <em>digital growth.</em>" mode="auto" class="display hh-title" />
 
-    <div class="hero__ctas" data-intro style="--i:4">
-      <a href="/contact" class="btn btn--accent" data-cta="hero_start_project" data-magnetic>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
-      <a href="/work" class="btn btn--ghost" data-cta="hero_explore_work">See our work</a>
+    <div class="hh-row">
+      <p class="hh-make" data-intro style="--i:4">
+        <span class="visually-hidden">We make packaging, identities, websites, content and campaigns that sell.</span>
+        <span aria-hidden="true" class="hh-make__line">We make
+          <span class="hh-rot">
+            <span class="hh-rot__track">
+              {[...words, words[0]].map((w, i) => <span class="hh-rot__w" style={`--t:var(--${tones[i % tones.length]})`}>{w}</span>)}
+            </span>
+          </span>
+          that sells.</span>
+      </p>
+      <div class="btn-row hh-ctas" data-intro style="--i:5">
+        <a href="/contact" class="btn" data-cta="hero_start_project" data-magnetic>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        <a href="/work" class="btn btn--ghost" data-cta="hero_explore_work">See our work</a>
+      </div>
     </div>
 
-    <ul class="hero__proof" role="list" data-intro style="--i:5">
-      {PROOF.map((p, i) => {
-        const I = icons[i];
-        return (
-          <li>
-            <span class="hero__proof-icon"><I class="icon icon--sm" aria-hidden="true" /></span>
-            <span class="hero__proof-text"><strong>{p.value}</strong> {p.short}</span>
-          </li>
-        );
-      })}
+    <ul role="list" class="hh-proof" data-intro style="--i:6">
+      {PROOF.map((p) => (
+        <li><strong data-count>{p.value}</strong><span>{p.short}</span></li>
+      ))}
     </ul>
   </div>
 
-  <nav class="hero__floats" aria-label="What we do">
-    {floats.map((f, i) => {
-      const I = f.icon;
-      return (
-        <a href={f.href} class={`hero__float hero__float--${f.pos}`} style={`--d:${i * -1.7}s;--t:var(--${f.tone})`} data-cta={`hero_float_${f.pos}`}>
-          <span class="hero__float-icon"><I class="icon" aria-hidden="true" /></span>
-          <span class="hero__float-text"><strong>{f.title}</strong><small>{f.note}</small></span>
-        </a>
-      );
-    })}
-    <span class="hero__spark" aria-hidden="true"><TrendingUp class="icon" /></span>
-  </nav>
-
-  <div class="hero__ribbon" aria-hidden="true">
-    <div class="hero__ribbon-track">
-      {[0, 1].map(() => (
-        <ul role="list">
-          {ribbon.map((r) => <li>{r}</li>)}
-        </ul>
-      ))}
-    </div>
-  </div>
+  <Sticker text="Made by Khizar ✺ Brand ✺ Packs ✺ Web ✺ " color="ink" center="star" class="hh-sticker" />
+  <a href="#work-title" class="hh-down" aria-label="Scroll to selected work"><ArrowDown class="icon" aria-hidden="true" /></a>
 </section>
 
 <style>
-  /* Dark hero that fills exactly one screen on every device, sits under the
-     floating header, and has a living gradient in the brand plates. */
-  .hero {
-    /* "Creating digital growth." is ~9.8em wide in Outfit at this tracking; 9.95 leaves a small margin */
-    --title: min(6.25rem, calc((100vw - 2 * var(--gutter)) / 10.6));
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin-top: calc(-1 * var(--header-h));
-    padding-top: var(--header-h);
-    padding-bottom: calc(clamp(0.9rem, 0.6rem + 1vh, 1.5rem) + 2.6rem);
-    min-height: 100vh;
+  .home-hero {
+    --first-pad: clamp(1.5rem, 0.5rem + 3vw, 3rem);
+    position: relative; isolation: isolate; overflow: clip;
     min-height: 100svh;
-    display: flex;
-    align-items: center;
-    background: var(--night);
-    color: var(--on-night);
-    border-radius: 0 0 clamp(1.25rem, 0.8rem + 2vw, 2.5rem) clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
   }
+  .hh-in { position: relative; z-index: 2; display: grid; gap: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
+  .hh-eyebrow { background: var(--chalk); }
+  .hh-live { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--pink); border: 2px solid var(--ink); }
+  @media (prefers-reduced-motion: no-preference) { .hh-live { animation: live 1.4s ease-in-out infinite; } }
+  @keyframes live { 50% { transform: scale(1.5); } }
 
-  /* ---- Living background ------------------------------------------------ */
-  .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero__bg::after {
-    /* keeps the centre calm so the text stays the focus */
-    content: ''; position: absolute; inset: 0;
-    background:
-      radial-gradient(70% 55% at 50% 48%, rgb(var(--ink-rgb) / 0.62) 0%, transparent 75%),
-      linear-gradient(to bottom, transparent 72%, rgb(var(--ink-rgb) / 0.55));
-  }
-  .hero__blob {
-    position: absolute; display: block; border-radius: 50%;
-    filter: blur(64px); opacity: 0.6;
-    will-change: transform;
-    /* pointer parallax, set from the script below (desktop only) */
-    translate: calc(var(--mx, 0) * var(--depth, 1) * 1vmax) calc(var(--my, 0) * var(--depth, 1) * 1vmax);
-    transition: translate 0.8s var(--ease-out);
-  }
-  .hero__blob--a { --depth: 2.2; width: 44vmax; height: 44vmax; left: -16vmax; top: -14vmax; background: radial-gradient(circle at 40% 40%, var(--vermilion), color-mix(in srgb, var(--vermilion) 30%, transparent) 70%); }
-  .hero__blob--b { --depth: -1.8; width: 42vmax; height: 42vmax; right: -16vmax; top: 4%; background: radial-gradient(circle at 60% 40%, var(--cobalt), color-mix(in srgb, var(--cobalt) 25%, transparent) 70%); opacity: 0.55; }
-  .hero__blob--c { --depth: 1.4; width: 32vmax; height: 32vmax; left: 18%; bottom: -16vmax; background: radial-gradient(circle, var(--ochre), transparent 70%); opacity: 0.45; }
-  .hero__blob--d { --depth: -2.6; width: 22vmax; height: 22vmax; right: 18%; bottom: -6vmax; background: radial-gradient(circle, var(--vermilion), transparent 70%); opacity: 0.35; }
-  /* a slow light sweep across the whole hero */
-  .hero__sheen {
-    position: absolute; inset: -50%; display: block;
-    background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, var(--glass-04) 40deg, transparent 90deg, transparent 200deg, var(--glass-04) 240deg, transparent 290deg);
-  }
+  .hh-title { font-size: clamp(3.3rem, 0.4rem + 8.2vw, 8.5rem); line-height: 0.86; position: relative; z-index: 2; }
+  @media (max-width: 760px) { .hh-title :global(br) { display: none; } }
+  .hh-title :global(em) { color: var(--chalk); background: var(--ultra); }
+
+  .hh-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); }
+  .hh-make { font-family: var(--font-display); font-weight: 750; font-stretch: 88%; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.025em; }
+  .hh-make__line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.3em; }
+  .hh-rot { display: inline-block; height: 1.25em; overflow: hidden; vertical-align: bottom; }
+  .hh-rot__track { display: grid; }
+  .hh-rot__w { display: block; height: 1.25em; line-height: 1.2; padding: 0 0.2em; border-radius: 0.15em; background: var(--t); color: var(--chalk); }
+  .hh-rot__w:nth-child(1), .hh-rot__w:nth-child(4), .hh-rot__w:nth-child(6) { color: var(--ink); }
+  .hh-rot__w:nth-child(3) { color: var(--volt); }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__blob--a { animation: blob-a 8s ease-in-out infinite; }
-    .hero__blob--b { animation: blob-b 9.5s ease-in-out infinite; }
-    .hero__blob--c { animation: blob-c 7s ease-in-out infinite; }
-    .hero__blob--d { animation: blob-d 5.5s ease-in-out infinite; }
-    .hero__sheen { animation: sheen 12s linear infinite; }
+    .js-motion .hh-rot__track { animation: rot 10s var(--ease-in-out) infinite 1.2s; }
   }
-  @keyframes blob-a {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(16vmax, 8vmax) scale(1.18); }
-    66% { transform: translate(6vmax, 16vmax) scale(0.92); }
+  @keyframes rot {
+    0%, 16% { transform: translateY(0); }
+    20%, 36% { transform: translateY(-1.25em); }
+    40%, 56% { transform: translateY(-2.5em); }
+    60%, 76% { transform: translateY(-3.75em); }
+    80%, 96% { transform: translateY(-5em); }
+    100% { transform: translateY(-6.25em); }
   }
-  @keyframes blob-b {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    30% { transform: translate(-14vmax, 14vmax) scale(0.88); }
-    70% { transform: translate(-22vmax, -2vmax) scale(1.12); }
-  }
-  @keyframes blob-c {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-10vmax, -14vmax) scale(1.25); }
-  }
-  @keyframes blob-d {
-    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
-    50% { transform: translate(-18vmax, -10vmax) scale(1.3); opacity: 0.5; }
-  }
-  @keyframes sheen { to { transform: rotate(360deg); } }
+  .hh-ctas { --btn-bg: var(--ink); --btn-fg: var(--volt); }
 
-  /* ---- Content: everything centred ------------------------------------- */
-  .hero__inner { display: grid; justify-items: center; text-align: center; gap: clamp(1rem, 0.3rem + 2.2vh, 1.75rem); width: 100%; }
+  .hh-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--ink); padding-top: var(--s-4); gap: var(--s-4); }
+  .hh-proof li { display: grid; gap: 0.15rem; }
+  .hh-proof strong { font-family: var(--font-display); font-weight: 800; font-stretch: 78%; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.75rem); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .hh-proof span { font-size: var(--fs-small); font-weight: 600; }
 
-  .hero__time {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: min(0.8125rem, 3.3vw); color: var(--on-night-soft); letter-spacing: 0.01em;
-    font-variant-numeric: tabular-nums; white-space: nowrap;
-    margin-bottom: -0.35rem;
-  }
-  .hero__time :global(.icon) { width: 0.95em; height: 0.95em; color: var(--vermilion); }
-  .hero__time time { color: var(--on-night); font-weight: 600; }
-  .hero__eyebrow {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.3rem 0.7rem 0.3rem 0.6rem;
-    border: 1px solid var(--glass-16);
-    border-radius: var(--radius-pill);
-    background: var(--glass-08);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    color: var(--on-night);
-    font-size: var(--fs-label);
-    letter-spacing: 0.12em;
-  }
-  .hero__pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--vermilion); flex: none; }
-  .hero__pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--vermilion); }
+  /* ---- Motion graphic ---- */
+  .hh-gfx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .hh-shape { position: absolute; display: block; }
+  .hh-shape svg { width: 100%; height: auto; overflow: visible; }
+  .hh-shape--blob { width: clamp(7rem, 4rem + 14vw, 21rem); right: -3%; top: 14%; }
+  .hh-shape--star { width: clamp(4.5rem, 3rem + 7vw, 11rem); right: 20%; top: 12%; }
+  .hh-shape--ring { width: clamp(3rem, 2rem + 4vw, 6.5rem); right: 30%; bottom: 30%; }
+  .hh-shape--pill { right: 6%; bottom: 36%; }
+  .hh-pill { display: inline-block; padding: 0.5em 1em; border-radius: var(--radius-pill); background: var(--chalk); border: 2px solid var(--ink); box-shadow: 4px 4px 0 0 var(--ink); font-weight: 800; font-size: var(--fs-small); transform: rotate(8deg); white-space: nowrap; }
+  .hh-orbit { position: absolute; right: 9%; top: 26%; width: clamp(8rem, 6rem + 10vw, 18rem); aspect-ratio: 1; border: 2px dashed rgb(var(--ink-rgb) / 0.35); border-radius: 50%; }
+  .hh-orbit i { position: absolute; left: 50%; top: -0.6rem; width: 1.2rem; height: 1.2rem; margin-left: -0.6rem; border-radius: 50%; border: 2px solid var(--ink); }
+  .hh-orbit i:nth-child(1) { background: var(--pink); }
+  .hh-orbit i:nth-child(2) { background: var(--ultra); }
+  .hh-orbit i:nth-child(3) { background: var(--chalk); }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__pulse { animation: blink 1.6s ease-in-out infinite; }
-    .hero__pulse::after { animation: ping 1.6s var(--ease-out) infinite; }
+    .hh-orbit { animation: spin 14s linear infinite; }
   }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-  @keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+  .hh-orbit i:nth-child(1) { left: 50%; top: -0.6rem; }
+  .hh-orbit i:nth-child(2) { left: 6.7%; top: 75%; }
+  .hh-orbit i:nth-child(3) { left: 93.3%; top: 75%; }
 
-  /* Title: always exactly two lines; the size follows the screen width. */
-  .hero__title { color: var(--on-night); font-size: var(--title); line-height: 1.02; letter-spacing: -0.05em; max-width: none; }
-  .hero__title .line-mask { white-space: nowrap; }
-  .hero__title .line-mask > span { display: inline-block; }
-  /* The key words sit in a solid vermilion block, like a highlighted label */
-  .hero__title .hero__line2 { padding: 0.08em 0 0.22em; margin-top: -0.04em; }
-  .hero__growth {
-    position: relative; display: inline-block; margin-left: 0.04em; padding: 0.02em 0.16em 0.1em;
-    border-radius: 0.16em; font-style: normal;
-    background: linear-gradient(180deg, #ef5a3c 0%, var(--vermilion) 55%, #cf3a1f 100%);
-    box-shadow: inset 0 0.03em 0 rgb(255 255 255 / 0.35), inset 0 -0.04em 0 rgb(0 0 0 / 0.12), 0 0.18em 0.45em -0.12em rgb(228 71 42 / 0.55);
-    transform-origin: left center;
-  }
-  .hero .hero__title em.hero__growth, .hero .hero__title em.hero__growth span { color: #fff; }
-  .js-motion .hero__growth { animation: growth-in 0.9s var(--ease-out) 0.55s both; }
-  @keyframes growth-in { from { clip-path: inset(0 100% 0 0 round 0.16em); } to { clip-path: inset(0 0 0 0 round 0.16em); } }
+  .home-hero :global(.hh-sticker) { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 5rem); bottom: clamp(7rem, 4rem + 8vw, 12rem); width: clamp(6rem, 4rem + 6vw, 10.5rem); }
+  .hh-down { position: absolute; z-index: 3; left: 50%; bottom: 1.25rem; margin-left: -1.5rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--ink); color: var(--volt); }
+  @media (prefers-reduced-motion: no-preference) { .hh-down { animation: float-a 2.4s ease-in-out infinite; } }
 
-  .hero__sub {
-    margin-top: max(0.4rem, calc(var(--title) * 0.08));
-    max-width: 40ch;
-    font-size: clamp(0.9375rem, 0.85rem + 0.45vw, 1.1875rem);
-    line-height: 1.45;
-    color: var(--on-night-soft);
-    text-wrap: balance;
-  }
-
-  .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
-  .hero__ctas .btn { min-height: 2.75rem; padding: 0.5rem 1.15rem; font-size: var(--fs-small); gap: 0.5rem; }
-
-  /* Achievements: glass icons */
-  .hero__proof {
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: var(--s-3) var(--s-6);
-    margin-top: var(--s-2);
-    padding-top: clamp(0.9rem, 0.5rem + 1.2vh, 1.25rem);
-
-  }
-  .hero__proof li { display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
-  .hero__proof-icon {
-    display: grid; place-items: center; flex: none;
-    width: 2.25rem; height: 2.25rem; border-radius: 50%;
-    color: var(--on-night);
-    background: linear-gradient(140deg, var(--glass-24), var(--glass-04) 60%);
-    border: 1px solid var(--glass-24);
-    -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
-    box-shadow: inset 0 1px 0 var(--glass-36), inset 0 -1px 0 rgb(0 0 0 / 0.2), 0 6px 18px -6px rgb(0 0 0 / 0.5);
-  }
-  .hero__proof-icon :global(.icon) { width: 1rem; height: 1rem; }
-  .hero__proof-text { font-size: var(--fs-small); color: var(--on-night-soft); line-height: 1.25; text-align: left; }
-  .hero__proof-text strong { font-family: var(--font-display); font-weight: 700; color: var(--on-night); font-size: var(--fs-body); letter-spacing: -0.02em; margin-right: 0.15rem; }
-
-  /* ---- Floating glass cards (large screens) ----------------------------- */
-  .hero__floats { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-  @media (min-height: 690px) { .hero__floats { display: block; } }
-  .hero__float {
-    position: absolute; pointer-events: auto;
-    display: flex; align-items: center; gap: 0.7rem;
-    padding: 0.6rem 0.95rem 0.6rem 0.6rem;
-    border-radius: var(--radius-l);
-    color: var(--on-night); text-decoration: none;
-    background: linear-gradient(140deg, var(--glass-12), var(--glass-04) 70%);
-    border: 1px solid var(--glass-16);
-    -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
-    box-shadow: inset 0 1px 0 var(--glass-24), 0 18px 40px -18px rgb(0 0 0 / 0.7);
-    transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease-out);
-  }
-  .hero__float.is-clash, .hero__spark.is-clash { visibility: hidden; }
-  .hero__float:hover { border-color: var(--glass-36); background: linear-gradient(140deg, var(--glass-24), var(--glass-08) 70%); }
-  .hero__float:focus-visible { outline: 2px solid var(--on-night); outline-offset: 3px; }
-  .hero__float-icon {
-    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-m); flex: none;
-    background: color-mix(in srgb, var(--t) 30%, transparent);
-    border: 1px solid color-mix(in srgb, var(--t) 55%, transparent);
-  }
-  .hero__float-icon :global(.icon) { width: 1.05rem; height: 1.05rem; }
-  .hero__float-text { display: grid; line-height: 1.2; text-align: left; }
-  .hero__float-text strong { font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
-  .hero__float-text small { font-size: 0.75rem; color: var(--on-night-soft); }
-  .hero__float--tl { left: clamp(1.5rem, 4vw, 5rem); top: calc(var(--header-h) + 10%); }
-  .hero__float--tr { right: clamp(1.5rem, 4vw, 5rem); top: calc(var(--header-h) + 16%); }
-  .hero__float--bl { left: clamp(1.5rem, 4vw, 5rem); bottom: 13%; }
-  .hero__float--br { right: clamp(1.5rem, 4vw, 5rem); bottom: 17%; }
-  .hero__spark {
-    position: absolute; right: clamp(9rem, 17vw, 20rem); top: calc(var(--header-h) + 6%);
-    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-    color: var(--vermilion); background: var(--glass-08); border: 1px solid var(--glass-12);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  }
-  .hero__spark :global(.icon) { width: 1.1rem; height: 1.1rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__float, .hero__spark { animation: float 7s ease-in-out var(--d, 0s) infinite, float-in 0.9s var(--ease-out) both; }
-    .hero__float--tr, .hero__float--bl { animation-duration: 8.5s, 0.9s; }
-    .hero__spark { --d: -3s; }
-  }
-  /* Below desktop: the same cards become small glass icon bubbles that fill
-     the empty space above and below the content. */
-  @media (max-width: 1099px) {
-    .hero__float { padding: 0.4rem; border-radius: var(--radius-l); }
-    .hero__float-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .hero__float-icon { width: 2rem; height: 2rem; border-radius: var(--radius-m); }
-    .hero__float--tl { left: 7%; top: calc(var(--header-h) + 3.5%); }
-    .hero__float--tr { right: 9%; top: calc(var(--header-h) + 6%); }
-    .hero__float--bl { left: 11%; bottom: 5.5rem; top: auto; }
-    .hero__float--br { right: 9%; bottom: 7.75rem; }
-    .hero__spark { right: auto; left: 36%; top: calc(var(--header-h) + 2.5%); width: 2rem; height: 2rem; }
-    .hero__spark :global(.icon) { width: 0.95rem; height: 0.95rem; }
-  }
-  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-  @keyframes float-in { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
-
-  /* ---- Glass service ribbon --------------------------------------------- */
-  .hero__ribbon {
-    position: absolute; left: 0; right: 0; bottom: clamp(0.9rem, 0.6rem + 1vh, 1.5rem);
-    overflow: hidden; pointer-events: none;
-    padding-block: 0.55rem;
-    background: var(--glass-04);
-    box-shadow: 0 10px 30px -20px rgb(0 0 0 / 0.6);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-  .hero__ribbon-track { display: flex; width: max-content; }
-  .hero__ribbon ul { display: flex; align-items: center; flex: none; }
-  .hero__ribbon li {
-    display: flex; align-items: center; gap: 1.25rem; padding-right: 1.25rem;
-    font-size: min(0.75rem, 3.1vw); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
-    color: var(--on-night-soft);
-  }
-  .hero__ribbon li::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); opacity: 0.8; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__ribbon-track { animation: ribbon 40s linear infinite; }
-  }
-  @keyframes ribbon { to { transform: translateX(-50%); } }
-
-  @media (max-width: 760px) {
-    /* on phones the title uses (almost) the full screen width */
-    .hero { --title: calc((100vw - 24px) / 10.6); }
-    /* the title is wider than the padded container: centre it on the full screen width */
-    .hero__title { width: 100vw; margin-inline: calc(50% - 50vw); }
+  @media (max-width: 1100px) {
+    .hh-orbit, .hh-shape--ring, .hh-shape--pill { display: none; }
+    .hh-shape--star { right: 4%; top: auto; bottom: 30%; }
   }
   @media (max-width: 760px) {
-    .hero { padding-top: calc(var(--header-h) + 0.5rem); }
-    .hero__inner { gap: clamp(1rem, 0.2rem + 2.6vh, 1.75rem); }
-    .hero__eyebrow { margin-bottom: 0.25rem; }
-    .hero__proof { margin-top: 0.5rem; }
-    .hero__blob { filter: blur(48px); }
-    .hero__ctas { flex-wrap: nowrap; }
-    .hero__ctas .btn { min-height: 2.5rem; padding: 0.45rem 1rem; white-space: nowrap; }
-    .hero__proof { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: var(--s-3) var(--s-5); width: 100%; }
-    .hero__proof li { justify-content: flex-start; }
-    .hero__proof-icon { width: min(2rem, 8.5vw); height: min(2rem, 8.5vw); }
-    .hero__proof { gap: min(0.75rem, 3vw) min(1.25rem, 5vw); }
-    .hero__proof-text { display: grid; font-size: min(0.8125rem, 3.4vw); }
-    .hero__proof-text strong { font-size: min(1.0625rem, 4.4vw); line-height: 1.1; }
-    /* Subheading: always two lines, even with a larger phone text size.
-       The text is ~41.4em long, so (width / 22.5) keeps it to two lines. */
-    .hero__sub { max-width: none; font-size: min(clamp(0.9375rem, 0.85rem + 0.45vw, 1.1875rem), calc((100vw - 32px) / 22.5)); }
-    .hero__ctas .btn { font-size: min(var(--fs-small), 3.6vw); }
-  }
-  @media (max-width: 340px) {
-    .hero__ctas { flex-wrap: wrap; }
-  }
-  /* Short screens (landscape phones, small laptops): tighten the stack */
-  @media (max-height: 640px) {
-    .hero__inner { gap: 0.75rem; }
-    .hero__proof { margin-top: 0; padding-top: 0.75rem; gap: 0.5rem var(--s-5); }
-    .hero__proof-icon { width: 1.75rem; height: 1.75rem; }
+    .home-hero { min-height: auto; padding-bottom: 4.5rem; }
+    .hh-proof { grid-template-columns: 1fr 1fr; }
+    .hh-shape--blob { width: 7rem; right: -2.5rem; top: 5.5rem; }
+    .hh-shape--star { width: 4rem; right: 1rem; bottom: auto; top: 46%; }
+    .home-hero :global(.hh-sticker) { display: none; }
+    .hh-down { display: none; }
+    .hh-row { flex-direction: column; align-items: flex-start; }
   }
 </style>
-
-<script>
-  // Live Pakistan time (PKT, UTC+5) above the eyebrow.
-  const pkt = document.querySelector<HTMLElement>('[data-pkt]');
-  if (pkt) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' });
-    const tick = () => { const d = new Date(); pkt.textContent = fmt.format(d); pkt.setAttribute('datetime', d.toISOString()); };
-    tick();
-    setInterval(tick, 15000);
-  }
-
-  // Hide any floating bubble that would sit on top of text (larger phone text
-  // sizes, short screens). Checked against the resting position.
-  const floats = [...document.querySelectorAll<HTMLElement>('.hero__float, .hero__spark')];
-  const blocks = [...document.querySelectorAll<HTMLElement>('.hero__time, .hero__eyebrow, .hero__title .line-mask > span, .hero__sub, .hero__ctas, .hero__proof li, .hero__ribbon, .site-header')];
-  const clash = () => {
-    const pad = 6;
-    const rects = blocks.map((b) => b.getBoundingClientRect());
-    for (const f of floats) {
-      if (!f.offsetParent) continue;
-      // resting box (ignores the bobbing animation), plus the 10px it bobs upwards
-      const h = (f.offsetParent as HTMLElement).getBoundingClientRect();
-      const left = h.left + f.offsetLeft, top = h.top + f.offsetTop - 10;
-      const right = left + f.offsetWidth, bottom = h.top + f.offsetTop + f.offsetHeight;
-      const hit = rects.some((b) => left - pad < b.right && right + pad > b.left && top - pad < b.bottom && bottom + pad > b.top);
-      f.classList.toggle('is-clash', hit);
-    }
-  };
-  clash();
-  document.fonts?.ready.then(clash);
-  // the intro slides the text in; measure again once it has settled
-  setTimeout(clash, 1900);
-  addEventListener('resize', clash, { passive: true });
-  const inner = document.querySelector('.hero__inner');
-  if (inner && 'ResizeObserver' in window) new ResizeObserver(() => clash()).observe(inner);
-
-  // Pointer parallax on the gradient (desktop, motion allowed). The blobs drift
-  // a little against the cursor so the background feels alive.
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  if (hero && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-    let raf = 0;
-    hero.addEventListener('pointermove', (e) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-        hero.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-      });
-    });
-    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', '0'); hero.style.setProperty('--my', '0'); });
-  }
-</script>

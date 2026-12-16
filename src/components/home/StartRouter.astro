@@ -4,13 +4,13 @@
  * Analytics: WhatsApp and mailto links are tracked by href, the copy button
  * fires copy_email, the rest send cta_click with their data-cta label.
  */
-import { ArrowUpRight, Copy } from '@lucide/astro';
-import Pictogram from '../ui/Pictogram.astro';
-import ColourBar from '../brand/ColourBar.astro';
+import { ArrowUpRight, Copy, Mail, MessageCircle, Package, Sparkles } from '@lucide/astro';
+import Kinetic from '../kinetic/Kinetic.astro';
+import Sticker from '../kinetic/Sticker.astro';
 import { SITE } from '../../data/site';
 
 interface Props {
-  /** Title HTML; <em> renders in vermilion. */
+  /** Title HTML; <em> renders as a highlight block. */
   title?: string;
   intro?: string;
   label?: string;
@@ -30,32 +30,36 @@ const projectHref = service ? `/contact?service=${service}` : '/contact';
 const uid = `start-${Math.random().toString(36).slice(2, 8)}`;
 
 const routes = [
-  { k: 'New project', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: projectHref, cta: `${ctaPrefix}_project`, glyph: 'identity', label: 'Start a project' },
-  { k: 'Packaging brief', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: `${ctaPrefix}_brief`, glyph: 'sku', label: 'Open the brief tool' },
-  { k: 'Quick question', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, glyph: 'chat', label: 'WhatsApp Khizar' },
+  { k: 'New project', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: projectHref, cta: `${ctaPrefix}_project`, icon: Sparkles, label: 'Start a project', tone: 'pink' },
+  { k: 'Packaging brief', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: `${ctaPrefix}_brief`, icon: Package, label: 'Open the brief tool', tone: 'ultra' },
+  { k: 'Quick question', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, icon: MessageCircle, label: 'WhatsApp Khizar', tone: 'chalk' },
 ];
 ---
-<section class="section section--night on-night start" aria-labelledby={uid}>
+<section class="section start" data-theme="volt" aria-labelledby={uid} data-grow-in>
   <div class="container">
     <div class="start__head">
-      <p class="label start__k" data-reveal><ColourBar /> {label}</p>
-      <h2 id={uid} class="start__title" data-reveal-lines set:html={title} />
-      <p class="start__intro" data-reveal style="--i:1">{intro}</p>
+      <p class="tag" data-reveal="pop">{label}</p>
+      <Kinetic as="h2" id={uid} html={title} class="start__title" />
+      <p class="start__intro lead" data-reveal style="--i:2">{intro}</p>
+      <Sticker text="Made by Khizar ✺ Made by Khizar ✺ " color="ink" center="arrow" class="start__sticker" />
     </div>
     <ul role="list" class="start__grid">
-      {routes.map((r, i) => (
-        <li class="start__item" data-reveal style={`--i:${i}`}>
-          <a class="start__card" href={r.href} data-cta={r.cta} {...(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
-            <span class="start__glyph"><Pictogram name={r.glyph} size="md" /></span>
-            <span class="start__name">{r.k}</span>
-            <span class="start__body">{r.b}</span>
-            <span class="start__go">{r.label} <ArrowUpRight class="icon" aria-hidden="true" /></span>
-          </a>
-        </li>
-      ))}
-      <li class="start__item start__item--email" data-reveal style="--i:3">
-        <div class="start__card start__card--email">
-          <span class="start__glyph"><Pictogram name="browser" size="md" /></span>
+      {routes.map((r, i) => {
+        const I = r.icon;
+        return (
+          <li data-reveal style={`--i:${i}`}>
+            <a class:list={['start__card pop', `t-${r.tone}`]} href={r.href} data-cta={r.cta} {...(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="start__icon"><I class="icon" aria-hidden="true" /></span>
+              <span class="start__name">{r.k}</span>
+              <span class="start__body">{r.b}</span>
+              <span class="start__go">{r.label} <ArrowUpRight class="icon icon--sm" aria-hidden="true" /></span>
+            </a>
+          </li>
+        );
+      })}
+      <li data-reveal style="--i:3">
+        <div class="start__card pop t-ink">
+          <span class="start__icon"><Mail class="icon" aria-hidden="true" /></span>
           <span class="start__name">Email</span>
           <a class="start__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <button type="button" class="start__go start__copy" data-copy-email={SITE.email}>
@@ -68,40 +72,35 @@ const routes = [
 </section>
 
 <style>
-  .start__head { display: grid; gap: var(--s-4); max-width: 46rem; margin-bottom: var(--s-7); }
-  .start__k { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--on-night-soft); }
-  .start__title { font-size: var(--fs-heading); }
-  .start__title :global(em) { color: var(--vermilion); }
-  .start__intro { color: var(--on-night-soft); }
-  .start__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
-  .start__item { display: flex; }
+  .start { overflow: clip; }
+  .start__head { position: relative; display: grid; gap: var(--s-5); margin-bottom: clamp(2rem, 1rem + 4vw, 4.5rem); }
+  .start__title { max-width: 14ch; font-size: clamp(2.75rem, 1.4rem + 6vw, 8rem); }
+  .start__intro { color: var(--ink); }
+  .start :global(.start__sticker) { position: absolute; right: 0; top: 0; width: clamp(6rem, 4rem + 8vw, 12rem); }
+  .start__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); }
+  .start__grid > li { display: flex; }
   .start__card {
-    position: relative; flex: 1; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-3);
-    padding: var(--s-5); border: 1px solid var(--night-line); border-radius: var(--radius);
-    color: inherit; text-decoration: none; background: var(--glass-04);
-    transition: border-color var(--dur-2), background var(--dur-2), transform var(--dur-2) var(--ease-out);
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-3); width: 100%;
+    padding: var(--s-5); text-decoration: none; background: var(--bg); color: var(--fg);
+    border-color: var(--ink) !important; box-shadow: 6px 6px 0 0 var(--ink) !important;
   }
-  a.start__card:hover, a.start__card:focus-visible { border-color: var(--vermilion); background: var(--glass-08); transform: translateY(-3px); }
-  .start__card--email:hover { border-color: var(--on-night-soft); }
-  .start__glyph { color: var(--vermilion); }
-  .start__name { font-family: var(--font-display); font-size: var(--fs-subhead); font-weight: 600; letter-spacing: -0.02em; }
-  .start__body { font-size: var(--fs-small); color: var(--on-night-soft); }
-  .start__mail { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--fs-small); color: var(--on-night); word-break: break-all; text-underline-offset: 0.2em; }
-  .start__go { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-small); font-weight: 600; color: var(--on-night); }
-  .start__go :global(.icon) { transition: transform var(--dur-2) var(--ease-out); }
-  a.start__card:hover .start__go :global(.icon) { transform: translate(2px, -2px); }
-  .start__copy { justify-self: start; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--night-line); border-radius: var(--radius-pill); transition: border-color var(--dur-1); }
-  .start__copy:hover, .start__copy:focus-visible { border-color: var(--on-night); }
-  @media (max-width: 1100px) { .start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) {
-    .start__head { margin-bottom: var(--s-5); gap: var(--s-3); }
-    /* The footer directly below repeats the email with a copy button. */
-    .start__item--email { display: none; }
-    .start__grid { grid-template-columns: 1fr; gap: var(--s-3); }
-    .start__card { grid-template-columns: auto 1fr; grid-template-rows: auto; column-gap: var(--s-4); row-gap: var(--s-1); padding: var(--s-4); }
-    .start__glyph { grid-row: 1 / span 3; }
+  a.start__card:hover { box-shadow: 10px 10px 0 0 var(--ink) !important; }
+  .start__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--fg); color: var(--bg); transition: transform 500ms var(--ease-spring); }
+  a.start__card:hover .start__icon { transform: rotate(-20deg) scale(1.1); }
+  .start__name { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; font-size: var(--fs-subhead); line-height: 1; letter-spacing: -0.03em; }
+  .start__body { font-size: var(--fs-small); color: var(--fg-soft); }
+  .start__go { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 700; font-size: var(--fs-small); }
+  .start__mail { font-weight: 700; color: var(--volt); overflow-wrap: anywhere; font-size: var(--fs-small); align-self: start; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .start__copy { color: var(--chalk); justify-self: start; }
+  .start__copy:hover { color: var(--volt); }
+  @media (max-width: 1000px) { .start__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) {
+    .start__grid { grid-template-columns: 1fr; gap: var(--s-4); }
     .start__body { display: none; }
-    .start__card--email .start__mail { grid-column: 2; }
-    .start__go, .start__copy { grid-column: 2; }
+    .start__card { grid-template-columns: auto 1fr; grid-template-rows: auto; align-items: center; padding: var(--s-4); gap: var(--s-2) var(--s-3); }
+    .start__go, .start__mail { grid-column: 2; min-height: 2.75rem; }
+    .start__icon { grid-row: span 2; width: 2.75rem; height: 2.75rem; }
+    .start :global(.start__sticker) { width: 5rem; top: auto; bottom: -1rem; }
+    .start__title { max-width: 11ch; }
   }
 </style>

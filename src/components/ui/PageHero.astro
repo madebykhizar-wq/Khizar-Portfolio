@@ -1,47 +1,49 @@
 ---
+/**
+ * Inner-page hero: breadcrumbs, a tilted sticker eyebrow, a giant kinetic
+ * title (letters rise on load, CSS only, so the LCP never waits for JS),
+ * the intro, and floating shapes in the section colour.
+ */
 import Breadcrumbs from './Breadcrumbs.astro';
+import Kinetic from '../kinetic/Kinetic.astro';
+import Shapes from '../kinetic/Shapes.astro';
+type Theme = 'chalk' | 'ink' | 'volt' | 'ultra' | 'pink';
 interface Props {
   eyebrow: string;
   title: string;
   intro?: string;
   crumbs?: { name: string; path: string }[];
+  /** Legacy: 'night' = ink. */
   tone?: 'paper' | 'night';
+  theme?: Theme;
   division?: 'brand' | 'digital' | 'growth';
+  shapes?: 'a' | 'b' | 'c' | false;
+  size?: 'lg' | 'md';
 }
-const { eyebrow, title, intro, crumbs, tone = 'paper', division } = Astro.props;
+const { eyebrow, title, intro, crumbs, tone, division, shapes = 'a', size = 'lg' } = Astro.props;
+const byDivision: Record<string, Theme> = { brand: 'volt', digital: 'ultra', growth: 'pink' };
+const theme: Theme = Astro.props.theme ?? (division ? byDivision[division] : tone === 'night' ? 'ink' : 'chalk');
 ---
-<section class:list={['page-hero', tone === 'night' && 'section--night']} data-division={division}>
-  <div class="container">
+<section class:list={['page-hero', `page-hero--${size}`]} data-theme={theme} data-division={division} data-pointer-zone>
+  {shapes && <Shapes set={shapes} />}
+  <div class="container page-hero__in">
     {crumbs && <Breadcrumbs items={crumbs} />}
-    <div class="page-hero__grid">
-      <p class="label page-hero__eyebrow" data-reveal>
-        {division ? <span class="div-chip" data-division={division}>{eyebrow}</span> : <><span class="dot" aria-hidden="true"></span>{eyebrow}</>}
-      </p>
-      <h1 class="page-hero__title" data-intro set:html={title} />
-      {intro && <p class="lead page-hero__intro" data-reveal style="--i:2">{intro}</p>}
-      <div class="page-hero__extra"><slot /></div>
-    </div>
+    <p class="tag page-hero__eyebrow" data-intro>
+      {division ? <span class="div-chip" data-division={division}>{eyebrow}</span> : eyebrow}
+    </p>
+    <Kinetic as="h1" html={title} mode="auto" class="page-hero__title" />
+    {intro && <p class="lead page-hero__intro" data-intro style="--i:3">{intro}</p>}
+    <div class="page-hero__extra"><slot /></div>
   </div>
-  <svg class="page-hero__marks" aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" /><path d="M20 4v32M4 20h32" stroke="currentColor" /></svg>
 </section>
 <style>
-  .page-hero { position: relative; padding-block: clamp(1.75rem, 1rem + 3vw, 4rem) clamp(2.5rem, 1.5rem + 4vw, 5.5rem); overflow: hidden; }
-  .page-hero.section--night { border-color: var(--night-line); }
-  .page-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
-  .page-hero__eyebrow { grid-column: 1 / -1; color: var(--vermilion-ink); }
-  .section--night .page-hero__eyebrow { color: var(--vermilion); }
-  .page-hero__title { grid-column: 1 / span 11; font-size: var(--fs-h1); }
-  /* Page titles are longer than the home headline: one step down on phones */
-  @media (max-width: 640px) { .page-hero__intro { font-size: var(--fs-body); } }
-  .page-hero__title :global(em) { color: var(--vermilion); }
-  .page-hero[data-division='digital'] .page-hero__title :global(em) { color: var(--cobalt); }
-  .page-hero[data-division='growth'] .page-hero__title :global(em) { color: var(--ochre-ink); }
-  .section--night.page-hero[data-division='growth'] .page-hero__title :global(em) { color: var(--ochre); }
-  .page-hero__intro { grid-column: 6 / span 6; max-width: 46ch; }
-  .page-hero__extra { grid-column: 1 / -1; }
+  .page-hero { position: relative; overflow: clip; padding-bottom: clamp(3rem, 2rem + 5vw, 7rem); }
+  .page-hero__in { position: relative; z-index: 1; display: grid; gap: var(--s-5); }
+  .page-hero__eyebrow { margin-top: var(--s-3); }
+  .page-hero__title { max-width: 16ch; }
+  .page-hero--lg .page-hero__title { font-size: clamp(2.9rem, 1.6rem + 6vw, 8.25rem); }
+  .page-hero--md .page-hero__title { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 6rem); max-width: 20ch; }
+  .page-hero__intro { max-width: 46ch; margin-left: auto; margin-right: clamp(0rem, 8vw, 10rem); }
   .page-hero__extra:empty { display: none; }
-  .page-hero__marks { position: absolute; right: var(--gutter); top: clamp(1.5rem, 1rem + 2vw, 3rem); width: 2.5rem; color: var(--line-strong); }
-  @media (max-width: 900px) {
-    .page-hero__title, .page-hero__intro { grid-column: 1 / -1; }
-  }
+  @media (max-width: 900px) { .page-hero__intro { margin: 0; } }
 </style>

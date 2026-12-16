@@ -1,0 +1,24 @@
+---
+/**
+ * Endless kinetic text band. Decorative duplicate copies are aria-hidden;
+ * the first copy is readable. Skew and speed follow scroll velocity
+ * (motion.ts). Tilted a couple of degrees like tape across the page.
+ */
+interface Props { items: readonly string[]; theme?: 'ink' | 'volt' | 'pink' | 'ultra' | 'chalk'; reverse?: boolean; tilt?: number; speed?: number; label?: string; }
+const { items, theme = 'ink', reverse = false, tilt = -2, speed = 36, label } = Astro.props;
+---
+<div class:list={['marq kmarq', reverse && 'marq--rev']} data-theme={theme} style={`--tilt:${tilt}deg;--marq-dur:${speed}s`} role={label ? 'region' : undefined} aria-label={label}>
+  <div class="marq__track">
+    {[0, 1].map((copy) => (
+      <div class="marq__skew" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map((t) => (<span class="kmarq__item">{t}<svg class="kmarq__star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l10 32 32-10-20 26 24 20-32 2 2 32-16-26-16 26 2-32-32-2 24-20L8 26l32 10z"/></svg></span>))}
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .kmarq { position: relative; z-index: 2; transform: rotate(var(--tilt)); margin-inline: -2vw; border-block: 3px solid var(--ink); padding-block: clamp(0.6rem, 0.4rem + 0.8vw, 1.1rem); }
+  .kmarq__item { display: inline-flex; align-items: center; gap: 0.5em; padding-right: 0.5em; font-family: var(--font-display); font-weight: 800; font-stretch: 78%; font-size: clamp(1.75rem, 1.1rem + 2.8vw, 4rem); line-height: 1; letter-spacing: -0.035em; text-transform: uppercase; }
+  .kmarq__star { width: 0.7em; height: 0.7em; fill: var(--accent); }
+  [data-theme='volt'] .kmarq__star, [data-theme='pink'] .kmarq__star { fill: var(--ink); }
+</style>

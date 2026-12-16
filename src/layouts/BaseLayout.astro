@@ -1,10 +1,10 @@
 ---
-// Type: Outfit (headings, labels, numbers) + Inter (body). No serif.
-import '@fontsource-variable/outfit';
-import '@fontsource-variable/inter';
+// Type: Bricolage Grotesque (display, weight + width axes) + DM Sans (text).
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/dm-sans/wght.css';
 import '../styles/global.css';
-import displayWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
-import bodyWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import displayWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
+import bodyWoff2 from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 
 import Seo from '../components/layout/Seo.astro';
 import Header from '../components/layout/Header.astro';
@@ -33,7 +33,7 @@ const fullSchema = [organization(), person(), website(), ...schema];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f3eee5" />
+    <meta name="theme-color" content="#120d26" />
     <meta name="format-detection" content="telephone=no" />
     <script is:inline>
       // Progressive enhancement flag. Reveal states only arm when JS runs and
@@ -60,8 +60,7 @@ const fullSchema = [organization(), person(), website(), ...schema];
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <canvas class="ambient" data-ambient aria-hidden="true"></canvas>
-    <div class="scroll-dieline" aria-hidden="true"></div>
+    <div class="scroll-bar" aria-hidden="true"></div>
     <Header />
     <main id="main" tabindex="-1">
       <slot />
@@ -71,10 +70,6 @@ const fullSchema = [organization(), person(), website(), ...schema];
     <CookieConsent />
     <script>
       import '../scripts/site';
-      // Ambient background loads after first paint so it never competes with content
-      const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 400));
-      idle(() => import('../scripts/ambient'));
-      idle(() => import('../scripts/interact'));
     </script>
   </body>
 </html>
