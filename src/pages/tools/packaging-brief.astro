@@ -48,22 +48,24 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
     title="Packaging strategy <em>before production.</em>"
     intro="Answer a few questions about your product and get a structured packaging brief: shelf strategy, front-of-pack hierarchy, production risks and a pre-print checklist. A useful starting point for your team, printer or designer."
     crumbs={crumbs}
+    theme="ultra"
+    size="md"
   />
 
-  <section class="section pb">
+  <section class="section pb" data-theme="chalk">
     <div class="container pb__grid">
       <aside class="pb__aside">
-        <p class="label label--muted">How it works</p>
+        <p class="tag">How it works</p>
         <ol role="list" class="pb__how">
-          <li><span class="label">01</span>Describe the product, format and market.</li>
-          <li><span class="label">02</span>The brief is drafted with AI assistance using MBK’s packaging framework.</li>
-          <li><span class="label">03</span>Copy or download it, and review it with a specialist before print.</li>
+          <li><span class="pb__n">01</span>Describe the product, format and market.</li>
+          <li><span class="pb__n">02</span>The brief is drafted with AI assistance using MBK’s packaging framework.</li>
+          <li><span class="pb__n">03</span>Copy or download it, and review it with a specialist before print.</li>
         </ol>
         <p class="pb__disc muted"><TriangleAlert class="icon" aria-hidden="true" /> AI-assisted guidance only. It is not legal, regulatory or print certification. Always confirm requirements with your compliance team and printer.</p>
       </aside>
 
       <div class="pb__main">
-        <form class="pb__form" novalidate data-pb-form>
+        <form class="pb__form pop" novalidate data-pb-form>
           <div class="pb__step"><span class="pb__num">1</span><h2 class="h4">Product &amp; format</h2></div>
           <div class="pb__row">
             <div class="field">
@@ -113,15 +115,15 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
           </div>
 
           <p class="field__error pb__err" role="alert" data-pb-error></p>
-          <button type="submit" class="btn btn--accent" data-pb-submit>Generate packaging brief <ArrowUpRight class="icon" aria-hidden="true" /></button>
+          <button type="submit" class="btn" data-pb-submit>Generate packaging brief <ArrowUpRight class="icon" aria-hidden="true" /></button>
         </form>
 
         <div class="pb__loading" data-pb-loading hidden role="status" aria-live="polite">
-          <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="22" /><path d="M40 8v64M8 40h64" /></svg>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3l9 30 31-11-19 27 27 17-32 3 3 32-19-25-19 25 3-32-32-3 27-17L10 22l31 11z" /></svg>
           <p data-pb-stage>Reviewing shelf context…</p>
         </div>
 
-        <article class="pb__result" data-pb-result hidden tabindex="-1" aria-labelledby="resProductName">
+        <article class="pb__result pop" data-pb-result hidden tabindex="-1" aria-labelledby="resProductName">
           <header class="pb__rhead">
             <p class="label label--muted">Packaging intelligence brief</p>
             <h2 id="resProductName" class="h2"></h2>
@@ -156,48 +158,47 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
 <style>
   .pb__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .pb__aside { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-  .pb__how { display: grid; }
-  .pb__how li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-4) 0; }
-  .pb__how .label { color: var(--vermilion-ink); }
-  .pb__disc { display: flex; gap: 0.6rem; font-size: var(--fs-small); padding: var(--s-4); border: 1px dashed var(--line-strong); }
-  .pb__disc :global(.icon) { color: var(--ochre-ink); margin-top: 0.15rem; }
+  .pb__how { display: grid; border-top: 3px solid var(--ink); }
+  .pb__how li { display: grid; grid-template-columns: 3rem 1fr; padding: var(--s-4) 0; border-bottom: 2px solid var(--rule); font-weight: 500; }
+  .pb__n { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-subhead); line-height: 1; color: var(--ultra); }
+  .pb__disc { display: flex; gap: 0.6rem; font-size: var(--fs-small); padding: var(--s-4); border: 2px dashed var(--ink); border-radius: var(--radius-m); background: var(--volt); color: var(--ink); }
+  .pb__disc :global(.icon) { margin-top: 0.15rem; }
   .pb__main { grid-column: 6 / -1; }
-  .pb__form { display: grid; gap: var(--s-5); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--line-strong); background: var(--paper-2); }
+  .pb__form { display: grid; gap: var(--s-5); padding: clamp(1.25rem, 0.8rem + 2vw, 3rem); border-radius: var(--radius-l) !important; box-shadow: var(--shadow-pop-lg) !important; }
   .pb__form[hidden] { display: none; }
   .pb__step { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-3); }
   .pb__step:first-child { padding-top: 0; }
-  .pb__num { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--fs-small); }
+  .pb__step h2 { font-family: var(--font-display); font-weight: 800; font-stretch: 88%; font-size: var(--fs-subhead); }
+  .pb__num { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: var(--ink); border: 2px solid var(--ink); font-weight: 800; transform: rotate(-8deg); }
   .pb__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
   .pb__claims { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-3); min-width: 0; }
   .pb__claims legend { margin-bottom: 0.6rem; }
-  .pb__loading { display: grid; place-items: center; gap: var(--s-4); padding: var(--s-9) var(--s-5); border: 1px solid var(--line-strong); text-align: center; }
+  .pb__loading { display: grid; place-items: center; gap: var(--s-4); padding: var(--s-8) var(--s-5); border: 3px solid var(--ink); border-radius: var(--radius-l); background: var(--volt); text-align: center; font-weight: 700; }
   .pb__loading[hidden] { display: none; }
-  .pb__loading svg { width: 4rem; }
-  .pb__loading circle, .pb__loading path { fill: none; stroke: var(--vermilion); stroke-width: 1.5; }
+  .pb__loading svg { width: 5rem; }
+  .pb__loading path { fill: var(--pink); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
   @media (prefers-reduced-motion: no-preference) { .pb__loading svg { animation: spin 2.4s linear infinite; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .pb__result { display: grid; gap: var(--s-6); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--ink); }
+  .pb__result { display: grid; gap: var(--s-5); padding: clamp(1.25rem, 0.8rem + 2vw, 3rem); border-radius: var(--radius-l) !important; box-shadow: var(--shadow-pop-lg) !important; }
   .pb__result[hidden] { display: none; }
-  .pb__result section { display: grid; gap: var(--s-3); padding-top: var(--s-5); }
-  .pb__result h3.label { color: var(--vermilion-ink); }
-  .pb__rhead :global(.tags li) { font-size: var(--fs-small); }
+  .pb__result section { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 2px solid var(--rule); }
+  .pb__result h3.label { color: var(--ultra); }
   .pb__rhead { display: grid; gap: var(--s-3); }
-  .pb__big { font-family: var(--font-display); font-size: var(--fs-subhead); line-height: 1.4; }
+  .pb__big { font-family: var(--font-display); font-weight: 700; font-stretch: 90%; font-size: var(--fs-subhead); line-height: 1.25; }
   .pb__ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
   .pb__two { grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
   .pb__two > div { display: grid; gap: var(--s-3); align-content: start; }
   .pb__pdp, .pb__check { display: grid; gap: 0.5rem; }
-  .pb__pdp :global(li), .pb__check :global(li) { padding: var(--s-4); background: var(--paper-2); display: grid; gap: 0.25rem; }
+  .pb__pdp :global(li), .pb__check :global(li) { padding: var(--s-4); background: var(--chalk-2); border-radius: var(--radius-m); display: grid; gap: 0.25rem; }
   .pb__check :global(li) { grid-template-columns: auto 1fr; column-gap: 0.75rem; }
-  .pb__check :global(input) { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--vermilion); }
+  .pb__check :global(input) { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: var(--ultra); }
   .pb__risks { display: grid; gap: 0.6rem; }
-  .pb__risks > :global(div) { padding: var(--s-4); border-left: 3px solid var(--ochre); background: var(--paper-2); display: grid; gap: 0.25rem; }
+  .pb__risks > :global(div) { padding: var(--s-4); border-left: 4px solid var(--pink); border-radius: 0 var(--radius-m) var(--radius-m) 0; background: var(--chalk-2); display: grid; gap: 0.25rem; }
   .pb__discl { font-size: var(--fs-small); }
   .pb__actions { padding-top: var(--s-5); }
   @media (max-width: 960px) {
     .pb__aside, .pb__main { grid-column: 1 / -1; position: static; }
   }
-  @media (max-width: 600px) { .pb__row, .pb__two { grid-template-columns: 1fr; } .pb__result { box-shadow: 5px 5px 0 var(--ink); } }
+  @media (max-width: 600px) { .pb__row, .pb__two { grid-template-columns: 1fr; } }
 </style>
 
 <script>

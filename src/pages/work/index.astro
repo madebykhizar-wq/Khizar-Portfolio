@@ -2,6 +2,8 @@
 import { ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
+import ProjectCard from '../../components/ui/ProjectCard.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
 import WorkIndex from '../../components/work/WorkIndex.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import { getProjects } from '../../lib/projects';
@@ -14,17 +16,25 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }];
 
 // Case studies first, then the archive, each in editorial order.
 const all = await getProjects();
+const cases = all.filter((p) => p.entry.data.caseStudy);
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/work', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
-  <PageHero eyebrow="Selected work" title="Work that had to hold up <em>off the screen.</em>" intro="Identity systems, guidelines, logo design and campaign creative. Every project here is real; where details are limited, we say so rather than fill the gaps." crumbs={crumbs} />
+  <PageHero eyebrow="Selected work" title="Work that had to hold up <em>off the screen.</em>" intro="Identity systems, guidelines, logo design and campaign creative. Every project here is real; where details are limited, we say so rather than fill the gaps." crumbs={crumbs} theme="volt" />
 
-  <section class="section windex-sec" aria-labelledby="index-title">
+  <section class="section" data-theme="chalk" aria-labelledby="cases-title">
+    <div class="container">
+      <SectionHead slug="Case studies" index={String(cases.length).padStart(2, '0')} title="The full <em>stories.</em>" id="cases-title" />
+      <div class="wcases">{cases.map((p, i) => <ProjectCard project={p} index={i} size={i === 0 ? 'lg' : 'md'} eager={i === 0} headingLevel="h3" />)}</div>
+    </div>
+  </section>
+
+  <section class="section windex-sec" data-theme="ink" aria-labelledby="index-title">
     <div class="container">
       <WorkIndex projects={ordered} filters />
 
       <div class="wmore">
-        <a class="btn btn--ghost" href={SITE.social.behance} target="_blank" rel="noopener">Full portfolio on Behance <ArrowUpRight class="icon" aria-hidden="true" /></a>
+        <a class="btn" href={SITE.social.behance} target="_blank" rel="noopener">Full portfolio on Behance <ArrowUpRight class="icon" aria-hidden="true" /></a>
       </div>
     </div>
   </section>
@@ -33,6 +43,9 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 </BaseLayout>
 
 <style>
-  .windex-sec { padding-top: var(--s-6); }
+  .wcases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); align-items: start; }
+  .wcases > :global(:first-child) { grid-column: 1 / -1; }
+  .wcases > :global(:nth-child(odd):not(:first-child)) { margin-top: var(--s-8); }
   .wmore { margin-top: var(--s-7); display: flex; justify-content: center; }
+  @media (max-width: 760px) { .wcases { grid-template-columns: 1fr; } .wcases > :global(:nth-child(odd):not(:first-child)) { margin-top: 0; } }
 </style>

@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Kinetic from '../../components/kinetic/Kinetic.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import { DIVISIONS, SERVICES } from '../../data/services';
@@ -21,6 +22,8 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insight
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const division = DIVISIONS.find((x) => x.key === d.division)!;
 const services = division.services.map((s) => SERVICES.find((x) => x.slug === s)!);
+const theme = ({ brand: 'volt', digital: 'ultra', growth: 'pink' } as const)[d.division];
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const article = {
   '@type': 'Article',
   '@id': `${SITE.url}${path}#article`,
@@ -37,37 +40,47 @@ const article = {
 ---
 <BaseLayout title={title} description={d.description} type="article" published={d.published} schema={[webPage(path, d.title, d.description), article, breadcrumbs(crumbs)]}>
   <article class="art">
-    <header class="container art__head">
-      <Breadcrumbs items={crumbs} />
-      <p class="div-chip art__chip" data-division={d.division}>{d.topic}</p>
-      <h1 class="art__title" data-reveal-lines>{d.title}</h1>
-      <p class="lead art__lead">{d.description}</p>
-      <p class="label label--muted art__meta">By Khizar Hayat · <time datetime={d.published.toISOString()}>{fmt(d.published)}</time> · {d.readingTime}</p>
+    <header class="art__head" data-theme={theme}>
+      <div class="container art__head-in">
+        <Breadcrumbs items={crumbs} />
+        <p class="tag art__chip" data-intro><span class="div-chip" data-division={d.division}>{d.topic}</span></p>
+        <Kinetic as="h1" html={esc(d.title)} mode="auto" class="art__title" />
+        <p class="lead art__lead" data-intro style="--i:3">{d.description}</p>
+        <p class="art__meta" data-intro style="--i:4">By Khizar Hayat · <time datetime={d.published.toISOString()}>{fmt(d.published)}</time> · {d.readingTime}</p>
+      </div>
     </header>
-    <div class="container art__body">
-      <div class="prose"><Content /></div>
-      <aside class="art__aside">
-        <p class="label label--muted">Related services</p>
-        <ul role="list">
-          {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
-        </ul>
-        <a class="btn btn--accent" href="/contact">Discuss a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
-      </aside>
+    <div class="art__wrap" data-theme="chalk">
+      <div class="container art__body">
+        <div class="prose"><Content /></div>
+        <aside class="art__aside">
+          <div class="art__box pop">
+            <p class="tag">Related services</p>
+            <ul role="list">
+              {services.map((s) => <li><a class="link" href={`/services/${s.slug}`}>{s.name} <ArrowUpRight class="icon" aria-hidden="true" /></a></li>)}
+            </ul>
+            <a class="btn btn--sm" href="/contact">Discuss a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
+          </div>
+        </aside>
+      </div>
     </div>
   </article>
   <CtaBand />
 </BaseLayout>
 <style>
-  .art__head { display: grid; gap: var(--s-4); padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--s-7); }
-  .art__chip { margin-top: var(--s-6); }
-  .art__title { font-size: var(--fs-h1); max-width: 18ch; }
+  .art__head { padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+  .art__head-in { display: grid; gap: var(--s-5); justify-items: start; }
+  .art__title { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 6.5rem); max-width: 18ch; }
   .art__lead { max-width: 52ch; }
-  .art__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); padding-block: var(--s-8) var(--section); }
-  .art__body .prose { grid-column: 1 / span 8; }
-  .art__aside { grid-column: 10 / -1; display: grid; gap: var(--s-4); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-  .art__aside ul { display: grid; gap: 0.6rem; }
+  .art__meta { font-weight: 700; font-size: var(--fs-small); }
+  .art__wrap { padding-block: var(--section); }
+  .art__body { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s-7) clamp(2rem, 6vw, 7rem); align-items: start; }
+  .art__body .prose { font-size: var(--fs-lead); }
+  .art__body .prose :global(p:first-of-type) { font-size: 1.15em; font-weight: 500; }
+  .art__aside { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .art__box { display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-5); background: var(--volt) !important; }
+  .art__box ul { display: grid; }
   @media (max-width: 960px) {
-    .art__body .prose, .art__aside { grid-column: 1 / -1; }
+    .art__body { grid-template-columns: 1fr; }
     .art__aside { position: static; }
   }
 </style>

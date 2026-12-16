@@ -19,11 +19,11 @@ const others = [
 ].filter((o) => o.path !== path);
 ---
 <BaseLayout title={title} description={description} schema={[webPage(path, title, description), breadcrumbs(crumbs)]}>
-  <PageHero eyebrow={`Legal · Updated ${updated}`} title={heading} intro={description} crumbs={crumbs} />
-  <section class="section">
+  <PageHero eyebrow={`Legal · Updated ${updated}`} title={heading} intro={description} crumbs={crumbs} theme="ink" size="md" shapes="c" />
+  <section class="section" data-theme="chalk">
     <div class="container legal">
       <aside class="legal__aside">
-        <p class="label label--muted">Also see</p>
+        <p class="tag">Also see</p>
         <ul role="list">{others.map((o) => <li><a class="link" href={o.path}>{o.name}</a></li>)}</ul>
         <p class="legal__note">Draft for review. Please confirm these details with a qualified adviser before treating them as final legal text.</p>
       </aside>
@@ -34,9 +34,10 @@ const others = [
 <style>
   .legal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
   .legal__aside { grid-column: 1 / span 3; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-  .legal__aside ul { display: grid; gap: 0.4rem; }
-  .legal__note { font-size: var(--fs-small); padding: var(--s-4); border: 1px dashed var(--line-strong); margin-top: var(--s-4); }
+  .legal__aside ul { display: grid; }
+  .legal__note { font-size: var(--fs-small); padding: var(--s-4); border: 2px dashed var(--ink); border-radius: var(--radius-m); background: var(--volt); margin-top: var(--s-4); }
   .legal__body { grid-column: 5 / -1; }
+  .legal__body :global(h2) { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem); }
   .legal__body :global(h2:first-child) { margin-top: 0; }
   @media (max-width: 860px) { .legal__aside, .legal__body { grid-column: 1 / -1; position: static; } }
 </style>
