@@ -71,7 +71,7 @@ const tones = ['pink', 'ultra', 'ink', 'pink', 'ultra'];
 
   .hh-title { font-size: clamp(3.3rem, 0.4rem + 8.2vw, 8.5rem); line-height: 0.86; position: relative; z-index: 2; }
   @media (max-width: 760px) { .hh-title :global(br) { display: none; } }
-  .hh-title :global(em) { color: var(--chalk); background: var(--ultra); }
+  .hh-title { --em-fg: var(--chalk); --em-bg: var(--ultra); }
 
   .hh-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); }
   .hh-make { font-family: var(--font-display); font-weight: 750; font-stretch: 88%; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.025em; }
@@ -105,8 +105,8 @@ const tones = ['pink', 'ultra', 'ink', 'pink', 'ultra'];
   .hh-shape svg { width: 100%; height: auto; overflow: visible; }
   .hh-shape--blob { width: clamp(7rem, 4rem + 14vw, 21rem); right: -3%; top: 14%; }
   .hh-shape--star { width: clamp(4.5rem, 3rem + 7vw, 11rem); right: 20%; top: 12%; }
-  .hh-shape--ring { width: clamp(3rem, 2rem + 4vw, 6.5rem); right: 30%; bottom: 30%; }
-  .hh-shape--pill { right: 6%; bottom: 36%; }
+  .hh-shape--ring { width: clamp(3rem, 2rem + 3vw, 5rem); right: 42%; top: 15%; }
+  .hh-shape--pill { right: 25%; top: 36%; }
   .hh-pill { display: inline-block; padding: 0.5em 1em; border-radius: var(--radius-pill); background: var(--chalk); border: 2px solid var(--ink); box-shadow: 4px 4px 0 0 var(--ink); font-weight: 800; font-size: var(--fs-small); transform: rotate(8deg); white-space: nowrap; }
   .hh-orbit { position: absolute; right: 9%; top: 26%; width: clamp(8rem, 6rem + 10vw, 18rem); aspect-ratio: 1; border: 2px dashed rgb(var(--ink-rgb) / 0.35); border-radius: 50%; }
   .hh-orbit i { position: absolute; left: 50%; top: -0.6rem; width: 1.2rem; height: 1.2rem; margin-left: -0.6rem; border-radius: 50%; border: 2px solid var(--ink); }
@@ -120,16 +120,17 @@ const tones = ['pink', 'ultra', 'ink', 'pink', 'ultra'];
   .hh-orbit i:nth-child(2) { left: 6.7%; top: 75%; }
   .hh-orbit i:nth-child(3) { left: 93.3%; top: 75%; }
 
-  .home-hero :global(.hh-sticker) { position: absolute; z-index: 3; right: clamp(1rem, 4vw, 5rem); bottom: clamp(7rem, 4rem + 8vw, 12rem); width: clamp(6rem, 4rem + 6vw, 10.5rem); }
+  .home-hero :global(.hh-sticker) { position: absolute; z-index: 1; right: calc(9% + clamp(8rem, 6rem + 10vw, 18rem) / 2 - clamp(3.5rem, 2.5rem + 3vw, 5.5rem)); top: calc(26% + clamp(8rem, 6rem + 10vw, 18rem) / 2 - clamp(3.5rem, 2.5rem + 3vw, 5.5rem)); width: clamp(7rem, 5rem + 6vw, 11rem); }
   .hh-down { position: absolute; z-index: 3; left: 50%; bottom: 1.25rem; margin-left: -1.5rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--ink); color: var(--volt); }
   @media (prefers-reduced-motion: no-preference) { .hh-down { animation: float-a 2.4s ease-in-out infinite; } }
 
   @media (max-width: 1100px) {
-    .hh-orbit, .hh-shape--ring, .hh-shape--pill { display: none; }
+    .hh-orbit, .hh-shape--ring, .hh-shape--pill, .home-hero :global(.hh-sticker) { display: none; }
     .hh-shape--star { right: 4%; top: auto; bottom: 30%; }
   }
   @media (max-width: 760px) {
-    .home-hero { min-height: auto; padding-bottom: 4.5rem; }
+    .home-hero { min-height: auto; padding-bottom: 3rem; }
+    .hh-title { line-height: 0.9; }
     .hh-proof { grid-template-columns: 1fr 1fr; }
     .hh-shape--blob { width: 7rem; right: -2.5rem; top: 5.5rem; }
     .hh-shape--star { width: 4rem; right: 1rem; bottom: auto; top: 46%; }

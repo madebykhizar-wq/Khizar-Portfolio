@@ -7,7 +7,7 @@
 interface Props { items: readonly string[]; theme?: 'ink' | 'volt' | 'pink' | 'ultra' | 'chalk'; reverse?: boolean; tilt?: number; speed?: number; label?: string; }
 const { items, theme = 'ink', reverse = false, tilt = -2, speed = 36, label } = Astro.props;
 ---
-<div class:list={['marq kmarq', reverse && 'marq--rev']} data-theme={theme} style={`--tilt:${tilt}deg;--marq-dur:${speed}s`} role={label ? 'region' : undefined} aria-label={label}>
+<div class="kmarq-wrap"><div class:list={['marq kmarq', reverse && 'marq--rev']} data-theme={theme} style={`--tilt:${tilt}deg;--marq-dur:${speed}s`} role={label ? 'region' : undefined} aria-label={label}>
   <div class="marq__track">
     {[0, 1].map((copy) => (
       <div class="marq__skew" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -15,8 +15,9 @@ const { items, theme = 'ink', reverse = false, tilt = -2, speed = 36, label } = 
       </div>
     ))}
   </div>
-</div>
+</div></div>
 <style>
+  .kmarq-wrap { overflow: clip; padding-block: 1.25rem; margin-block: -1.25rem; position: relative; z-index: 2; pointer-events: none; }
   .kmarq { position: relative; z-index: 2; transform: rotate(var(--tilt)); margin-inline: -2vw; border-block: 3px solid var(--ink); padding-block: clamp(0.6rem, 0.4rem + 0.8vw, 1.1rem); }
   .kmarq__item { display: inline-flex; align-items: center; gap: 0.5em; padding-right: 0.5em; font-family: var(--font-display); font-weight: 800; font-stretch: 78%; font-size: clamp(1.75rem, 1.1rem + 2.8vw, 4rem); line-height: 1; letter-spacing: -0.035em; text-transform: uppercase; }
   .kmarq__star { width: 0.7em; height: 0.7em; fill: var(--accent); }

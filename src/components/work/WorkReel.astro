@@ -64,14 +64,14 @@ const tones = ['pink', 'volt', 'ultra', 'chalk', 'pink'];
   .reel__list::-webkit-scrollbar { display: none; }
   .reel__item { flex: none; width: min(80vw, 26rem); scroll-snap-align: start; }
   .reel__card {
-    display: grid; height: 100%; text-decoration: none; background: var(--bg); color: var(--fg);
+    display: grid; grid-template-rows: auto 1fr; height: 100%; text-decoration: none; background: var(--bg); color: var(--fg);
     border: 3px solid var(--chalk); border-radius: var(--radius-l); overflow: hidden;
     box-shadow: 8px 8px 0 0 var(--volt);
     transition: transform 500ms var(--ease-spring), box-shadow 500ms var(--ease-spring);
   }
   .reel__card:hover, .reel__card:focus-visible { transform: translate(-4px, -4px) rotate(-1deg); box-shadow: 14px 14px 0 0 var(--pink); }
-  .reel__media { display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--ink-2); }
-  .reel__media :global(img), .reel__media :global(picture) { display: block; width: 100%; height: 100%; }
+  .reel__media { position: relative; display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--ink-2); }
+  .reel__media :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
   .reel__media :global(img) { transition: transform 1.2s var(--ease-out); }
   .reel__card:hover .reel__media :global(img) { transform: scale(1.08); }
   .reel__cap { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem var(--s-3); align-items: baseline; padding: var(--s-4) var(--s-5) var(--s-5); border-top: 3px solid var(--chalk); }

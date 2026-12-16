@@ -59,7 +59,7 @@ const isHeading = /^h[1-6]$/.test(Tag);
 <Tag class:list={['kt', modeClass, cls]} id={id} aria-label={isHeading ? plain : undefined} {...rest}>
   {!isHeading && <span class="visually-hidden">{plain}</span>}
   {segs.map((s) => {
-    if (s.type === 'br') return <br />;
+    if (s.type === 'br') return <Fragment>{' '}<br /></Fragment>;
     const inner = s.words.map((w) =>
       w === ' ' ? ' ' : (
         <span class="kt-w" aria-hidden="true">{w.chars.map((x) => <span class="kt-c" style={`--c:${x.i}`}>{x.ch}</span>)}</span>

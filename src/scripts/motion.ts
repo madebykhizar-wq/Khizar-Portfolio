@@ -149,7 +149,7 @@ function initGrowIn() {
   document.querySelectorAll<HTMLElement>('[data-grow-in]').forEach((el) => {
     gsap.fromTo(
       el,
-      { clipPath: 'inset(0% 5% 0% 5% round 48px 48px 0px 0px)' },
+      { clipPath: 'inset(0% 3% 0% 3% round 48px 48px 0px 0px)' },
       {
         clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
         ease: 'none',

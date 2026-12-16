@@ -84,7 +84,7 @@ const principles = [
     </div>
   </section>
 
-  <section class="section" data-theme="chalk" aria-labelledby="how-title">
+  <section class="section ab-how-sec" data-theme="chalk" aria-labelledby="how-title">
     <div class="container ab-how">
       <div class="ab-how__copy">
         <SectionHead slug="How MBK works" title="Founder-led. <em>Specialist-supported.</em>" id="how-title" />
@@ -152,7 +152,8 @@ const principles = [
   .ab-how__copy :global(.section-head) { margin-bottom: 0; }
   .ab-how__copy :global(.section-head__title) { grid-column: 1 / -1; }
   .ab-how__note { font-size: var(--fs-small); }
-  .ab-how__diagram { position: relative; aspect-ratio: 1; width: min(100%, 26rem); margin-inline: auto; }
+  .ab-how-sec { overflow: clip; }
+  .ab-how__diagram { position: relative; aspect-ratio: 1; width: min(78%, 24rem); margin: 3rem auto; }
   .ab-orb { position: absolute; display: grid; place-items: center; text-align: center; border: 3px solid var(--ink); border-radius: 50%; font-family: var(--font-display); font-weight: 800; font-stretch: 85%; line-height: 1; }
   .ab-orb--core { inset: 27%; background: var(--volt); font-size: clamp(1.4rem, 1rem + 1.5vw, 2.2rem); box-shadow: var(--shadow-pop); align-content: center; gap: 0.3rem; }
   .ab-orb--core small { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.05em; }

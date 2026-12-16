@@ -61,10 +61,14 @@ loud on purpose, but every colour pairing is chosen for contrast first.
 | `--ultra` | `#4423FF` | Section colour, links on light | chalk 6.6:1 · volt 6.2:1 (never ink or pink on it) |
 | `--pink` | `#FF5CC8` | Section colour, stickers | ink only (6.9:1); never as text on chalk |
 
-- Each section declares one theme (`data-theme="ink|chalk|volt|ultra|pink"`). With JavaScript and
-  motion on, a fixed colour stage behind the page cross-fades to the theme of whichever section
-  is in the middle of the screen. Without JS, or with reduced motion, every section simply paints
-  its own background, so the page looks the same, just without the fade.
+- Each section declares one theme (`data-theme="ink|chalk|volt|ultra|pink"`) and always paints its
+  own background, so text contrast never depends on JavaScript or on an animation finishing.
+  The colour shifts on scroll are built from motion that respects that rule:
+  colour blocks enter as rounded panels that grow to full bleed (`clip-path`, scrubbed), the
+  three division panels on the home page stack as sticky colour sheets, the header pill flips
+  between ink and chalk to match the section underneath it, and tilted marquee "tape" crosses
+  each colour change. (A fixed cross-fading colour stage was considered and rejected: while it
+  fades, text from the previous section sits on the wrong colour and fails contrast.)
 - Divisions are colour-coded: Brand = volt, Digital = ultra, Growth = pink.
 - No gradients on text, no low-contrast "ghost" type.
 
@@ -97,7 +101,7 @@ mega (hero / footer) up to ~15vw.
 |---|---|---|
 | Kinetic split-letter headlines | Every h1, section titles | Letters split by JS (text stays real in the DOM, `aria-label` on the parent), rise from a mask with a 25ms stagger, `expo.out` |
 | Hero motion graphic | Home | Looping SVG/CSS: orbiting shapes, spinning sticker, a word rotator that cycles what MBK makes |
-| Scroll colour shift | All pages | Fixed colour stage, opacity cross-fade per section theme (ScrollTrigger) |
+| Scroll colour shift | All pages | Colour panels grow to full bleed (`clip-path` scrub), sticky stacked division panels, header follows the section colour |
 | Velocity skew | Marquees, big headings | Scroll velocity adds skew/speed to marquees (transform only) |
 | Horizontal work reel | Home | Pinned and scrubbed on ≥1024px; native scroll-snap swipe on phones |
 | Elastic hovers | Buttons, cards, nav | Overshoot transitions; letters of nav links jump in a wave |
@@ -106,7 +110,7 @@ mega (hero / footer) up to ~15vw.
 | Counters | Proof numbers | Count up once when visible |
 | Page transition | All pages | Native cross-document View Transitions: volt cover wipes up |
 
-**Rules:** only `transform`, `opacity` and `clip-path` are animated. Hidden starting states exist
+**Rules:** entrance, scroll and looping animations use only `transform`, `opacity` and `clip-path`. Hover states also change colours and the hard offset shadow (single-element paint, user-triggered). Hidden starting states exist
 only under `html.js-motion` (set in the head, never under `prefers-reduced-motion`, removed by a
 failsafe if the module never loads), so all content is readable without JS. No WebGL, no
 preloader. JS budget ≤ 120KB gzip (GSAP + ScrollTrigger + Lenis ≈ 50KB).
