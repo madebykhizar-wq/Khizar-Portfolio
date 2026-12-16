@@ -25,19 +25,17 @@ const { eyebrow, title, intro, crumbs, index } = Astro.props;
     <h1 class="h1 phero__title" data-reveal-lines set:html={title} />
     <div class="phero__foot">
       <span class="phero__rule" data-rule aria-hidden="true"></span>
-      {intro && <p class="lead phero__intro" data-intro style="--i:3">{intro}</p>}
+      {intro && <p class="lead phero__intro" data-intro="lift" style="--i:3">{intro}</p>}
       <div class="phero__extra" data-intro style="--i:4"><slot /></div>
     </div>
   </div>
 </section>
 <style>
   .phero { padding-top: calc(var(--header-h) + var(--s-4)); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
-  .phero__top .idx { background: var(--lime); color: var(--black); padding: 0.15em 0.4em; }
-  .phero__top .idx::before, .phero__top .idx::after { content: none; }
-  .phero__top { display: flex; gap: var(--s-4); margin-top: clamp(2rem, 1rem + 5vw, 6rem); margin-bottom: var(--s-5); }
+    .phero__top { display: flex; gap: var(--s-4); margin-top: clamp(2rem, 1rem + 5vw, 6rem); margin-bottom: var(--s-5); }
   .phero__title { max-width: 14ch; }
   .phero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
-  .phero__rule { grid-column: 1 / -1; height: 3px; background: linear-gradient(90deg, var(--orange) 0 33.33%, var(--blue) 0 66.66%, var(--lime) 0); }
+  .phero__rule { grid-column: 1 / -1; height: 1px; background: currentColor; }
   .phero__intro { grid-column: 6 / -1; max-width: 40ch; }
   .phero__extra { grid-column: 6 / -1; }
   .phero__extra:empty { display: none; }

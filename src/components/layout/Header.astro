@@ -175,8 +175,8 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .mmenu__list li { border-bottom: 1px solid var(--rule); }
   .mmenu__list a { display: flex; align-items: baseline; gap: var(--s-4); padding-block: 0.6rem; min-height: 44px; }
   .mmenu__name { font-stretch: var(--wide); font-size: clamp(1.875rem, 8vw, 4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
-  .mmenu__list a[aria-current='page'] .mmenu__name { font-weight: 300; font-stretch: 100%; color: var(--lime); }
-  .mmenu__list a:hover .mmenu__name { color: var(--lime); }
+  .mmenu__list a[aria-current='page'] .mmenu__name { font-weight: 300; font-stretch: 100%; }
+  .mmenu__list a:hover .mmenu__name, .mmenu__list a:active .mmenu__name { color: var(--lime); }
   .mmenu.is-open .mmenu__list li { animation: intro-rise 0.8s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms + 200ms); }
   .mmenu__services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .mmenu__services ul { margin-top: var(--s-2); }

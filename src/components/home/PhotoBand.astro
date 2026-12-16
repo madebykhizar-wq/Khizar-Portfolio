@@ -40,10 +40,11 @@ const pair = [
 <style>
   .pband { padding-bottom: var(--section); }
   .pband__hero { position: relative; display: block; }
+  .pband__hero:hover .pband__chip, .pband__hero:active .pband__chip { background: var(--lime); }
   .pband__frame { height: clamp(26rem, 92vh, 62rem); }
   .pband__par { position: absolute; inset: 0; }
   .pband__cap { position: absolute; left: 0; right: 0; bottom: var(--s-5); display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
-  .pband__chip { background: var(--lime); color: var(--black); padding: 0.55rem 0.8rem; }
+  .pband__chip { background: var(--white); color: var(--black); padding: 0.55rem 0.8rem; }
   .pband__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: var(--col-gap); }
   .pband__fig { display: grid; gap: var(--s-3); align-self: start; }
   .pband__fig--0 { grid-column: 1 / span 7; }

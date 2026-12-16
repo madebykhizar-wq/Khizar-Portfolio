@@ -48,7 +48,7 @@ const steps = [
         <div class="ct__intro">
           <p class="label ct__eyebrow"><span class="idx">C</span> Start a project</p>
           <h1 class="h1 ct__title" data-reveal-lines>Tell us what <em>you’re building.</em></h1>
-          <p class="lead" data-intro style="--i:3">Share a few details and you will hear back from Khizar directly, not a sales team.</p>
+          <p class="lead" data-intro="lift" style="--i:3">Share a few details and you will hear back from Khizar directly, not a sales team.</p>
 
           <ol role="list" class="ct__steps" data-reveal>
             {steps.map((s, i) => (
@@ -184,7 +184,8 @@ const steps = [
   .ct__intent-opt { display: grid; gap: 0.2rem; text-align: left; padding: var(--s-4); min-height: 44px; transition: background var(--dur-1), color var(--dur-1); }
   .ct__intent-opt + .ct__intent-opt { border-left: 1px solid var(--fg); }
   .ct__intent-opt:hover { background: var(--grey-light); }
-  .ct__intent-opt[aria-checked='true'] { background: var(--blue); color: var(--white); }
+  .ct__intent-opt[aria-checked='true'] { background: var(--fg); color: var(--bg); }
+  .ct__intent-opt[aria-checked='true']:hover { background: var(--blue); color: var(--white); }
   .ct__intent-name { font-weight: 600; }
   .ct__intent-sub { font-size: var(--fs-small); opacity: 0.75; }
   .ct__intent-note { font-size: var(--fs-small); padding: var(--s-3) var(--s-4); border-left: 2px solid var(--fg); }
@@ -200,7 +201,7 @@ const steps = [
   .ct__privacy a, .ct__status a { text-decoration: underline; text-underline-offset: 0.2em; }
   .ct__status:empty { display: none; }
   .ct__status { padding: var(--s-4); border: 1px solid var(--fg); font-size: var(--fs-small); }
-  .ct__status[data-kind='success'] { background: var(--lime); color: var(--black); border-color: var(--black); }
+  .ct__status[data-kind='success'] { background: var(--fg); color: var(--bg); }
   .ct__status[data-kind='error'] { border-width: 2px; border-style: dashed; }
   .ct__noscript { padding: var(--s-4); border: 1px solid var(--fg); }
   .ct__noscript a { text-decoration: underline; }

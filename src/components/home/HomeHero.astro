@@ -33,7 +33,7 @@ const proof = PROOF.map((p) => {
     </h1>
 
     <div class="hero__row" data-hero-fade>
-      <p class="hero__makes" data-intro style="--i:4">
+      <p class="hero__makes" data-intro="lift" style="--i:2">
         <span class="label label--muted">We make</span>
         <span class="rot" data-rotator aria-hidden="true">
           {makes.map((m) => <span data-rotator-item>{m}</span>)}
@@ -41,13 +41,13 @@ const proof = PROOF.map((p) => {
         <span class="visually-hidden">{makes.join(', ')}</span>
         <span class="hero__for">for established businesses, built to win buyers.</span>
       </p>
-      <div class="btn-row hero__ctas" data-intro style="--i:5">
+      <div class="btn-row hero__ctas" data-intro style="--i:3">
         <a href="/contact" class="btn" data-cta="hero_start_project">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
         <a href="/work" class="btn btn--ghost" data-cta="hero_explore_work">See the work</a>
       </div>
     </div>
 
-    <ul role="list" class="hero__proof" data-intro style="--i:6">
+    <ul role="list" class="hero__proof" data-intro style="--i:4">
       {proof.map((p) => (
         <li>
           <span class="hero__num">{p.n !== null ? <span data-count={p.n} data-suffix={p.suffix}>{p.value}</span> : p.value}</span>
@@ -75,7 +75,8 @@ const proof = PROOF.map((p) => {
   }
   .hero__word { display: block; width: fit-content; cursor: default; }
   .hero__l2 { margin-left: 14vw; }
-  .hero__dot { color: var(--orange); }
+  .hero__dot { transition: color var(--dur-2); }
+  .hero__title:hover .hero__dot { color: var(--orange); }
   /* Letters are split and animated by scripts/motion.ts (initHeroLetters).
      Until then the type stays hidden when motion is on (failsafe in <head>). */
   :global(.js-motion) .hero__title:not(.is-split) .hero__type,
@@ -86,7 +87,7 @@ const proof = PROOF.map((p) => {
 
   .hero__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-5); }
   .hero__makes { display: grid; gap: var(--s-2); max-width: 32rem; font-size: var(--fs-lead); line-height: 1.25; }
-  .hero__makes .rot { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; color: var(--blue); }
+  .hero__makes .rot { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; }
   .hero__for { color: var(--muted); font-size: var(--fs-body); }
 
   .hero__proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); border-top: 1px solid var(--rule); padding-top: var(--s-4); }

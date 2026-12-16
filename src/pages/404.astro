@@ -28,7 +28,8 @@ const links = [
   .nf { padding-top: calc(var(--header-h) + var(--s-6)); padding-bottom: var(--section); }
   .nf__k { margin-bottom: var(--s-4); }
   .nf__big { font-stretch: var(--wide); font-weight: 800; font-size: clamp(8rem, 38vw, 34rem); letter-spacing: -0.07em; line-height: 0.8; }
-  .nf__o { display: inline-block; font-weight: 200; font-stretch: 62%; color: var(--orange); }
+  .nf__o { display: inline-block; font-weight: 200; font-stretch: 62%; transition: color var(--dur-2); }
+  .nf__big:hover .nf__o { color: var(--orange); }
   :global(.js-motion) .nf__o { animation: nf-spin 6s var(--ease-in-out) 1.2s infinite; }
   @keyframes nf-spin { 0%, 40% { transform: none; } 50%, 90% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
   .nf__foot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--col-gap); margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); }

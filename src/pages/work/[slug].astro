@@ -78,7 +78,7 @@ const nx = () => n(sec++);
         </p>
         <h1 class="mega cs-hero__title" data-reveal-lines>{project.title}</h1>
         <div class="cs-hero__foot">
-          <p class="lead cs-hero__sum" data-intro style="--i:3">{d.summary}</p>
+          <p class="lead cs-hero__sum" data-intro="lift" style="--i:3">{d.summary}</p>
           <dl class="cs-meta" data-intro style="--i:4">
             <div><dt class="label label--muted">Client</dt><dd>{project.client}</dd></div>
             <div><dt class="label label--muted">Industry</dt><dd>{industryNames.length ? industryNames.join(', ') : d.sector}</dd></div>
@@ -213,7 +213,7 @@ const nx = () => n(sec++);
       </div>
     </section>
 
-    <nav class="cs-next section--blue" aria-label="Next case study">
+    <nav class="cs-next on-dark" aria-label="Next case study">
       <a href={`/work/${next.slug}`} class="cs-next__link" data-cta="case_next">
         <span class="cs-next__peek frame" aria-hidden="true">
           <Media media={next.cover} alt="" sizes="100vw" widths={[640, 1280, 1920]} />

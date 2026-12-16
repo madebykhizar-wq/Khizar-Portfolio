@@ -116,3 +116,19 @@ Line-mask headline reveals, clip-path image wipes with an inner scale, 1px rules
 - The music works in Playwright under both the default autoplay policy (starts on the first click) and the permissive one (starts on load). The toggle and saved preference also work.
 - JS is about 58 KB gzip per page.
 - **Not verified:** how the music sounds on real speakers (headless only) and the feel of the letter animation on a real phone.
+
+## 6. Update — colour only on interaction, every heading animated (16 Dec 2026)
+
+This replaces "bold colours everywhere" (§5).
+- **At rest the whole site is black and white again.** The lime, blue and orange section blocks, coloured numbers and coloured rules are gone. Photos sit in greyscale.
+- **Colour appears only when someone interacts:**
+  - **Spotlight:** a soft accent disc (orange, blue or lime) follows the cursor, or the finger while touching or dragging. Only the background takes the colour; on dark sections it uses orange and blue only. It fades away when the pointer leaves or the finger lifts.
+  - **Letters:** heading letters jump and flash accent colours on hover, or on tap or touch on phones.
+  - **Fills:** buttons, chips, rows and division numbers fill with colour on hover or touch.
+  - **Photos:** they wipe to full colour on hover or touch.
+- **Every heading is animated.** Each h1, h2 and h3 in `main` is split into letters (SplitText, word masks) and rises in as it scrolls into view. On hover, tap or touch its letters wave and flash colour, then settle back.
+  - **Screen readers:** SplitText puts the full text in the heading's aria-label.
+  - **Reduced motion:** headings show still, with no spotlight.
+  - **Start-up load:** headings already on screen split immediately. Ones about to scroll into view split before they appear. The rest split in idle time.
+- **LCP:** intro paragraphs now slide up without starting invisible, so LCP is about 0.5 s on every page (throttled 4G profile, previously 0.9–2.5 s).
+- **Kept:** the music and its header toggle, the mobile header fix (`32e8def`), reduced-motion support and all earlier review points.

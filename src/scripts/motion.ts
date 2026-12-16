@@ -5,7 +5,8 @@
  * Presets (data attributes in markup):
  *   [data-reveal]            fade + 28px rise, batched with a 0.07s stagger
  *   [data-reveal="image"]    clip-path wipe from the bottom, inner media 1.15 → 1
- *   [data-reveal-lines]      headline: words slide up from behind a mask, line by line
+ *   main h1/h2/h3            split into letters (SplitText), rise in on scroll, wave + accent on hover/touch
+ *   spotlight                accent disc follows the cursor/finger (colour only on interaction)
  *   [data-rule]              1px rule draws left → right
  *   [data-count]             number counts up once in view (data-suffix optional)
  *   [data-parallax]          inner media drifts against the scroll (percent, max 12)
@@ -79,42 +80,7 @@ function splitWords(el: HTMLElement, masked = true) {
   }
 }
 
-function lineGroups(el: HTMLElement): HTMLElement[][] {
-  const manual = el.querySelectorAll<HTMLElement>('.line-mask > span');
-  if (manual.length) return [...manual].map((s) => [s]);
-  const words = [...el.querySelectorAll<HTMLElement>('.wmask__in')];
-  const lines: HTMLElement[][] = [];
-  let lastTop = -Infinity;
-  for (const w of words) {
-    const top = Math.round((w.parentElement as HTMLElement).offsetTop);
-    if (Math.abs(top - lastTop) > 4) {
-      lines.push([]);
-      lastTop = top;
-    }
-    lines[lines.length - 1].push(w);
-  }
-  return lines;
-}
-
 /* ------------------------------------------------------------------ */
-function initHeadlines() {
-  for (const el of gsap.utils.toArray<HTMLElement>('[data-reveal-lines]')) {
-    if (!el.querySelector('.line-mask')) splitWords(el);
-    const targets = el.querySelectorAll('.wmask__in, .line-mask > span');
-    gsap.set(targets, { yPercent: 110 });
-    el.classList.add('is-armed');
-    ScrollTrigger.create({
-      trigger: el,
-      start: START,
-      once: true,
-      onEnter: () => {
-        const tl = gsap.timeline({ onComplete: () => el.classList.add('is-in') });
-        lineGroups(el).forEach((words, i) => tl.to(words, { yPercent: 0, duration: 1.1, ease: EASE }, i * 0.08));
-      },
-    });
-  }
-}
-
 function initFades() {
   const els = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="image"])');
   ScrollTrigger.batch(els, {
@@ -224,21 +190,150 @@ function initRotators() {
   }
 }
 
-/** Photos ([data-duo]) wipe from greyscale to colour while they sit mid-screen. */
+/** Accent colours: the site is black and white at rest; these appear only on interaction. */
+const ACCENTS = ['#ff4f1a', '#2a2aff', '#c8f53c'];
+const pick = () => ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
+const rnd = gsap.utils.random;
+
+/** A letter jumps, tilts and flashes an accent, then springs back to black/white. */
+function jump(c: HTMLElement, i = 0, lift = -22) {
+  if (c.dataset.busy) return;
+  c.dataset.busy = '1';
+  gsap.timeline({ delay: i * 0.03, onComplete: () => delete c.dataset.busy })
+    .to(c, { yPercent: lift, rotation: rnd(-16, 16), color: pick(), duration: 0.22, ease: 'power2.out' })
+    .to(c, { yPercent: 0, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)' })
+    .to(c, { color: '', duration: 0.5, clearProps: 'color' }, '-=0.55');
+}
+/** Wave through a set of letters: hover on desktop, tap or touch on phones. */
+function bindWave(host: HTMLElement, chars: HTMLElement[], lift = -22) {
+  if (finePointer) chars.forEach((c) => c.addEventListener('pointerenter', () => jump(c, 0, lift)));
+  host.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') chars.forEach((c, i) => jump(c, i * 0.6, lift)); }, { passive: true });
+  host.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !finePointer) chars.forEach((c, i) => jump(c, i * 0.6, lift)); });
+}
+
+/** Photos sit in greyscale and wipe to colour only while touched or hovered (hover is CSS). */
 function initDuo() {
   for (const el of gsap.utils.toArray<HTMLElement>('[data-duo]')) {
-    ScrollTrigger.create({ trigger: el, start: 'top 70%', end: 'bottom 30%', toggleClass: 'is-colour' });
+    let t = 0;
+    el.addEventListener('touchstart', () => { clearTimeout(t); el.classList.add('is-colour'); }, { passive: true });
+    const off = () => { t = window.setTimeout(() => el.classList.remove('is-colour'), 900); };
+    el.addEventListener('touchend', off, { passive: true });
+    el.addEventListener('touchcancel', off, { passive: true });
   }
 }
 
 /**
- * Home hero letters, in the spirit of gsap.com: every character is split
- * (SplitText) and springs up into place with a small random tilt and a flash
- * of an accent colour. Afterwards each letter reacts on hover (desktop) or a
- * tap sends a wave through the word (touch). The h1 keeps a hidden plain-text
- * copy for screen readers and search; the animated copy is aria-hidden.
+ * Every heading in <main> is split into letters (SplitText, word masks) and
+ * rises in as it scrolls into view; on hover (or tap/touch) its letters jump
+ * and flash an accent, then settle back to black and white. SplitText puts
+ * the full text in an aria-label and hides the letters, so screen readers
+ * still read one heading.
  */
-const ACCENTS = ['#ff4f1a', '#2a2aff', '#c8f53c'];
+export const HEADING_SELECTOR = 'main :is(h1, h2, h3):not(.label, .visually-hidden, [data-hero-title], [data-no-split])';
+function splitHeading(el: HTMLElement) {
+    if (el.classList.contains('sh-ready')) return;
+    if (el.closest('[hidden], .hero')) { el.classList.add('sh-ready'); return; }
+    const split = SplitText.create(el, { type: 'words, chars', mask: 'words', tag: 'span', charsClass: 'char', wordsClass: 'word', aria: 'auto' });
+    const chars = split.chars as HTMLElement[];
+    gsap.set(chars, { yPercent: 115, rotation: () => rnd(-12, 12) });
+    el.classList.add('sh-ready');
+    const big = el.matches('h1, h2, .h1, .h2, .mega');
+    ScrollTrigger.create({
+      trigger: el, start: 'top 92%', once: true,
+      onEnter: () => gsap.to(chars, {
+        yPercent: 0, rotation: 0, duration: big ? 1.1 : 0.9, ease: big ? 'back.out(1.4)' : 'expo.out',
+        stagger: { each: big ? 0.022 : 0.012, from: 'start' },
+      }),
+    });
+    // The whole heading (or the card/link around it) wakes its letters.
+    bindWave((el.closest('a') as HTMLElement) || el, chars, big ? -18 : -24);
+}
+/** Headings on screen split straight away; the rest split in idle time so start-up stays light. */
+function initHeadings() {
+  const all = gsap.utils.toArray<HTMLElement>(HEADING_SELECTOR);
+  const now: HTMLElement[] = [];
+  const later: HTMLElement[] = [];
+  for (const el of all) (el.getBoundingClientRect().top < innerHeight * 1.2 ? now : later).push(el);
+  now.forEach(splitHeading);
+  // Split anything that is about to scroll into view right away...
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); splitHeading(e.target as HTMLElement); } });
+  }, { rootMargin: '0px 0px 75% 0px' });
+  later.forEach((el) => io.observe(el));
+  // ...and the rest a few at a time when the browser is idle.
+  const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 800 }) : setTimeout(cb, 200));
+  const batch = () => {
+    later.splice(0, 6).forEach(splitHeading);
+    if (later.length) idle(batch);
+    else ScrollTrigger.refresh();
+  };
+  if (later.length) idle(batch);
+}
+
+/**
+ * Colour spotlight: a soft disc of an accent colour follows the cursor (or the
+ * finger while touching) over sections, cards and links. It is blended with
+ * multiply on light ground and screen on dark ground, so black text stays
+ * black, white text stays white, and only the paper takes the colour. It
+ * fades away when the pointer leaves or the finger lifts.
+ */
+function initSpotlight() {
+  const spot = document.createElement('div');
+  spot.className = 'spot';
+  spot.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(spot);
+  gsap.set(spot, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 });
+  const xTo = gsap.quickTo(spot, 'x', { duration: 0.55, ease: 'power3.out' });
+  const yTo = gsap.quickTo(spot, 'y', { duration: 0.55, ease: 'power3.out' });
+  let zone: HTMLElement | null = null;
+  let visible = false;
+  let colourIdx = 0;
+  const show = (z: HTMLElement) => {
+    if (z !== zone) {
+      zone = z;
+      const dark = !!z.closest('.section--dark, .on-dark, .site-footer');
+      // Lime is too light under white text, so dark ground uses orange and blue only.
+      const set = dark ? ACCENTS.slice(0, 2) : ACCENTS;
+      colourIdx = (colourIdx + 1) % set.length;
+      spot.style.background = set[colourIdx];
+      spot.classList.toggle('spot--dark', dark);
+    }
+    if (!visible) { visible = true; gsap.to(spot, { scale: 1, opacity: 0.55, duration: 0.6, ease: 'expo.out', overwrite: 'auto' }); }
+  };
+  const hide = () => {
+    if (!visible) return;
+    visible = false;
+    zone = null;
+    gsap.to(spot, { scale: 0, opacity: 0, duration: 0.7, ease: 'expo.out', overwrite: 'auto' });
+  };
+  const ZONES = 'main section, main article, main nav, main figure, .site-footer, main a, main li';
+  const at = (x: number, y: number, target: EventTarget | null) => {
+    xTo(x); yTo(y);
+    const z = (target as HTMLElement | null)?.closest?.<HTMLElement>(ZONES);
+    if (z && !(target as HTMLElement).closest('input, textarea, select, form, .pb__result')) show(z); else hide();
+  };
+  if (finePointer) {
+    window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') at(e.clientX, e.clientY, e.target); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', hide);
+  }
+  // Touch: the colour follows the finger while it touches or drags, then fades.
+  window.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    gsap.set(spot, { x: t.clientX, y: t.clientY });
+    at(t.clientX, t.clientY, e.target);
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => { const t = e.touches[0]; at(t.clientX, t.clientY, e.target); }, { passive: true });
+  window.addEventListener('touchend', () => window.setTimeout(hide, 250), { passive: true });
+  window.addEventListener('touchcancel', hide, { passive: true });
+}
+
+/**
+ * Home hero letters, in the spirit of gsap.com: every character is split
+ * (SplitText) and springs up into place with a small random tilt. Afterwards
+ * each letter reacts on hover (desktop) and a tap or touch sends a wave of
+ * accent colour through the word. The h1 keeps a hidden plain-text copy for
+ * screen readers and search; the animated copy is aria-hidden.
+ */
 function initHeroLetters() {
   const title = document.querySelector<HTMLElement>('[data-hero-title]');
   if (!title) return;
@@ -248,30 +343,12 @@ function initHeroLetters() {
   const subChars = sub ? (SplitText.create(sub, { type: 'chars, words', tag: 'span', charsClass: 'char', wordsClass: 'word', aria: 'none' }).chars as HTMLElement[]) : [];
   title.classList.add('is-split');
 
-  const rnd = gsap.utils.random;
-  const tl = gsap.timeline({ delay: 0.15 });
-  tl.from(bigChars, {
-    yPercent: 120, rotation: () => rnd(-28, 28), scale: 0.6, opacity: 0,
-    duration: 1.2, ease: 'back.out(1.6)', stagger: { each: 0.045, from: 'start' },
-  })
-    .from(bigChars, { color: () => ACCENTS[Math.floor(Math.random() * ACCENTS.length)], duration: 0.9, ease: 'power2.in', stagger: 0.045, clearProps: 'color' }, 0.1)
+  gsap.timeline({ delay: 0.15, onComplete: () => { bindWave(title, bigChars); if (subChars.length) bindWave(sub!, subChars, -30); } })
+    .from(bigChars, {
+      yPercent: 120, rotation: () => rnd(-28, 28), scale: 0.6, opacity: 0,
+      duration: 1.2, ease: 'back.out(1.6)', stagger: { each: 0.045, from: 'start' },
+    })
     .from(subChars, { yPercent: 100, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.015 }, 0.55);
-
-  // Hover: a letter jumps, tilts and flashes an accent, then springs back.
-  const jump = (c: HTMLElement, i = 0) => {
-    if (gsap.isTweening(c) && c.dataset.busy) return;
-    c.dataset.busy = '1';
-    gsap.timeline({ delay: i * 0.035, onComplete: () => delete c.dataset.busy })
-      .to(c, { yPercent: -22, rotation: rnd(-18, 18), color: ACCENTS[Math.floor(Math.random() * ACCENTS.length)], duration: 0.22, ease: 'power2.out' })
-      .to(c, { yPercent: 0, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)' })
-      .to(c, { color: '', duration: 0.5, clearProps: 'color' }, '-=0.6');
-  };
-  tl.add(() => {
-    if (finePointer) bigChars.forEach((c) => c.addEventListener('pointerenter', () => jump(c)));
-    // one wave once the intro settles, then on tap
-    bigChars.forEach((c, i) => jump(c, i));
-    title.addEventListener('click', () => bigChars.forEach((c, i) => jump(c, i)));
-  });
 }
 
 function initHero() {
@@ -346,7 +423,7 @@ function initPreview() {
 
 /** Final states when motion is off (reduced motion or the failsafe). */
 function showStatic() {
-  document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-lines], [data-rule]').forEach((el) => el.classList.add('is-in'));
+  document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-lines], [data-rule], main h1, main h2, main h3').forEach((el) => el.classList.add('is-in'));
 }
 
 export function initMotion() {
@@ -354,7 +431,7 @@ export function initMotion() {
     showStatic();
     return;
   }
-  initHeadlines();
+  initHeadings();
   initFades();
   initImages();
   initRules();
@@ -363,6 +440,7 @@ export function initMotion() {
   initScrubWords();
   initRotators();
   initDuo();
+  ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => initSpotlight());
   initHeroLetters();
   initHero();
   initHScroll();
