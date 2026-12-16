@@ -19,4 +19,10 @@ const { withWordmark = true, class: cls = '' } = Astro.props;
   .logo__word { display: grid; line-height: 1; }
   .logo__name { font-stretch: var(--wide); font-size: 1rem; font-weight: 750; letter-spacing: -0.03em; white-space: nowrap; }
   a:hover .logo__mark { transform: scale(0.88); }
+  /* Phones: a compact wordmark so the bar stays light and the menu button has room. */
+  @media (max-width: 560px) {
+    .logo { gap: 0.45rem; }
+    .logo__mark { width: 1.5rem; }
+    .logo__name { font-size: 0.875rem; letter-spacing: -0.02em; }
+  }
 </style>
