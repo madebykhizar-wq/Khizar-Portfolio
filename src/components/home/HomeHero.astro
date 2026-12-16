@@ -7,8 +7,8 @@
  *
  * Behind it, a fast, cinematic reel of real project images (BIOXY case
  * study, src/assets), cutting every ~0.6 s with a slow push-in on each shot.
- * The reel is greyscale under a dark overlay; colour shows through a circle
- * that follows the cursor or finger. Only the first frame loads with the
+ * The reel is greyscale under a dark overlay and wipes to full colour on
+ * hover or touch. Only the first frame loads with the
  * page (preloaded); the rest are small WebP files fetched after load.
  * Reduced motion: one still frame, no cuts.
  */
@@ -102,9 +102,9 @@ const first = frames[0];
   .reel__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); }
   .reel__img.is-on { opacity: 1; }
   .reel__layer--grey .reel__img { filter: grayscale(1) contrast(1.1) brightness(0.95); }
-  /* Colour shows only inside a circle that follows the cursor or finger */
-  .reel__layer--colour { clip-path: circle(0px at var(--rx, 50%) var(--ry, 50%)); transition: clip-path 0.6s var(--ease-out); }
-  .hero.is-touching .reel__layer--colour { clip-path: circle(clamp(9rem, 18vw, 17rem) at var(--rx, 50%) var(--ry, 50%)); }
+  /* Greyscale at rest; the whole reel wipes to colour on hover or touch */
+  .reel__layer--colour { clip-path: inset(100% 0 0 0); transition: clip-path 0.8s var(--ease-in-out); }
+  .hero.is-touching .reel__layer--colour { clip-path: inset(0 0 0 0); }
   .reel__shade {
     position: absolute; inset: 0; pointer-events: none;
     background:
@@ -228,19 +228,14 @@ const first = frames[0];
     grey[0].animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1.02)' }], { duration: 2400, easing: ease, fill: 'forwards' });
     play();
 
-    const at = (x: number, y: number) => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--rx', `${x - r.left}px`);
-      hero.style.setProperty('--ry', `${y - r.top}px`);
-      hero.classList.add('is-touching');
-    };
+    // Colour on hover (mouse) or while touching (finger); back to greyscale after.
     let off = 0;
+    const on = () => { clearTimeout(off); hero.classList.add('is-touching'); };
     const leave = (ms = 0) => { clearTimeout(off); off = window.setTimeout(() => hero.classList.remove('is-touching'), ms); };
-    hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { clearTimeout(off); at(e.clientX, e.clientY); } });
-    hero.addEventListener('pointerleave', () => leave());
-    hero.addEventListener('touchstart', (e) => { clearTimeout(off); at(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    hero.addEventListener('touchmove', (e) => at(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-    hero.addEventListener('touchend', () => leave(600), { passive: true });
+    hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+    hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
+    hero.addEventListener('touchstart', on, { passive: true });
+    hero.addEventListener('touchend', () => leave(900), { passive: true });
   }
 
   const pkt = document.querySelector<HTMLElement>('[data-pkt]');

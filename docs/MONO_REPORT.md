@@ -173,3 +173,9 @@ This replaces "bold colours everywhere" (§5).
 - **Intentionally still cropped:**
   - **Background images:** the home hero reel and the "Next project" hover image are full-bleed backgrounds, so cover-cropping is the design there.
   - **Index thumbs on phones:** they are narrow (88 px) but now show the whole image.
+
+## 10. Removed — colour spotlight (16 Dec 2026)
+
+- **Removed at the owner's request:** the accent spotlight disc that followed the cursor and the finger. Its element, styles (`.spot`) and script (`initSpotlight`) are all gone.
+- **Hero reel:** it no longer shows colour inside a circle under the cursor or finger. The whole reel wipes to full colour on hover or while touching, then returns to greyscale.
+- **Unchanged:** black and white at rest; colour on hover or touch for buttons, chips, rows, division numbers, photos and heading letters; animated headings.

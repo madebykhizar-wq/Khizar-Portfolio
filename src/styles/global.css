@@ -467,12 +467,3 @@ a.chip:hover { background: var(--lime); color: var(--black); border-color: var(-
 .duo img { width: 100%; height: 100%; object-fit: cover; }
 .duo.is-colour .duo__col, a:hover .duo__col, .duo:hover .duo__col { clip-path: inset(0 0 0 0); }
 
-/* Colour spotlight (motion.ts initSpotlight): colour only on interaction */
-.spot {
-  position: fixed; top: 0; left: 0; z-index: 60;
-  width: clamp(14rem, 26vw, 30rem); aspect-ratio: 1; border-radius: 50%;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  filter: blur(2px);
-}
-.spot.spot--dark { mix-blend-mode: screen; }

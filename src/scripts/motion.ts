@@ -6,7 +6,6 @@
  *   [data-reveal]            fade + 28px rise, batched with a 0.07s stagger
  *   [data-reveal="image"]    clip-path wipe from the bottom, inner media 1.15 → 1
  *   main h1/h2/h3            split into letters (SplitText), rise in on scroll, wave + accent on hover/touch
- *   spotlight                accent disc follows the cursor/finger (colour only on interaction)
  *   [data-rule]              1px rule draws left → right
  *   [data-count]             number counts up once in view (data-suffix optional)
  *   [data-parallax]          inner media drifts against the scroll (percent, max 12)
@@ -271,64 +270,6 @@ function initHeadings() {
 }
 
 /**
- * Colour spotlight: a soft disc of an accent colour follows the cursor (or the
- * finger while touching) over sections, cards and links. It is blended with
- * multiply on light ground and screen on dark ground, so black text stays
- * black, white text stays white, and only the paper takes the colour. It
- * fades away when the pointer leaves or the finger lifts.
- */
-function initSpotlight() {
-  const spot = document.createElement('div');
-  spot.className = 'spot';
-  spot.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(spot);
-  gsap.set(spot, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 });
-  const xTo = gsap.quickTo(spot, 'x', { duration: 0.55, ease: 'power3.out' });
-  const yTo = gsap.quickTo(spot, 'y', { duration: 0.55, ease: 'power3.out' });
-  let zone: HTMLElement | null = null;
-  let visible = false;
-  let colourIdx = 0;
-  const show = (z: HTMLElement) => {
-    if (z !== zone) {
-      zone = z;
-      const dark = !!z.closest('.section--dark, .on-dark, .site-footer');
-      // Lime is too light under white text, so dark ground uses orange and blue only.
-      const set = dark ? ACCENTS.slice(0, 2) : ACCENTS;
-      colourIdx = (colourIdx + 1) % set.length;
-      spot.style.background = set[colourIdx];
-      spot.classList.toggle('spot--dark', dark);
-    }
-    if (!visible) { visible = true; gsap.to(spot, { scale: 1, opacity: 0.55, duration: 0.6, ease: 'expo.out', overwrite: 'auto' }); }
-  };
-  const hide = () => {
-    if (!visible) return;
-    visible = false;
-    zone = null;
-    gsap.to(spot, { scale: 0, opacity: 0, duration: 0.7, ease: 'expo.out', overwrite: 'auto' });
-  };
-  const ZONES = 'main section, main article, main nav, main figure, .site-footer, main a, main li';
-  const at = (x: number, y: number, target: EventTarget | null) => {
-    xTo(x); yTo(y);
-    const z = (target as HTMLElement | null)?.closest?.<HTMLElement>(ZONES);
-    // The hero has its own colour reveal (the reel), so the spotlight stays out of it.
-    if (z && !(target as HTMLElement).closest('input, textarea, select, form, .pb__result, .hero')) show(z); else hide();
-  };
-  if (finePointer) {
-    window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') at(e.clientX, e.clientY, e.target); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', hide);
-  }
-  // Touch: the colour follows the finger while it touches or drags, then fades.
-  window.addEventListener('touchstart', (e) => {
-    const t = e.touches[0];
-    gsap.set(spot, { x: t.clientX, y: t.clientY });
-    at(t.clientX, t.clientY, e.target);
-  }, { passive: true });
-  window.addEventListener('touchmove', (e) => { const t = e.touches[0]; at(t.clientX, t.clientY, e.target); }, { passive: true });
-  window.addEventListener('touchend', () => window.setTimeout(hide, 250), { passive: true });
-  window.addEventListener('touchcancel', hide, { passive: true });
-}
-
-/**
  * Home hero letters, in the spirit of gsap.com: every character is split
  * (SplitText) and springs up into place with a small random tilt. Afterwards
  * each letter reacts on hover (desktop) and a tap or touch sends a wave of
@@ -447,7 +388,6 @@ export function initMotion() {
   initScrubWords();
   initRotators();
   initDuo();
-  ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(() => initSpotlight());
   initHeroLetters();
   initHero();
   initHScroll();
