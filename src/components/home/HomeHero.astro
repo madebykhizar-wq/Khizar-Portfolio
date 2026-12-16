@@ -21,13 +21,14 @@ const proof = PROOF.map((p) => {
       <span data-intro style="--i:2" class="hero__what">Brand · Packaging · Web · Content</span>
     </div>
 
-    <h1 class="hero__title" id="hero-title">
-      <span class="hero__type intro-lines" data-hero-type>
-        <span class="line-mask" style="--i:1"><span>Building</span></span>
-        <span class="line-mask hero__l2" style="--i:2"><span>brands.</span></span>
+    <h1 class="hero__title" id="hero-title" data-hero-title>
+      <span class="visually-hidden">Building brands. Creating digital growth.</span>
+      <span class="hero__type" data-hero-type aria-hidden="true">
+        <span class="hero__word" data-split>Building</span>
+        <span class="hero__word hero__l2" data-split>brands<span class="hero__dot">.</span></span>
       </span>
-      <span class="hero__sub intro-lines">
-        <span class="line-mask" style="--i:4"><span>Creating <em>digital growth.</em></span></span>
+      <span class="hero__sub" aria-hidden="true">
+        <span data-split="sub">Creating <em>digital growth.</em></span>
       </span>
     </h1>
 
@@ -72,13 +73,20 @@ const proof = PROOF.map((p) => {
     line-height: 0.84; letter-spacing: -0.055em;
     will-change: transform;
   }
-  .hero__l2 { padding-left: 14vw; }
+  .hero__word { display: block; width: fit-content; cursor: default; }
+  .hero__l2 { margin-left: 14vw; }
+  .hero__dot { color: var(--orange); }
+  /* Letters are split and animated by scripts/motion.ts (initHeroLetters).
+     Until then the type stays hidden when motion is on (failsafe in <head>). */
+  :global(.js-motion) .hero__title:not(.is-split) .hero__type,
+  :global(.js-motion) .hero__title:not(.is-split) .hero__sub { opacity: 0; }
+  .hero__type :global(.char) { display: inline-block; will-change: transform; }
   .hero__sub { display: block; font-size: var(--fs-h2); font-weight: 700; font-stretch: 112%; letter-spacing: -0.04em; line-height: 1; }
   .hero__sub em { font-style: normal; font-weight: 300; font-stretch: 100%; }
 
   .hero__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-5); }
   .hero__makes { display: grid; gap: var(--s-2); max-width: 32rem; font-size: var(--fs-lead); line-height: 1.25; }
-  .hero__makes .rot { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; }
+  .hero__makes .rot { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; color: var(--blue); }
   .hero__for { color: var(--muted); font-size: var(--fs-body); }
 
   .hero__proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); border-top: 1px solid var(--rule); padding-top: var(--s-4); }
@@ -90,7 +98,7 @@ const proof = PROOF.map((p) => {
     .hero__meta { grid-template-columns: 1fr auto; }
     .hero__what { display: none; }
     .hero__clock { text-align: right; }
-    .hero__l2 { padding-left: 0; }
+    .hero__l2 { margin-left: 0; }
     .hero__proof { grid-template-columns: 1fr 1fr; row-gap: var(--s-5); }
     .hero__ctas { width: 100%; }
     .hero__ctas .btn { flex: 1 1 auto; }

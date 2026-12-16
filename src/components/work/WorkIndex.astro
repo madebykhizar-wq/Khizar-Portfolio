@@ -127,6 +127,8 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
   }
   .wx__sector, .wx__services { font-size: var(--fs-small); }
   .wx__year { text-align: right; white-space: nowrap; }
+  .wx__no { transition: background var(--dur-2), color var(--dur-2); justify-self: start; padding: 0.1em 0.3em; }
+  .wx__link:hover .wx__no { background: var(--orange); color: var(--black); }
   @media (hover: hover) {
     .wx__list:hover .wx__name { opacity: 0.25; }
     .wx__list .wx__link:hover .wx__name { opacity: 1; transform: translateX(0.5rem); }

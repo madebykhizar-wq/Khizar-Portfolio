@@ -30,6 +30,10 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       </nav>
 
       <div class="hbar__actions">
+        <button type="button" class="snd" data-music-toggle aria-pressed="false" data-state="off">
+          <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="snd__t" data-music-label>Sound off</span>
+        </button>
         <a href="/contact" class="hbar__cta" data-cta="header_start_project" aria-current={current === '/contact' ? 'page' : undefined}>
           <span class="hbar__dot" aria-hidden="true"></span>Start a project
         </a>
@@ -135,6 +139,17 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .hbar__dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
+  /* Music toggle: four bars that dance while sound is on */
+  .snd { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; min-width: 44px; padding: 0 0.25rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .snd__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .snd__bars i { display: block; width: 2px; height: 100%; background: currentColor; transform-origin: bottom; transform: scaleY(0.2); transition: transform var(--dur-2) var(--ease-out); }
+  .snd[data-state='on'] .snd__bars i { animation: snd 0.9s ease-in-out infinite alternate; }
+  .snd[data-state='on'] .snd__bars i:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.7s; }
+  .snd[data-state='on'] .snd__bars i:nth-child(3) { animation-delay: -0.6s; animation-duration: 1.1s; }
+  .snd[data-state='on'] .snd__bars i:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.8s; }
+  @keyframes snd { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+  @media (max-width: 760px) { .snd__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
   .menu-toggle {
     display: none;
     align-items: center; gap: 0.6rem;
@@ -160,7 +175,8 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .mmenu__list li { border-bottom: 1px solid var(--rule); }
   .mmenu__list a { display: flex; align-items: baseline; gap: var(--s-4); padding-block: 0.6rem; min-height: 44px; }
   .mmenu__name { font-stretch: var(--wide); font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
-  .mmenu__list a[aria-current='page'] .mmenu__name { font-weight: 300; font-stretch: 100%; }
+  .mmenu__list a[aria-current='page'] .mmenu__name { font-weight: 300; font-stretch: 100%; color: var(--lime); }
+  .mmenu__list a:hover .mmenu__name { color: var(--lime); }
   .mmenu.is-open .mmenu__list li { animation: intro-rise 0.8s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms + 200ms); }
   .mmenu__services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .mmenu__services ul { margin-top: var(--s-2); }
@@ -170,7 +186,18 @@ const isActive = (href: string) => current === href || current.startsWith(href +
 
   @media (max-width: 1080px) {
     .hnav { display: none; }
-    .menu-toggle { display: inline-flex; }
+    /* Music toggle: four bars that dance while sound is on */
+  .snd { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; min-width: 44px; padding: 0 0.25rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .snd__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .snd__bars i { display: block; width: 2px; height: 100%; background: currentColor; transform-origin: bottom; transform: scaleY(0.2); transition: transform var(--dur-2) var(--ease-out); }
+  .snd[data-state='on'] .snd__bars i { animation: snd 0.9s ease-in-out infinite alternate; }
+  .snd[data-state='on'] .snd__bars i:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.7s; }
+  .snd[data-state='on'] .snd__bars i:nth-child(3) { animation-delay: -0.6s; animation-duration: 1.1s; }
+  .snd[data-state='on'] .snd__bars i:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.8s; }
+  @keyframes snd { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+  @media (max-width: 760px) { .snd__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+  .menu-toggle { display: inline-flex; }
   }
   @media (max-width: 560px) {
     .hbar__cta { display: none; }

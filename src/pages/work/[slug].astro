@@ -213,7 +213,7 @@ const nx = () => n(sec++);
       </div>
     </section>
 
-    <nav class="cs-next on-dark" aria-label="Next case study">
+    <nav class="cs-next section--blue" aria-label="Next case study">
       <a href={`/work/${next.slug}`} class="cs-next__link" data-cta="case_next">
         <span class="cs-next__peek frame" aria-hidden="true">
           <Media media={next.cover} alt="" sizes="100vw" widths={[640, 1280, 1920]} />
@@ -281,7 +281,8 @@ const nx = () => n(sec++);
 
   .cs-next { position: relative; overflow: hidden; }
   .cs-next__link { position: relative; display: block; padding-block: var(--section); }
-  .cs-next__text { position: relative; z-index: 1; display: grid; gap: var(--s-5); mix-blend-mode: difference; }
+  .cs-next__text { position: relative; z-index: 1; display: grid; gap: var(--s-5); }
+  .cs-next__link:hover .cs-next__title { color: var(--lime); }
   .cs-next__title { display: block; font-size: clamp(2.5rem, 9vw, 10rem); }
   .cs-next__peek { position: absolute; inset: 0; clip-path: inset(50% 50% 50% 50%); transition: clip-path 1s var(--ease-in-out); }
   .cs-next__peek :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); transition: transform 1.4s var(--ease-out); }

@@ -10,7 +10,7 @@ const H = headingLevel;
 ---
 <ol role="list" class="dg">
   {DIVISIONS.map((d) => (
-    <li class="dg__row" id={`div-${d.key}`}>
+    <li class="dg__row" id={`div-${d.key}`} data-accent={d.key}>
       <span class="dg__n" data-reveal aria-hidden="true">{d.index}</span>
       <div class="dg__main">
         <H class="dg__name" data-reveal-lines>{d.name}</H>
@@ -35,7 +35,11 @@ const H = headingLevel;
     border-bottom: 1px solid var(--rule);
     scroll-margin-top: var(--header-h);
   }
-  .dg__n { grid-column: 1 / span 2; font-stretch: var(--wide); font-weight: 300; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
+  .dg__n { grid-column: 1 / span 2; align-self: start; justify-self: start; padding: 0.12em 0.18em 0.06em; background: var(--dc); color: var(--dfg); font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
+  .dg__row[data-accent='brand'] { --dc: var(--orange); --dfg: var(--black); }
+  .dg__row[data-accent='digital'] { --dc: var(--blue); --dfg: var(--white); }
+  .dg__row[data-accent='growth'] { --dc: var(--lime); --dfg: var(--black); }
+  .dg__svc a:hover { background: var(--dc); color: var(--dfg); padding-inline: var(--s-2); }
   .dg__main { grid-column: 3 / span 6; display: grid; gap: var(--s-4); align-content: start; }
   .dg__name { font-stretch: var(--wide); font-weight: 800; font-size: var(--fs-h2); letter-spacing: -0.045em; line-height: 0.92; }
   .dg__promise { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
@@ -47,7 +51,6 @@ const H = headingLevel;
     min-height: 52px; border-bottom: 1px solid var(--rule); font-weight: 500;
     transition: padding var(--dur-2) var(--ease-out);
   }
-  .dg__svc a:hover { padding-left: var(--s-2); }
   @media (max-width: 960px) {
     .dg__n { grid-column: 1 / -1; }
     .dg__main, .dg__svc { grid-column: 1 / -1; }

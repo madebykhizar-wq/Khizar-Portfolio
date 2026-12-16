@@ -10,6 +10,12 @@
   --grey: #767676;        /* secondary text: 4.54:1 on white, 4.62:1 on black */
   --grey-light: #ebebeb;  /* placeholders, hover fills */
 
+  /* Signal accents: used as solid blocks, never as tints or gradients.
+     orange + black text 6.6:1 · blue + white text 8.1:1 · lime + black 17:1 */
+  --orange: #ff4f1a;
+  --blue: #2a2aff;
+  --lime: #c8f53c;
+
   --bg: var(--white);
   --fg: var(--black);
   --muted: var(--grey);

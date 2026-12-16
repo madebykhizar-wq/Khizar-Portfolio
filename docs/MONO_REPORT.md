@@ -86,3 +86,33 @@ Line-mask headline reveals, clip-path image wipes with an inner scale, 1px rules
 - **Items still open from `docs/LAUNCH_CHECKLIST.md`:** the hero stat **"25+ identity systems"** is still marked VERIFY; `RESEND_API_KEY` is not set (the form falls back to FormSubmit); case-study results remain DEMO until clients confirm.
 - **The scroll-scrubbed statements start at 16% opacity by design** (motion users only); reduced-motion and no-JS users get full contrast.
 - **Merging to `main` and production deploy need your approval.**
+
+## 5. Update — bold colours, letter-animated hero, site-wide music (owner request, 16 Dec 2026)
+
+**Bold accents.** The black-and-white base stays, with three signal colours used the way large agencies use them: as solid blocks, never as tints or gradients.
+- **The colours (`tokens.css`):**
+  - `--orange #ff4f1a` (black text on it, 6.6:1)
+  - `--blue #2a2aff` (white text, 8.1:1)
+  - `--lime #c8f53c` (black text, 17:1)
+- **Section blocks:** a lime brand marquee band, the founder statement on blue, the start router on orange, and "Next project" on blue.
+- **Accents in the type:** the full stop after "brands." and the footer "Let's talk" arrow are orange, the hero's "We make" word is blue, the footer wordmark is lime, and page eyebrows use lime chips. Page-hero rules are a three-colour bar and division numbers sit in colour blocks.
+- **Hover states:** buttons and chips fill lime, industry rows fill lime, the work-index number turns orange, and selected contact intents and form choices turn blue.
+
+**Hero letters (like gsap.com).** `SplitText` (part of GSAP, now free) splits "Building brands." into characters:
+- **Intro:** each letter springs up with `back.out` easing, a random tilt and a flash of one of the three accents that settles to black.
+- **Then:** on desktop each letter jumps, tilts and flashes a colour on hover; a click or tap sends a wave through the word.
+- **Screen readers and search** read a hidden plain-text copy inside the h1; the animated letters are `aria-hidden`.
+- **Without JS or with reduced motion** the headline is static.
+
+**Music** (`src/scripts/music.ts`, toggle in the header).
+- **What it is:** a bold, confident, serious loop generated live with the Web Audio API, at 88 BPM in D minor. It has a sub-bass pulse, a deep kick, soft hats, a dark pad moving Dm, B♭, Gm, A, and a sparse arpeggio. There is no audio file, so the page weight is about 2 KB of code and there are no licensing questions.
+- **Autoplay:** it starts on page load wherever the browser allows sound. Chrome, Safari and Firefox block sound until a visitor has interacted with a site. In that case the music starts on the first click, tap or key press. This is a browser rule that no website can override.
+- **The toggle:** a small "Sound on/off" button with animated bars sits in the header (bars only on phones). The choice is saved, so a visitor who turns it off stays muted on every page and on return visits.
+- **Other rules:** music pauses while the tab is hidden and fades in over 2.5 s.
+
+**Checks after this update:**
+- `npm run build`, `npm run check` (0 errors) and `npm test` (84/84) pass.
+- All 33 pages at 360px and 1440px: 0 overflow, 0 console errors, 0 axe violations. One contrast issue (orange process numbers on white) was found and fixed.
+- The music works in Playwright under both the default autoplay policy (starts on the first click) and the permissive one (starts on load). The toggle and saved preference also work.
+- JS is about 58 KB gzip per page.
+- **Not verified:** how the music sounds on real speakers (headless only) and the feel of the letter animation on a real phone.

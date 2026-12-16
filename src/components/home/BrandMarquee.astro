@@ -3,10 +3,10 @@ import { getBrands } from '../../lib/brands';
 const brands = await getBrands();
 // Two copies make the loop seamless; the second is hidden from screen readers.
 ---
-<section class="bm" aria-labelledby="bm-title">
+<section class="bm section--lime" aria-labelledby="bm-title">
   <div class="container bm__head">
     <h2 id="bm-title" class="label">Brands Khizar has created work for</h2>
-    <span class="label label--muted">Directly, in-house or through an agency role</span>
+    <span class="label">Directly, in-house or through an agency role</span>
   </div>
   <div class="mq bm__mq" style="--mq-dur:45s">
     {[0, 1].map((copy) => (
@@ -25,7 +25,7 @@ const brands = await getBrands();
   </div>
 </section>
 <style>
-  .bm { border-block: 1px solid var(--rule); padding-block: var(--s-5); }
+  .bm { padding-block: var(--s-5); }
   .bm__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-4); }
   .bm__mq { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .bm__item { display: flex; align-items: center; height: 4rem; padding-inline: clamp(1.5rem, 1rem + 2vw, 3rem); }

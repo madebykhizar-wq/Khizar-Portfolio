@@ -1,5 +1,7 @@
 # MBK "Mono" — research and art direction
 
+> **Update 16 Dec 2026:** at the owner's request the palette now adds three bold signal colours (orange, electric blue, lime) as solid blocks. The hero letters animate in the style of gsap.com, and the site plays generative music with a header toggle. See `MONO_REPORT.md` §5.
+
 Branch: `redesign/mono-studio` · Researched 16 December 2026 · Replaces the warm "Press Proof" look on this branch only.
 
 ## 1. Research (kept short)

@@ -74,7 +74,7 @@ const GROUPS: { title: string; links: FLink[] }[] = [
   }
   .sf__big-t { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size var(--dur-3) var(--ease-out); padding-bottom: 0.04em; }
   .sf__big:hover .sf__big-t { background-size: 100% 2px; }
-  .sf__big-arr { font-weight: 300; font-stretch: 100%; transition: transform var(--dur-3) var(--ease-out); }
+  .sf__big-arr { font-weight: 300; font-stretch: 100%; color: var(--orange); transition: transform var(--dur-3) var(--ease-out); }
   .sf__big:hover .sf__big-arr { transform: translate(0.08em, -0.08em) rotate(45deg); }
   .sf__contact { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); font-size: var(--fs-lead); }
   .sf__copy { color: var(--muted); }
@@ -103,7 +103,7 @@ const GROUPS: { title: string; links: FLink[] }[] = [
     font-stretch: var(--wide); font-weight: 800; letter-spacing: -0.05em; line-height: 0.82;
     font-size: clamp(5rem, 18vw, 20rem); white-space: nowrap;
     padding-bottom: 0.04em;
-    color: var(--fg);
+    color: var(--lime);
   }
 
   @media (max-width: 860px) {

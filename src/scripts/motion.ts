@@ -22,9 +22,10 @@
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -229,6 +230,49 @@ function initDuo() {
   }
 }
 
+/**
+ * Home hero letters, in the spirit of gsap.com: every character is split
+ * (SplitText) and springs up into place with a small random tilt and a flash
+ * of an accent colour. Afterwards each letter reacts on hover (desktop) or a
+ * tap sends a wave through the word (touch). The h1 keeps a hidden plain-text
+ * copy for screen readers and search; the animated copy is aria-hidden.
+ */
+const ACCENTS = ['#ff4f1a', '#2a2aff', '#c8f53c'];
+function initHeroLetters() {
+  const title = document.querySelector<HTMLElement>('[data-hero-title]');
+  if (!title) return;
+  const big = [...title.querySelectorAll<HTMLElement>('[data-split]:not([data-split="sub"])')];
+  const sub = title.querySelector<HTMLElement>('[data-split="sub"]');
+  const bigChars = big.flatMap((el) => SplitText.create(el, { type: 'chars', tag: 'span', charsClass: 'char', aria: 'none' }).chars as HTMLElement[]);
+  const subChars = sub ? (SplitText.create(sub, { type: 'chars, words', tag: 'span', charsClass: 'char', wordsClass: 'word', aria: 'none' }).chars as HTMLElement[]) : [];
+  title.classList.add('is-split');
+
+  const rnd = gsap.utils.random;
+  const tl = gsap.timeline({ delay: 0.15 });
+  tl.from(bigChars, {
+    yPercent: 120, rotation: () => rnd(-28, 28), scale: 0.6, opacity: 0,
+    duration: 1.2, ease: 'back.out(1.6)', stagger: { each: 0.045, from: 'start' },
+  })
+    .from(bigChars, { color: () => ACCENTS[Math.floor(Math.random() * ACCENTS.length)], duration: 0.9, ease: 'power2.in', stagger: 0.045, clearProps: 'color' }, 0.1)
+    .from(subChars, { yPercent: 100, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.015 }, 0.55);
+
+  // Hover: a letter jumps, tilts and flashes an accent, then springs back.
+  const jump = (c: HTMLElement, i = 0) => {
+    if (gsap.isTweening(c) && c.dataset.busy) return;
+    c.dataset.busy = '1';
+    gsap.timeline({ delay: i * 0.035, onComplete: () => delete c.dataset.busy })
+      .to(c, { yPercent: -22, rotation: rnd(-18, 18), color: ACCENTS[Math.floor(Math.random() * ACCENTS.length)], duration: 0.22, ease: 'power2.out' })
+      .to(c, { yPercent: 0, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)' })
+      .to(c, { color: '', duration: 0.5, clearProps: 'color' }, '-=0.6');
+  };
+  tl.add(() => {
+    if (finePointer) bigChars.forEach((c) => c.addEventListener('pointerenter', () => jump(c)));
+    // one wave once the intro settles, then on tap
+    bigChars.forEach((c, i) => jump(c, i));
+    title.addEventListener('click', () => bigChars.forEach((c, i) => jump(c, i)));
+  });
+}
+
 function initHero() {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!hero) return;
@@ -318,6 +362,7 @@ export function initMotion() {
   initScrubWords();
   initRotators();
   initDuo();
+  initHeroLetters();
   initHero();
   initHScroll();
   initPreview();
