@@ -5,8 +5,8 @@
  * its text (CSS ratios measured once, refined by motion.ts after fonts load
  * and on resize). Letters animate in GSAP style (scripts/motion.ts).
  *
- * Behind it, a fast, cinematic reel of real project images (BIOXY case
- * study, src/assets), cutting every ~0.6 s with a slow push-in on each shot.
+ * Behind it, a fast, cinematic reel of real project images from several
+ * case studies (BIOXY, Minimal Mark, Logofolio, Synvora), cutting every ~0.6 s with a slow push-in on each shot.
  * The reel is greyscale under a dark overlay and wipes to full colour on
  * hover or touch. Only the first frame loads with the
  * page (preloaded); the rest are small WebP files fetched after load.
@@ -14,7 +14,7 @@
  */
 import { getImage } from 'astro:assets';
 import { PROOF } from '../../data/site';
-import { resolveMedia } from '../../lib/projects';
+import { getProjects, leadImage, resolveMedia } from '../../lib/projects';
 
 const makes = ['brand identities', 'packaging systems', 'websites', 'e-commerce', 'SEO', 'video & photo', 'content'];
 const proof = PROOF.map((p) => {
@@ -22,15 +22,46 @@ const proof = PROOF.map((p) => {
   return { ...p, n: m ? Number(m[1]) : null, suffix: m ? m[2] : '' };
 });
 
-// Landscape frames from the BIOXY case study, photographic shots first.
-const FRAMES = [9, 10, 13, 12, 8, 1, 11, 6, 5, 3];
-const frames = await Promise.all(
-  FRAMES.map(async (n) => {
-    const src = resolveMedia(`/assets/projects/bioxy/${n}.jpg`).local!;
-    const [s640, s960, s1440] = await Promise.all([640, 960, 1440].map((w) => getImage({ src, width: w, format: 'webp', quality: 55 })));
-    return { srcset: `${s640.src} 640w, ${s960.src} 960w, ${s1440.src} 1440w`, src: s960.src };
-  }),
-);
+// Landscape frames from several case studies, interleaved so the reel shows
+// the range of the work (phones play the first 6, which still cover all four).
+const FRAMES: [string, number][] = [
+  ['bioxy', 9], ['minimal-mark', 0], ['logofolio-vol-1', 1], ['synvora', 0],
+  ['minimal-mark', 10], ['bioxy', 13], ['logofolio-vol-1', 0], ['minimal-mark', 7],
+  ['bioxy', 10], ['logofolio-vol-1', 3], ['minimal-mark', 9], ['minimal-mark', 4],
+];
+const projects = await getProjects();
+const raw = (slug: string, i: number) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return undefined;
+  // BIOXY's local files are numbered; Synvora uses its large lead image (its
+  // Studio export also holds a small 404px thumbnail); others follow the export order.
+  if (slug === 'bioxy') return resolveMedia(`/assets/projects/bioxy/${i}.jpg`);
+  if (slug === 'synvora') return leadImage(p);
+  return resolveMedia((p.raw.images ?? [])[i] ?? '');
+};
+const WIDTHS = [640, 960, 1440];
+const frames = (
+  await Promise.all(
+    FRAMES.map(async ([slug, i]) => {
+      const m = raw(slug, i);
+      if (!m?.src) return null;
+      try {
+        if (m.local) {
+          const out = await Promise.all(WIDTHS.map((w) => getImage({ src: m.local!, width: w, format: 'webp', quality: 55 })));
+          return { srcset: out.map((o, k) => `${o.src} ${WIDTHS[k]}w`).join(', '), src: out[1].src };
+        }
+        // Remote (Supabase): size known from src/data/image-sizes.json; never upscale.
+        if (!m.w || !m.h) return null;
+        const ws = WIDTHS.filter((w) => w <= m.w!);
+        if (!ws.length) ws.push(m.w);
+        const out = await Promise.all(ws.map((w) => getImage({ src: m.src, width: w, height: Math.round((w * m.h!) / m.w!), format: 'webp', quality: 55 })));
+        return { srcset: out.map((o, k) => `${o.src} ${ws[k]}w`).join(', '), src: out[Math.min(1, out.length - 1)].src };
+      } catch {
+        return { srcset: `${m.src} ${m.w ?? 1440}w`, src: m.src };
+      }
+    }),
+  )
+).filter(Boolean) as { srcset: string; src: string }[];
 const sizes = '(max-width: 760px) 190vw, 100vw';
 const first = frames[0];
 ---
@@ -195,7 +226,7 @@ const first = frames[0];
   const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
   if (hero && reel && !still && !saveData) {
     const small = innerWidth < 761;
-    const grey = [...reel.querySelectorAll<HTMLImageElement>('.reel__layer--grey .reel__img')].slice(0, small ? 6 : 10);
+    const grey = [...reel.querySelectorAll<HTMLImageElement>('.reel__layer--grey .reel__img')].slice(0, small ? 6 : 12);
     const colour = [...reel.querySelectorAll<HTMLImageElement>('.reel__layer--colour .reel__img')].slice(0, grey.length);
     const load = () => [...grey, ...colour].forEach((img) => { if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; } });
     const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 600));

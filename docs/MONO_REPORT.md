@@ -179,3 +179,11 @@ This replaces "bold colours everywhere" (§5).
 - **Removed at the owner's request:** the accent spotlight disc that followed the cursor and the finger. Its element, styles (`.spot`) and script (`initSpotlight`) are all gone.
 - **Hero reel:** it no longer shows colour inside a circle under the cursor or finger. The whole reel wipes to full colour on hover or while touching, then returns to greyscale.
 - **Unchanged:** black and white at rest; colour on hover or touch for buttons, chips, rows, division numbers, photos and heading letters; animated headings.
+
+## 11. Hero reel — mixed case studies (16 Dec 2026)
+
+- **Frames:** the reel now plays 12 landscape frames from four case studies, interleaved: BIOXY (3), Minimal Mark / Staks (5), Logofolio Vol. 1 (3) and Synvora (1, its large brand-guidelines image; the 404 px Behance thumbnail is skipped).
+- **Phones:** they play the first 6 frames, which still cover all four projects.
+- **Images:** remote frames are optimised at build time to WebP at 640, 960 or 1440 px (never upscaled) using the sizes in `src/data/image-sizes.json`. If a remote image cannot be processed, the reel falls back to its original URL.
+- **Unchanged:** cut speed (0.62 s), push-in and wipes, first-frame preload, lazy loading of the rest, greyscale at rest with full-frame colour on hover or touch, and the reduced-motion still frame.
+- **Measured:** about 30 KB per WebP; home LCP about 0.5 s on the throttled 4G profile.
