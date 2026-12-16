@@ -310,7 +310,8 @@ function initSpotlight() {
   const at = (x: number, y: number, target: EventTarget | null) => {
     xTo(x); yTo(y);
     const z = (target as HTMLElement | null)?.closest?.<HTMLElement>(ZONES);
-    if (z && !(target as HTMLElement).closest('input, textarea, select, form, .pb__result')) show(z); else hide();
+    // The hero has its own colour reveal (the reel), so the spotlight stays out of it.
+    if (z && !(target as HTMLElement).closest('input, textarea, select, form, .pb__result, .hero')) show(z); else hide();
   };
   if (finePointer) {
     window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') at(e.clientX, e.clientY, e.target); }, { passive: true });
@@ -342,6 +343,8 @@ function initHeroLetters() {
   const bigChars = big.flatMap((el) => SplitText.create(el, { type: 'chars', tag: 'span', charsClass: 'char', aria: 'none' }).chars as HTMLElement[]);
   const subChars = sub ? (SplitText.create(sub, { type: 'chars, words', tag: 'span', charsClass: 'char', wordsClass: 'word', aria: 'none' }).chars as HTMLElement[]) : [];
   title.classList.add('is-split');
+  // Split letters lose kerning, so the hero re-measures its equal-width lines.
+  window.dispatchEvent(new Event('hero:split'));
 
   gsap.timeline({ delay: 0.15, onComplete: () => { bindWave(title, bigChars); if (subChars.length) bindWave(sub!, subChars, -30); } })
     .from(bigChars, {
@@ -357,7 +360,7 @@ function initHero() {
   const type = hero.querySelector('[data-hero-type]');
   const fade = hero.querySelectorAll('[data-hero-fade]');
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  if (type) tl.to(type, { yPercent: -18, scale: 0.94, transformOrigin: 'left bottom', ease: 'none' }, 0);
+  if (type) tl.to(type, { yPercent: -18, scale: 0.92, transformOrigin: 'center bottom', ease: 'none' }, 0);
   if (fade.length) tl.to(fade, { opacity: 0, y: -40, ease: 'none' }, 0);
 }
 

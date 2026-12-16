@@ -132,3 +132,17 @@ This replaces "bold colours everywhere" (§5).
   - **Start-up load:** headings already on screen split immediately. Ones about to scroll into view split before they appear. The rest split in idle time.
 - **LCP:** intro paragraphs now slide up without starting invisible, so LCP is about 0.5 s on every page (throttled 4G profile, previously 0.9–2.5 s).
 - **Kept:** the music and its header toggle, the mobile header fix (`32e8def`), reduced-motion support and all earlier review points.
+
+## 7. Update — new hero "Design / with confidence" over a project reel (16 Dec 2026)
+
+- **Headline:** "Design / with confidence", centred, set as two lines of exactly equal width. "Design" is set larger and "with confidence" smaller.
+  - **How it fits:** each line is measured at its real size and its font size is corrected until it lands on the container width. It refits after fonts load, after the letters are split (split letters lose kerning) and on resize.
+  - **Measured:** both lines match to within 0.2 px at 360, 390, 768, 1024, 1440, 1920 and 2560 px.
+  - **Without JS:** CSS ratios (4.21 and 9.42) keep the lines close.
+  - **Animation:** the letter animation and hover/tap waves cover both lines.
+  - **h1 text:** the h1 now reads "Design with confidence", replacing "Building brands. Creating digital growth." The tagline still appears in the footer and elsewhere.
+- **Reel behind the headline:** 10 landscape frames from the BIOXY case study (`src/assets/projects/bioxy`), photographic shots first.
+  - **Playback:** a hard cut every 0.62 s, a slow push-in on each shot, and a quick side wipe on every third cut. It pauses off screen and in hidden tabs.
+  - **Look:** greyscale under a dark gradient, so the white headline stays readable. Colour shows inside a circle that follows the cursor, or the finger while touching.
+- **Loading:** only the first frame is preloaded (WebP at 640, 960 or 1440 px wide, quality 55). The other frames are fetched after page load when the browser is idle. Phones play 6 frames instead of 10, and nothing extra loads when Data Saver is on. Home LCP is about 0.6 s on the throttled 4G profile.
+- **Reduced motion:** one still greyscale frame, no cuts and no letter animation.
