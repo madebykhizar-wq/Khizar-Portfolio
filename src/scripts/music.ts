@@ -191,7 +191,7 @@ async function start(): Promise<boolean> {
   const now = ctx!.currentTime;
   master.gain.cancelScheduledValues(now);
   master.gain.setValueAtTime(master.gain.value, now);
-  master.gain.linearRampToValueAtTime(0.32, now + 2.5);
+  master.gain.linearRampToValueAtTime(0.2, now + 2.5); // modest: background, not foreground
   return true;
 }
 
@@ -213,8 +213,6 @@ export function initMusic() {
     buttons.forEach((b) => {
       b.setAttribute('aria-pressed', String(playing));
       b.dataset.state = playing ? 'on' : 'off';
-      const label = b.querySelector('[data-music-label]');
-      if (label) label.textContent = playing ? 'Sound on' : 'Sound off';
     });
   };
 

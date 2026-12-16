@@ -84,7 +84,7 @@ Line-mask headline reveals, clip-path image wipes with an inner scale, 1px rules
 - **Lighthouse was not run.** LCP figures above are from throttled Playwright. Re-check with PageSpeed Insights on the Vercel preview.
 - **Home LCP is the closest to budget (≈2.1 s).** If real-world numbers are worse, drop the hero intro delay or the 90 KB width-axis font in favour of the 35 KB weight-only file.
 - **Items still open from `docs/LAUNCH_CHECKLIST.md`:** the hero stat **"25+ identity systems"** is still marked VERIFY; `RESEND_API_KEY` is not set (the form falls back to FormSubmit); case-study results remain DEMO until clients confirm.
-- **The scroll-scrubbed statements start at 16% opacity by design** (motion users only); reduced-motion and no-JS users get full contrast.
+- **The scroll-scrubbed statements start at 78% opacity**, so they meet WCAG AA even before they light up.
 - **Merging to `main` and production deploy need your approval.**
 
 ## 5. Update — bold colours, letter-animated hero, site-wide music (owner request, 16 Dec 2026)

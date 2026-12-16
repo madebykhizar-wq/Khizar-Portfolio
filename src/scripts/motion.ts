@@ -9,7 +9,7 @@
  *   [data-rule]              1px rule draws left → right
  *   [data-count]             number counts up once in view (data-suffix optional)
  *   [data-parallax]          inner media drifts against the scroll (percent, max 12)
- *   [data-scrub-words]       paragraph: each word goes 0.16 → 1 opacity with scroll
+ *   [data-scrub-words]       paragraph: each word goes 0.78 → 1 opacity with scroll (stays AA)
  *   [data-rotator]           stacked words cycle through a mask (hero "we make ___")
  *   [data-hero]              home hero: type drifts/scales out on scroll
  *   [data-hscroll]           desktop: pinned section whose track scrolls sideways
@@ -193,7 +193,8 @@ function initScrubWords() {
   for (const el of gsap.utils.toArray<HTMLElement>('[data-scrub-words]')) {
     splitWords(el, false);
     const words = el.querySelectorAll('.sw');
-    gsap.fromTo(words, { opacity: 0.16 }, {
+    // Starts at 0.78 so the not-yet-lit words still meet WCAG AA on blue, black and white.
+    gsap.fromTo(words, { opacity: 0.78 }, {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.4 },
     });
