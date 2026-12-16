@@ -3,7 +3,8 @@
 The public website for **Made By Khizar (MBK)**, a founder-led creative and
 digital growth studio. *Building brands. Creating digital growth.*
 
-- **Framework:** [Astro](https://astro.build) (static output) with GSAP for scroll-linked motion
+- **Framework:** [Astro](https://astro.build) (static output) with GSAP + ScrollTrigger + Lenis for motion
+- **Design:** "Mono", a black-and-white studio system (Archivo + Geist Mono). See `docs/MONO_DESIGN.md` and `docs/MONO_REPORT.md`
 - **Hosting:** Vercel (`dist/` plus the serverless functions in `api/`). DNS stays on Cloudflare.
 - **Studio OS / admin:** `public/admin/` and `api/studio/*`, `api/admin/*` are unchanged by the revamp
 
@@ -31,8 +32,9 @@ src/
   content/insights/*.md → articles
   pages/                → one file per route (services/[slug], work/[slug] etc. are generated)
   components/           → layout, UI, home sections and the SVG diagrams
-  styles/tokens.css     → colours, type scale, spacing, motion
-  scripts/              → analytics (consent-aware GA4) and motion
+  styles/tokens.css     → colours, type scale, spacing, motion (Mono)
+  styles/global.css     → base, type, buttons, forms, shared list patterns, motion states
+  scripts/              → analytics (consent-aware GA4) and motion presets (motion.ts)
 public/
   content/projects.json → project media and metadata managed by the Studio admin
   assets/               → logo, favicons, résumé, project images

@@ -1,0 +1,82 @@
+# MBK "Mono" redesign — report
+
+**Branch:** `redesign/mono-studio` (from `main` at `f4137ed`). Not merged into `main`; no pull request opened. Vercel builds a preview for the branch automatically.
+**Date:** 16 December 2026 · **Art direction:** [`docs/MONO_DESIGN.md`](./MONO_DESIGN.md)
+
+## 1. What changed
+
+The warm "Press Proof" look (paper, vermilion/cobalt/ochre, crop marks, registration plates, ambient colour lights) is replaced with a strict **black-and-white studio system**. All content, routes, SEO and integrations are the same.
+
+### Design system
+- **Colour:** `#000`, `#fff`, `#767676` (secondary text, passes AA on both), `#ebebeb` (placeholders). Rules are `currentColor` at 16%. No accent colours anywhere; the only colour is project imagery. The founder portrait is shown in greyscale.
+- **Type:** Archivo variable (width + weight axes) for display and body, Geist Mono for labels. Self-hosted through `@fontsource-variable`. Headlines are set wide (125%) and heavy; `<em>` in headlines turns light and normal width, so emphasis comes from contrast, not italics or colour. On phones under 480px the display width drops to 112% so long words fit.
+- **Grid and signature:** 12 columns and 1px rules. Every section opens with a mono label row such as `(01) Selected work ……… 7 projects`.
+- **Files:** `src/styles/tokens.css` and `src/styles/global.css` are rewritten. Shared list patterns (`.nlist`, `.cols3`, `.steps`, `.deliv`, `.outc`, `.rel`, `.pgrid`) live in `global.css`.
+
+### Templates (all redesigned)
+| Template | Notes |
+|---|---|
+| Header | Thin fixed bar with `mix-blend-mode: difference`, so it reads on both white and black sections without any scroll logic. Indexed nav, a "Start a project" pill, and a full-screen black mobile menu with giant links. Focus trap, Escape to close and hide-on-scroll are kept. |
+| Footer | Black. A giant "Let's talk ↗", email/copy/WhatsApp, four link columns, legal row with cookie settings, and a giant wordmark marquee. |
+| Home | Kinetic hero ("Building / brands." at up to 15.5rem, a masked "We make ___" word rotator, counters), brand marquee, three featured projects (offset grid with parallax), a typographic work index with cursor-following previews, divisions, a black founder statement with scroll-scrubbed words, a pinned horizontal process track (desktop), an industries list with previews, and the start router. |
+| Work index | Filters (division segments + industry select) over the typographic index; hover previews; a featured block "In pictures". |
+| Case study | Very large title, meta grid, full-bleed cover with wipe and parallax, brief as scroll-scrubbed text, sticky objectives, a black "In detail" gallery, facts (what we did / outcome with DEMO placeholder / credits), and a full-width "Next project" whose image opens from the centre on hover. |
+| Services, service pages | A numbered service list, divisions with capabilities, the process track on black, and an engagement comparison as a ruled table. Service pages keep every section (who for, problems, approach, deliverables, outcomes, related work, FAQ, related services). |
+| Industries, industry pages | List with previews and a black capability matrix (squares instead of dots); industry pages keep realities, experience note, services, touchpoints (set as large type), related work and other industries. |
+| About | Greyscale portrait, story, résumé timeline as ruled rows, the founder-led model on black, principles, tools. |
+| Insights, article | Ruled article list; article with sticky related-services aside. |
+| Contact | Same form, fields, names, honeypot, Turnstile hook, intent radio group and script (including the FormSubmit fallback); restyled as underline fields and black/white segmented intents. |
+| Packaging brief tool | Same form and script (API contract unchanged); restyled. |
+| Legal pages, 404 | Shared legal layout; 404 with a giant "404" whose middle zero flips. |
+| Styleguide (`/styleguide`, noindex) | Rewritten for the Mono tokens. |
+
+### Motion (GSAP + ScrollTrigger + Lenis, `src/scripts/motion.ts`)
+Line-mask headline reveals, clip-path image wipes with an inner scale, 1px rules that draw, parallax, counters, scroll-scrubbed word opacity, a masked word rotator, hero type drift on scroll, a pinned horizontal process track (≥1024px), cursor-following previews (`[data-preview]`, fine pointers only), a CSS marquee, button fill wipes, link underline redraws, and native cross-document View Transitions (the old page lifts and dims, the new one wipes up). Only transform, opacity and clip-path are animated. Above-the-fold intros run in CSS so they don't wait for JS. Under `prefers-reduced-motion` everything is static and smooth scrolling is off. Without JS everything is visible (the hidden states only exist under `html.js-motion`, which has a 2.5s failsafe).
+
+### Removed
+- **Components:** `components/brand/*` (crop marks, registration, dieline, colour bar), `components/diagrams/*` (Ecosystem, HeroSystem, HybridModel, Journey, ProcessTimeline, DivisionArt), `FounderNote`, `Divisions`, `WorkReel`, `WorkShowcase`, `Pictogram`, `Icon`, `data/brand.ts`.
+- **Scripts:** `scripts/ambient.ts` and `scripts/interact.ts` (tilt and drag).
+- **Dependencies:** `@lucide/astro` (icons are now typographic arrows), `@fontsource-variable/outfit` and `@fontsource-variable/inter`.
+- **Added:** `@fontsource-variable/archivo` and `@fontsource-variable/geist-mono`.
+
+### Untouched
+`api/` (no files added; still within the 12-function limit), `public/admin/`, `vercel.json`, `/api/contact` and `/api/ai/packaging-brief` contracts, GA4 consent logic, storage keys and event names, the Supabase read-only `client_brands` fetch (`src/lib/brands.ts`), SEO components and schema (`Seo.astro`, `lib/schema.ts`), sitemap, robots, llms.txt and all content files (`src/data`, `src/content`, `public/content/projects.json`). No client names, metrics or testimonials were added; DEMO placeholders stay as they were.
+
+## 2. Decisions made (autonomously)
+1. **Fonts: Archivo + Geist Mono.** Archivo's width axis gives one family both a wide, heavy display voice and a normal-width body. That is distinctive without a second display family. A mono for labels is the studio-index idiom from the research. The cost is a 90 KB font file (latin, width + weight axes), which is preloaded.
+2. **Emphasis by weight, not italic or colour.** The data already marks emphasis with `<em>` in headlines; it renders as light (300) normal-width type.
+3. **The header blends rather than switching themes.** `mix-blend-mode: difference` on the fixed header removes the scroll and theme logic. Over colourful images it inverts colour briefly, which is accepted as part of the look.
+4. **The header is no longer a separate view-transition layer.** A blended element snapshotted on its own would show white on white during a transition, so it now moves with the page.
+5. **Greyscale portrait; project images stay in colour.** This follows the brief ("no colour except real project imagery").
+6. **Case-study covers use the stronger "lead image".** These are already defined in `lib/projects.ts` (BIOXY's stored cover is a text slide). `og:image` and JSON-LD still use the stored cover.
+7. **Pinned horizontal process only on desktop with motion.** Phones and reduced-motion get a plain stacked list.
+8. **No custom cursor.** The pointer stays native; previews follow it. This also keeps the existing SEO test (no `custom-cursor`) meaningful.
+9. **Fixed bugs found while redesigning:**
+   - `[hidden]` now always wins over component `display` rules. The cookie banner could render while `hidden`.
+   - The sticky bar's cookie-banner check used `offsetParent`, which is always `null` for fixed elements.
+   - Counters no longer show "0" before they start.
+
+## 3. Verification (local production build + `astro preview`)
+| Check | Result |
+|---|---|
+| `npm run build` | passes, 33 pages |
+| `npm run check` | 0 errors, 0 warnings, 0 hints |
+| `npm test` (with `dist/`) | **84 / 84 pass** |
+| Horizontal overflow | 0 on all 33 pages at 360px and 1440px (and at 390px with reduced motion). Found and fixed one case (`/industries/manufacturing` at 390px). |
+| Console errors / page errors | 0 on all pages (remote images that the sandbox cannot reach are excluded) |
+| Elements left hidden after scrolling | 0 (motion on), 0 (reduced motion), 0 near-invisible text with JS disabled |
+| axe-core 4 (wcag2a/aa, wcag21aa, best-practice) | **0 violations** on all 33 pages at 360px and 1440px. `color-contrast` is "incomplete" where text sits on the blended header or images. |
+| Keyboard | Skip link first; every stop has a visible 2px outline; mobile menu opens, focus moves into it, Escape closes it and returns focus to the toggle |
+| Tap targets | No interactive element under 24px; links and buttons are 44px tall |
+| JS weight | **≈53 KB gzip per page** (GSAP + ScrollTrigger + Lenis + site), ≈57 KB for every chunk combined; the budget was 120 KB |
+| LCP (Playwright, Moto G4 profile, 1.6 Mbps / 150 ms RTT, 4× CPU) | home ≈2.0–2.2 s, /work 0.9 s, /work/bioxy 1.3 s, service 1.4 s, /about 0.9 s, /contact 1.2 s, article 1.2 s |
+| Screenshots | Every template at 390px and 1440px reviewed. A polish pass fixed the invisible header, cover framing, the late counters, title wrapping in the index, filter select size and LCP delays. |
+
+## 4. Known gaps / needs the owner
+- **Real-device check of page transitions, smooth scroll and the pinned process track.** Headless Chromium cannot show cross-document View Transitions.
+- **Remote media was not visible in the sandbox.** Brand logos (Supabase `client_brands`) and Behance/Supabase project images were blocked, so the marquee and some previews were reviewed with placeholders. They load on Vercel; check the preview.
+- **Lighthouse was not run.** LCP figures above are from throttled Playwright. Re-check with PageSpeed Insights on the Vercel preview.
+- **Home LCP is the closest to budget (≈2.1 s).** If real-world numbers are worse, drop the hero intro delay or the 90 KB width-axis font in favour of the 35 KB weight-only file.
+- **Items still open from `docs/LAUNCH_CHECKLIST.md`:** the hero stat **"25+ identity systems"** is still marked VERIFY; `RESEND_API_KEY` is not set (the form falls back to FormSubmit); case-study results remain DEMO until clients confirm.
+- **The scroll-scrubbed statements start at 16% opacity by design** (motion users only); reduced-motion and no-JS users get full contrast.
+- **Merging to `main` and production deploy need your approval.**
