@@ -146,3 +146,16 @@ This replaces "bold colours everywhere" (§5).
   - **Look:** greyscale under a dark gradient, so the white headline stays readable. Colour shows inside a circle that follows the cursor, or the finger while touching.
 - **Loading:** only the first frame is preloaded (WebP at 640, 960 or 1440 px wide, quality 55). The other frames are fetched after page load when the browser is idle. Phones play 6 frames instead of 10, and nothing extra loads when Data Saver is on. Home LCP is about 0.6 s on the throttled 4G profile.
 - **Reduced motion:** one still greyscale frame, no cuts and no letter animation.
+
+## 8. Fix — brand marquee showed only one logo (16 Dec 2026)
+
+- **Cause:** the Supabase fetch at build time works and returns all 11 brands. Ten logos are SVGs that have a `viewBox` but no `width`/`height`, so they have no intrinsic size. The marquee CSS set `width: auto` and the global `img { height: auto }` overrode the height attribute, so each SVG collapsed to 0×0 inside its flex item, even though every file loaded with HTTP 200. Only the Boss logo, a WebP with real pixel dimensions, was visible. `loading="lazy"` inside the moving track also left some logos unloaded on phones.
+- **Fix (`BrandMarquee.astro`):**
+  - Each logo gets an explicit height (28–40 px) and its width follows the logo's own aspect ratio.
+  - Logos load eagerly, at low priority.
+  - `mix-blend-mode` and the opacity are gone.
+  - At rest, transparent SVG logos use a darker greyscale so light colours such as yellow and green still read on white. Raster logos, which carry their own background, use plain greyscale.
+  - Hover or touch shows the original colours.
+  - Brands without a logo keep their wordmark.
+  - The section is black and white at rest; the lime band was already removed in §6.
+- **Verified:** all 11 logos in both copies of the loop load and render with a non-zero size at 1440 px and 390 px.

@@ -2,6 +2,12 @@
 import { getBrands } from '../../lib/brands';
 const brands = await getBrands();
 // Two copies make the loop seamless; the second is hidden from screen readers.
+//
+// Logos come from Supabase (client_brands). Most are SVGs with only a viewBox
+// and no width/height, so they have no intrinsic size: each logo gets an
+// explicit height and its width follows the aspect ratio. They load eagerly
+// (they are small and sit inside a moving track, where lazy loading misfires).
+// At rest they are greyscale; hover or touch shows the original colours.
 ---
 <section class="bm" aria-labelledby="bm-title">
   <div class="container bm__head">
@@ -12,9 +18,9 @@ const brands = await getBrands();
     {[0, 1].map((copy) => (
       <ul role="list" class="mq__track bm__list" aria-hidden={copy === 1 ? 'true' : undefined}>
         {brands.map((b) => (
-          <li class="bm__item">
+          <li class="bm__item" data-bm-item>
             {b.logo ? (
-              <img src={b.logo} alt={copy === 0 ? b.name : ''} loading="lazy" decoding="async" width="140" height="48" />
+              <img class:list={[/\.svg(\?|$)/i.test(b.logo) && 'bm__vec']} src={b.logo} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
             ) : (
               <span class="bm__word">{b.name}</span>
             )}
@@ -29,7 +35,25 @@ const brands = await getBrands();
   .bm__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-4); }
   .bm__mq { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .bm__item { display: flex; align-items: center; height: 4rem; padding-inline: clamp(1.5rem, 1rem + 2vw, 3rem); }
-  .bm__item img { width: auto; max-width: 140px; max-height: 44px; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: 0.8; mix-blend-mode: multiply; }
+  .bm__item img {
+    display: block;
+    height: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); /* 28 → 40px; width follows the logo's ratio */
+    width: auto; max-width: 10rem; object-fit: contain;
+    filter: grayscale(1) contrast(1.25);
+    transition: filter var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+  }
+  /* Transparent vector logos: darker greyscale so light colours (yellow, green)
+     still read on white. Raster logos keep their own background, plain greyscale. */
+  .bm__item img.bm__vec { filter: grayscale(1) brightness(0.55) contrast(1.5); }
+  .bm__item:hover img, .bm__item.is-colour img { filter: none; transform: scale(1.06); }
   .bm__word { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.04em; white-space: nowrap; }
-  .bm__item + .bm__item::before { content: ''; }
 </style>
+
+<script>
+  // Touch: a tapped or touched logo shows its colours for a moment.
+  document.querySelectorAll<HTMLElement>('[data-bm-item]').forEach((li) => {
+    let t = 0;
+    li.addEventListener('touchstart', () => { clearTimeout(t); li.classList.add('is-colour'); }, { passive: true });
+    li.addEventListener('touchend', () => { t = window.setTimeout(() => li.classList.remove('is-colour'), 1200); }, { passive: true });
+  });
+</script>
