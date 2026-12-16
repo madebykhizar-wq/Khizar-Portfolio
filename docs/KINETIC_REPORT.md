@@ -29,8 +29,8 @@ badges and type that shouts like a claim on the front of a pack.
   scroll (h2), the letters rise from a mask with an 18ms stagger. The heading keeps an
   `aria-label` and the letters are `aria-hidden`. Nav and footer links do a letter "wave" on hover.
 - **Hero motion graphic (home):** an orbit of dots around a spinning sticker, floating shapes
-  with pointer parallax, and a word rotator ("We make *packaging / identities / websites…*
-  that sells."). It is pure CSS plus a small pointer handler.
+  with pointer parallax, and a word rotator ("We make *packs / identities / websites…*
+  that sell."). It is pure CSS plus a small pointer handler.
 - **Scroll colour shifts:** colour panels grow from a rounded block to full bleed (scrubbed
   `clip-path`), the three home-page divisions stack as sticky colour sheets, and the header
   pill flips between ink and chalk to match the section underneath it. I rejected a fixed
@@ -109,9 +109,10 @@ No client names, metrics or testimonials were added. DEMO placeholders stay wher
    tap away.
 6. **Home headline:** kept the brand line "Building brands. Creating *digital growth.*", with the
    second half highlighted.
-7. **Word rotator copy:** "We make packaging / identities / websites / content / campaigns that
-   sells." This uses only service names that already exist. "Sells" is singular on purpose
-   ("the work that sells"); change it to "sell" if you prefer.
+7. **Word rotator copy:** "We make packs / identities / websites / campaigns / films that sell."
+   Every rotating word is plural, so the line is grammatical for each one (fixed after review: an
+   earlier version read "…that sells"). The words map to existing services: packaging, brand
+   identity, websites, campaign creative and video production.
 8. **Sticker texts** are brand phrases only ("Made by Khizar ✺ Brand ✺ Packs ✺ Web", "Factory ✺
    shelf ✺ screen ✺ sales", "Senior ✺ hands-on ✺ founder-led"). They make no new claims.
    The hero's "450+ SKUs" pill repeats the existing résumé figure.

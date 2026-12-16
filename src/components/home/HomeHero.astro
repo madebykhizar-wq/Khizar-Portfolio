@@ -10,7 +10,7 @@ import Kinetic from '../kinetic/Kinetic.astro';
 import Sticker from '../kinetic/Sticker.astro';
 import { PROOF, SITE } from '../../data/site';
 
-const words = ['packaging', 'identities', 'websites', 'content', 'campaigns'];
+const words = ['packs', 'identities', 'websites', 'campaigns', 'films'];
 const tones = ['pink', 'ultra', 'ink', 'pink', 'ultra'];
 ---
 <section class="home-hero" data-theme="volt" aria-labelledby="hero-title" data-pointer-zone>
@@ -29,14 +29,14 @@ const tones = ['pink', 'ultra', 'ink', 'pink', 'ultra'];
 
     <div class="hh-row">
       <p class="hh-make" data-intro style="--i:4">
-        <span class="visually-hidden">We make packaging, identities, websites, content and campaigns that sell.</span>
+        <span class="visually-hidden">We make packs, identities, websites, campaigns and films that sell.</span>
         <span aria-hidden="true" class="hh-make__line">We make
           <span class="hh-rot">
             <span class="hh-rot__track">
               {[...words, words[0]].map((w, i) => <span class="hh-rot__w" style={`--t:var(--${tones[i % tones.length]})`}>{w}</span>)}
             </span>
           </span>
-          that sells.</span>
+          that sell.</span>
       </p>
       <div class="btn-row hh-ctas" data-intro style="--i:5">
         <a href="/contact" class="btn" data-cta="hero_start_project" data-magnetic>Start a project <ArrowUpRight class="icon" aria-hidden="true" /></a>
