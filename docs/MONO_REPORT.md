@@ -187,3 +187,9 @@ This replaces "bold colours everywhere" (§5).
 - **Images:** remote frames are optimised at build time to WebP at 640, 960 or 1440 px (never upscaled) using the sizes in `src/data/image-sizes.json`. If a remote image cannot be processed, the reel falls back to its original URL.
 - **Unchanged:** cut speed (0.62 s), push-in and wipes, first-frame preload, lazy loading of the rest, greyscale at rest with full-frame colour on hover or touch, and the reduced-motion still frame.
 - **Measured:** about 30 KB per WebP; home LCP about 0.5 s on the throttled 4G profile.
+
+## 12. Hero fixes — line spacing, readability, corner mark (16 Dec 2026)
+
+- **Descender:** the "g" in "Design" overlapped the second line at every width (measured: no clear pixel row between the lines). The second line now sits `0.2 ×` line 1's font size lower. That leaves a clear band of about 10 px at 360 px and 33 px at 1440 px, and it scales with the type. Both lines still match in width to within 0.2 px from 360 to 2560 px.
+- **Readability on bright frames:** a radial darkening now sits centred behind the headline, on top of the existing overlay. On the brightest of the 12 frames, the 98th-percentile background grey behind the text went from 146 to 98 (white text about 6:1, above AA 4.5:1), measured at 1440 px and 390 px.
+- **"Icon" at the top right (about x 1415, y 40):** this was not a page element. It was the small logo mark and page number printed in the corners of the BIOXY presentation slides used in the reel. The push-in now settles at 110% instead of 102%, so slide corners always stay off screen.
