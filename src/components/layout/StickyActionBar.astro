@@ -43,7 +43,8 @@ import { SITE } from '../../data/site';
     const consent = document.querySelector<HTMLElement>('[data-consent]');
     function update() {
       const past = window.scrollY > window.innerHeight * 0.8;
-      const consentOpen = !!consent && !consent.hidden && consent.offsetParent !== null;
+      // fixed elements have no offsetParent, so check for a rendered box instead
+      const consentOpen = !!consent && !consent.hidden && consent.getClientRects().length > 0;
       const on = past && visible.size === 0 && !consentOpen;
       bar!.classList.toggle('is-on', on);
       bar!.inert = !on;

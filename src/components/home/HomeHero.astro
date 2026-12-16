@@ -32,7 +32,7 @@ const proof = PROOF.map((p) => {
     </h1>
 
     <div class="hero__row" data-hero-fade>
-      <p class="hero__makes" data-intro style="--i:6">
+      <p class="hero__makes" data-intro style="--i:4">
         <span class="label label--muted">We make</span>
         <span class="rot" data-rotator aria-hidden="true">
           {makes.map((m) => <span data-rotator-item>{m}</span>)}
@@ -40,13 +40,13 @@ const proof = PROOF.map((p) => {
         <span class="visually-hidden">{makes.join(', ')}</span>
         <span class="hero__for">for established businesses, built to win buyers.</span>
       </p>
-      <div class="btn-row hero__ctas" data-intro style="--i:7">
+      <div class="btn-row hero__ctas" data-intro style="--i:5">
         <a href="/contact" class="btn" data-cta="hero_start_project">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
         <a href="/work" class="btn btn--ghost" data-cta="hero_explore_work">See the work</a>
       </div>
     </div>
 
-    <ul role="list" class="hero__proof" data-intro style="--i:8">
+    <ul role="list" class="hero__proof" data-intro style="--i:6">
       {proof.map((p) => (
         <li>
           <span class="hero__num">{p.n !== null ? <span data-count={p.n} data-suffix={p.suffix}>{p.value}</span> : p.value}</span>

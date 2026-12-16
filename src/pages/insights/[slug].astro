@@ -43,7 +43,7 @@ const article = {
       <h1 class="h1 art__title" data-reveal-lines>{d.title}</h1>
       <div class="art__sub">
         <p class="label label--muted art__meta">By Khizar Hayat<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time></p>
-        <p class="lead art__lead" data-reveal>{d.description}</p>
+        <p class="lead art__lead" data-intro style="--i:3">{d.description}</p>
       </div>
     </header>
     <div class="container art__body">

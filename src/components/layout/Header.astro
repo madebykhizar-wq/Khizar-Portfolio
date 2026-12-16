@@ -78,11 +78,15 @@ const isActive = (href: string) => current === href || current.startsWith(href +
 </header>
 
 <style>
-  .site-header { position: fixed; z-index: 100; inset: 0 0 auto 0; pointer-events: none; }
+  /* The whole header blends with the page (difference), so white reads as
+     black on white sections and white on black ones. Blending must sit on the
+     fixed element itself: a blended child would only blend inside the
+     header's own stacking context and stay white. */
+  .site-header { position: fixed; z-index: 100; inset: 0 0 auto 0; pointer-events: none; mix-blend-mode: difference; }
+  .site-header.is-menu-open { mix-blend-mode: normal; }
   .hbar {
     pointer-events: auto;
     color: #fff;
-    mix-blend-mode: difference;
     transition: transform var(--dur-3) var(--ease-out);
   }
   .site-header.is-hidden .hbar { transform: translateY(-110%); }
@@ -152,7 +156,6 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   }
   .mmenu.is-open { animation: sheet-in 0.7s var(--ease-in-out) both; }
   @keyframes sheet-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-  .site-header.is-menu-open .hbar { mix-blend-mode: normal; }
   .mmenu__inner { display: grid; gap: var(--s-7); padding-block: var(--s-6) var(--s-7); }
   .mmenu__list li { border-bottom: 1px solid var(--rule); }
   .mmenu__list a { display: flex; align-items: baseline; gap: var(--s-4); padding-block: 0.6rem; min-height: 44px; }

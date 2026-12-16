@@ -105,7 +105,7 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
   .wx__seg button + button { border-left: 1px solid var(--fg); }
   .wx__seg button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
   .wx__seg button:hover:not([aria-pressed='true']) { background: var(--grey-light); }
-  .wx__sel .select { min-height: 44px; padding-block: 0; border: 1px solid var(--fg); padding-left: 0.75rem; padding-right: 2rem; background-position: right 0.6rem center; width: auto; }
+  .wx__sel .select { font-size: var(--fs-mono); min-height: 44px; padding-block: 0; border: 1px solid var(--fg); padding-left: 0.75rem; padding-right: 2rem; background-position: right 0.6rem center; width: auto; }
 
   .wx__head, .wx__link {
     display: grid;
@@ -122,7 +122,7 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
   .wx__name {
     font-stretch: var(--wide); font-weight: 750;
     font-size: clamp(1.75rem, 1rem + 3vw, 4rem);
-    letter-spacing: -0.045em; line-height: 0.95;
+    letter-spacing: -0.045em; line-height: 0.95; text-wrap: balance;
     transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2);
   }
   .wx__sector, .wx__services { font-size: var(--fs-small); }

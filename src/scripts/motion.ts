@@ -168,10 +168,10 @@ function initCounters() {
     if (!Number.isFinite(to)) continue;
     const suffix = el.dataset.suffix || '';
     const obj = { v: 0 };
-    el.textContent = `0${suffix}`;
+    // The real value stays in the DOM until the count starts, so nothing reads "0".
     ScrollTrigger.create({
-      trigger: el, start: START, once: true,
-      onEnter: () => gsap.to(obj, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = `${Math.round(obj.v)}${suffix}`) }),
+      trigger: el, start: 'top bottom', once: true,
+      onEnter: () => gsap.to(obj, { v: to, duration: 1.6, delay: 0.3, ease: 'power3.out', onStart: () => (el.textContent = `0${suffix}`), onUpdate: () => (el.textContent = `${Math.round(obj.v)}${suffix}`) }),
     });
   }
 }

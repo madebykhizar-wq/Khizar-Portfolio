@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Media from '../../components/ui/Media.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { caseStudies, resolveMedia, type Project } from '../../lib/projects';
+import { caseStudies, resolveMedia, leadImage, leadFit, leadBg, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
 import { SITE } from '../../data/site';
@@ -77,8 +77,8 @@ const nx = () => n(sec++);
         </p>
         <h1 class="mega cs-hero__title" data-reveal-lines>{project.title}</h1>
         <div class="cs-hero__foot">
-          <p class="lead cs-hero__sum" data-reveal>{d.summary}</p>
-          <dl class="cs-meta" data-reveal>
+          <p class="lead cs-hero__sum" data-intro style="--i:3">{d.summary}</p>
+          <dl class="cs-meta" data-intro style="--i:4">
             <div><dt class="label label--muted">Client</dt><dd>{project.client}</dd></div>
             <div><dt class="label label--muted">Industry</dt><dd>{industryNames.length ? industryNames.join(', ') : d.sector}</dd></div>
             {d.city && <div><dt class="label label--muted">City</dt><dd>{d.city}</dd></div>}
@@ -92,12 +92,12 @@ const nx = () => n(sec++);
     </header>
 
     <figure class="cs-cover">
-      <div class="frame cs-cover__img" data-reveal="image">
+      <div class="frame cs-cover__img" data-reveal="image" style={leadBg(project) ? `background:${leadBg(project)}` : undefined}>
         <div class="cs-cover__par" data-parallax="10">
           {d.coverVideo ? (
             <video src={d.coverVideo} poster={project.cover.src} muted loop playsinline autoplay preload="metadata" aria-label={`${project.title}: cover film`}></video>
           ) : (
-            <Media media={project.cover} alt={`${project.title}: key visual`} eager sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} />
+            <Media media={leadImage(project)} fit={leadFit(project)} alt={`${project.title}: key visual`} eager sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} />
           )}
         </div>
       </div>

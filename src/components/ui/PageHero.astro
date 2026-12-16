@@ -25,8 +25,8 @@ const { eyebrow, title, intro, crumbs, index } = Astro.props;
     <h1 class="h1 phero__title" data-reveal-lines set:html={title} />
     <div class="phero__foot">
       <span class="phero__rule" data-rule aria-hidden="true"></span>
-      {intro && <p class="lead phero__intro" data-reveal>{intro}</p>}
-      <div class="phero__extra"><slot /></div>
+      {intro && <p class="lead phero__intro" data-intro style="--i:3">{intro}</p>}
+      <div class="phero__extra" data-intro style="--i:4"><slot /></div>
     </div>
   </div>
 </section>
