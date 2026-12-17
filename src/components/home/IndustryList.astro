@@ -40,9 +40,9 @@ const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: aw
 <style>
   .il { border-top: 1px solid var(--rule-strong); }
   .il > li { position: relative; isolation: isolate; border-bottom: 1px solid var(--rule); }
-  .il > li::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--lime); transform: scaleY(0); transform-origin: bottom; transition: transform var(--dur-3) var(--ease-out); }
+  .il > li::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--black); transform: scaleY(0); transform-origin: bottom; transition: transform var(--dur-3) var(--ease-out); }
   .il > li:hover::before { transform: scaleY(1); }
-  .il > li:hover .il__tp { color: var(--black); }
+  .il > li:hover, .il > li:hover .il__tp { color: var(--white); }
   .il__row {
     display: grid; grid-template-columns: 3.5rem minmax(0, 7fr) minmax(0, 4fr) 2rem;
     gap: var(--col-gap); align-items: baseline;

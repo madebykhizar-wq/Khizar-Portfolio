@@ -473,3 +473,6 @@ a.chip:hover { background: var(--lime); color: var(--black); border-color: var(-
 .section--dark :is(.shead__title, .phero__title) em, .on-dark :is(.shead__title, .phero__title) em {
   background: linear-gradient(transparent 64%, var(--blue) 64%, var(--blue) 90%, transparent 90%);
 }
+:is(.section--lime, .section--orange) :is(.shead__title, .phero__title) em {
+  background: linear-gradient(transparent 64%, var(--white) 64%, var(--white) 90%, transparent 90%);
+}

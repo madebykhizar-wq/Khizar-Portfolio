@@ -230,3 +230,29 @@ Owner feedback: the site felt flat. Changes:
   - All 33 pages pass at 360 and 1440 px and with reduced motion: 0 overflow, 0 console errors, 0 hidden states, 0 axe violations.
   - LCP is 548 ms on home and 444 ms on /work (Moto G4, slow network profile).
   - Tests 84/84 and `astro check` 0 errors.
+
+### 14.1 Live research pass
+
+With the owner's permission, the environment's network allowlist was widened to the research hosts. The sites were then opened in a real browser at 1440 px to measure type sizes, colours and automatic motion.
+
+**What each site showed:**
+
+| Site | Type and layout | Colour | Motion and graphics |
+| --- | --- | --- | --- |
+| gsap.com | Offset two-line hero; type sizes jump 19 → 32 → 66 → 101 → 224 px; 190–220 px section spacing | Cream type on near-black; small pill labels | Colourful 3D shapes overlapping the type; kinetic text marquees with doodles |
+| Instrument | Full-bleed wordmark; 12 px mono-caps labels over hairline rules; pill filter chips | One whole section in a lime-yellow block | — |
+| Locomotive | Only 26 / 70 / 110 px | Black and white | — |
+| Pentagram | 13 / 16 / 19 / 52 px | Neutral greys | — |
+| Dogstudio, Hello Monday | — | Dark or neutral fields; one saturated block | Canvas or video motion |
+
+Collins and Koto would not load through the proxy.
+
+**Applied in this pass:**
+- Industries is now a full lime block, following Instrument's pattern. The highlighter there is white.
+- Industry rows fill black on hover.
+
+**Already in place from the earlier work:**
+- Our section heads already follow the rule + mono label + title pattern.
+- The hero shapes and the Ticker already match the GSAP shapes-plus-marquee approach.
+
+QA after the change: 33 pages, 0 overflow, 0 console errors, 0 axe violations, tests 84/84.
