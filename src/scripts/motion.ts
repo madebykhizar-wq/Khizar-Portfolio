@@ -5,13 +5,11 @@
  * Presets (data attributes in markup):
  *   [data-reveal]            fade + 28px rise, batched with a 0.07s stagger
  *   [data-reveal="image"]    clip-path wipe from the bottom, inner media 1.15 → 1
- *   main h1/h2/h3            split into letters (SplitText), rise in on scroll, wave + accent on hover/touch
  *   [data-rule]              1px rule draws left → right
  *   [data-count]             number counts up once in view (data-suffix optional)
  *   [data-parallax]          inner media drifts against the scroll (percent, max 12)
  *   [data-scrub-words]       paragraph: each word goes 0.78 → 1 opacity with scroll (stays AA)
  *   [data-rotator]           stacked words cycle through a mask (hero "we make ___")
- *   [data-hero]              home hero: type drifts/scales out on scroll
  *   [data-hscroll]           desktop: pinned section whose track scrolls sideways
  *   [data-preview]           list with a cursor-following image preview (fine pointers)
  *
@@ -22,10 +20,9 @@
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -189,27 +186,6 @@ function initRotators() {
   }
 }
 
-/** Accent colours: the site is black and white at rest; these appear only on interaction. */
-const ACCENTS = ['#ff4f1a', '#2a2aff', '#c8f53c'];
-const pick = () => ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
-const rnd = gsap.utils.random;
-
-/** A letter jumps, tilts and flashes an accent, then springs back to black/white. */
-function jump(c: HTMLElement, i = 0, lift = -22) {
-  if (c.dataset.busy) return;
-  c.dataset.busy = '1';
-  gsap.timeline({ delay: i * 0.03, onComplete: () => delete c.dataset.busy })
-    .to(c, { yPercent: lift, rotation: rnd(-16, 16), color: pick(), duration: 0.22, ease: 'power2.out' })
-    .to(c, { yPercent: 0, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)' })
-    .to(c, { color: '', duration: 0.5, clearProps: 'color' }, '-=0.55');
-}
-/** Wave through a set of letters: hover on desktop, tap or touch on phones. */
-function bindWave(host: HTMLElement, chars: HTMLElement[], lift = -22) {
-  if (finePointer) chars.forEach((c) => c.addEventListener('pointerenter', () => jump(c, 0, lift)));
-  host.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') chars.forEach((c, i) => jump(c, i * 0.6, lift)); }, { passive: true });
-  host.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !finePointer) chars.forEach((c, i) => jump(c, i * 0.6, lift)); });
-}
-
 /** Photos sit in greyscale and wipe to colour only while touched or hovered (hover is CSS). */
 function initDuo() {
   for (const el of gsap.utils.toArray<HTMLElement>('[data-duo]')) {
@@ -219,90 +195,6 @@ function initDuo() {
     el.addEventListener('touchend', off, { passive: true });
     el.addEventListener('touchcancel', off, { passive: true });
   }
-}
-
-/**
- * Every heading in <main> is split into letters (SplitText, word masks) and
- * rises in as it scrolls into view; on hover (or tap/touch) its letters jump
- * and flash an accent, then settle back to black and white. SplitText puts
- * the full text in an aria-label and hides the letters, so screen readers
- * still read one heading.
- */
-export const HEADING_SELECTOR = 'main :is(h1, h2, h3):not(.label, .visually-hidden, [data-hero-title], [data-no-split])';
-function splitHeading(el: HTMLElement) {
-    if (el.classList.contains('sh-ready')) return;
-    if (el.closest('[hidden], .hero')) { el.classList.add('sh-ready'); return; }
-    const split = SplitText.create(el, { type: 'words, chars', mask: 'words', tag: 'span', charsClass: 'char', wordsClass: 'word', aria: 'auto' });
-    const chars = split.chars as HTMLElement[];
-    gsap.set(chars, { yPercent: 115, rotation: () => rnd(-12, 12) });
-    el.classList.add('sh-ready');
-    const big = el.matches('h1, h2, .h1, .h2, .mega');
-    ScrollTrigger.create({
-      trigger: el, start: 'top 92%', once: true,
-      onEnter: () => gsap.to(chars, {
-        yPercent: 0, rotation: 0, duration: big ? 1.1 : 0.9, ease: big ? 'back.out(1.4)' : 'expo.out',
-        stagger: { each: big ? 0.022 : 0.012, from: 'start' },
-      }),
-    });
-    // The whole heading (or the card/link around it) wakes its letters.
-    bindWave((el.closest('a') as HTMLElement) || el, chars, big ? -18 : -24);
-}
-/** Headings on screen split straight away; the rest split in idle time so start-up stays light. */
-function initHeadings() {
-  const all = gsap.utils.toArray<HTMLElement>(HEADING_SELECTOR);
-  const now: HTMLElement[] = [];
-  const later: HTMLElement[] = [];
-  for (const el of all) (el.getBoundingClientRect().top < innerHeight * 1.2 ? now : later).push(el);
-  now.forEach(splitHeading);
-  // Split anything that is about to scroll into view right away...
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); splitHeading(e.target as HTMLElement); } });
-  }, { rootMargin: '0px 0px 75% 0px' });
-  later.forEach((el) => io.observe(el));
-  // ...and the rest a few at a time when the browser is idle.
-  const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 800 }) : setTimeout(cb, 200));
-  const batch = () => {
-    later.splice(0, 6).forEach(splitHeading);
-    if (later.length) idle(batch);
-    else ScrollTrigger.refresh();
-  };
-  if (later.length) idle(batch);
-}
-
-/**
- * Home hero letters, in the spirit of gsap.com: every character is split
- * (SplitText) and springs up into place with a small random tilt. Afterwards
- * each letter reacts on hover (desktop) and a tap or touch sends a wave of
- * accent colour through the word. The h1 keeps a hidden plain-text copy for
- * screen readers and search; the animated copy is aria-hidden.
- */
-function initHeroLetters() {
-  const title = document.querySelector<HTMLElement>('[data-hero-title]');
-  if (!title) return;
-  const big = [...title.querySelectorAll<HTMLElement>('[data-split]:not([data-split="sub"])')];
-  const sub = title.querySelector<HTMLElement>('[data-split="sub"]');
-  const bigChars = big.flatMap((el) => SplitText.create(el, { type: 'chars', tag: 'span', charsClass: 'char', aria: 'none' }).chars as HTMLElement[]);
-  const subChars = sub ? (SplitText.create(sub, { type: 'chars, words', tag: 'span', charsClass: 'char', wordsClass: 'word', aria: 'none' }).chars as HTMLElement[]) : [];
-  title.classList.add('is-split');
-  // Split letters lose kerning, so the hero re-measures its equal-width lines.
-  window.dispatchEvent(new Event('hero:split'));
-
-  gsap.timeline({ delay: 0.15, onComplete: () => { bindWave(title, bigChars); if (subChars.length) bindWave(sub!, subChars, -30); } })
-    .from(bigChars, {
-      yPercent: 120, rotation: () => rnd(-28, 28), scale: 0.6, opacity: 0,
-      duration: 1.2, ease: 'back.out(1.6)', stagger: { each: 0.045, from: 'start' },
-    })
-    .from(subChars, { yPercent: 100, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.015 }, 0.55);
-}
-
-function initHero() {
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  if (!hero) return;
-  const type = hero.querySelector('[data-hero-type]');
-  const fade = hero.querySelectorAll('[data-hero-fade]');
-  const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  if (type) tl.to(type, { yPercent: -18, scale: 0.92, transformOrigin: 'center bottom', ease: 'none' }, 0);
-  if (fade.length) tl.to(fade, { opacity: 0, y: -40, ease: 'none' }, 0);
 }
 
 function initHScroll() {
@@ -371,7 +263,7 @@ function initPreview() {
 
 /** Final states when motion is off (reduced motion or the failsafe). */
 function showStatic() {
-  document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-lines], [data-rule], main h1, main h2, main h3').forEach((el) => el.classList.add('is-in'));
+  document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-lines], [data-rule]').forEach((el) => el.classList.add('is-in'));
 }
 
 export function initMotion() {
@@ -379,7 +271,6 @@ export function initMotion() {
     showStatic();
     return;
   }
-  initHeadings();
   initFades();
   initImages();
   initRules();
@@ -388,8 +279,6 @@ export function initMotion() {
   initScrubWords();
   initRotators();
   initDuo();
-  initHeroLetters();
-  initHero();
   initHScroll();
   initPreview();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

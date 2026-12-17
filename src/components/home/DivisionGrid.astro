@@ -13,7 +13,7 @@ const H = headingLevel;
     <li class="dg__row" id={`div-${d.key}`} data-accent={d.key}>
       <span class="dg__n" data-reveal aria-hidden="true">{d.index}</span>
       <div class="dg__main">
-        <H class="dg__name" data-reveal-lines>{d.name}</H>
+        <H class="dg__name">{d.name}</H>
         <p class="dg__promise" data-reveal>{d.promise}</p>
         <p class="muted dg__sum" data-reveal>{d.summary}</p>
         {showCaps && <ul role="list" class="tags dg__caps" data-reveal>{d.capabilities.map((c) => <li>{c}</li>)}</ul>}

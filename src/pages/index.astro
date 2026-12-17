@@ -6,7 +6,7 @@ import SectionHead from '../components/ui/SectionHead.astro';
 import WorkFeatured from '../components/work/WorkFeatured.astro';
 import WorkIndex from '../components/work/WorkIndex.astro';
 import Statement from '../components/home/Statement.astro';
-import PhotoBand from '../components/home/PhotoBand.astro';
+import WorkReel from '../components/home/WorkReel.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
 import IndustryList from '../components/home/IndustryList.astro';
@@ -29,14 +29,14 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
   <section class="section" aria-labelledby="work-title">
     <div class="container">
       <SectionHead index="01" slug="Selected work" note={`${all.length} projects`} title="Work that had to perform <em>in the real world.</em>" id="work-title" intro="Identity systems, packaging and campaign creative for businesses that sell on shelves, in showrooms and online." />
-      <WorkFeatured projects={featured} />
+      <WorkFeatured projects={featured} colour />
       <div class="home-index">
         <WorkIndex projects={ordered} headingId="home-index" headingLevel="h3" action={{ href: '/work', label: 'All work' }} />
       </div>
     </div>
   </section>
 
-  <PhotoBand />
+  <WorkReel />
 
   <section class="section section--flush-top" aria-labelledby="divisions-title">
     <div class="container">

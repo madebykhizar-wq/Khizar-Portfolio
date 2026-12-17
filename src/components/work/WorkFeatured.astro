@@ -5,8 +5,8 @@
  */
 import Photo from '../ui/Photo.astro';
 import { leadImage, ratioStyle, type Project } from '../../lib/projects';
-interface Props { projects: Project[] }
-const { projects } = Astro.props;
+interface Props { projects: Project[]; /** Show covers in their original colour (home page). */ colour?: boolean }
+const { projects, colour = false } = Astro.props;
 const shapes = ['a', 'b', 'c'];
 ---
 <ol role="list" class="wf">
@@ -16,7 +16,7 @@ const shapes = ['a', 'b', 'c'];
       <li class:list={['wf__item', `wf__item--${shapes[i]}`]}>
         <a class="wf__link" href={`/work/${p.slug}`} data-cta={`home_work_${p.slug}`}>
           <div class="frame wf__media" data-reveal="image" style={ratioStyle(leadImage(p))}>
-            <Photo media={leadImage(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
+            <Photo colour={colour} media={leadImage(p)} alt={`${p.title}: ${d.sector}`} sizes={i === 0 ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 40vw, 100vw'} eager={i === 0} />
             <span class="wf__view label" aria-hidden="true">View case ↗</span>
           </div>
           <div class="wf__cap">

@@ -34,7 +34,7 @@ const routes = [
 <section class="section start" aria-labelledby={uid}>
   <div class="container">
     <div class="rowhead label" data-reveal><span>{label}</span><span class="label--muted">{intro}</span></div>
-    <h2 id={uid} class="h1 start__title" data-reveal-lines set:html={title} />
+    <h2 id={uid} class="h1 start__title" set:html={title} />
     <ul role="list" class="start__list">
       {routes.map((r, i) => (
         <li data-reveal style={`--i:${i}`}>

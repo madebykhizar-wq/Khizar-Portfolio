@@ -13,7 +13,7 @@ const H = level;
     {note && <span class="label--muted">{note}</span>}
   </div>
   <div class="shead__body">
-    <H class="h2 shead__title" id={id} data-reveal-lines set:html={title} />
+    <H class="h2 shead__title" id={id} set:html={title} />
     {intro && <p class="shead__intro muted" data-reveal>{intro}</p>}
     <slot />
   </div>

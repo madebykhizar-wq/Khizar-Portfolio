@@ -10,7 +10,7 @@ const { title = 'Five stages, <em>no guesswork.</em>', index = '05' } = Astro.pr
 <section class="pc" data-hscroll aria-labelledby="pc-title">
   <div class="container pc__head">
     <div class="rowhead label" data-reveal><span><span class="idx">{index}</span><span>How we work</span></span><span class="label--muted">Discover → Optimize</span></div>
-    <h2 id="pc-title" class="h2" data-reveal-lines set:html={title} />
+    <h2 id="pc-title" class="h2" set:html={title} />
   </div>
   <div class="pc__viewport">
     <ol role="list" class="pc__track" data-hscroll-track>

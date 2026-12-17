@@ -1,20 +1,13 @@
 ---
 /**
- * Home hero. "Design / with confidence", centred, set as two lines of exactly
- * the same width: each line's font size is fitted to the measured width of
- * its text (CSS ratios measured once, refined by motion.ts after fonts load
- * and on resize). Letters animate in GSAP style (scripts/motion.ts).
- *
- * Behind it, a fast, cinematic reel of real project images from several
- * case studies (BIOXY, Minimal Mark, Logofolio, Synvora), cutting every ~0.6 s with a slow push-in on each shot.
- * The reel is greyscale under a dark overlay and wipes to full colour on
- * hover or touch. Only the first frame loads with the
- * page (preloaded); the rest are small WebP files fetched after load.
- * Reduced motion: one still frame, no cuts.
+ * Home hero: plain white, black type, no motion on the headline.
+ * "Design / with confidence", centred, set as two lines of exactly the same
+ * width: each line's font size is fitted to the measured width of its text
+ * (CSS ratios as a no-JS fallback, refined by the script below after fonts
+ * load and on resize). The project reel now lives in WorkReel.astro, after
+ * the Work section.
  */
-import { getImage } from 'astro:assets';
 import { PROOF } from '../../data/site';
-import { getProjects, leadImage, resolveMedia } from '../../lib/projects';
 
 const makes = ['brand identities', 'packaging systems', 'websites', 'e-commerce', 'SEO', 'video & photo', 'content'];
 const proof = PROOF.map((p) => {
@@ -22,68 +15,8 @@ const proof = PROOF.map((p) => {
   return { ...p, n: m ? Number(m[1]) : null, suffix: m ? m[2] : '' };
 });
 
-// Landscape frames from several case studies, interleaved so the reel shows
-// the range of the work (phones play the first 6, which still cover all four).
-const FRAMES: [string, number][] = [
-  ['bioxy', 9], ['minimal-mark', 0], ['logofolio-vol-1', 1], ['synvora', 0],
-  ['minimal-mark', 10], ['bioxy', 13], ['logofolio-vol-1', 0], ['minimal-mark', 7],
-  ['bioxy', 10], ['logofolio-vol-1', 3], ['minimal-mark', 9], ['minimal-mark', 4],
-];
-const projects = await getProjects();
-const raw = (slug: string, i: number) => {
-  const p = projects.find((x) => x.slug === slug);
-  if (!p) return undefined;
-  // BIOXY's local files are numbered; Synvora uses its large lead image (its
-  // Studio export also holds a small 404px thumbnail); others follow the export order.
-  if (slug === 'bioxy') return resolveMedia(`/assets/projects/bioxy/${i}.jpg`);
-  if (slug === 'synvora') return leadImage(p);
-  return resolveMedia((p.raw.images ?? [])[i] ?? '');
-};
-const WIDTHS = [640, 960, 1440];
-const frames = (
-  await Promise.all(
-    FRAMES.map(async ([slug, i]) => {
-      const m = raw(slug, i);
-      if (!m?.src) return null;
-      try {
-        if (m.local) {
-          const out = await Promise.all(WIDTHS.map((w) => getImage({ src: m.local!, width: w, format: 'webp', quality: 55 })));
-          return { srcset: out.map((o, k) => `${o.src} ${WIDTHS[k]}w`).join(', '), src: out[1].src };
-        }
-        // Remote (Supabase): size known from src/data/image-sizes.json; never upscale.
-        if (!m.w || !m.h) return null;
-        const ws = WIDTHS.filter((w) => w <= m.w!);
-        if (!ws.length) ws.push(m.w);
-        const out = await Promise.all(ws.map((w) => getImage({ src: m.src, width: w, height: Math.round((w * m.h!) / m.w!), format: 'webp', quality: 55 })));
-        return { srcset: out.map((o, k) => `${o.src} ${ws[k]}w`).join(', '), src: out[Math.min(1, out.length - 1)].src };
-      } catch {
-        return { srcset: `${m.src} ${m.w ?? 1440}w`, src: m.src };
-      }
-    }),
-  )
-).filter(Boolean) as { srcset: string; src: string }[];
-const sizes = '(max-width: 760px) 190vw, 100vw';
-const first = frames[0];
 ---
-<link rel="preload" as="image" imagesrcset={first.srcset} imagesizes={sizes} fetchpriority="high" />
-
-<section class="hero on-dark" aria-labelledby="hero-title" data-hero>
-  <div class="reel" aria-hidden="true" data-reel>
-    <div class="reel__layer reel__layer--grey">
-      {frames.map((f, i) => (
-        i === 0
-          ? <img class="reel__img is-on" srcset={f.srcset} sizes={sizes} src={f.src} alt="" fetchpriority="high" decoding="async" />
-          : <img class="reel__img" data-srcset={f.srcset} sizes={sizes} alt="" decoding="async" />
-      ))}
-    </div>
-    <div class="reel__layer reel__layer--colour" data-reel-colour>
-      {frames.map((f, i) => (
-        <img class:list={['reel__img', i === 0 && 'is-on']} data-srcset={f.srcset} sizes={sizes} alt="" decoding="async" />
-      ))}
-    </div>
-    <div class="reel__shade"></div>
-  </div>
-
+<section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="container hero__inner">
     <div class="hero__meta label" data-hero-fade>
       <span data-intro style="--i:0"><span class="idx">MBK</span> Founder-led creative studio</span>
@@ -91,11 +24,10 @@ const first = frames[0];
       <span data-intro style="--i:2" class="hero__what">Brand · Packaging · Web · Content</span>
     </div>
 
-    <h1 class="hero__title" id="hero-title" data-hero-title>
-      <span class="visually-hidden">Design with confidence</span>
-      <span class="hero__type" data-hero-type aria-hidden="true">
-        <span class="hero__line hero__line--1" data-fit data-split>Design</span>
-        <span class="hero__line hero__line--2" data-fit data-split>with confidence</span>
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__type" data-hero-type>
+        <span class="hero__line hero__line--1" data-fit>Design</span>{' '}
+        <span class="hero__line hero__line--2" data-fit>with confidence</span>
       </span>
     </h1>
 
@@ -125,25 +57,7 @@ const first = frames[0];
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; isolation: isolate; padding-top: calc(var(--header-h) + var(--s-4)); padding-bottom: var(--s-6); }
-
-  /* ---- Reel ---- */
-  .reel { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #000; }
-  .reel__layer { position: absolute; inset: 0; }
-  .reel__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.2); }
-  .reel__img.is-on { opacity: 1; }
-  .reel__layer--grey .reel__img { filter: grayscale(1) contrast(1.1) brightness(0.95); }
-  /* Greyscale at rest; the whole reel wipes to colour on hover or touch */
-  .reel__layer--colour { clip-path: inset(100% 0 0 0); transition: clip-path 0.8s var(--ease-in-out); }
-  .hero.is-touching .reel__layer--colour { clip-path: inset(0 0 0 0); }
-  .reel__shade {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      /* extra darkening centred behind the headline, so bright frames stay readable */
-      radial-gradient(ellipse 80% 55% at 50% 46%, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 75%),
-      radial-gradient(ellipse at 50% 50%, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.55) 80%),
-      linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.15) 28%, rgb(0 0 0 / 0.25) 65%, rgb(0 0 0 / 0.8));
-  }
+  .hero { position: relative; overflow: hidden; background: var(--white); color: var(--black); padding-top: calc(var(--header-h) + var(--s-4)); padding-bottom: var(--s-6); }
 
   /* ---- Content ---- */
   .hero__inner { display: grid; min-height: calc(100svh - var(--header-h) - var(--s-6) - var(--s-4)); align-content: space-between; gap: var(--s-7); }
@@ -157,19 +71,15 @@ const first = frames[0];
   .hero__type {
     --fit-w: min(100vw - 2 * var(--gutter), 92rem);
     display: grid; justify-items: center;
-    color: var(--white);
     font-stretch: var(--wide); font-weight: 800; letter-spacing: -0.045em;
-    will-change: transform;
   }
-  .hero__line { display: block; white-space: nowrap; line-height: 0.86; cursor: default; }
+  .hero__line { display: block; white-space: nowrap; line-height: 0.86; }
   .hero__line--1 { font-size: calc(var(--fit-w) / var(--r1, 4.21)); }
   .hero__line--2 {
     font-size: calc(var(--fit-w) / var(--r2, 9.42)); font-weight: 700;
     /* Clear space under the descender of the "g" above, in units of line 1's size */
     margin-top: calc(var(--fit-w) / var(--r1, 4.21) * var(--hero-gap, 0.2));
   }
-  :global(.js-motion) .hero__title:not(.is-split) .hero__type { opacity: 0; }
-  .hero__type :global(.char) { display: inline-block; will-change: transform; }
 
   .hero__foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--s-6) var(--col-gap); }
   .hero__makes { display: grid; gap: var(--s-2); max-width: 32rem; font-size: var(--fs-lead); line-height: 1.25; }
@@ -178,7 +88,7 @@ const first = frames[0];
   .hero__proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); border-top: 1px solid var(--rule); padding-top: var(--s-4); }
   .hero__proof li { display: grid; gap: var(--s-1); }
   .hero__num { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .hero :global(.label--muted), .hero__for { color: rgb(255 255 255 / 0.8); }
+  .hero__for { color: var(--muted); }
 
   @media (max-width: 760px) {
     .hero__inner { min-height: 92svh; gap: var(--s-6); }
@@ -221,60 +131,8 @@ const first = frames[0];
   };
   fit();
   document.fonts?.ready.then(fit);
-  addEventListener('hero:split', fit);
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(fit, 120); }, { passive: true });
-
-  /* ---- Reel: fast cuts with a push-in; colour under the cursor/finger ---- */
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const reel = document.querySelector<HTMLElement>('[data-reel]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (hero && reel && !still && !saveData) {
-    const small = innerWidth < 761;
-    const grey = [...reel.querySelectorAll<HTMLImageElement>('.reel__layer--grey .reel__img')].slice(0, small ? 6 : 12);
-    const colour = [...reel.querySelectorAll<HTMLImageElement>('.reel__layer--colour .reel__img')].slice(0, grey.length);
-    const load = () => [...grey, ...colour].forEach((img) => { if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; } });
-    const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 600));
-    addEventListener('load', () => idle(load), { once: true });
-
-    let i = 0;
-    let timer = 0;
-    let visible = true;
-    const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
-    // Shots end at 110% so slide corner marks (logo, page number) stay off screen.
-    const cut = () => {
-      // next frame that has finished loading
-      let n = i;
-      for (let k = 1; k <= grey.length; k++) {
-        const j = (i + k) % grey.length;
-        if (grey[j].complete && grey[j].naturalWidth > 0) { n = j; break; }
-      }
-      if (n === i) return;
-      [grey, colour].forEach((set) => { set[i].classList.remove('is-on'); set[n].classList.add('is-on'); });
-      i = n;
-      const wipe = n % 3 === 0; // every third cut slides in instead of a hard cut
-      [grey[n], colour[n]].forEach((img) => {
-        img.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1.1)' }], { duration: 1600, easing: ease, fill: 'forwards' });
-        if (wipe) img.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 420, easing: ease });
-      });
-    };
-    const play = () => { if (!timer && visible && !document.hidden) timer = window.setInterval(cut, 620); };
-    const pause = () => { clearInterval(timer); timer = 0; };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : pause(); }).observe(hero);
-    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
-    grey[0].animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1.1)' }], { duration: 2400, easing: ease, fill: 'forwards' });
-    play();
-
-    // Colour on hover (mouse) or while touching (finger); back to greyscale after.
-    let off = 0;
-    const on = () => { clearTimeout(off); hero.classList.add('is-touching'); };
-    const leave = (ms = 0) => { clearTimeout(off); off = window.setTimeout(() => hero.classList.remove('is-touching'), ms); };
-    hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
-    hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
-    hero.addEventListener('touchstart', on, { passive: true });
-    hero.addEventListener('touchend', () => leave(900), { passive: true });
-  }
 
   const pkt = document.querySelector<HTMLElement>('[data-pkt]');
   if (pkt) {

@@ -22,7 +22,7 @@ const { eyebrow, title, intro, crumbs, index } = Astro.props;
     <div class="phero__top label">
       <span>{index && <span class="idx">{index}</span>} {eyebrow}</span>
     </div>
-    <h1 class="h1 phero__title" data-reveal-lines set:html={title} />
+    <h1 class="h1 phero__title" set:html={title} />
     <div class="phero__foot">
       <span class="phero__rule" data-rule aria-hidden="true"></span>
       {intro && <p class="lead phero__intro" data-intro="lift" style="--i:3">{intro}</p>}

@@ -1,0 +1,182 @@
+---
+/**
+ * Work reel: a full-width, fast, cinematic montage of real project frames
+ * from four case studies (BIOXY, Minimal Mark, Logofolio, Synvora), placed
+ * right after the Work section on the home page.
+ *
+ * Every cut uses a different transition, picked in turn so it never repeats
+ * twice running: hard cut, wipe left/right/up/down, iris (circle), split
+ * (opens from the middle), blinds (stripes), zoom punch and diagonal slice.
+ * Only clip-path, transform and opacity animate (Web Animations API).
+ *
+ * Shown in full colour. The first frame lazy-loads natively (works without
+ * JS); the rest download only once the reel is near the screen;
+ * it pauses off screen and in hidden tabs. Phones play the first 6 frames.
+ * Reduced motion: one still frame, no cuts.
+ */
+import { getImage } from 'astro:assets';
+import { getProjects, leadImage, resolveMedia } from '../../lib/projects';
+
+const FRAMES: [string, number, string][] = [
+  ['bioxy', 9, 'BIOXY'], ['minimal-mark', 0, 'Staks'], ['logofolio-vol-1', 1, 'Logofolio'], ['synvora', 0, 'Synvora'],
+  ['minimal-mark', 10, 'Staks'], ['bioxy', 13, 'BIOXY'], ['logofolio-vol-1', 0, 'Logofolio'], ['minimal-mark', 7, 'Staks'],
+  ['bioxy', 10, 'BIOXY'], ['logofolio-vol-1', 3, 'Logofolio'], ['minimal-mark', 9, 'Staks'], ['minimal-mark', 4, 'Staks'],
+];
+const projects = await getProjects();
+const media = (slug: string, i: number) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return undefined;
+  // BIOXY's local files are numbered; Synvora uses its large lead image (its
+  // Studio export also holds a small 404px thumbnail); others follow the export order.
+  if (slug === 'bioxy') return resolveMedia(`/assets/projects/bioxy/${i}.jpg`);
+  if (slug === 'synvora') return leadImage(p);
+  return resolveMedia((p.raw.images ?? [])[i] ?? '');
+};
+const WIDTHS = [640, 960, 1440];
+const frames = (
+  await Promise.all(
+    FRAMES.map(async ([slug, i, label]) => {
+      const m = media(slug, i);
+      if (!m?.src) return null;
+      const href = `/work/${slug}`;
+      try {
+        if (m.local) {
+          const out = await Promise.all(WIDTHS.map((w) => getImage({ src: m.local!, width: w, format: 'webp', quality: 60 })));
+          return { srcset: out.map((o, k) => `${o.src} ${WIDTHS[k]}w`).join(', '), label, href };
+        }
+        // Remote (Supabase): size known from src/data/image-sizes.json; never upscale.
+        if (!m.w || !m.h) return null;
+        const ws = WIDTHS.filter((w) => w <= m.w!);
+        if (!ws.length) ws.push(m.w);
+        const out = await Promise.all(ws.map((w) => getImage({ src: m.src, width: w, height: Math.round((w * m.h!) / m.w!), format: 'webp', quality: 60 })));
+        return { srcset: out.map((o, k) => `${o.src} ${ws[k]}w`).join(', '), label, href };
+      } catch {
+        return { srcset: `${m.src} ${m.w ?? 1440}w`, label, href };
+      }
+    }),
+  )
+).filter(Boolean) as { srcset: string; label: string; href: string }[];
+const sizes = '(max-width: 760px) 150vw, 100vw';
+---
+<section class="wreel" aria-labelledby="wreel-title" data-wreel>
+  <h2 id="wreel-title" class="visually-hidden">Project reel</h2>
+  <div class="wreel__stage" aria-hidden="true">
+    {frames.map((f, i) => (
+      i === 0
+        ? <img class="wreel__img is-on" srcset={f.srcset} sizes={sizes} alt="" loading="lazy" decoding="async" data-label={f.label} />
+        : <img class="wreel__img" data-srcset={f.srcset} sizes={sizes} alt="" decoding="async" data-label={f.label} />
+    ))}
+    <div class="wreel__shade"></div>
+  </div>
+  <div class="container wreel__bar">
+    <p class="label wreel__now"><span class="idx">Reel</span> <span data-wreel-label>{frames[0]?.label}</span></p>
+    <p class="label wreel__count"><span data-wreel-n>01</span> / {String(frames.length).padStart(2, '0')}</p>
+  </div>
+</section>
+
+<style>
+  .wreel { position: relative; overflow: hidden; background: #000; color: #fff; }
+  .wreel__stage { position: relative; height: clamp(18rem, 78svh, 54rem); }
+  .wreel__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); }
+  .wreel__img.is-on { opacity: 1; z-index: 1; }
+  .wreel__img.is-prev { opacity: 1; z-index: 0; }
+  .wreel__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(transparent 60%, rgb(0 0 0 / 0.55)); }
+  .wreel__bar {
+    position: absolute; left: 0; right: 0; bottom: var(--s-4); z-index: 3;
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4);
+  }
+  .wreel__now .idx { margin-right: 0.4em; }
+  @media (max-width: 760px) {
+    .wreel__stage { height: clamp(16rem, 62svh, 30rem); }
+  }
+</style>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('[data-wreel]');
+  if (sec) {
+    const small = innerWidth < 761;
+    const imgs = [...sec.querySelectorAll<HTMLImageElement>('.wreel__img')].slice(0, small ? 6 : 12);
+    const label = sec.querySelector<HTMLElement>('[data-wreel-label]');
+    const count = sec.querySelector<HTMLElement>('[data-wreel-n]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const load = (img: HTMLImageElement) => { if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; } };
+
+    // Load the first frame when the reel comes near, the rest right after.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      load(imgs[0]);
+      if (still) return;
+      imgs.slice(1).forEach(load);
+      play();
+    };
+
+    const E = 'cubic-bezier(0.76, 0, 0.24, 1)';
+    const O = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    type Fx = (el: HTMLElement) => Animation[];
+    const clip = (el: HTMLElement, from: string, to = 'inset(0 0 0 0)', d = 520) => el.animate([{ clipPath: from }, { clipPath: to }], { duration: d, easing: E });
+    // Each transition reveals the incoming frame over the outgoing one.
+    const FX: Fx[] = [
+      (el) => [el.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1 })], // hard cut
+      (el) => [clip(el, 'inset(0 0 0 100%)')], // wipe from right
+      (el) => [clip(el, 'inset(0 100% 0 0)')], // wipe from left
+      (el) => [clip(el, 'inset(100% 0 0 0)')], // wipe up
+      (el) => [clip(el, 'circle(0% at 50% 50%)', 'circle(75% at 50% 50%)', 600)], // iris
+      (el) => [clip(el, 'inset(0 50% 0 50%)', 'inset(0 0% 0 0%)', 560)], // split from centre
+      (el) => [clip(el, 'polygon(0 0, 0 0, 0 100%, 0 100%)', 'polygon(0 0, 130% 0, 100% 100%, 0 100%)', 560)], // diagonal slice
+      (el) => [el.animate([{ transform: 'scale(1.45)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1 }], { duration: 480, easing: O })], // zoom punch
+      (el) => [clip(el, 'inset(0 0 100% 0)')], // wipe down
+      (el) => {
+        // blinds: five horizontal stripes open in sequence
+        const rows = 5;
+        const frames: Keyframe[] = [];
+        for (let k = 0; k <= 10; k++) {
+          const t = k / 10;
+          const pts: string[] = [];
+          for (let r = 0; r < rows; r++) {
+            const local = Math.min(1, Math.max(0, t * 1.8 - r * 0.2));
+            const top = (r / rows) * 100;
+            const h = (local / rows) * 100;
+            pts.push(`0 ${top}%, 100% ${top}%, 100% ${top + h}%, 0 ${top + h}%, 0 ${top}%`);
+          }
+          frames.push({ clipPath: `polygon(${pts.join(', ')})` });
+        }
+        return [el.animate(frames, { duration: 600, easing: 'linear' })];
+      },
+    ];
+
+    let i = 0;
+    let fxIndex = 0;
+    let timer = 0;
+    let visible = false;
+    const cut = () => {
+      let n = i;
+      for (let k = 1; k <= imgs.length; k++) {
+        const j = (i + k) % imgs.length;
+        if (imgs[j].complete && imgs[j].naturalWidth > 0) { n = j; break; }
+      }
+      if (n === i) return;
+      const prev = imgs[i];
+      const next = imgs[n];
+      imgs.forEach((im) => im.classList.remove('is-prev'));
+      prev.classList.remove('is-on');
+      prev.classList.add('is-prev');
+      next.classList.add('is-on');
+      // slow push-in on every shot, plus this cut's transition
+      next.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1.1)' }], { duration: 1600, easing: O, fill: 'forwards' });
+      FX[fxIndex % FX.length](next);
+      fxIndex++;
+      i = n;
+      if (label) label.textContent = next.dataset.label || '';
+      if (count) count.textContent = String(n + 1).padStart(2, '0');
+    };
+    const play = () => { if (!timer && visible && started && !still && !document.hidden) timer = window.setInterval(cut, 760); };
+    const pause = () => { clearInterval(timer); timer = 0; };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) { start(); play(); } else pause();
+    }, { rootMargin: '300px 0px' }).observe(sec);
+    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
+  }
+</script>

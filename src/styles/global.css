@@ -363,11 +363,6 @@ a.chip:hover { background: var(--lime); color: var(--black); border-color: var(-
 
 .js-motion [data-reveal]:not([data-reveal='image']):not(.is-in) { opacity: 0; transform: translateY(28px); }
 .js-motion [data-reveal='image']:not(.is-in) { clip-path: inset(100% 0 0 0); }
-/* Headings are split by motion.ts (initHeadings); hidden until split, failsafe in <head>. */
-.js-motion main :is(h1, h2, h3):not(.label, .visually-hidden, [data-hero-title], [data-no-split]):not(.sh-ready) { opacity: 0; }
-:is(.sh-ready, .hero__title) :is(.word-mask, .word) { display: inline-block; white-space: nowrap; }
-.sh-ready .word-mask { padding-bottom: 0.1em; margin-bottom: -0.1em; }
-.sh-ready .char { display: inline-block; }
 .js-motion [data-rule]:not(.is-in) { transform: scaleX(0); }
 [data-rule] { transform-origin: left; }
 

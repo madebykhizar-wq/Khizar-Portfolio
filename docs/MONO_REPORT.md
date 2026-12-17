@@ -193,3 +193,18 @@ This replaces "bold colours everywhere" (§5).
 - **Descender:** the "g" in "Design" overlapped the second line at every width (measured: no clear pixel row between the lines). The second line now sits `0.2 ×` line 1's font size lower. That leaves a clear band of about 10 px at 360 px and 33 px at 1440 px, and it scales with the type. Both lines still match in width to within 0.2 px from 360 to 2560 px.
 - **Readability on bright frames:** a radial darkening now sits centred behind the headline, on top of the existing overlay. On the brightest of the 12 frames, the 98th-percentile background grey behind the text went from 146 to 98 (white text about 6:1, above AA 4.5:1), measured at 1440 px and 390 px.
 - **"Icon" at the top right (about x 1415, y 40):** this was not a page element. It was the small logo mark and page number printed in the corners of the BIOXY presentation slides used in the reel. The push-in now settles at 110% instead of 102%, so slide corners always stay off screen.
+
+## 13. Owner changes — still headings, white hero, colour covers, reel after Work (17 Dec 2026)
+
+1. **No heading animation anywhere.** Removed letter splitting, scroll rise, hover/tap waves and the hero's scroll drift. SplitText is no longer loaded (JS per page is now about 53 KB gzip). Headings are plain text again. Other reveals (paragraph fades, image wipes, counters) stay.
+2. **Brand logos:** unchanged — greyscale at rest, colour on hover or touch.
+3. **Home project covers** (the three featured projects) now show in their original colour. On /work the "In pictures" block keeps the greyscale-to-colour behaviour.
+4. **Hero:** no reel behind it. Plain white background, black type: "Design / with confidence", still two lines of exactly equal width, now without letter animation. The h1 reads "Design with confidence" (a space was added between the two lines in the markup).
+5. **Reel moved** to its own full-width section right after the Work section (`components/home/WorkReel.astro`; it replaces the BIOXY photo band).
+   - **Frames:** the same 12 frames from four case studies, in full colour.
+   - **Transitions:** each cut takes the next in this order: hard cut, wipe from right, wipe from left, wipe up, iris, split from centre, diagonal slice, zoom punch, wipe down, blinds. Each shot also gets a slow push-in.
+   - **Speed:** a cut every 0.76 s.
+   - **Labels:** the corner shows the project name and frame count.
+   - **Loading:** the first frame lazy-loads natively; the rest load only when the reel is near the screen.
+   - **Playback:** it pauses off screen and in hidden tabs. Phones play 6 frames; reduced motion shows one still frame.
+- **Checks:** build, `npm run check` (0 errors), `npm test` (84/84). All 33 pages: 0 overflow, 0 console errors, 0 axe violations. Home LCP is about 0.5 s on the throttled 4G profile.
