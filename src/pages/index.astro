@@ -7,6 +7,7 @@ import WorkFeatured from '../components/work/WorkFeatured.astro';
 import WorkIndex from '../components/work/WorkIndex.astro';
 import Statement from '../components/home/Statement.astro';
 import WorkReel from '../components/home/WorkReel.astro';
+import Ticker from '../components/home/Ticker.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
 import IndustryList from '../components/home/IndustryList.astro';
@@ -25,6 +26,7 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 <BaseLayout title={title} description={description} schema={[webPage('/', title, description)]}>
   <HomeHero />
   <BrandMarquee />
+  <WorkReel />
 
   <section class="section" aria-labelledby="work-title">
     <div class="container">
@@ -36,14 +38,14 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
     </div>
   </section>
 
-  <WorkReel />
-
   <section class="section section--flush-top" aria-labelledby="divisions-title">
     <div class="container">
       <SectionHead index="02" slug="What we do" note="Three divisions" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" intro="Hire one on its own or all three together. Planned as one system, so identity, packaging, website and content stop pulling in different directions." />
       <DivisionGrid />
     </div>
   </section>
+
+  <Ticker />
 
   <Statement />
 

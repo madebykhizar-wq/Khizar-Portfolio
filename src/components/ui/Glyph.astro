@@ -1,0 +1,16 @@
+---
+/**
+ * Small looping accent shape used on section label rows and page heroes.
+ * Decorative only. `n` picks the shape and colour in turn:
+ * 0 orange circle (breathes), 1 blue square (quarter turns), 2 lime star (spins).
+ * Motion is CSS (transform only) and stops under prefers-reduced-motion.
+ */
+interface Props { n?: number; class?: string }
+const { n = 0, class: cls } = Astro.props;
+const k = ((n % 3) + 3) % 3;
+---
+{k === 2 ? (
+  <svg class:list={['glyph', 'glyph--star', cls]} viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 61 34 96 22 72 50 96 78 61 66 50 100 39 66 4 78 28 50 4 22 39 34Z" /></svg>
+) : (
+  <span class:list={['glyph', k === 0 ? 'glyph--circle' : 'glyph--square', cls]} aria-hidden="true"></span>
+)}

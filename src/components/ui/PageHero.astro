@@ -4,6 +4,7 @@
  * (line-masked on load) and an intro set in the right-hand columns.
  */
 import Breadcrumbs from './Breadcrumbs.astro';
+import Glyph from './Glyph.astro';
 interface Props {
   eyebrow: string;
   title: string;
@@ -20,6 +21,7 @@ const { eyebrow, title, intro, crumbs, index } = Astro.props;
   <div class="container">
     {crumbs && <Breadcrumbs items={crumbs} />}
     <div class="phero__top label">
+      <Glyph n={2} />
       <span>{index && <span class="idx">{index}</span>} {eyebrow}</span>
     </div>
     <h1 class="h1 phero__title" set:html={title} />

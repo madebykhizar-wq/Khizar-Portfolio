@@ -208,3 +208,25 @@ This replaces "bold colours everywhere" (§5).
    - **Loading:** the first frame lazy-loads natively; the rest load only when the reel is near the screen.
    - **Playback:** it pauses off screen and in hidden tabs. Phones play 6 frames; reduced motion shows one still frame.
 - **Checks:** build, `npm run check` (0 errors), `npm test` (84/84). All 33 pages: 0 overflow, 0 console errors, 0 axe violations. Home LCP is about 0.5 s on the throttled 4G profile.
+
+## 14. Round: "too flat" (2026-12-17)
+
+Owner feedback: the site felt flat. Changes:
+
+- **Hero loop.** The letters of "Design" now play a looping wave with no click or scroll needed: a lift, a tilt and an accent-colour pass that settles back to black, repeating every few seconds. Three graphic shapes loop beside the type: an orange circle that breathes, a blue outline square that turns, and a lime star that spins. All of it is off under reduced motion.
+- **Edge alignment.** Both hero lines are fitted by their real ink bounds, measured with canvas `measureText` `actualBoundingBox*`, so the D and the W line up. Measured offsets are 0 px left and 1 px right at 360 px, and −1 px left and 3 px right at 1440 px. The line gap is reduced to 0.14 of the line-1 size.
+- **Reel.** Moved to sit right after the Brands logo strip. It is 80% of the viewport wide (1152 of 1440 px) and every frame keeps its natural aspect ratio (0 mismatches over 14 cuts).
+- **All images in colour.** The greyscale `duo` treatment is removed and the portrait is in colour. Only client logos in the Brands strip stay black and white, as the owner asked earlier.
+- **Section graphics and colour.**
+  - New `Glyph` component (a looping circle, square or star) in every SectionHead and PageHero.
+  - Lime highlighter band behind emphasised title words (blue on dark sections).
+  - New services `Ticker` band with spinning coloured stars.
+  - Division numbers in orange, blue and lime blocks.
+  - Process numbers with coloured underlines.
+  - Start section on orange.
+  - Lime footer wordmark.
+- **Research.** gsap.com was blocked by the network proxy. Instead we reviewed Awwwards GSAP showcases and Locomotive. Takeaways: looping geometric shapes, one or two strong accents, few type sizes with big jumps, and generous section spacing.
+- **Checks.**
+  - All 33 pages pass at 360 and 1440 px and with reduced motion: 0 overflow, 0 console errors, 0 hidden states, 0 axe violations.
+  - LCP is 548 ms on home and 444 ms on /work (Moto G4, slow network profile).
+  - Tests 84/84 and `astro check` 0 errors.

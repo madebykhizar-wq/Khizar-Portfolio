@@ -35,11 +35,11 @@ const H = headingLevel;
     border-bottom: 1px solid var(--rule);
     scroll-margin-top: var(--header-h);
   }
-  .dg__n { grid-column: 1 / span 2; align-self: start; justify-self: start; padding: 0.12em 0.18em 0.06em; transition: background var(--dur-2), color var(--dur-2); font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
+  .dg__n { grid-column: 1 / span 2; align-self: start; justify-self: start; padding: 0.12em 0.18em 0.06em; background: var(--dc); color: var(--dfg); transition: transform var(--dur-3) var(--ease-out); font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
   .dg__row[data-accent='brand'] { --dc: var(--orange); --dfg: var(--black); }
   .dg__row[data-accent='digital'] { --dc: var(--blue); --dfg: var(--white); }
   .dg__row[data-accent='growth'] { --dc: var(--lime); --dfg: var(--black); }
-  .dg__row:hover .dg__n, .dg__row:active .dg__n { background: var(--dc); color: var(--dfg); }
+  .dg__row:hover .dg__n, .dg__row:active .dg__n { transform: rotate(-4deg) scale(1.05); }
   .dg__svc a:hover { background: var(--dc); color: var(--dfg); padding-inline: var(--s-2); }
   .dg__main { grid-column: 3 / span 6; display: grid; gap: var(--s-4); align-content: start; }
   .dg__name { font-stretch: var(--wide); font-weight: 800; font-size: var(--fs-h2); letter-spacing: -0.045em; line-height: 0.92; }

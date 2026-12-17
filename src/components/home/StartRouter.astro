@@ -31,7 +31,7 @@ const routes = [
   { k: 'Quick question', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, go: 'WhatsApp' },
 ];
 ---
-<section class="section start" aria-labelledby={uid}>
+<section class="section section--orange start" aria-labelledby={uid}>
   <div class="container">
     <div class="rowhead label" data-reveal><span>{label}</span><span class="label--muted">{intro}</span></div>
     <h2 id={uid} class="h1 start__title" set:html={title} />
@@ -73,7 +73,7 @@ const routes = [
   .start__k { font-stretch: var(--wide); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.035em; line-height: 1; transition: transform var(--dur-3) var(--ease-out); }
   a.start__row:hover .start__k { transform: translateX(0.4rem); }
   a.start__row::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--orange);
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white);
     transform: scaleY(0); transform-origin: bottom; transition: transform var(--dur-3) var(--ease-out);
   }
   .start__list li { position: relative; isolation: isolate; }

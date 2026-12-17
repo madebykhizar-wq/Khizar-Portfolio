@@ -3,13 +3,15 @@
  * Section opener: a full-width 1px rule with a mono label row, then the
  * heading. `index` renders as (01). Slot content sits beside the heading.
  */
+import Glyph from './Glyph.astro';
 interface Props { slug: string; index?: string; title: string; intro?: string; id?: string; note?: string; level?: 'h2' | 'h3'; }
 const { slug, index, title, intro, id, note, level = 'h2' } = Astro.props;
 const H = level;
+const n = index ? parseInt(index, 10) || 0 : 0;
 ---
 <div class="shead">
   <div class="rowhead label" data-reveal>
-    <span>{index && <span class="idx">{index}</span>}<span>{slug}</span></span>
+    <span><Glyph n={n} />{index && <span class="idx">{index}</span>}<span>{slug}</span></span>
     {note && <span class="label--muted">{note}</span>}
   </div>
   <div class="shead__body">

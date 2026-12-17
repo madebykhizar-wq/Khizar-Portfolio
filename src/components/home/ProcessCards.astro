@@ -35,9 +35,9 @@ const { title = 'Five stages, <em>no guesswork.</em>', index = '05' } = Astro.pr
   .pc__track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); }
   .pc__card { display: grid; align-content: start; gap: var(--s-4); padding: var(--s-5) var(--s-5) var(--s-6) 0; }
   .pc__card + .pc__card { border-left: 1px solid var(--rule); padding-left: var(--s-5); }
-  .pc__n { width: fit-content; transition: color var(--dur-2), box-shadow var(--dur-2); }
-  .pc__card:hover .pc__n, .pc__card:active .pc__n { box-shadow: inset 0 -0.16em var(--orange); }
-  .pc__card:nth-child(even):hover .pc__n, .pc__card:nth-child(even):active .pc__n { box-shadow: inset 0 -0.16em var(--blue); }
+  .pc__n { width: fit-content; box-shadow: inset 0 -0.16em var(--orange); }
+  .pc__card:nth-child(3n + 2) .pc__n { box-shadow: inset 0 -0.16em var(--blue); }
+  .pc__card:nth-child(3n) .pc__n { box-shadow: inset 0 -0.16em var(--lime); }
   .pc__n { font-stretch: var(--wide); font-weight: 300; font-size: var(--fs-h2); letter-spacing: -0.05em; line-height: 0.85; }
   .pc__name { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; line-height: 1; }
   .pc__body { color: var(--muted); }

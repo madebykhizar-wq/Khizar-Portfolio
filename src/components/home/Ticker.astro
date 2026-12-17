@@ -1,0 +1,32 @@
+---
+/**
+ * Services ticker: a big, looping band of what the studio makes, split by
+ * spinning colour stars. Decorative (the same services are listed in the
+ * Divisions section above it), so it is hidden from screen readers.
+ * CSS loop (transform only), paused under prefers-reduced-motion.
+ */
+const words = ['Brand identity', 'Packaging', 'Websites', 'E-commerce', 'SEO', 'Video & photo', 'Content'];
+const fills = ['var(--orange)', 'var(--blue)', 'var(--lime)'];
+---
+<div class="tick" aria-hidden="true">
+  <div class="mq tick__mq" style="--mq-dur:38s">
+    {[0, 1].map(() => (
+      <div class="mq__track tick__track">
+        {words.map((w, i) => (
+          <span class="tick__item">
+            <span class:list={['tick__word', i % 2 === 1 && 'tick__word--outline']}>{w}</span>
+            <svg class="tick__star" viewBox="0 0 100 100" style={`fill:${fills[i % 3]}`}><path d="M50 0 61 34 96 22 72 50 96 78 61 66 50 100 39 66 4 78 28 50 4 22 39 34Z" /></svg>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .tick { border-block: 1px solid var(--rule-strong); padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); overflow: hidden; }
+  .tick__item { display: inline-flex; align-items: center; gap: clamp(1rem, 0.5rem + 2vw, 2.5rem); padding-right: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
+  .tick__word { font-stretch: var(--wide); font-weight: 800; font-size: clamp(2rem, 1rem + 4.4vw, 5.5rem); letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+  .tick__word--outline { color: transparent; -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--fg); }
+  .tick__star { width: clamp(1.75rem, 1rem + 2.6vw, 3.75rem); height: auto; stroke: var(--black); stroke-width: 3; animation: glyph-spin 5s linear infinite; }
+  .tick__item:nth-child(even) .tick__star { animation-direction: reverse; animation-duration: 7s; }
+</style>

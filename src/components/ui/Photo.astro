@@ -1,10 +1,8 @@
 ---
 /**
- * Photographic moment. The image is shown in greyscale inside the black and
- * white UI and wipes to full colour (clip-path, bottom → top) when it reaches
- * the middle of the screen or on hover. Both layers use the same source, so
- * the browser downloads the file once. Without JS the colour layer is shown
- * on hover only; under reduced motion the change is instant.
+ * Project photography, always shown in its original colour (owner's request:
+ * no black-and-white images). Kept as a wrapper so every project image goes
+ * through one place.
  */
 import Media from './Media.astro';
 import type { Media as MediaT } from '../../lib/projects';
@@ -16,16 +14,9 @@ interface Props {
   eager?: boolean;
   fit?: 'cover' | 'contain';
   class?: string;
-  /** Start in colour (no greyscale stage), e.g. logos on coloured grounds. */
+  /** Kept for older callers; images are always in colour now. */
   colour?: boolean;
 }
-const { media, alt, sizes, widths, eager = false, fit = 'cover', class: cls, colour = false } = Astro.props;
+const { media, alt, sizes, widths, eager = false, fit = 'cover', class: cls } = Astro.props;
 ---
-{colour ? (
-  <Media media={media} alt={alt} sizes={sizes} widths={widths} eager={eager} fit={fit} class={cls} />
-) : (
-  <span class:list={['duo', cls]} data-duo>
-    <span class="duo__grey"><Media media={media} alt={alt} sizes={sizes} widths={widths} eager={eager} fit={fit} /></span>
-    <span class="duo__col" aria-hidden="true"><Media media={media} alt="" sizes={sizes} widths={widths} eager={eager} fit={fit} /></span>
-  </span>
-)}
+<Media media={media} alt={alt} sizes={sizes} widths={widths} eager={eager} fit={fit} class={cls} />

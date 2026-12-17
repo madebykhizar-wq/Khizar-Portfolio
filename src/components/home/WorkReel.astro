@@ -1,8 +1,9 @@
 ---
 /**
- * Work reel: a full-width, fast, cinematic montage of real project frames
+ * Work reel: an 80%-wide, fast, cinematic montage of real project frames
  * from four case studies (BIOXY, Minimal Mark, Logofolio, Synvora), placed
- * right after the Work section on the home page.
+ * right after the brand logo strip. Every frame shows whole, at its own
+ * aspect ratio, centred in a stage sized to the widest frame.
  *
  * Every cut uses a different transition, picked in turn so it never repeats
  * twice running: hard cut, wipe left/right/up/down, iris (circle), split
@@ -42,52 +43,54 @@ const frames = (
       try {
         if (m.local) {
           const out = await Promise.all(WIDTHS.map((w) => getImage({ src: m.local!, width: w, format: 'webp', quality: 60 })));
-          return { srcset: out.map((o, k) => `${o.src} ${WIDTHS[k]}w`).join(', '), label, href };
+          return { srcset: out.map((o, k) => `${o.src} ${WIDTHS[k]}w`).join(', '), label, href, w: m.w!, h: m.h! };
         }
         // Remote (Supabase): size known from src/data/image-sizes.json; never upscale.
         if (!m.w || !m.h) return null;
         const ws = WIDTHS.filter((w) => w <= m.w!);
         if (!ws.length) ws.push(m.w);
         const out = await Promise.all(ws.map((w) => getImage({ src: m.src, width: w, height: Math.round((w * m.h!) / m.w!), format: 'webp', quality: 60 })));
-        return { srcset: out.map((o, k) => `${o.src} ${ws[k]}w`).join(', '), label, href };
+        return { srcset: out.map((o, k) => `${o.src} ${ws[k]}w`).join(', '), label, href, w: m.w!, h: m.h! };
       } catch {
-        return { srcset: `${m.src} ${m.w ?? 1440}w`, label, href };
+        return { srcset: `${m.src} ${m.w ?? 1440}w`, label, href, w: m.w ?? 16, h: m.h ?? 9 };
       }
     }),
   )
-).filter(Boolean) as { srcset: string; label: string; href: string }[];
-const sizes = '(max-width: 760px) 150vw, 100vw';
+).filter(Boolean) as { srcset: string; label: string; href: string; w: number; h: number }[];
+// The stage takes the widest frame's ratio; every frame shows whole at its own ratio inside it.
+const stageRatio = Math.max(...frames.map((f) => f.w / f.h));
+const sizes = '(max-width: 760px) 92vw, 80vw';
 ---
 <section class="wreel" aria-labelledby="wreel-title" data-wreel>
   <h2 id="wreel-title" class="visually-hidden">Project reel</h2>
-  <div class="wreel__stage" aria-hidden="true">
+  <div class="wreel__stage" aria-hidden="true" style={`aspect-ratio:${stageRatio.toFixed(4)}`}>
     {frames.map((f, i) => (
       i === 0
-        ? <img class="wreel__img is-on" srcset={f.srcset} sizes={sizes} alt="" loading="lazy" decoding="async" data-label={f.label} />
-        : <img class="wreel__img" data-srcset={f.srcset} sizes={sizes} alt="" decoding="async" data-label={f.label} />
+        ? <img class="wreel__img is-on" srcset={f.srcset} sizes={sizes} width={f.w} height={f.h} alt="" loading="lazy" decoding="async" data-label={f.label} />
+        : <img class="wreel__img" data-srcset={f.srcset} sizes={sizes} width={f.w} height={f.h} alt="" decoding="async" data-label={f.label} />
     ))}
-    <div class="wreel__shade"></div>
   </div>
-  <div class="container wreel__bar">
+  <div class="wreel__bar">
     <p class="label wreel__now"><span class="idx">Reel</span> <span data-wreel-label>{frames[0]?.label}</span></p>
     <p class="label wreel__count"><span data-wreel-n>01</span> / {String(frames.length).padStart(2, '0')}</p>
   </div>
 </section>
 
 <style>
-  .wreel { position: relative; overflow: hidden; background: #000; color: #fff; }
-  .wreel__stage { position: relative; height: clamp(18rem, 78svh, 54rem); }
-  .wreel__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); }
+  /* 80% of the screen width, centred; each frame keeps its own aspect ratio */
+  .wreel { padding-block: var(--section) 0; }
+  .wreel__stage { position: relative; width: min(80vw, 120rem); margin-inline: auto; overflow: hidden; }
+  .wreel__img {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto;
+    height: 100%; width: auto; max-width: 100%;
+    opacity: 0;
+  }
   .wreel__img.is-on { opacity: 1; z-index: 1; }
   .wreel__img.is-prev { opacity: 1; z-index: 0; }
-  .wreel__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(transparent 60%, rgb(0 0 0 / 0.55)); }
-  .wreel__bar {
-    position: absolute; left: 0; right: 0; bottom: var(--s-4); z-index: 3;
-    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4);
-  }
+  .wreel__bar { width: min(80vw, 120rem); margin: var(--s-3) auto 0; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); border-top: 1px solid var(--rule-strong); padding-top: var(--s-3); }
   .wreel__now .idx { margin-right: 0.4em; }
   @media (max-width: 760px) {
-    .wreel__stage { height: clamp(16rem, 62svh, 30rem); }
+    .wreel__stage, .wreel__bar { width: calc(100vw - 2 * var(--gutter)); }
   }
 </style>
 
@@ -125,7 +128,7 @@ const sizes = '(max-width: 760px) 150vw, 100vw';
       (el) => [clip(el, 'circle(0% at 50% 50%)', 'circle(75% at 50% 50%)', 600)], // iris
       (el) => [clip(el, 'inset(0 50% 0 50%)', 'inset(0 0% 0 0%)', 560)], // split from centre
       (el) => [clip(el, 'polygon(0 0, 0 0, 0 100%, 0 100%)', 'polygon(0 0, 130% 0, 100% 100%, 0 100%)', 560)], // diagonal slice
-      (el) => [el.animate([{ transform: 'scale(1.45)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1 }], { duration: 480, easing: O })], // zoom punch
+      (el) => [el.animate([{ transform: 'scale(1.35)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 480, easing: O })], // zoom punch
       (el) => [clip(el, 'inset(0 0 100% 0)')], // wipe down
       (el) => {
         // blinds: five horizontal stripes open in sequence
@@ -164,7 +167,7 @@ const sizes = '(max-width: 760px) 150vw, 100vw';
       prev.classList.add('is-prev');
       next.classList.add('is-on');
       // slow push-in on every shot, plus this cut's transition
-      next.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1.1)' }], { duration: 1600, easing: O, fill: 'forwards' });
+      next.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 1200, easing: O });
       FX[fxIndex % FX.length](next);
       fxIndex++;
       i = n;

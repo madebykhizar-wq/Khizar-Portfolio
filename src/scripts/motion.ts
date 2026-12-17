@@ -186,16 +186,6 @@ function initRotators() {
   }
 }
 
-/** Photos sit in greyscale and wipe to colour only while touched or hovered (hover is CSS). */
-function initDuo() {
-  for (const el of gsap.utils.toArray<HTMLElement>('[data-duo]')) {
-    let t = 0;
-    el.addEventListener('touchstart', () => { clearTimeout(t); el.classList.add('is-colour'); }, { passive: true });
-    const off = () => { t = window.setTimeout(() => el.classList.remove('is-colour'), 900); };
-    el.addEventListener('touchend', off, { passive: true });
-    el.addEventListener('touchcancel', off, { passive: true });
-  }
-}
 
 function initHScroll() {
   const mm = gsap.matchMedia();
@@ -278,7 +268,6 @@ export function initMotion() {
   initParallax();
   initScrubWords();
   initRotators();
-  initDuo();
   initHScroll();
   initPreview();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

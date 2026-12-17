@@ -451,14 +451,25 @@ a.chip:hover { background: var(--lime); color: var(--black); border-color: var(-
   .rowhead { flex-wrap: wrap; }
 }
 
-/* =====================================================================
-   Photography: greyscale → colour (components/ui/Photo.astro)
-   ===================================================================== */
-.duo { position: relative; display: block; width: 100%; height: 100%; }
-.duo__grey, .duo__col { display: block; width: 100%; height: 100%; }
-.duo__col { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-in-out); }
-.duo__grey img { filter: grayscale(1) contrast(1.06); }
-.duo picture { display: block; width: 100%; height: 100%; }
-.duo img { width: 100%; height: 100%; object-fit: cover; }
-.duo.is-colour .duo__col, a:hover .duo__col, .duo:hover .duo__col { clip-path: inset(0 0 0 0); }
 
+
+/* =====================================================================
+   Graphic accents (components/ui/Glyph.astro, highlighter, ticker)
+   ===================================================================== */
+.glyph { display: inline-block; flex: none; width: 0.95rem; height: 0.95rem; vertical-align: -0.15em; margin-right: 0.55rem; }
+.glyph--circle { border-radius: 50%; background: var(--orange); animation: glyph-breathe 2.4s ease-in-out infinite; }
+.glyph--square { border-radius: 22%; background: var(--blue); animation: glyph-turn 3.2s cubic-bezier(0.68, -0.6, 0.32, 1.6) infinite; }
+.glyph--star { fill: var(--lime); stroke: var(--black); stroke-width: 4; animation: glyph-spin 6s linear infinite; }
+@keyframes glyph-breathe { 50% { transform: scale(0.6); } }
+@keyframes glyph-turn { 0%, 35% { transform: rotate(0); } 50%, 85% { transform: rotate(90deg); } 100% { transform: rotate(180deg); } }
+@keyframes glyph-spin { to { transform: rotate(360deg); } }
+
+/* Highlighter under the light-weight emphasis words of section and page titles */
+:is(.shead__title, .phero__title) em {
+  background: linear-gradient(transparent 64%, var(--lime) 64%, var(--lime) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding-inline: 0.04em;
+}
+.section--dark :is(.shead__title, .phero__title) em, .on-dark :is(.shead__title, .phero__title) em {
+  background: linear-gradient(transparent 64%, var(--blue) 64%, var(--blue) 90%, transparent 90%);
+}
