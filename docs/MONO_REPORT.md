@@ -256,3 +256,62 @@ Collins and Koto would not load through the proxy.
 - The hero shapes and the Ticker already match the GSAP shapes-plus-marquee approach.
 
 QA after the change: 33 pages, 0 overflow, 0 console errors, 0 axe violations, tests 84/84.
+
+## 15. Round: intro screen and music tracks (2026-12-17)
+
+### 15.1 Loader research
+
+The research sites were opened in a real browser. Frames were captured at 0.3, 0.9, 1.6, 2.5 and 4 seconds, and the loader's DOM was inspected.
+
+| Site | Field | On screen | Exit |
+| --- | --- | --- | --- |
+| Dogstudio | Dark | Small animated logo sprite and a progress element | — |
+| Immersive Garden | Pale | Tiny logo, one line ("Innovative digital experiences studio") and a counter | — |
+| Resn | Black | Thin progress bar | — |
+| Locomotive | Black | Logo, then decoding text ("Digital-First Agency / Based in Montreal") | Opens onto a full-colour hero after about 2.5 s |
+| Hello Monday | — | Blob-shaped wipe | Opens into the first illustration |
+| Active Theory | — | WebGL scene | — |
+
+The common pattern:
+- one solid field;
+- one short line of type;
+- a counter or progress line tied to real loading;
+- a fast wipe into the site;
+- about 2–3 s in total.
+
+### 15.2 What was built (`src/components/layout/Intro.astro`)
+
+- **Screen:** full-screen black. A big wide "Hello." cycles through Salaam, Namaste, Hola, Bonjour, Ciao and Hallo, then lands back on Hello. The site's three accent shapes pop in: an orange circle, a turning blue square and a spinning lime star.
+- **Progress:** a "Made By Khizar" line and the 000→100 counter sit at the bottom, with a lime progress bar along the bottom edge.
+- **Counter logic:** time drives the counter to 90. The last 10 wait for the page's real `load` event, or for a 2.3 s cap.
+- **Exit:** a layered curtain wipes up: black, then orange, then blue, then lime, 90 ms apart.
+- **Measured timing:**
+
+  | Connection | Page released | Overlay removed |
+  | --- | --- | --- |
+  | Desktop and mobile, normal | ≈2.5 s | ≈3.3 s |
+  | Slow mobile (1.6 Mbps, 150 ms) | ≈3.5 s | — |
+
+- **Hero hand-off:** the hero's own intro animations (`[data-intro]`) are paused behind the curtain, so they play as it lifts. The hero shapes also wait for the `mbk:intro-done` event.
+- **When it shows:** once per browser session (`sessionStorage 'mbk-intro'`), so page-to-page navigation is never slowed. Add `?intro` to any URL to see it again.
+- **When it never shows:** without JS, and with `prefers-reduced-motion`. In both cases the page simply loads.
+- **Accessibility:** the overlay is `aria-hidden`, and the page content stays in the DOM for screen readers and crawlers.
+- **Failsafes:** the head script removes `pl-on` after 6 s, and a CSS animation hides the overlay after 6 s.
+- **Existing test:** a test (`legacy preloader … are gone`) guards against the old preloader, which hid the page body. The new intro does not hide the body or the content and passes that test unchanged. The test itself was not edited.
+
+### 15.3 Music
+
+- **Volume:** raised from 0.2 to 0.3 master gain (about +3.5 dB), still under the compressor.
+- **Three generated tracks to compare:**
+  1. **Pulse** — the original: 88 BPM, D minor.
+  2. **Noir** — 70 BPM, C minor. Slow heavy kick, clap, dark pad and a felt-piano line.
+  3. **Drive** — 116 BPM, A minor. Four-on-the-floor kick, offbeat bass, chord stabs and open hats.
+- **Desktop switching:** the header shows `01/03` next to Sound; click it to go to the next track. It starts the music if it is off.
+- **Mobile switching:** the menu has a "Music track" picker with three 44 px pills.
+- **Saved choice:** stored in `localStorage 'mbk-track'`. Once the owner picks one, the other two can be removed.
+
+### 15.4 Checks
+
+- 33 pages: 0 overflow, 0 console errors, 0 hidden states, 0 axe violations. The QA run marks the intro as seen; the intro itself was tested separately.
+- During the intro, axe also reports 0 contrast issues.
+- Tests 84/84; `astro check` 0 errors.

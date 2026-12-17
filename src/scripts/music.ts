@@ -2,9 +2,9 @@
  * Site-wide background music, generated live with the Web Audio API, so
  * there is no audio file to download and no licence to clear.
  *
- * Character: bold, confident, serious. 88 BPM in D minor: a sub-bass
- * pulse on every beat, a deep kick on 1 and 3, a soft closed hat, a dark
- * pad moving Dm → B♭ → Gm → A, and a sparse arpeggio every other bar.
+ * Character: bold, confident, serious. Three tracks (see TRACKS); the
+ * visitor can switch with [data-music-next] or [data-music-track="n"],
+ * and the choice is remembered (localStorage 'mbk-track').
  *
  * Behaviour
  * - Starts on page load. Browsers block sound until the visitor has
@@ -16,20 +16,29 @@
  * - Pauses while the tab is hidden.
  */
 const KEY = 'mbk-music';
-const BPM = 88;
-const BEAT = 60 / BPM;
-const STEP = BEAT / 4; // 16th notes
+const TRACK_KEY = 'mbk-track';
 const LOOKAHEAD = 0.12;
+const VOLUME = 0.3;
 
-// D minor progression, one chord per bar (MIDI notes)
-const CHORDS = [
-  [50, 53, 57, 62], // Dm
-  [46, 50, 53, 58], // B♭
-  [43, 46, 50, 55], // Gm
-  [45, 49, 52, 57], // A
+/**
+ * Three tracks to compare (the owner picks one; the header shows 01/03):
+ *  1 Pulse: 88 BPM, D minor. The original: sub-bass pulse, kick on 1 and 3, dark pad, sparse arpeggio.
+ *  2 Noir:  70 BPM, C minor. Cinematic: slow heavy kick, clap on 3, low drone, a lonely piano line.
+ *  3 Drive: 116 BPM, A minor. Four-on-the-floor kick, offbeat bass, chord stabs, open hats.
+ */
+interface Track { name: string; bpm: number; chords: number[][]; roots: number[]; }
+export const TRACKS: Track[] = [
+  { name: 'Pulse', bpm: 88, chords: [[50, 53, 57, 62], [46, 50, 53, 58], [43, 46, 50, 55], [45, 49, 52, 57]], roots: [26, 22, 19, 21] },
+  { name: 'Noir', bpm: 70, chords: [[48, 51, 55, 60], [44, 48, 51, 56], [39, 43, 46, 51], [43, 47, 50, 55]], roots: [24, 20, 27, 19] },
+  { name: 'Drive', bpm: 116, chords: [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]], roots: [21, 17, 24, 19] },
 ];
-const ROOTS = [26, 22, 19, 21]; // D1, B♭0, G0, A0 (an octave below the chord)
 const ARP = [0, 2, 1, 3, 2, 1, 3, 2]; // chord-tone order for the arpeggio
+const NOIR_MELODY = [3, -1, 2, -1, 1, -1, -1, 0]; // chord-tone index per eighth, -1 = rest
+
+let track = 0;
+let BEAT = 60 / TRACKS[0].bpm;
+let STEP = BEAT / 4; // 16th notes
+const setTiming = () => { BEAT = 60 / TRACKS[track].bpm; STEP = BEAT / 4; };
 
 const hz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -155,14 +164,105 @@ function pluck(t: number, midi: number) {
   o.stop(t + STEP * 2);
 }
 
+function clap(t: number, level: number) {
+  for (const off of [0, 0.012, 0.024]) {
+    const s = ctx!.createBufferSource();
+    s.buffer = noise;
+    const f = ctx!.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = 1400;
+    f.Q.value = 0.9;
+    const g = ctx!.createGain();
+    g.gain.setValueAtTime(level, t + off);
+    g.gain.exponentialRampToValueAtTime(0.001, t + off + (off === 0.024 ? 0.22 : 0.03));
+    s.connect(f).connect(g).connect(master);
+    s.start(t + off);
+    s.stop(t + off + 0.25);
+  }
+}
+
+function openHat(t: number, level: number) {
+  const s = ctx!.createBufferSource();
+  s.buffer = noise;
+  const f = ctx!.createBiquadFilter();
+  f.type = 'highpass';
+  f.frequency.value = 6000;
+  const g = ctx!.createGain();
+  g.gain.setValueAtTime(level, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+  s.connect(f).connect(g).connect(master);
+  s.start(t);
+  s.stop(t + 0.25);
+}
+
+/** Felt-piano-ish note: sine body plus a quieter octave, long decay. */
+function keys(t: number, midi: number, level = 0.12) {
+  for (const [mult, amt] of [[1, 1], [2, 0.35]] as const) {
+    const o = ctx!.createOscillator();
+    o.type = mult === 1 ? 'sine' : 'triangle';
+    o.frequency.value = hz(midi) * mult;
+    const g = ctx!.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level * amt, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 1.8);
+    o.connect(g).connect(master);
+    o.start(t);
+    o.stop(t + 1.9);
+  }
+}
+
+/** Short filtered chord stab. */
+function stab(t: number, notes: number[]) {
+  const f = ctx!.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.setValueAtTime(2200, t);
+  f.frequency.exponentialRampToValueAtTime(500, t + 0.25);
+  const g = ctx!.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.07, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+  f.connect(g).connect(master);
+  for (const n of notes) {
+    const o = ctx!.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.value = hz(n);
+    o.connect(f);
+    o.start(t);
+    o.stop(t + 0.32);
+  }
+}
+
 /** Schedule one 16th-note step. 16 steps a bar, 4 bars a loop. */
 function schedule(i: number, t: number) {
   const inBar = i % 16;
   const bar = Math.floor(i / 16) % 4;
-  const chord = CHORDS[bar];
+  const { chords, roots } = TRACKS[track];
+  const chord = chords[bar];
+  if (track === 1) {
+    // Noir
+    if (inBar === 0) { pad(t, chord); bass(t, roots[bar] + 12); }
+    if (inBar === 0 || inBar === 10) kick(t);
+    if (inBar === 8) clap(t, 0.12);
+    if (inBar % 4 === 2) hat(t, 0.025);
+    const m = NOIR_MELODY[(inBar / 2) | 0];
+    if (inBar % 2 === 0 && m >= 0 && (bar !== 3 || inBar < 8)) keys(t, chord[m] + 12);
+    return;
+  }
+  if (track === 2) {
+    // Drive
+    if (inBar === 0) pad(t, chord);
+    if (inBar % 4 === 0) kick(t);
+    if (inBar % 4 === 2) { bass(t, roots[bar] + 12); openHat(t, 0.035); }
+    if (inBar === 4 || inBar === 12) clap(t, 0.09);
+    if (inBar % 2 === 1) hat(t, 0.02);
+    if (inBar === 6 || inBar === 14) stab(t, chord);
+    if (bar % 2 === 1 && inBar % 2 === 0) pluck(t, chord[ARP[(inBar / 2) % ARP.length]]);
+    return;
+  }
+  // Pulse (original)
   if (inBar === 0) pad(t, chord);
   if (inBar === 0 || inBar === 8) kick(t);
-  if (inBar % 4 === 0) bass(t, ROOTS[bar] + 12);
+  if (inBar % 4 === 0) bass(t, roots[bar] + 12);
   if (inBar % 4 === 2) hat(t, 0.05);
   if (inBar % 2 === 1) hat(t, 0.015);
   // Arpeggio on bars 2 and 4 of the loop, eighth notes
@@ -191,7 +291,7 @@ async function start(): Promise<boolean> {
   const now = ctx!.currentTime;
   master.gain.cancelScheduledValues(now);
   master.gain.setValueAtTime(master.gain.value, now);
-  master.gain.linearRampToValueAtTime(0.2, now + 2.5); // modest: background, not foreground
+  master.gain.linearRampToValueAtTime(VOLUME, now + 2.5); // background level, raised a little from 0.2
   return true;
 }
 
@@ -206,20 +306,52 @@ function stop() {
   window.setTimeout(() => { if (!playing) ctx?.suspend(); }, 500);
 }
 
+function readTrack() {
+  try { const n = parseInt(localStorage.getItem(TRACK_KEY) || '0', 10); return n >= 0 && n < TRACKS.length ? n : 0; } catch { return 0; }
+}
+
+/** Switch track on the next 16th, so the change is immediate but on the grid. */
+function setTrack(n: number) {
+  track = ((n % TRACKS.length) + TRACKS.length) % TRACKS.length;
+  setTiming();
+  step = 0;
+  try { localStorage.setItem(TRACK_KEY, String(track)); } catch {}
+}
+
 export function initMusic() {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-music-toggle]')];
+  const nexts = [...document.querySelectorAll<HTMLButtonElement>('[data-music-next]')];
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-music-track]')];
   let pref = readPref();
+  track = readTrack();
+  setTiming();
   const render = () => {
     buttons.forEach((b) => {
       b.setAttribute('aria-pressed', String(playing));
       b.dataset.state = playing ? 'on' : 'off';
     });
+    const label = `${String(track + 1).padStart(2, '0')}/${String(TRACKS.length).padStart(2, '0')}`;
+    nexts.forEach((b) => {
+      const t = b.querySelector('[data-music-label]');
+      if (t) t.textContent = label;
+      b.setAttribute('aria-label', `Next music track. Now playing ${track + 1} of ${TRACKS.length}: ${TRACKS[track].name}`);
+    });
+    picks.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.musicTrack) === track)));
   };
+  const choose = async (n: number) => {
+    setTrack(n);
+    pref = 'on';
+    savePref(pref);
+    if (!playing) await start();
+    render();
+  };
+  nexts.forEach((b) => b.addEventListener('click', () => choose(track + 1)));
+  picks.forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.musicTrack))));
 
   // Start on the first gesture if the browser refused to start on load.
   const gestures = ['pointerdown', 'keydown', 'touchstart'] as const;
   const onGesture = async (e: Event) => {
-    if ((e.target as HTMLElement | null)?.closest?.('[data-music-toggle]')) return; // the button handles itself
+    if ((e.target as HTMLElement | null)?.closest?.('[data-music-toggle],[data-music-next],[data-music-track]')) return; // the button handles itself
     gestures.forEach((g) => window.removeEventListener(g, onGesture, true));
     if (pref === 'on' && !playing) { await start(); render(); }
   };

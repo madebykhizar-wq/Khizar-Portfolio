@@ -1,0 +1,150 @@
+---
+/**
+ * First-visit intro. A black screen says hello in a few languages while the
+ * site loads behind it, then opens with a layered curtain (black, orange,
+ * blue, lime) wiping upward.
+ *
+ * Pattern taken from studio sites (Locomotive, Immersive Garden, Dogstudio,
+ * Resn):
+ * - a solid full-screen field with one short line of type;
+ * - a counter or progress line tied to real loading;
+ * - a fast wipe into the site.
+ *
+ * Rules
+ * - Plays once per browser session (sessionStorage 'mbk-intro'). Add ?intro
+ *   to the URL to see it again.
+ * - Timing: at least MIN ms so the animation reads; opens at MAX ms even if
+ *   the page is still loading, so slow connections are never stuck.
+ * - Skipped entirely with prefers-reduced-motion and without JS. The html
+ *   class 'pl-on' is set by the inline head script before first paint, so
+ *   the site never flashes.
+ * - The overlay is aria-hidden; the page behind it stays in the DOM and
+ *   readable by assistive tech and crawlers.
+ * - A CSS failsafe hides it after 6s even if the script fails.
+ */
+const WORDS = ['Hello', 'Salaam', 'Namaste', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Hello'];
+---
+<div class="pl" data-pl aria-hidden="true">
+  <div class="pl__p pl__p--lime"></div>
+  <div class="pl__p pl__p--blue"></div>
+  <div class="pl__p pl__p--orange"></div>
+  <div class="pl__p pl__p--black">
+    <div class="pl__stage">
+      <span class="pl__shape pl__shape--circle"></span>
+      <span class="pl__shape pl__shape--square"></span>
+      <svg class="pl__shape pl__shape--star" viewBox="0 0 100 100"><path d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z" /></svg>
+      <p class="pl__word"><span data-pl-word>{WORDS[0]}</span><i>.</i></p>
+    </div>
+    <div class="pl__foot">
+      <span class="pl__meta">Made By Khizar<br /><span class="pl__dim">Brand · Packaging · Web · Content</span></span>
+      <span class="pl__count"><span data-pl-count>000</span></span>
+    </div>
+    <span class="pl__bar"><i data-pl-bar></i></span>
+  </div>
+</div>
+
+<script is:inline define:vars={{ WORDS }}>
+  (function () {
+    var h = document.documentElement;
+    var el = document.querySelector('[data-pl]');
+    if (!el || !h.classList.contains('pl-on')) { if (el) el.remove(); return; }
+    var MIN = 1500, MAX = 2300, t0 = performance.now();
+    var word = el.querySelector('[data-pl-word]');
+    var count = el.querySelector('[data-pl-count]');
+    var bar = el.querySelector('[data-pl-bar]');
+    var loaded = document.readyState === 'complete';
+    window.addEventListener('load', function () { loaded = true; }, { once: true });
+
+    // Greeting: hold the first word, then cycle quickly and land on "Hello".
+    var wi = 0;
+    setTimeout(function next() {
+      wi++;
+      if (wi >= WORDS.length) return;
+      word.textContent = WORDS[wi];
+      setTimeout(next, 165);
+    }, 400);
+
+    var shown = 0, done = false;
+    function frame(now) {
+      if (done) return;
+      var e = now - t0;
+      // Time drives the count to 90; real loading (or MAX) releases the last 10.
+      var target = Math.min(e / MIN, 1) * 90 + ((loaded || e > MAX) && e >= MIN ? 10 : 0);
+      shown += (target - shown) * 0.16;
+      if (target === 100 && shown > 99.4) shown = 100;
+      var n = Math.round(shown);
+      count.textContent = ('00' + n).slice(-3);
+      bar.style.transform = 'scaleX(' + shown / 100 + ')';
+      if (n >= 100) { done = true; setTimeout(open, 120); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    function open() {
+      el.classList.add('is-out');
+      try { sessionStorage.setItem('mbk-intro', '1'); } catch (e) {}
+      // Release the page as the last panel starts to lift, so intro animations play into view.
+      setTimeout(function () { h.classList.remove('pl-on'); window.dispatchEvent(new Event('mbk:intro-done')); }, 520);
+      setTimeout(function () { el.remove(); }, 1300);
+    }
+  })();
+</script>
+
+<style is:global>
+  .pl { display: none; }
+  html.pl-on { overflow: hidden; }
+  html.pl-on .pl {
+    display: block; position: fixed; inset: 0; z-index: 2000;
+    animation: pl-failsafe 0s 6s forwards;
+  }
+  /* The page's own intro waits behind the curtain. */
+  html.pl-on [data-intro] { animation-play-state: paused; }
+  @keyframes pl-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+  .pl__p {
+    position: absolute; inset: 0;
+    transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+  .pl__p--black { background: #000; color: #fff; }
+  .pl__p--orange { background: var(--orange); transition-delay: 0.09s; }
+  .pl__p--blue { background: var(--blue); transition-delay: 0.18s; }
+  .pl__p--lime { background: var(--lime); transition-delay: 0.27s; }
+  .pl.is-out .pl__p { transform: translateY(-100%); }
+  .pl.is-out .pl__stage, .pl.is-out .pl__foot { opacity: 0; transform: translateY(-6vh); transition: opacity 0.35s, transform 0.6s cubic-bezier(0.76, 0, 0.24, 1); }
+
+  .pl__stage { position: absolute; inset: 0; display: grid; place-items: center; }
+  .pl__word {
+    position: relative;
+    font-stretch: var(--wide, 125%); font-weight: 800;
+    font-size: clamp(3.25rem, 15vw, 13rem); letter-spacing: -0.05em; line-height: 1;
+    animation: pl-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .pl__word i { font-style: normal; color: var(--orange); }
+  @keyframes pl-rise { from { opacity: 0; transform: translateY(0.25em); } }
+
+  .pl__shape { position: absolute; display: block; animation: pl-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .pl__shape--circle { width: clamp(3rem, 9vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--orange); left: 12%; top: 18%; animation-delay: 0.25s; }
+  .pl__shape--square { width: clamp(2.5rem, 6vw, 5.5rem); aspect-ratio: 1; border: clamp(3px, 0.5vw, 6px) solid var(--blue); right: 14%; bottom: 22%; animation: pl-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both, pl-turn 2.4s cubic-bezier(0.68, -0.6, 0.32, 1.6) 1s infinite; }
+  .pl__shape--star { width: clamp(2.75rem, 7vw, 6.5rem); fill: var(--lime); right: 20%; top: 14%; animation: pl-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both, pl-spin 5s linear 1s infinite; }
+  @keyframes pl-pop { from { opacity: 0; transform: scale(0) rotate(-45deg); } }
+  @keyframes pl-turn { 50%, 100% { transform: rotate(90deg); } }
+  @keyframes pl-spin { to { transform: rotate(360deg); } }
+
+  .pl__foot {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+    padding: 0 var(--gutter, 1rem) calc(1.5rem + env(safe-area-inset-bottom));
+    font-family: var(--font-mono, monospace); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.5;
+  }
+  .pl__dim { opacity: 0.6; }
+  .pl__count { font-family: var(--font-sans, sans-serif); font-stretch: var(--wide, 125%); font-weight: 800; font-size: clamp(2.5rem, 7vw, 5.5rem); letter-spacing: -0.04em; line-height: 0.85; font-variant-numeric: tabular-nums; }
+  .pl__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 255 255 / 0.12); }
+  .pl__bar i { display: block; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+
+  @media (max-width: 560px) {
+    .pl__shape--circle { left: 8%; top: 22%; }
+    .pl__shape--star { right: 10%; top: 16%; }
+    .pl__shape--square { right: 12%; bottom: 26%; }
+  }
+</style>

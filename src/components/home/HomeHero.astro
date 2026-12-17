@@ -136,7 +136,17 @@ const proof = PROOF.map((p) => {
     gsap.to(q('circle'), { scale: 1.14, x: -12, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.to(q('square'), { rotation: '+=90', duration: 0.9, ease: 'back.inOut(2)', repeat: -1, repeatDelay: 1.3 });
     gsap.to(q('star'), { rotation: 360, duration: 10, ease: 'none', repeat: -1 });
-    gsap.from(document.querySelectorAll('.hs'), { autoAlpha: 0, duration: 0.8, ease: 'power2.out', stagger: 0.12, delay: 0.2 });
+    // Shapes pop in; if the first-visit intro is on screen, wait for its curtain to lift.
+    const shapes = document.querySelectorAll('.hs');
+    // (autoAlpha only: scale would fight the circle's breathing loop)
+    const popIn = () => gsap.fromTo(shapes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.12, delay: 0.15 });
+    if (document.documentElement.classList.contains('pl-on')) {
+      gsap.set(shapes, { autoAlpha: 0 });
+      let fired = false;
+      const go = () => { if (!fired) { fired = true; popIn(); } };
+      window.addEventListener('mbk:intro-done', go, { once: true });
+      setTimeout(go, 6200); // the intro's own failsafe
+    } else popIn();
   }
 
   /* ---- Equal-width lines: measure each line at 100px and set its ratio ---- */

@@ -34,6 +34,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
           <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="snd__t" aria-hidden="true">Sound</span>
         </button>
+        <button type="button" class="trk" data-music-next aria-label="Next music track">
+          <span data-music-label>01/03</span>
+        </button>
         <a href="/contact" class="hbar__cta" data-cta="header_start_project" aria-current={current === '/contact' ? 'page' : undefined}>
           <span class="hbar__dot" aria-hidden="true"></span>Start a project
         </a>
@@ -71,6 +74,16 @@ const isActive = (href: string) => current === href || current.startsWith(href +
             </ul>
           </div>
         ))}
+      </div>
+      <div class="mmenu__music" role="group" aria-labelledby="mm-music">
+        <p class="label label--muted" id="mm-music">Music track</p>
+        <div class="mmenu__tracks">
+          {['Pulse', 'Noir', 'Drive'].map((name, i) => (
+            <button type="button" class="mmenu__track" data-music-track={i} aria-pressed="false">
+              <span class="label">{String(i + 1).padStart(2, '0')}</span> {name}
+            </button>
+          ))}
+        </div>
       </div>
       <div class="mmenu__foot">
         <a class="btn" href="/contact" data-cta="menu_start_project">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
@@ -149,6 +162,14 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   .snd[data-state='on'] .snd__bars i:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.8s; }
   @keyframes snd { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
   @media (max-width: 760px) { .snd__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+  /* Track switcher: compare the three music tracks */
+  .trk { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 0.25rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; opacity: 0.75; }
+  .trk:hover { opacity: 1; }
+  @media (max-width: 560px) { .trk { display: none; } }
+  .mmenu__tracks { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+  .mmenu__track { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: var(--fs-small); }
+  .mmenu__track[aria-pressed='true'] { background: var(--lime); color: var(--black); border-color: var(--lime); }
 
   .menu-toggle {
     display: none;
