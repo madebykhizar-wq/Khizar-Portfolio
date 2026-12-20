@@ -35,7 +35,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
           <span class="snd__t" aria-hidden="true">Sound</span>
         </button>
         <button type="button" class="trk" data-music-next aria-label="Next music track">
-          <span data-music-label>01/03</span>
+          <span data-music-label>01/04</span>
         </button>
         <a href="/contact" class="hbar__cta" data-cta="header_start_project" aria-current={current === '/contact' ? 'page' : undefined}>
           <span class="hbar__dot" aria-hidden="true"></span>Start a project
@@ -78,7 +78,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       <div class="mmenu__music" role="group" aria-labelledby="mm-music">
         <p class="label label--muted" id="mm-music">Music track</p>
         <div class="mmenu__tracks">
-          {['Pulse', 'Noir', 'Drive'].map((name, i) => (
+          {['Calm', 'Pulse', 'Noir', 'Drive'].map((name, i) => (
             <button type="button" class="mmenu__track" data-music-track={i} aria-pressed="false">
               <span class="label">{String(i + 1).padStart(2, '0')}</span> {name}
             </button>
@@ -163,7 +163,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
   @keyframes snd { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
   @media (max-width: 760px) { .snd__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 
-  /* Track switcher: compare the three music tracks */
+  /* Track switcher: the four music tracks */
   .trk { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 0.25rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; opacity: 0.75; }
   .trk:hover { opacity: 1; }
   @media (max-width: 560px) { .trk { display: none; } }

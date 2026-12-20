@@ -2,37 +2,48 @@
  * Site-wide background music, generated live with the Web Audio API, so
  * there is no audio file to download and no licence to clear.
  *
- * Character: bold, confident, serious. Three tracks (see TRACKS); the
+ * Four tracks (see TRACKS). The default is Calm, a slow lo-fi piece; the
  * visitor can switch with [data-music-next] or [data-music-track="n"],
- * and the choice is remembered (localStorage 'mbk-track').
+ * and the choice is remembered (localStorage 'mbk-track-v2'; the key changed
+ * when Calm became the default, so every visitor starts on it).
+ *
+ * Licence: every note is synthesised in the browser by this file, written for
+ * this site. No sample, recording or third-party music is used, so there is
+ * nothing to licence or credit.
  *
  * Behaviour
- * - Starts on page load. Browsers block sound until the visitor has
- *   interacted with the site, so if the first start is refused, it starts on
- *   the first tap, click or key press instead.
+ * - Tries to start on page load. Browsers block sound until the visitor has
+ *   interacted with the site, so if that is refused it keeps listening and
+ *   starts on the first tap, click, key press or scroll that the browser
+ *   accepts (on phones a tap only counts when the finger lifts, so we listen
+ *   for touchend/pointerup/click too, and stop listening only once it plays).
  * - The header button ([data-music-toggle]) turns it on and off. The choice is
  *   remembered (localStorage 'mbk-music'), so a visitor who turned it off is
  *   never surprised again on the next page.
  * - Pauses while the tab is hidden.
  */
 const KEY = 'mbk-music';
-const TRACK_KEY = 'mbk-track';
+const TRACK_KEY = 'mbk-track-v2';
 const LOOKAHEAD = 0.12;
 const VOLUME = 0.3;
 
 /**
- * Three tracks to compare (the owner picks one; the header shows 01/03):
+ * Four tracks (the header shows 01/04):
+ *  0 Calm:  74 BPM, F major. Default. Lo-fi: soft electric-piano chords (maj9, m7), warm sine sub,
+ *           gentle swung kit, a sparse high melody and faint vinyl crackle.
  *  1 Pulse: 88 BPM, D minor. The original: sub-bass pulse, kick on 1 and 3, dark pad, sparse arpeggio.
  *  2 Noir:  70 BPM, C minor. Cinematic: slow heavy kick, clap on 3, low drone, a lonely piano line.
  *  3 Drive: 116 BPM, A minor. Four-on-the-floor kick, offbeat bass, chord stabs, open hats.
  */
 interface Track { name: string; bpm: number; chords: number[][]; roots: number[]; }
 export const TRACKS: Track[] = [
+  { name: 'Calm', bpm: 74, chords: [[53, 57, 60, 64, 67], [52, 55, 59, 62, 66], [50, 53, 57, 60, 64], [48, 52, 55, 59, 62]], roots: [29, 28, 26, 24] },
   { name: 'Pulse', bpm: 88, chords: [[50, 53, 57, 62], [46, 50, 53, 58], [43, 46, 50, 55], [45, 49, 52, 57]], roots: [26, 22, 19, 21] },
   { name: 'Noir', bpm: 70, chords: [[48, 51, 55, 60], [44, 48, 51, 56], [39, 43, 46, 51], [43, 47, 50, 55]], roots: [24, 20, 27, 19] },
   { name: 'Drive', bpm: 116, chords: [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]], roots: [21, 17, 24, 19] },
 ];
 const ARP = [0, 2, 1, 3, 2, 1, 3, 2]; // chord-tone order for the arpeggio
+const CALM_MELODY = [4, -1, -1, 3, -1, 2, -1, -1]; // chord-tone index per eighth, bars 2 and 4
 const NOIR_MELODY = [3, -1, 2, -1, 1, -1, -1, 0]; // chord-tone index per eighth, -1 = rest
 
 let track = 0;
@@ -51,6 +62,7 @@ const savePref = (s: State) => { try { localStorage.setItem(KEY, s); } catch {} 
 let ctx: AudioContext | null = null;
 let master: GainNode;
 let padBus: GainNode;
+let warm: GainNode; // gentle low-pass bus for the Calm keys and snare
 let noise: AudioBuffer;
 let nextTime = 0;
 let step = 0;
@@ -81,6 +93,15 @@ function build() {
   padBus = ctx.createGain();
   padBus.gain.value = 0.22;
   padBus.connect(padFilter).connect(master);
+
+  // Warm bus: rolls off the top end for a soft, lo-fi tone
+  const warmFilter = ctx.createBiquadFilter();
+  warmFilter.type = 'lowpass';
+  warmFilter.frequency.value = 2600;
+  warmFilter.Q.value = 0.5;
+  warm = ctx.createGain();
+  warm.gain.value = 1;
+  warm.connect(warmFilter).connect(master);
 
   // One second of white noise for the hats
   noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
@@ -232,13 +253,107 @@ function stab(t: number, notes: number[]) {
   }
 }
 
+/** Soft electric-piano note: sine body, gentle bell partial, slow decay. */
+function ep(t: number, midi: number, level: number, decay = 2.6) {
+  for (const [mult, amt] of [[1, 1], [2, 0.18], [3, 0.05]] as const) {
+    const o = ctx!.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = hz(midi) * mult;
+    const g = ctx!.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level * amt, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay / mult);
+    o.connect(g).connect(warm);
+    o.start(t);
+    o.stop(t + decay / mult + 0.05);
+  }
+}
+
+/** Lightly strummed chord, low note first. */
+function epChord(t: number, notes: number[], level: number) {
+  notes.forEach((n, i) => ep(t + i * 0.018, n, level));
+}
+
+/** Warm sine sub-bass. */
+function sub(t: number, midi: number, len: number) {
+  const o = ctx!.createOscillator();
+  o.type = 'sine';
+  o.frequency.value = hz(midi);
+  const g = ctx!.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.32, t + 0.04);
+  g.gain.setValueAtTime(0.32, t + len * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g).connect(master);
+  o.start(t);
+  o.stop(t + len + 0.05);
+}
+
+/** Muffled lo-fi kick. */
+function softKick(t: number) {
+  const o = ctx!.createOscillator();
+  const g = ctx!.createGain();
+  o.frequency.setValueAtTime(90, t);
+  o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+  g.gain.setValueAtTime(0.55, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+  o.connect(g).connect(master);
+  o.start(t);
+  o.stop(t + 0.4);
+}
+
+/** Soft snare: band-passed noise with a short tail. */
+function softSnare(t: number, level: number) {
+  const s = ctx!.createBufferSource();
+  s.buffer = noise;
+  const f = ctx!.createBiquadFilter();
+  f.type = 'bandpass';
+  f.frequency.value = 1800;
+  f.Q.value = 0.6;
+  const g = ctx!.createGain();
+  g.gain.setValueAtTime(level, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+  s.connect(f).connect(g).connect(warm);
+  s.start(t, Math.random() * 0.5);
+  s.stop(t + 0.2);
+}
+
+/** A faint vinyl click. */
+function crackle(t: number) {
+  const s = ctx!.createBufferSource();
+  s.buffer = noise;
+  const f = ctx!.createBiquadFilter();
+  f.type = 'highpass';
+  f.frequency.value = 2500;
+  const g = ctx!.createGain();
+  g.gain.setValueAtTime(0.012 + Math.random() * 0.012, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.006);
+  s.connect(f).connect(g).connect(master);
+  s.start(t, Math.random() * 0.9);
+  s.stop(t + 0.01);
+}
+
 /** Schedule one 16th-note step. 16 steps a bar, 4 bars a loop. */
 function schedule(i: number, t: number) {
   const inBar = i % 16;
   const bar = Math.floor(i / 16) % 4;
   const { chords, roots } = TRACKS[track];
   const chord = chords[bar];
-  if (track === 1) {
+  if (track === 0) {
+    // Calm (default): swung lo-fi
+    const swing = inBar % 4 === 2 ? STEP * 0.35 : 0;
+    if (inBar === 0) { epChord(t, chord, 0.075); sub(t, roots[bar] + 12, BEAT * 2.8); pad(t, chord.slice(0, 3)); }
+    if (inBar === 10) epChord(t + swing, chord.slice(1), 0.045);
+    if (inBar === 12) sub(t, roots[bar] + 19, BEAT * 0.9);
+    if (inBar === 0 || inBar === 7) softKick(t);
+    if (inBar === 4 || inBar === 12) softSnare(t, 0.06);
+    if (inBar % 2 === 0) hat(t + swing, inBar % 4 === 0 ? 0.018 : 0.011);
+    const m = CALM_MELODY[(inBar / 2) | 0];
+    if ((bar === 1 || bar === 3) && inBar % 2 === 0 && m >= 0) ep(t + swing, chord[m] + 12, 0.05, 1.8);
+    if (Math.random() < 0.09) crackle(t + Math.random() * STEP);
+    return;
+  }
+  if (track === 2) {
     // Noir
     if (inBar === 0) { pad(t, chord); bass(t, roots[bar] + 12); }
     if (inBar === 0 || inBar === 10) kick(t);
@@ -248,7 +363,7 @@ function schedule(i: number, t: number) {
     if (inBar % 2 === 0 && m >= 0 && (bar !== 3 || inBar < 8)) keys(t, chord[m] + 12);
     return;
   }
-  if (track === 2) {
+  if (track === 3) {
     // Drive
     if (inBar === 0) pad(t, chord);
     if (inBar % 4 === 0) kick(t);
@@ -348,17 +463,27 @@ export function initMusic() {
   nexts.forEach((b) => b.addEventListener('click', () => choose(track + 1)));
   picks.forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.musicTrack))));
 
-  // Start on the first gesture if the browser refused to start on load.
-  const gestures = ['pointerdown', 'keydown', 'touchstart'] as const;
-  const onGesture = async (e: Event) => {
+  // Start on the first gesture the browser accepts if it refused to start on
+  // load. Several events, because which ones count as "user activation"
+  // differs by browser and device (a phone tap counts on touchend/pointerup/
+  // click, not touchstart). Scroll and wheel usually do not count, but trying
+  // them costs nothing. Keep listening until the music is actually playing.
+  const gestures = ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click', 'keydown', 'wheel', 'scroll'] as const;
+  const unlisten = () => gestures.forEach((g) => window.removeEventListener(g, onGesture, true));
+  let trying = false;
+  async function onGesture(e: Event) {
+    if (pref === 'off' || playing) { unlisten(); return; }
     if ((e.target as HTMLElement | null)?.closest?.('[data-music-toggle],[data-music-next],[data-music-track]')) return; // the button handles itself
-    gestures.forEach((g) => window.removeEventListener(g, onGesture, true));
-    if (pref === 'on' && !playing) { await start(); render(); }
-  };
+    if (trying) return;
+    trying = true;
+    const ok = await start();
+    trying = false;
+    if (ok) { unlisten(); render(); }
+  }
 
   buttons.forEach((b) =>
     b.addEventListener('click', async () => {
-      if (playing) { stop(); pref = 'off'; }
+      if (playing) { stop(); pref = 'off'; unlisten(); }
       else { pref = 'on'; await start(); }
       savePref(pref);
       render();
@@ -375,5 +500,5 @@ export function initMusic() {
   if (pref === 'off') return;
   // Listen for the first gesture straight away; if autoplay works it is a no-op.
   gestures.forEach((g) => window.addEventListener(g, onGesture, { capture: true, passive: true }));
-  start().then(render);
+  start().then((ok) => { if (ok) unlisten(); render(); });
 }
