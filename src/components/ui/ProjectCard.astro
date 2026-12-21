@@ -20,9 +20,11 @@ const d = project.entry.data;
   </a>
 </article>
 <style>
-  .pcard__link { display: grid; gap: var(--s-3); }
-  .pcard__media { background: transparent; }
-  .pcard__meta { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: baseline; border-top: 1px solid var(--rule); padding-top: var(--s-3); }
-  .pcard__title { font-stretch: var(--wide); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  .pcard__link { display: grid; gap: var(--s-3); transition: transform var(--dur-2) var(--ease-out); }
+  .pcard__link:hover { transform: translateY(-4px); }
+  .pcard__media { background: var(--sky-tint); border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: var(--shadow-md); }
+  .pcard__meta { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: center; padding-top: var(--s-2); }
+  .pcard__title { font-size: var(--fs-h3); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; }
+  .pcard__link:hover .pcard__title { color: var(--blue); }
   @media (max-width: 560px) { .pcard__sec { grid-column: 2; } }
 </style>

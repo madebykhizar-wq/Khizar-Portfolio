@@ -99,52 +99,80 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
 </div>
 
 <style>
-  .wx__bar { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; padding-bottom: var(--s-4); }
+  .wx__bar { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; padding-bottom: var(--s-5); }
   .wx__filters { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
-  .wx__seg { display: flex; flex-wrap: wrap; border: 1px solid var(--fg); }
-  .wx__seg button { min-height: 44px; padding: 0 1rem; transition: background var(--dur-1), color var(--dur-1); }
-  .wx__seg button + button { border-left: 1px solid var(--fg); }
-  .wx__seg button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
-  .wx__seg button:hover:not([aria-pressed='true']) { background: var(--grey-light); }
-  .wx__sel .select { font-size: var(--fs-mono); min-height: 44px; padding-block: 0; border: 1px solid var(--fg); padding-left: 0.75rem; padding-right: 2rem; background-position: right 0.6rem center; width: auto; }
+  .wx__seg {
+    display: flex; flex-wrap: wrap; gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--sky-tint);
+    border: 1px solid var(--rule);
+  }
+  .wx__seg button {
+    min-height: 38px; padding: 0 1rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    transition: background var(--dur-1), color var(--dur-1), box-shadow var(--dur-1);
+  }
+  .wx__seg button[aria-pressed='true'] { background: var(--blue); color: #ffffff; box-shadow: var(--shadow-blue); }
+  .wx__seg button:hover:not([aria-pressed='true']) { background: #ffffff; color: var(--blue); }
+  .wx__sel .select {
+    font-size: 0.8125rem; font-weight: 500; min-height: 44px; padding-block: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule-strong);
+    padding-left: 1rem; padding-right: 2.25rem;
+    background-position: right 0.8rem center; width: auto;
+  }
 
   .wx__head, .wx__link {
     display: grid;
     grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) 5rem;
     gap: var(--col-gap);
-    align-items: baseline;
+    align-items: center;
   }
-  .wx__head { padding-block: var(--s-3); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .wx__head { padding-block: var(--s-3); padding-inline: var(--s-4); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .wx__head span:last-child { text-align: right; }
   .wx__row { border-bottom: 1px solid var(--rule); }
-  .wx__link { position: relative; padding-block: clamp(1rem, 0.6rem + 1.4vw, 2rem); min-height: 44px; }
+  .wx__link {
+    position: relative;
+    padding: clamp(1rem, 0.7rem + 1vw, 1.55rem) var(--s-4);
+    border-radius: var(--radius-md);
+    min-height: 44px;
+    transition: background var(--dur-2) var(--ease-out);
+  }
+  .wx__link:hover { background: var(--sky-tint); }
   .wx__thumb { display: none; }
-  .wx__title { display: grid; gap: 0.35rem; }
+  .wx__title { display: grid; gap: 0.2rem; }
   .wx__name {
-    font-stretch: var(--wide); font-weight: 750;
-    font-size: clamp(1.75rem, 1rem + 3vw, 4rem);
-    letter-spacing: -0.045em; line-height: 0.95; text-wrap: balance;
-    transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2);
+    font-weight: 650;
+    font-size: clamp(1.35rem, 1rem + 1.8vw, 2.5rem);
+    letter-spacing: -0.032em; line-height: 1.08; text-wrap: balance;
+    transition: transform var(--dur-3) var(--ease-out), color var(--dur-2);
   }
   .wx__sector, .wx__services { font-size: var(--fs-small); }
-  .wx__year { text-align: right; white-space: nowrap; }
-  .wx__no { transition: background var(--dur-2), color var(--dur-2); justify-self: start; padding: 0.1em 0.3em; }
-  .wx__link:hover .wx__no { background: var(--orange); color: var(--black); }
+  .wx__year { text-align: right; white-space: nowrap; font-family: var(--font-mono); font-size: 0.8rem; }
+  .wx__no {
+    transition: background var(--dur-2), color var(--dur-2);
+    justify-self: start; padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--blue-soft); color: var(--blue);
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+  }
+  .wx__link:hover .wx__no { background: var(--blue); color: #ffffff; }
   @media (hover: hover) {
-    .wx__list:hover .wx__name { opacity: 0.25; }
-    .wx__list .wx__link:hover .wx__name { opacity: 1; transform: translateX(0.5rem); }
+    .wx__list .wx__link:hover .wx__name { color: var(--blue); transform: translateX(0.35rem); }
   }
   .wx__empty { padding-block: var(--s-6); }
 
   @media (max-width: 860px) {
     .wx__head { display: none; }
-    .wx__link { grid-template-columns: 5.5rem minmax(0, 1fr) auto; grid-template-areas: 'thumb title year' 'thumb sector sector'; gap: var(--s-1) var(--s-4); align-items: start; }
+    .wx__link { grid-template-columns: 5.5rem minmax(0, 1fr) auto; grid-template-areas: 'thumb title year' 'thumb sector sector'; gap: var(--s-1) var(--s-4); align-items: start; padding-inline: var(--s-2); }
     .wx__no, .wx__services { display: none; }
-    .wx__thumb { display: block; grid-area: thumb; align-self: start; background: transparent; }
+    .wx__thumb { display: block; grid-area: thumb; align-self: start; border-radius: var(--radius-sm); }
     .wx__title { grid-area: title; }
     .wx__sector { grid-area: sector; color: var(--muted); }
     .wx__year { grid-area: year; }
-    .wx__name { font-size: clamp(1.5rem, 1rem + 2.5vw, 2.25rem); }
+    .wx__name { font-size: clamp(1.25rem, 1rem + 2vw, 1.85rem); }
   }
 </style>
 

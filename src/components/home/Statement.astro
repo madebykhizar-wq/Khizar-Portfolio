@@ -29,12 +29,30 @@ import { SITE } from '../../data/site';
   </div>
 </section>
 <style>
+  .stm {
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 55% 48% at 18% 40%, rgba(43, 116, 255, 0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 42% at 88% 72%, rgba(96, 165, 250, 0.12) 0%, transparent 70%),
+      #090d16;
+  }
   .stm__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); align-items: start; }
   .stm__photo { grid-column: 1 / span 3; display: grid; gap: var(--s-3); }
-  .stm__img { background: transparent; }
+  .stm__img { background: rgba(255, 255, 255, 0.04); border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
   .stm__quote { grid-column: 5 / -1; }
-  .stm__quote p { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; text-wrap: pretty; }
+  .stm__quote p { font-size: clamp(1.65rem, 1.1rem + 2.3vw, 3.35rem); font-weight: 500; letter-spacing: -0.032em; line-height: 1.16; text-wrap: pretty; }
   .stm__foot { margin-top: var(--s-6); }
+  .stm__foot .link {
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-weight: 500;
+    transition: background var(--dur-2), border-color var(--dur-2);
+  }
+  .stm__foot .link::after { display: none; }
+  .stm__foot .link:hover { background: var(--blue); border-color: var(--blue); }
   @media (max-width: 860px) {
     .stm__photo { grid-column: 1 / span 7; }
     .stm__quote { grid-column: 1 / -1; }

@@ -28,7 +28,7 @@ interface Props {
   /** Header visual style. 'sky' renders the floating white pill bar for the sky hero. */
   headerVariant?: 'default' | 'sky';
 }
-const { schema = [], bodyClass, stickyBar = true, headerVariant = 'default', ...seo } = Astro.props;
+const { schema = [], bodyClass, stickyBar = true, headerVariant = 'sky', ...seo } = Astro.props;
 const fullSchema = [organization(), person(), website(), ...schema];
 ---
 <!doctype html>

@@ -30,24 +30,35 @@ const shapes = ['a', 'b', 'c'];
   })}
 </ol>
 <style>
-  .wf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 2rem + 4vw, 7rem) var(--col-gap); }
+  .wf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 2rem + 3vw, 5.5rem) var(--col-gap); }
   .wf__item--a { grid-column: 1 / span 7; }
-  .wf__item--b { grid-column: 8 / -1; margin-top: 18%; }
+  .wf__item--b { grid-column: 8 / -1; margin-top: 12%; }
   .wf__item--c { grid-column: 3 / span 6; }
-  .wf__link { display: grid; gap: var(--s-3); }
-  /* Each image box takes the image's own ratio (inline style): no crop, no gaps */
-  .wf__media { background: transparent; }
+  .wf__link { display: grid; gap: var(--s-4); transition: transform var(--dur-3) var(--ease-out); }
+  .wf__link:hover { transform: translateY(-4px); }
+  .wf__media {
+    background: var(--sky-tint);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--dur-3) var(--ease-out);
+  }
+  .wf__link:hover .wf__media { box-shadow: var(--shadow-lg); }
   .wf__view {
     position: absolute; left: var(--s-4); bottom: var(--s-4);
-    padding: 0.5rem 0.8rem; background: var(--lime); color: var(--black);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(180deg, #2b74ff, #155df0);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: var(--shadow-blue);
     transform: translateY(150%); transition: transform var(--dur-3) var(--ease-out);
   }
   .wf__link:hover .wf__view, .wf__link:focus-visible .wf__view { transform: none; }
-  .wf__cap { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: baseline; border-top: 1px solid var(--rule); padding-top: var(--s-3); }
-  .wf__name { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.04em; line-height: 1; }
+  .wf__cap { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s-3); align-items: center; padding-top: var(--s-2); }
+  .wf__name { font-weight: 650; font-size: var(--fs-h3); letter-spacing: -0.03em; line-height: 1.1; }
   @media (max-width: 860px) {
     .wf__item--a, .wf__item--b, .wf__item--c { grid-column: 1 / -1; margin-top: 0; }
-    .wf__item--b { margin-left: 18%; }
     .wf__cap { grid-template-columns: 2rem 1fr; }
     .wf__cap > :last-child { grid-column: 2; }
   }
