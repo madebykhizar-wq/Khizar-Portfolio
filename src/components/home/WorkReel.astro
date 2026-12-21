@@ -77,9 +77,18 @@ const sizes = '(max-width: 760px) 92vw, 80vw';
 </section>
 
 <style>
-  /* 80% of the screen width, centred; each frame keeps its own aspect ratio */
-  .wreel { padding-block: var(--section) 0; }
-  .wreel__stage { position: relative; width: min(80vw, 120rem); margin-inline: auto; overflow: hidden; }
+  /* Floating rounded showcase stage matching the hero cards */
+  .wreel { padding-block: clamp(3rem, 2rem + 3vw, 5.5rem) 0; }
+  .wreel__stage {
+    position: relative;
+    width: min(86vw, 76rem);
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: var(--sky-tint);
+    box-shadow: var(--shadow-lg);
+  }
   .wreel__img {
     position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto;
     height: 100%; width: auto; max-width: 100%;
@@ -87,8 +96,17 @@ const sizes = '(max-width: 760px) 92vw, 80vw';
   }
   .wreel__img.is-on { opacity: 1; z-index: 1; }
   .wreel__img.is-prev { opacity: 1; z-index: 0; }
-  .wreel__bar { width: min(80vw, 120rem); margin: var(--s-3) auto 0; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); border-top: 1px solid var(--rule-strong); padding-top: var(--s-3); }
-  .wreel__now .idx { margin-right: 0.4em; }
+  .wreel__bar {
+    width: min(86vw, 76rem);
+    margin: var(--s-4) auto 0;
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s-4);
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radius-pill);
+    background: var(--sky-tint);
+    border: 1px solid var(--rule);
+  }
+  .wreel__now { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 600; }
+  .wreel__count { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; }
   @media (max-width: 760px) {
     .wreel__stage, .wreel__bar { width: calc(100vw - 2 * var(--gutter)); }
   }

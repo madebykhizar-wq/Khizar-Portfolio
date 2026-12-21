@@ -33,12 +33,32 @@ const { eyebrow, title, intro, crumbs, index } = Astro.props;
   </div>
 </section>
 <style>
-  .phero { padding-top: calc(var(--header-h) + var(--s-4)); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
-    .phero__top { display: flex; gap: var(--s-4); margin-top: clamp(2rem, 1rem + 5vw, 6rem); margin-bottom: var(--s-5); }
-  .phero__title { max-width: 14ch; }
-  .phero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
-  .phero__rule { grid-column: 1 / -1; height: 1px; background: currentColor; }
-  .phero__intro { grid-column: 6 / -1; max-width: 40ch; }
+  .phero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--header-h) + var(--s-5));
+    padding-bottom: clamp(3rem, 2rem + 3.5vw, 5.25rem);
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 0%, rgba(160, 212, 248, 0.36) 0%, rgba(226, 242, 255, 0.28) 50%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(180deg, #dceefb 0%, #f1f8fe 58%, #ffffff 100%);
+  }
+  .phero__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.95rem 0.35rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-sm);
+    margin-top: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    margin-bottom: var(--s-5);
+    color: #1e293b;
+  }
+  .phero__title { max-width: 15ch; }
+  .phero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2rem, 1.5rem + 3vw, 3.75rem); }
+  .phero__rule { grid-column: 1 / -1; height: 1px; background: var(--rule); }
+  .phero__intro { grid-column: 6 / -1; max-width: 44ch; color: #475569; }
   .phero__extra { grid-column: 6 / -1; }
   .phero__extra:empty { display: none; }
   @media (max-width: 860px) {

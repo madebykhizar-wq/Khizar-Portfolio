@@ -6,7 +6,7 @@
  * CSS loop (transform only), paused under prefers-reduced-motion.
  */
 const words = ['Brand identity', 'Packaging', 'Websites', 'E-commerce', 'SEO', 'Video & photo', 'Content'];
-const fills = ['var(--orange)', 'var(--blue)', 'var(--lime)'];
+const fills = ['#1b64f2', '#3c8bff', '#93c5fd'];
 ---
 <div class="tick" aria-hidden="true">
   <div class="mq tick__mq" style="--mq-dur:38s">
@@ -15,7 +15,7 @@ const fills = ['var(--orange)', 'var(--blue)', 'var(--lime)'];
         {words.map((w, i) => (
           <span class="tick__item">
             <span class:list={['tick__word', i % 2 === 1 && 'tick__word--outline']}>{w}</span>
-            <svg class="tick__star" viewBox="0 0 100 100" style={`fill:${fills[i % 3]}`}><path d="M50 0 61 34 96 22 72 50 96 78 61 66 50 100 39 66 4 78 28 50 4 22 39 34Z" /></svg>
+            <svg class="tick__star" viewBox="0 0 24 24" style={`fill:${fills[i % 3]}`}><path d="M12 2.5C12.4 7.7 16.3 11.6 21.5 12C16.3 12.4 12.4 16.3 12 21.5C11.6 16.3 7.7 12.4 2.5 12C7.7 11.6 11.6 7.7 12 2.5Z" /></svg>
           </span>
         ))}
       </div>
@@ -23,10 +23,15 @@ const fills = ['var(--orange)', 'var(--blue)', 'var(--lime)'];
   </div>
 </div>
 <style>
-  .tick { border-block: 1px solid var(--rule-strong); padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); overflow: hidden; }
-  .tick__item { display: inline-flex; align-items: center; gap: clamp(1rem, 0.5rem + 2vw, 2.5rem); padding-right: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
-  .tick__word { font-stretch: var(--wide); font-weight: 800; font-size: clamp(2rem, 1rem + 4.4vw, 5.5rem); letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
-  .tick__word--outline { color: transparent; -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--fg); }
-  .tick__star { width: clamp(1.75rem, 1rem + 2.6vw, 3.75rem); height: auto; stroke: var(--black); stroke-width: 3; animation: glyph-spin 5s linear infinite; }
-  .tick__item:nth-child(even) .tick__star { animation-direction: reverse; animation-duration: 7s; }
+  .tick {
+    border-block: 1px solid var(--rule);
+    background: linear-gradient(90deg, #f4f9ff 0%, #e9f3fe 50%, #f4f9ff 100%);
+    padding-block: clamp(1rem, 0.7rem + 1vw, 1.75rem);
+    overflow: hidden;
+  }
+  .tick__item { display: inline-flex; align-items: center; gap: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); padding-right: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
+  .tick__word { font-weight: 650; font-size: clamp(1.75rem, 1rem + 3vw, 3.85rem); letter-spacing: -0.035em; line-height: 1; white-space: nowrap; color: #090d16; }
+  .tick__word--outline { color: transparent; -webkit-text-stroke: 1.4px rgba(27, 100, 242, 0.55); }
+  .tick__star { width: clamp(1.35rem, 1rem + 1.4vw, 2.25rem); height: auto; animation: glyph-spin 9s linear infinite; }
+  .tick__item:nth-child(even) .tick__star { animation-direction: reverse; animation-duration: 12s; }
 </style>

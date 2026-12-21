@@ -13,17 +13,22 @@
 <style>
   .consent {
     position: fixed; z-index: 150;
-    left: var(--gutter); bottom: var(--gutter);
-    max-width: 26rem;
-    display: grid; gap: var(--s-4);
-    padding: var(--s-5);
-    background: var(--black); color: var(--white);
-    --bg: var(--black); --fg: var(--white);
-    font-size: var(--fs-small); line-height: 1.5;
+    right: clamp(0.75rem, 2vw, 1.5rem); bottom: clamp(0.75rem, 2vw, 1.5rem);
+    max-width: 24rem;
+    display: grid; gap: var(--s-3);
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-lg);
+    color: #1e293b;
+    font-size: 0.84rem; line-height: 1.5;
   }
-  .consent a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .consent a { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
   .consent__actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
   @media (max-width: 560px) {
-    .consent { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: var(--s-4); }
+    .consent { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: none; }
   }
 </style>

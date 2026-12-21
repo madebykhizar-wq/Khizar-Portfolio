@@ -1,46 +1,66 @@
 /* =====================================================================
-   MBK "MONO" DESIGN TOKENS  (see docs/MONO_DESIGN.md)
-   Pure black and white, two greys, 1px rules. Imagery is the only colour.
+   MBK "SKY STUDIO" DESIGN TOKENS
+   Airy daylight whites, soft sky mists, deep obsidian ink, and vibrant
+   royal blue accents. Unified across the entire website.
    ===================================================================== */
 
 :root {
   /* ---- Colour ---- */
-  --black: #000;
-  --white: #fff;
-  --grey: #767676;        /* secondary text: 4.54:1 on white, 4.62:1 on black */
-  --grey-light: #ebebeb;  /* placeholders, hover fills */
+  --black: #090d16;       /* Deep obsidian ink */
+  --white: #ffffff;
+  --grey: #475569;        /* Slate secondary text (>7:1 on white) */
+  --grey-muted: #64748b;  /* Subtle captions / meta (>4.6:1 on white) */
+  --grey-light: #f2f7fc;  /* Airy sky-tinted surface */
 
-  /* Signal accents: used as solid blocks, never as tints or gradients.
-     orange + black text 6.6:1 · blue + white text 8.1:1 · lime + black 17:1 */
-  --orange: #ff4f1a;
-  --blue: #2a2aff;
-  --lime: #c8f53c;
+  /* Unified sky-studio accents (preserving legacy token names so every component harmonizes) */
+  --blue: #1b64f2;        /* Primary royal blue */
+  --blue-light: #3c8bff;
+  --blue-deep: #134bd6;
+  --blue-soft: #e8f1ff;
+  --sky-mist: #eef5fc;
+  --sky-tint: #f6faff;
+  --sky-wash: #dceefb;
+
+  /* Mapped legacy accent tokens → harmonious airy blues instead of harsh neon */
+  --orange: #edf4fc;      /* Soft sky-mist panel surface (dark ink >15:1) */
+  --lime: #e4effe;        /* Soft ice-blue panel surface (dark ink >14:1) */
 
   --bg: var(--white);
   --fg: var(--black);
   --muted: var(--grey);
-  --rule: color-mix(in srgb, currentColor 16%, transparent);
-  --rule-strong: currentColor;
+  --rule: rgba(15, 38, 72, 0.1);
+  --rule-strong: rgba(15, 38, 72, 0.2);
+
+  /* ---- Elevation & Radii ---- */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.15rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 14px rgba(15, 38, 72, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 34px rgba(18, 56, 108, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 24px 60px rgba(15, 38, 72, 0.13), 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-blue: 0 10px 26px rgba(21, 93, 240, 0.26);
 
   /* ---- Type ---- */
   --font-sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --wide: 125%;   /* font-stretch for display type */
+  --wide: 100%;   /* Clean modern geometric proportions matching the hero */
 
   /* Fluid scale, 360px → 1440px */
   --fs-mono: 0.75rem;                                          /* 12 */
   --fs-small: clamp(0.875rem, 0.854rem + 0.093vw, 0.9375rem);  /* 14 → 15 */
   --fs-body: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);        /* 16 → 18 */
-  --fs-lead: clamp(1.1875rem, 1.083rem + 0.463vw, 1.5rem);     /* 19 → 24 */
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem);      /* 18 → 22 */
   --fs-h4: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);       /* 18 → 22 */
-  --fs-h3: clamp(1.375rem, 1.167rem + 0.926vw, 2rem);          /* 22 → 32 */
-  --fs-h2: clamp(2.125rem, 1.292rem + 3.704vw, 4.5rem);        /* 34 → 72 */
-  --fs-h1: clamp(2.375rem, 0.792rem + 7.037vw, 7.5rem);        /* 38 → 120 */
-  --fs-mega: clamp(3.5rem, 1.333rem + 9.63vw, 12.5rem);        /* 56 → 200 */
+  --fs-h3: clamp(1.375rem, 1.167rem + 0.82vw, 1.95rem);        /* 22 → 31 */
+  --fs-h2: clamp(2rem, 1.25rem + 3vw, 3.75rem);                /* 32 → 60 */
+  --fs-h1: clamp(2.35rem, 1.1rem + 4.8vw, 4.9rem);             /* 38 → 78 */
+  --fs-mega: clamp(3rem, 1.3rem + 7.2vw, 8.5rem);              /* 48 → 136 */
 
-  --lh-tight: 0.92;
-  --lh-snug: 1.08;
-  --lh-body: 1.55;
+  --lh-tight: 1.04;
+  --lh-snug: 1.14;
+  --lh-body: 1.6;
 
   /* ---- Space ---- */
   --s-1: 0.25rem;
@@ -52,29 +72,28 @@
   --s-7: 3rem;
   --s-8: 5rem;
   --s-9: 8rem;
-  --section: clamp(4.5rem, 2.833rem + 7.407vw, 10rem);   /* 72 → 160 */
+  --section: clamp(4.25rem, 2.8rem + 5.5vw, 8rem);   /* 68 → 128 */
 
   /* ---- Layout ---- */
-  --max: 1600px;
-  --gutter: clamp(1rem, 0.333rem + 2.963vw, 3rem);       /* 16 → 48 */
+  --max: 1440px;
+  --gutter: clamp(1rem, 0.333rem + 2.963vw, 3rem);   /* 16 → 48 */
   --col-gap: clamp(0.75rem, 0.333rem + 1.852vw, 2rem);
-  --header-h: 4.5rem;
+  --header-h: 5.25rem;
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --dur-1: 160ms;
   --dur-2: 320ms;
-  --dur-3: 640ms;
-  --dur-4: 960ms;
+  --dur-3: 600ms;
+  --dur-4: 900ms;
 
-  --focus-ring: 2px solid currentColor;
+  --focus-ring: 2px solid var(--blue);
 }
 
 @media (max-width: 760px) {
-  :root { --header-h: 3.75rem; }
+  :root { --header-h: 4.5rem; }
 }
-/* Narrow phones: slightly less extended display type so long words fit */
 @media (max-width: 480px) {
-  :root { --wide: 112%; }
+  :root { --wide: 100%; }
 }
