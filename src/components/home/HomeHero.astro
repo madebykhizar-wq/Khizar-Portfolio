@@ -1,225 +1,555 @@
 ---
 /**
- * Home hero: plain white, black type. "Design" plays a looping colour wave
- * and three bold accent shapes loop behind the headline (no click or scroll).
- * "Design / with confidence", centred, set as two lines of exactly the same
- * width: each line's font size is fitted to the measured width of its text
- * (CSS ratios as a no-JS fallback, refined by the script below after fonts
- * load and on resize). The project reel now lives in WorkReel.astro, after
- * the Work section.
+ * Sky-themed editorial hero section for Made By Khizar (MBK).
+ * Inspired by clean daylight cloud photography, frosted pill navigation,
+ * bold central typography with a signature royal-blue mark tile, monochrome
+ * client logo strip, and a bottom portfolio showcase fading into mist.
+ *
+ * All images load locally from public/assets/ for instant LCP and zero
+ * third-party latency; brand logos pull from getBrands() with automatic
+ * fallback to src/data/site.ts wordmarks.
  */
-import { PROOF } from '../../data/site';
+import { getBrands } from '../../lib/brands';
 
-const makes = ['brand identities', 'packaging systems', 'websites', 'e-commerce', 'SEO', 'video & photo', 'content'];
-const proof = PROOF.map((p) => {
-  const m = String(p.value).match(/^(\d+)(.*)$/);
-  return { ...p, n: m ? Number(m[1]) : null, suffix: m ? m[2] : '' };
-});
+const brands = await getBrands();
 
+const showcase = [
+  {
+    href: '/work/synvora',
+    src: '/assets/showcase/synvora.webp',
+    alt: 'Synvora AI brand identity system designed by Made By Khizar',
+    label: 'Synvora®',
+    tag: 'AI Brand Guidelines',
+    variant: 'dark',
+  },
+  {
+    href: '/work/bioxy',
+    src: '/assets/showcase/bioxy-palette.webp',
+    alt: 'BIOXY health and wellness color system and identity',
+    label: 'BIOXY S.L.',
+    tag: 'Brand Identity',
+    variant: 'blue',
+  },
+  {
+    href: '/work/minimal-mark',
+    src: '/assets/showcase/minimal-mark.webp',
+    alt: 'Minimal Mark geometric emblem for artisanal leather goods',
+    label: 'Minimal Mark',
+    tag: 'Logo Design',
+    variant: 'portrait',
+  },
+  {
+    href: '/work/bioxy',
+    src: '/assets/showcase/bioxy-grid.webp',
+    alt: 'BIOXY logo geometry and architectural construction grid',
+    label: 'BIOXY Grid',
+    tag: 'Mark Architecture',
+    variant: 'wide',
+  },
+] as const;
 ---
-<section class="hero" aria-labelledby="hero-title" data-hero>
-  <div class="container hero__inner">
-    <div class="hero__meta label" data-hero-fade>
-      <span data-intro style="--i:0"><span class="idx">MBK</span> Founder-led creative studio</span>
-      <span data-intro style="--i:1" class="hero__clock">Gujranwala, PK — <time data-pkt>UTC+5</time></span>
-      <span data-intro style="--i:2" class="hero__what">Brand · Packaging · Web · Content</span>
-    </div>
-
-    <h1 class="hero__title" id="hero-title">
-      <span class="hero__shapes" aria-hidden="true" data-hero-shapes>
-        <span class="hs hs--circle" data-shape="circle"></span>
-        <span class="hs hs--square" data-shape="square"></span>
-        <svg class="hs hs--star" data-shape="star" viewBox="0 0 100 100"><path d="M50 0 61 34 96 22 72 50 96 78 61 66 50 100 39 66 4 78 28 50 4 22 39 34Z" /></svg>
-      </span>
-      <span class="hero__type" data-hero-type>
-        <span class="hero__line hero__line--1" data-fit>{'Design'.split('').map((c) => <span class="ch">{c}</span>)}</span>{' '}
-        <span class="hero__line hero__line--2" data-fit>with confidence</span>
-      </span>
-    </h1>
-
-    <div class="hero__foot" data-hero-fade>
-      <p class="hero__makes" data-intro="lift" style="--i:2">
-        <span class="label label--muted">We make</span>
-        <span class="rot" data-rotator aria-hidden="true">
-          {makes.map((m) => <span data-rotator-item>{m}</span>)}
-        </span>
-        <span class="visually-hidden">{makes.join(', ')}</span>
-        <span class="hero__for">for established businesses, built to win buyers.</span>
-      </p>
-      <div class="btn-row hero__ctas" data-intro style="--i:3">
-        <a href="/contact" class="btn" data-cta="hero_start_project">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
-        <a href="/work" class="btn btn--ghost" data-cta="hero_explore_work">See the work</a>
-      </div>
-      <ul role="list" class="hero__proof" data-intro style="--i:4">
-        {proof.map((p) => (
-          <li>
-            <span class="hero__num">{p.n !== null ? <span data-count={p.n} data-suffix={p.suffix}>{p.value}</span> : p.value}</span>
-            <span class="label label--muted">{p.short}</span>
-          </li>
-        ))}
-      </ul>
+<section class="sky-hero" aria-labelledby="hero-title" data-hero>
+  <!-- Background photography & atmospheric cloud overlays -->
+  <div class="sky-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/hero-sky-bg.webp"
+      alt=""
+      class="sky-hero__photo"
+      width="2000"
+      height="1333"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="sky-hero__veil"></div>
+    <div class="sky-hero__birds">
+      <svg viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 18c3-3 6-3 8 0 2-3 5-3 8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
+        <path d="M48 11c2.5-2.5 5-2.5 7 0 2-2.5 4.5-2.5 7 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+        <path d="M84 22c2-2 4-2 5.5 0 1.5-2 3.5-2 5.5 0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.3" />
+      </svg>
     </div>
   </div>
+
+  <!-- Main hero content stack -->
+  <div class="sky-hero__inner">
+    <div class="sky-hero__copy">
+      <p class="sky-badge" data-intro style="--i:0">
+        <span class="sky-badge__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+            <rect x="2" y="2" width="4.5" height="4.5" rx="1" fill="currentColor" />
+            <rect x="9.5" y="2" width="4.5" height="4.5" rx="1" fill="currentColor" opacity="0.65" />
+            <rect x="2" y="9.5" width="4.5" height="4.5" rx="1" fill="currentColor" opacity="0.65" />
+            <rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Founder-Led Brand, Packaging &amp; Web Studio</span>
+      </p>
+
+      <h1 class="sky-title" id="hero-title" data-intro style="--i:1">
+        <span class="sky-title__row">
+          <span>Design</span>
+          <span class="sky-mark-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.5C12.4 7.7 16.3 11.6 21.5 12C16.3 12.4 12.4 16.3 12 21.5C11.6 16.3 7.7 12.4 2.5 12C7.7 11.6 11.6 7.7 12 2.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span>Innovation</span>
+        </span>
+        <span class="sky-title__row">for Every Business.</span>
+      </h1>
+
+      <p class="sky-sub" data-intro style="--i:2">
+        Brand identity, packaging systems, and high-converting websites built to help
+        ambitious businesses stand out and win buyers.
+      </p>
+
+      <div class="sky-actions-row" data-intro style="--i:3">
+        <a href="/contact" class="sky-primary-btn" data-cta="hero_start_project">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Schedule 30 Min Call</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Trusted brands strip over the clouds -->
+    <div class="sky-trust" aria-label="Brands Khizar has created work for" data-intro style="--i:4">
+      <p class="sky-trust__label">Trusted by design-forward companies:</p>
+      <div class="sky-trust__rail">
+        <div class="mq sky-trust__mq" style="--mq-dur:38s">
+          {[0, 1].map((copy) => (
+            <ul role="list" class="mq__track sky-trust__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {brands.map((b) => (
+                <li class="sky-trust__item">
+                  {b.logo ? (
+                    <img
+                      class:list={[/\.svg(\?|$)/i.test(b.logo) && 'sky-trust__vec']}
+                      src={b.logo}
+                      alt={copy === 0 ? b.name : ''}
+                      loading="eager"
+                      fetchpriority="low"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="sky-trust__word">{b.name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom showcase row melting into white mist -->
+    <div class="sky-showcase" aria-label="Featured portfolio showcase" data-intro style="--i:5">
+      <div class="sky-showcase__track">
+        {showcase.map((item) => (
+          <a href={item.href} class:list={['sky-card', `sky-card--${item.variant}`]}>
+            <div class="sky-card__media">
+              <img src={item.src} alt={item.alt} loading="eager" decoding="async" />
+            </div>
+            <div class="sky-card__meta">
+              <span class="sky-card__name">{item.label}</span>
+              <span class="sky-card__tag">{item.tag}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Seamless bottom white cloud mist fade into next section -->
+  <div class="sky-hero__mist" aria-hidden="true"></div>
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; background: var(--white); color: var(--black); padding-top: calc(var(--header-h) + var(--s-4)); padding-bottom: var(--s-6); }
-
-  /* ---- Content ---- */
-  .hero__inner { display: grid; min-height: calc(100svh - var(--header-h) - var(--s-6) - var(--s-4)); align-content: space-between; gap: var(--s-7); }
-  .hero__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); padding-top: var(--s-3); border-top: 1px solid currentColor; }
-  .hero__clock { text-align: center; }
-  .hero__what { text-align: right; }
-
-  /* Two lines of equal width. --r1/--r2 = rendered width ÷ font size,
-     measured in the browser for these settings; motion.ts refines them. */
-  .hero__title { display: grid; justify-items: center; text-align: center; text-wrap: initial; line-height: 1; }
-  .hero__type {
-    --fit-w: min(100vw - 2 * var(--gutter), 92rem);
-    display: grid; justify-items: start; width: var(--fit-w); margin-inline: auto;
-    font-stretch: var(--wide); font-weight: 800; letter-spacing: -0.045em;
-  }
-  /* Graphic shapes behind the headline (bold accents, looping in the script) */
-  .hero__title { position: relative; }
-  .hero__shapes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .hero__type { position: relative; z-index: 1; }
-  .hs { position: absolute; display: block; will-change: transform; }
-  .hs--circle { width: clamp(4rem, 15vw, 15rem); aspect-ratio: 1; border-radius: 50%; background: var(--orange); right: -1%; top: -4%; }
-  /* Outline only, so it never sits as a solid block behind black text */
-  .hs--square { width: clamp(2.5rem, 7vw, 7rem); aspect-ratio: 1; border-radius: 18%; border: clamp(4px, 0.6vw, 10px) solid var(--blue); left: 31%; top: 44%; }
-  .hs--star { width: clamp(3rem, 11vw, 11rem); fill: var(--lime); left: -2.5%; top: -2%; }
-  .hero__line .ch { display: inline-block; }
-  .hero__line { display: block; white-space: nowrap; line-height: 0.86; justify-self: start; }
-  .hero__line--1 { font-size: calc(var(--fit-w) / var(--r1, 4.21)); }
-  .hero__line--2 {
-    font-size: calc(var(--fit-w) / var(--r2, 9.42)); font-weight: 700;
-    /* Clear space under the descender of the "g" above, in units of line 1's size */
-    margin-top: calc(var(--fit-w) / var(--r1, 4.21) * var(--hero-gap, 0.14));
+  .sky-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #b8dcf7 0%, #dceefb 48%, #f7fbff 82%, #ffffff 100%);
+    color: #0b0f19;
+    padding-top: calc(var(--header-h) + clamp(3rem, 5.5vw, 5.25rem));
+    padding-bottom: clamp(1rem, 2vw, 2rem);
+    isolation: isolate;
   }
 
-  .hero__foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--s-6) var(--col-gap); }
-  .hero__makes { display: grid; gap: var(--s-2); max-width: 32rem; font-size: var(--fs-lead); line-height: 1.25; }
-  .hero__makes .rot { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; }
-  .hero__ctas { justify-content: flex-end; }
-  .hero__proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); border-top: 1px solid var(--rule); padding-top: var(--s-4); }
-  .hero__proof li { display: grid; gap: var(--s-1); }
-  .hero__num { font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .hero__for { color: var(--muted); }
+  /* ---- Background sky photo & airy atmospheric veil ---- */
+  .sky-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sky-hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transform: scale(1.04);
+    filter: saturate(0.86) brightness(1.07);
+    animation: skyDrift 28s ease-in-out infinite alternate;
+  }
+  .sky-hero__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 68% 48% at 50% 34%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(168, 212, 248, 0.12) 100%),
+      linear-gradient(180deg, rgba(160, 209, 248, 0.24) 0%, rgba(226, 242, 255, 0.26) 46%, rgba(255, 255, 255, 0.72) 78%, #ffffff 100%);
+  }
+  .sky-hero__birds {
+    position: absolute;
+    right: 6%;
+    top: 22%;
+    width: clamp(5rem, 10vw, 8.5rem);
+    color: #3b6ea5;
+    opacity: 0.7;
+  }
+  @keyframes skyDrift {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+  }
 
-  @media (max-width: 760px) {
-    .hero__inner { min-height: 92svh; gap: var(--s-6); }
-    .hero__meta { grid-template-columns: 1fr auto; }
-    .hero__what { display: none; }
-    .hero__clock { text-align: right; }
-    .hero__foot { grid-template-columns: 1fr; }
-    .hero__ctas { justify-content: stretch; }
-    .hero__ctas .btn { flex: 1 1 auto; }
-    .hero__proof { grid-template-columns: 1fr 1fr; row-gap: var(--s-5); }
+  /* ---- Core centered layout ---- */
+  .sky-hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sky-hero__copy {
+    width: min(100% - 2 * var(--gutter), 54rem);
+    margin-inline: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.45rem);
+  }
+
+  /* Badge pill */
+  .sky-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.95rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 8px 24px rgba(18, 56, 108, 0.08),
+      0 1px 2px rgba(15, 23, 42, 0.04);
+    font-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+    font-weight: 500;
+    color: #1e293b;
+    letter-spacing: -0.01em;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .sky-badge__icon {
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #0f172a;
+    color: #ffffff;
+    flex: none;
+  }
+
+  /* Main Headline */
+  .sky-title {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08em;
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    font-size: clamp(2.35rem, 1.35rem + 4.1vw, 4.7rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: #090d16;
+    text-wrap: balance;
+  }
+  .sky-title__row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.22em;
+  }
+
+  /* Signature royal-blue 3D icon tile inside headline */
+  .sky-mark-tile {
+    display: inline-grid;
+    place-items: center;
+    width: 0.92em;
+    height: 0.92em;
+    border-radius: 0.24em;
+    background: linear-gradient(155deg, #3c8bff 0%, #1b64f2 52%, #134bd6 100%);
+    color: #ffffff;
+    border: 0.06em solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 14px 30px rgba(21, 93, 240, 0.34),
+      0 4px 10px rgba(21, 93, 240, 0.22),
+      inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    vertical-align: middle;
+    transform: translateY(-0.04em);
+    animation: tileFloat 5.5s ease-in-out infinite;
+  }
+  .sky-mark-tile svg {
+    width: 56%;
+    height: 56%;
+    filter: drop-shadow(0 1px 2px rgba(10, 40, 120, 0.25));
+  }
+  @keyframes tileFloat {
+    0%, 100% { transform: translateY(-0.04em) rotate(0deg); }
+    50% { transform: translateY(-0.11em) rotate(4deg); }
+  }
+
+  /* Subheadline */
+  .sky-sub {
+    max-width: 34rem;
+    margin: 0;
+    font-size: clamp(0.95rem, 0.88rem + 0.28vw, 1.125rem);
+    line-height: 1.55;
+    font-weight: 400;
+    color: #475569;
+    letter-spacing: -0.01em;
+  }
+
+  /* Primary solid black pill CTA */
+  .sky-actions-row {
+    margin-top: 0.45rem;
+    display: flex;
+    justify-content: center;
+  }
+  .sky-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.15rem;
+    padding: 0 1.65rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1d2433 0%, #090d16 100%);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow:
+      0 14px 32px rgba(9, 13, 22, 0.22),
+      0 4px 10px rgba(9, 13, 22, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
+  }
+  .sky-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 38px rgba(9, 13, 22, 0.28),
+      0 6px 14px rgba(9, 13, 22, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .sky-primary-btn:focus-visible { outline: 2px solid #1b64f2; outline-offset: 3px; }
+
+  /* ---- Trusted companies logo strip ---- */
+  .sky-trust {
+    width: min(100% - 2 * var(--gutter), 68rem);
+    margin-top: clamp(2.4rem, 4.5vw, 3.6rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.05rem;
+  }
+  .sky-trust__label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #64748b;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .sky-trust__rail {
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .sky-trust__list {
+    display: flex;
+    align-items: center;
+    padding-block: 0.25rem;
+  }
+  .sky-trust__item {
+    display: flex;
+    align-items: center;
+    padding-inline: clamp(1.25rem, 2.5vw, 2.3rem);
+    opacity: 0.72;
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+  .sky-trust__item:hover { opacity: 1; }
+  .sky-trust__item img {
+    display: block;
+    height: clamp(1.35rem, 1.1rem + 0.65vw, 1.8rem);
+    width: auto;
+    max-width: 7.5rem;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.15);
+  }
+  .sky-trust__item img.sky-trust__vec {
+    filter: grayscale(1) brightness(0.35) contrast(1.4);
+  }
+  .sky-trust__word {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  /* ---- Bottom portfolio showcase row ---- */
+  .sky-showcase {
+    width: min(100% - 2 * clamp(0.75rem, 2vw, 2rem), 90rem);
+    margin-top: clamp(2rem, 3.8vw, 3.25rem);
+    position: relative;
+    z-index: 1;
+  }
+  .sky-showcase__track {
+    display: grid;
+    grid-template-columns: 1.02fr 1.32fr 0.84fr 1.24fr;
+    gap: clamp(0.75rem, 1.35vw, 1.15rem);
+    align-items: stretch;
+  }
+  .sky-card {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: clamp(11.5rem, 17.5vw, 15.5rem);
+    border-radius: clamp(0.85rem, 1.4vw, 1.25rem);
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 22px 54px rgba(15, 38, 72, 0.14),
+      0 6px 18px rgba(15, 23, 42, 0.06);
+    transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+  }
+  .sky-card--portrait { min-width: 0; }
+  .sky-card--dark { background: #07090d; }
+  .sky-card--blue { background: #f8fbff; }
+  .sky-card--wide { background: #f8fafc; }
+
+  .sky-card__media {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .sky-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--dur-4) var(--ease-out);
+  }
+  .sky-card--blue .sky-card__media img,
+  .sky-card--wide .sky-card__media img {
+    object-position: center;
+  }
+  .sky-card__meta {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(9, 13, 22, 0.76);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+    z-index: 3;
+  }
+  .sky-card__tag {
+    opacity: 0.75;
+    font-size: 0.6875rem;
+  }
+  .sky-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 28px 64px rgba(15, 38, 72, 0.2),
+      0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  .sky-card:hover .sky-card__media img { transform: scale(1.04); }
+  .sky-card:hover .sky-card__meta,
+  .sky-card:focus-visible .sky-card__meta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Bottom white cloud mist melting hero cleanly into white page body */
+  .sky-hero__mist {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(5rem, 11vw, 9.5rem);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.48) 38%,
+      rgba(255, 255, 255, 0.88) 72%,
+      #ffffff 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Responsive breakpoints */
+  @media (max-width: 960px) {
+    .sky-showcase__track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sky-card { height: clamp(10.5rem, 26vw, 14rem); }
+    .sky-hero__birds { display: none; }
+  }
+  @media (max-width: 600px) {
+    .sky-hero {
+      padding-top: calc(var(--header-h) + 2.5rem);
+    }
+    .sky-title {
+      font-size: clamp(2rem, 9.4vw, 2.75rem);
+      letter-spacing: -0.035em;
+    }
+    .sky-badge {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+    }
+    .sky-showcase__track {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .sky-card__meta { display: none; }
+    .sky-hero__mist { height: 4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sky-hero__photo,
+    .sky-mark-tile { animation: none; }
   }
 </style>
-
-<script>
-  import { gsap } from 'gsap';
-
-  /* ---- Looping hero animation (plays on its own, no click or scroll) ---- */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const chars = [...document.querySelectorAll<HTMLElement>('.hero__line--1 .ch')];
-    const ACC = ['#ff4f1a', '#2a2aff', '#c8f53c'];
-    // "Design": a colour wave lifts through the letters, then they settle back to black.
-    gsap.timeline({ repeat: -1, repeatDelay: 1.6, delay: 0.8 })
-      .to(chars, { yPercent: -12, rotation: (i) => (i % 2 ? 4 : -4), duration: 0.32, ease: 'power2.out', stagger: 0.08 })
-      .to(chars, { color: (i) => ACC[i % ACC.length], duration: 0.18, stagger: 0.08 }, 0)
-      .to(chars, { yPercent: 0, rotation: 0, duration: 1, ease: 'elastic.out(1, 0.4)', stagger: 0.08 }, 0.32)
-      .to(chars, { color: '#000', duration: 0.5, stagger: 0.08 }, 1.1);
-    // Shapes: each on its own loop so they never move in lockstep.
-    const q = (n: string) => document.querySelector(`[data-shape="${n}"]`);
-    gsap.to(q('circle'), { scale: 1.14, x: -12, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.to(q('square'), { rotation: '+=90', duration: 0.9, ease: 'back.inOut(2)', repeat: -1, repeatDelay: 1.3 });
-    gsap.to(q('star'), { rotation: 360, duration: 10, ease: 'none', repeat: -1 });
-    // Shapes pop in; if the first-visit intro is on screen, wait for its curtain to lift.
-    const shapes = document.querySelectorAll('.hs');
-    // (autoAlpha only: scale would fight the circle's breathing loop)
-    const popIn = () => gsap.fromTo(shapes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.12, delay: 0.15 });
-    if (document.documentElement.classList.contains('pl-on')) {
-      gsap.set(shapes, { autoAlpha: 0 });
-      let fired = false;
-      const go = () => { if (!fired) { fired = true; popIn(); } };
-      window.addEventListener('mbk:intro-done', go, { once: true });
-      setTimeout(go, 6200); // the intro's own failsafe
-    } else popIn();
-  }
-
-  /* ---- Equal-width lines: measure each line at 100px and set its ratio ---- */
-  const type = document.querySelector<HTMLElement>('[data-hero-type]');
-  // Target width = the container's content width, capped as in CSS (--fit-w).
-  const area = () => {
-    const box = type?.closest('.container') as HTMLElement | null;
-    if (!box) return { T: 0, left: 0 };
-    const cs = getComputedStyle(box);
-    const content = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const T = Math.min(content, 92 * parseFloat(getComputedStyle(document.documentElement).fontSize));
-    return { T, left: box.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + (content - T) / 2 };
-  };
-  const target = () => area().T;
-  // Ink bounds of a line's text at a given size, measured on a canvas with the
-  // same font settings. Returns null where canvas can't match the DOM font.
-  const cv = document.createElement('canvas').getContext('2d') as (CanvasRenderingContext2D & { fontStretch?: string; letterSpacing?: string }) | null;
-  const ink = (line: HTMLElement) => {
-    if (!cv || !('fontStretch' in cv) || !('letterSpacing' in cv)) return null;
-    const cs = getComputedStyle(line);
-    const fs = parseFloat(cs.fontSize);
-    cv.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
-    cv.fontStretch = parseFloat(cs.fontStretch) >= 124 ? 'expanded' : parseFloat(cs.fontStretch) >= 112 ? 'semi-expanded' : 'normal';
-    cv.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
-    const m = cv.measureText(line.textContent || '');
-    const box = line.getBoundingClientRect().width;
-    if (Math.abs(m.width - box) / box > 0.04) return null; // canvas font differs from DOM: skip optical fit
-    return { start: -m.actualBoundingBoxLeft, end: m.actualBoundingBoxRight, box };
-  };
-  const fit = () => {
-    if (!type) return;
-    const T = target();
-    const lines = [...type.querySelectorAll<HTMLElement>('[data-fit]')];
-    const setR = (i: number, r: number) => type.style.setProperty(`--r${i + 1}`, r.toFixed(5));
-    const getR = (i: number, line: HTMLElement) => parseFloat(getComputedStyle(type).getPropertyValue(`--r${i + 1}`)) || line.getBoundingClientRect().width / parseFloat(getComputedStyle(line).fontSize);
-    lines.forEach((l) => l.style.removeProperty('translate'));
-    // 1) Box widths to T (two passes absorb kerning and rounding).
-    for (let pass = 0; pass < 2; pass++) {
-      lines.forEach((line, i) => {
-        const w = line.getBoundingClientRect().width;
-        if (w > 0 && T > 0) setR(i, getR(i, line) * (w / T));
-      });
-    }
-    // 2) Optical fit: make the visible ink of both lines exactly T wide and
-    //    centre it, so the left edge of the D meets the W and the right
-    //    edges meet too (letters have different side bearings).
-    for (let pass = 0; pass < 2; pass++) {
-      lines.forEach((line, i) => {
-        const k = ink(line);
-        if (!k) return;
-        const inkW = k.end - k.start;
-        if (inkW > 0) setR(i, getR(i, line) * (inkW / T));
-      });
-    }
-    // Place each line so its ink starts exactly at the left edge of the area.
-    const { left } = area();
-    lines.forEach((line) => {
-      const k = ink(line);
-      if (!k) return;
-      const boxLeft = line.getBoundingClientRect().left;
-      line.style.translate = `${(left - (boxLeft + k.start)).toFixed(2)}px 0`;
-    });
-  };
-  fit();
-  document.fonts?.ready.then(fit);
-  let rt = 0;
-  addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(fit, 120); }, { passive: true });
-
-  const pkt = document.querySelector<HTMLElement>('[data-pkt]');
-  if (pkt) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
-    const tick = () => { const d = new Date(); pkt.textContent = `${fmt.format(d)} PKT`; pkt.setAttribute('datetime', d.toISOString()); };
-    tick();
-    setInterval(tick, 15000);
-  }
-</script>

@@ -25,8 +25,10 @@ interface Props {
   bodyClass?: string;
   /** Mobile sticky 'Start a project' bar. Off on pages that are the destination (contact). */
   stickyBar?: boolean;
+  /** Header visual style. 'sky' renders the floating white pill bar for the sky hero. */
+  headerVariant?: 'default' | 'sky';
 }
-const { schema = [], bodyClass, stickyBar = true, ...seo } = Astro.props;
+const { schema = [], bodyClass, stickyBar = true, headerVariant = 'default', ...seo } = Astro.props;
 const fullSchema = [organization(), person(), website(), ...schema];
 ---
 <!doctype html>
@@ -69,7 +71,7 @@ const fullSchema = [organization(), person(), website(), ...schema];
   <body class={bodyClass}>
     <Intro />
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header variant={headerVariant} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
-import BrandMarquee from '../components/home/BrandMarquee.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import WorkFeatured from '../components/work/WorkFeatured.astro';
 import WorkIndex from '../components/work/WorkIndex.astro';
@@ -23,9 +22,8 @@ const featured = (await caseStudies()).slice(0, 3);
 const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/', title, description)]}>
+<BaseLayout title={title} description={description} headerVariant="sky" schema={[webPage('/', title, description)]}>
   <HomeHero />
-  <BrandMarquee />
   <WorkReel />
 
   <section class="section" aria-labelledby="work-title">

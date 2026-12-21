@@ -9,43 +9,87 @@ import Logo from '../ui/Logo.astro';
 import { NAV, SITE } from '../../data/site';
 import { DIVISIONS, SERVICES } from '../../data/services';
 
+interface Props {
+  variant?: 'default' | 'sky';
+}
+const { variant = 'default' } = Astro.props;
+const isSky = variant === 'sky';
 const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string) => current === href || current.startsWith(href + '/');
+const skyNav = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/work' },
+  { label: 'About', href: '/about' },
+];
 ---
-<header class="site-header" data-header>
+<header class:list={['site-header', isSky && 'site-header--sky']} data-header>
   <div class="hbar">
-    <div class="container hbar__inner">
-      <a href="/" class="hbar__brand"><Logo /></a>
+    {isSky ? (
+      <div class="sky-nav-wrap">
+        <div class="sky-pill">
+          <a href="/" class="sky-brand"><Logo /></a>
 
-      <nav class="hnav" aria-label="Main">
-        <ul role="list">
-          {NAV.filter((n) => n.href !== '/contact').map((item, i) => (
-            <li>
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                <span class="hnav__t">{item.label}</span><sup aria-hidden="true">{String(i + 1).padStart(2, '0')}</sup>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+          <nav class="sky-links" aria-label="Main">
+            <ul role="list">
+              {skyNav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.href === '/' ? (current === '/' ? 'page' : undefined) : (isActive(item.href) ? 'page' : undefined)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-      <div class="hbar__actions">
-        <button type="button" class="snd" data-music-toggle aria-label="Background music sound" aria-pressed="false" data-state="off">
-          <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="snd__t" aria-hidden="true">Sound</span>
-        </button>
-        <button type="button" class="trk" data-music-next aria-label="Next music track">
-          <span data-music-label>01/03</span>
-        </button>
-        <a href="/contact" class="hbar__cta" data-cta="header_start_project" aria-current={current === '/contact' ? 'page' : undefined}>
-          <span class="hbar__dot" aria-hidden="true"></span>Start a project
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-          <span class="menu-toggle__t" data-menu-label>Menu</span>
-          <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
-        </button>
+          <div class="sky-actions">
+            <a href="/contact" class="sky-cta" data-cta="header_book_call" aria-current={current === '/contact' ? 'page' : undefined}>
+              <svg class="sky-cta__icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Book a Call</span>
+            </a>
+            <button class="menu-toggle sky-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+              <span class="menu-toggle__t" data-menu-label>Menu</span>
+              <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
+    ) : (
+      <div class="container hbar__inner">
+        <a href="/" class="hbar__brand"><Logo /></a>
+
+        <nav class="hnav" aria-label="Main">
+          <ul role="list">
+            {NAV.filter((n) => n.href !== '/contact').map((item, i) => (
+              <li>
+                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                  <span class="hnav__t">{item.label}</span><sup aria-hidden="true">{String(i + 1).padStart(2, '0')}</sup>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="hbar__actions">
+          <button type="button" class="snd" data-music-toggle aria-label="Background music sound" aria-pressed="false" data-state="off">
+            <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="snd__t" aria-hidden="true">Sound</span>
+          </button>
+          <button type="button" class="trk" data-music-next aria-label="Next music track">
+            <span data-music-label>01/03</span>
+          </button>
+          <a href="/contact" class="hbar__cta" data-cta="header_start_project" aria-current={current === '/contact' ? 'page' : undefined}>
+            <span class="hbar__dot" aria-hidden="true"></span>Start a project
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <span class="menu-toggle__t" data-menu-label>Menu</span>
+            <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    )}
   </div>
 
   <div class="mmenu on-dark" id="mobile-menu" data-menu hidden>
@@ -218,6 +262,101 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     .menu-toggle__bars { width: 18px; }
     .mmenu__services { grid-template-columns: 1fr 1fr; }
   }
+  /* ---- Sky hero floating pill header ---- */
+  .site-header--sky { mix-blend-mode: normal; }
+  .site-header--sky .hbar { color: #0f172a; }
+  .sky-nav-wrap {
+    width: 100%;
+    padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(0.85rem, 2.5vw, 2rem) 0;
+    display: flex;
+    justify-content: center;
+  }
+  .sky-pill {
+    width: min(100%, 72rem);
+    min-height: 3.75rem;
+    padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 12px 36px rgba(24, 72, 138, 0.08),
+      0 2px 8px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    transition: box-shadow var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
+  }
+  .sky-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0b1220;
+    flex: none;
+  }
+  .sky-brand :global(.logo__mark) { color: #1b64f2; width: 1.6rem; }
+  .sky-brand :global(.logo__name) {
+    font-stretch: 100%;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .sky-links ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  }
+  .sky-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #334155;
+    letter-spacing: -0.01em;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+  .sky-links a:hover,
+  .sky-links a[aria-current='page'] { color: #0b1220; }
+  .sky-actions { display: flex; align-items: center; gap: 0.65rem; flex: none; }
+  .sky-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2b74ff 0%, #155df0 100%);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow:
+      0 8px 20px rgba(21, 93, 240, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), filter var(--dur-1) var(--ease-out);
+  }
+  .sky-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(21, 93, 240, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    filter: brightness(1.03);
+  }
+  .sky-cta__icon { flex: none; }
+  .sky-menu-toggle { display: none; color: #0b1220; padding-inline: 0.5rem; }
+  .site-header--sky.is-menu-open .sky-nav-wrap { opacity: 0; pointer-events: none; }
+
+  @media (max-width: 900px) {
+    .sky-links { display: none; }
+    .sky-menu-toggle { display: inline-flex; }
+    .sky-pill { padding: 0.35rem 0.45rem 0.35rem 1.05rem; min-height: 3.35rem; }
+  }
+  @media (max-width: 520px) {
+    .sky-cta { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hbar__dot { animation: none; }
   }
