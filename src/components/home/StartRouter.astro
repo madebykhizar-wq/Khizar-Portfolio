@@ -5,6 +5,7 @@
  * the copy button fires copy_email, the rest send cta_click with data-cta.
  */
 import { SITE } from '../../data/site';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   title?: string;
@@ -26,9 +27,9 @@ const projectHref = service ? `/contact?service=${service}` : '/contact';
 const uid = `start-${Math.random().toString(36).slice(2, 8)}`;
 
 const routes = [
-  { k: 'New project', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: projectHref, cta: `${ctaPrefix}_project`, go: 'Start a project' },
-  { k: 'Packaging brief', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: `${ctaPrefix}_brief`, go: 'Open the tool' },
-  { k: 'Quick question', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, go: 'WhatsApp' },
+  { k: 'New project', icon: 'Rocket', tile: '', b: 'Brand, packaging, website or content. Tell us where the business is going.', href: projectHref, cta: `${ctaPrefix}_project`, go: 'Start a project' },
+  { k: 'Packaging brief', icon: 'ClipboardList', tile: 'itile--soft', b: 'Launching or redesigning SKUs? Build a structured brief in a few minutes.', href: '/tools/packaging-brief', cta: `${ctaPrefix}_brief`, go: 'Open the tool' },
+  { k: 'Quick question', icon: 'MessageCircle', tile: 'itile--ink', b: 'Not sure where to start? Message Khizar directly.', href: SITE.whatsappMessage, external: true, go: 'WhatsApp' },
 ];
 ---
 <section class="section section--orange start" aria-labelledby={uid}>
@@ -39,7 +40,7 @@ const routes = [
       {routes.map((r, i) => (
         <li data-reveal style={`--i:${i}`}>
           <a class="start__row" href={r.href} data-cta={r.cta} {...(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
-            <span class="label label--muted start__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class:list={['itile start__n', r.tile]}><Icon name={r.icon} /></span>
             <span class="start__k">{r.k}</span>
             <span class="start__b muted">{r.b}</span>
             <span class="start__go label">{r.go} <span class="arr arr--ne" aria-hidden="true">↗</span>{r.external && <span class="visually-hidden"> (opens in a new tab)</span>}</span>
@@ -48,7 +49,7 @@ const routes = [
       ))}
       <li data-reveal style="--i:3">
         <div class="start__row start__row--mail">
-          <span class="label label--muted start__n">04</span>
+          <span class="itile itile--soft start__n"><Icon name="Mail" /></span>
           <span class="start__k">Email</span>
           <a class="start__b start__mail link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <button type="button" class="start__go label" data-copy-email={SITE.email}><span data-copy-label>Copy email</span></button>
@@ -80,6 +81,7 @@ const routes = [
     box-shadow: var(--shadow-md);
     border-color: rgba(27, 100, 242, 0.28);
   }
+  a.start__row:hover .start__n { transform: rotate(-5deg) scale(1.05); }
   .start__k { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.7rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; transition: color var(--dur-2), transform var(--dur-2) var(--ease-out); }
   a.start__row:hover .start__k { color: var(--blue); transform: translateX(0.25rem); }
   .start__go {
@@ -99,7 +101,8 @@ const routes = [
   }
   .start__mail { width: fit-content; }
   @media (max-width: 760px) {
-    .start__row { grid-template-columns: 2.25rem 1fr; }
+    .start__row { grid-template-columns: 2.75rem 1fr; }
+    .start__n { --t: 2.75rem; }
     .start__b, .start__go { grid-column: 2; justify-self: start; }
   }
 </style>

@@ -1,0 +1,205 @@
+---
+/**
+ * One illustration per division: what the client actually receives, drawn
+ * as product-style UI in the site's sky palette (Stripe and Clay pair each
+ * offer with a picture of the thing itself). Pure inline SVG, no images,
+ * decorative (the card's text says the same), gentle float on the overlays
+ * that stops under prefers-reduced-motion.
+ */
+import type { DivisionKey } from '../../data/services';
+interface Props { k: DivisionKey }
+const { k } = Astro.props;
+const star = 'M12 2.5C12.4 7.7 16.3 11.6 21.5 12C16.3 12.4 12.4 16.3 12 21.5C11.6 16.3 7.7 12.4 2.5 12C7.7 11.6 11.6 7.7 12 2.5Z';
+const id = `da-${k}`;
+---
+<svg class="da" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6faff" /><stop offset="1" stop-color="#dceefb" /></linearGradient>
+    <linearGradient id={`${id}-blue`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c8bff" /><stop offset="0.55" stop-color="#1b64f2" /><stop offset="1" stop-color="#134bd6" /></linearGradient>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc7ff" /><stop offset="1" stop-color="#e8f1ff" /></linearGradient>
+    <filter id={`${id}-sh`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#12386c" flood-opacity="0.12" /></filter>
+  </defs>
+  <rect width="520" height="340" rx="22" fill={`url(#${id}-bg)`} />
+  <g stroke="#ffffff" stroke-opacity="0.7" stroke-width="1">
+    {[60, 120, 180, 240, 300].map((y) => <line x1="0" x2="520" y1={y} y2={y} />)}
+    {[65, 130, 195, 260, 325, 390, 455].map((x) => <line y1="0" y2="340" x1={x} x2={x} />)}
+  </g>
+
+  {k === 'brand' && (
+    <g>
+      <!-- Logo construction board -->
+      <g filter={`url(#${id}-sh)`}><rect x="26" y="28" width="236" height="284" rx="16" fill="#ffffff" /></g>
+      <text x="46" y="56" class="da__mono">PRIMARY MARK</text>
+      <g fill="none" stroke="#bcd4fb" stroke-width="1" stroke-dasharray="3 4">
+        <circle cx="144" cy="168" r="92" /><circle cx="144" cy="168" r="58" />
+        <line x1="44" y1="168" x2="244" y2="168" /><line x1="144" y1="66" x2="144" y2="270" />
+        <line x1="74" y1="98" x2="214" y2="238" /><line x1="214" y1="98" x2="74" y2="238" />
+      </g>
+      <rect x="99" y="123" width="90" height="90" rx="24" fill={`url(#${id}-blue)`} />
+      <path d={star} transform="translate(114 138) scale(2.5)" fill="#ffffff" />
+      <g fill="#1b64f2"><circle cx="144" cy="76" r="3.5" /><circle cx="236" cy="168" r="3.5" /><circle cx="144" cy="260" r="3.5" /><circle cx="52" cy="168" r="3.5" /></g>
+      <text x="46" y="296" class="da__cap">Clear space 0.5x · min 24 px</text>
+
+      <!-- Colour system -->
+      <g class="da__float" style="--d:0s">
+        <g filter={`url(#${id}-sh)`}><rect x="280" y="28" width="214" height="136" rx="16" fill="#ffffff" /></g>
+        <text x="298" y="54" class="da__mono">COLOUR SYSTEM</text>
+        {[
+          ['#1b64f2', 'Royal', '1B64F2'],
+          ['#090d16', 'Ink', '090D16'],
+          ['#3c8bff', 'Sky', '3C8BFF'],
+          ['#e8f1ff', 'Ice', 'E8F1FF'],
+        ].map(([c, n, h], i) => (
+          <g transform={`translate(${298 + i * 47} 68)`}>
+            <rect width="40" height="56" rx="9" fill={c} stroke="#dbe7f7" />
+            <text y="72" class="da__tiny da__strong">{n}</text>
+            <text y="84" class="da__tiny">{h}</text>
+          </g>
+        ))}
+      </g>
+
+      <!-- Type specimen -->
+      <g filter={`url(#${id}-sh)`}><rect x="280" y="178" width="120" height="134" rx="16" fill="#ffffff" /></g>
+      <text x="298" y="204" class="da__mono">TYPE</text>
+      <text x="296" y="262" class="da__aa">Aa</text>
+      <text x="298" y="292" class="da__cap">Archivo · Bold</text>
+
+      <!-- Packaging carton (isometric) -->
+      <g class="da__float" style="--d:-2s">
+        <g filter={`url(#${id}-sh)`}>
+          <path d="M458 196 506 220 458 244 410 220Z" fill="#e8f1ff" stroke="#c7dbfb" />
+          <path d="M410 220 458 244 458 314 410 290Z" fill="#ffffff" stroke="#c7dbfb" />
+          <path d="M458 244 506 220 506 290 458 314Z" fill={`url(#${id}-blue)`} />
+        </g>
+        <path d="M410 250 458 274 458 288 410 264Z" fill="#1b64f2" opacity="0.9" />
+        <path d={star} transform="translate(472 252) scale(0.85)" fill="#ffffff" />
+        <path d="M470 288 494 276" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round" />
+      </g>
+    </g>
+  )}
+
+  {k === 'digital' && (
+    <g>
+      <!-- Browser window -->
+      <g filter={`url(#${id}-sh)`}><rect x="26" y="26" width="392" height="270" rx="16" fill="#ffffff" /></g>
+      <path d="M26 42a16 16 0 0 1 16-16h360a16 16 0 0 1 16 16v14H26Z" fill="#f2f7fc" />
+      <g><circle cx="46" cy="41" r="4.5" fill="#cbd5e1" /><circle cx="61" cy="41" r="4.5" fill="#cbd5e1" /><circle cx="76" cy="41" r="4.5" fill="#cbd5e1" /></g>
+      <rect x="150" y="33" width="150" height="16" rx="8" fill="#ffffff" stroke="#e2e8f0" />
+      <text x="225" y="44.5" text-anchor="middle" class="da__tiny">yourbrand.com</text>
+      <!-- nav -->
+      <rect x="46" y="72" width="54" height="9" rx="4.5" fill="#090d16" />
+      <g fill="#cbd5e1"><rect x="240" y="74" width="30" height="6" rx="3" /><rect x="280" y="74" width="30" height="6" rx="3" /><rect x="320" y="74" width="30" height="6" rx="3" /></g>
+      <rect x="362" y="69" width="40" height="16" rx="8" fill="#1b64f2" />
+      <!-- hero -->
+      <rect x="46" y="104" width="170" height="14" rx="5" fill="#090d16" />
+      <rect x="46" y="124" width="136" height="14" rx="5" fill="#090d16" />
+      <rect x="46" y="148" width="150" height="6" rx="3" fill="#cbd5e1" />
+      <rect x="46" y="160" width="120" height="6" rx="3" fill="#cbd5e1" />
+      <rect x="46" y="178" width="92" height="24" rx="12" fill={`url(#${id}-blue)`} />
+      <text x="92" y="194" text-anchor="middle" class="da__btn">Request a quote</text>
+      <rect x="236" y="100" width="166" height="104" rx="12" fill={`url(#${id}-sky)`} />
+      <path d="M236 180c30-20 52-6 78-20s44-14 88 4v28a12 12 0 0 1-12 12H248a12 12 0 0 1-12-12Z" fill="#ffffff" opacity="0.75" />
+      <!-- product cards -->
+      {[46, 166, 286].map((x) => (
+        <g><rect x={x} y="220" width="116" height="60" rx="10" fill="#f6faff" stroke="#e2edf9" /><rect x={x + 10} y="230" width="26" height="26" rx="7" fill="#e8f1ff" /><rect x={x + 44} y="234" width="56" height="6" rx="3" fill="#94a3b8" /><rect x={x + 44} y="246" width="40" height="5" rx="2.5" fill="#cbd5e1" /></g>
+      ))}
+
+      <!-- Search card -->
+      <g class="da__float" style="--d:-1s">
+        <g filter={`url(#${id}-sh)`}><rect x="300" y="132" width="196" height="96" rx="14" fill="#ffffff" /></g>
+        <rect x="314" y="146" width="168" height="24" rx="12" fill="#f2f7fc" />
+        <circle cx="330" cy="158" r="5" fill="none" stroke="#1b64f2" stroke-width="1.8" /><path d="m334 162 4 4" stroke="#1b64f2" stroke-width="1.8" stroke-linecap="round" />
+        <text x="344" y="162" class="da__tiny">packaging design pakistan</text>
+        <rect x="314" y="182" width="12" height="12" rx="3" fill={`url(#${id}-blue)`} />
+        <rect x="332" y="184" width="110" height="7" rx="3.5" fill="#1b64f2" />
+        <rect x="314" y="200" width="150" height="5" rx="2.5" fill="#cbd5e1" /><rect x="314" y="210" width="120" height="5" rx="2.5" fill="#e2e8f0" />
+      </g>
+
+      <!-- Speed gauge -->
+      <g class="da__float" style="--d:-3s">
+        <g filter={`url(#${id}-sh)`}><rect x="388" y="244" width="108" height="76" rx="14" fill="#ffffff" /></g>
+        <circle cx="420" cy="282" r="18" fill="none" stroke="#e8f1ff" stroke-width="6" />
+        <circle cx="420" cy="282" r="18" fill="none" stroke="#1b64f2" stroke-width="6" stroke-linecap="round" stroke-dasharray="100 113" transform="rotate(-90 420 282)" />
+        <text x="446" y="278" class="da__tiny da__strong">Speed</text>
+        <text x="446" y="292" class="da__tiny">Fast loading</text>
+      </g>
+
+      <!-- Enquiry toast -->
+      <g class="da__float" style="--d:-4s">
+        <g filter={`url(#${id}-sh)`}><rect x="330" y="10" width="170" height="44" rx="22" fill="#090d16" /></g>
+        <circle cx="352" cy="32" r="12" fill="#1b64f2" />
+        <path d="M346 28h12v9h-12z M346 28l6 5 6-5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="372" y="29" class="da__tiny da__light da__strong">New enquiry</text>
+        <text x="372" y="42" class="da__tiny da__light2">From your contact form</text>
+      </g>
+    </g>
+  )}
+
+  {k === 'growth' && (
+    <g>
+      <!-- Video player -->
+      <g filter={`url(#${id}-sh)`}><rect x="26" y="28" width="320" height="200" rx="16" fill="#090d16" /></g>
+      <rect x="36" y="38" width="300" height="148" rx="10" fill={`url(#${id}-sky)`} />
+      <path d="M36 150c40-24 70-10 104-28s70-4 106 10 60 10 90-4v48a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10Z" fill="#ffffff" opacity="0.6" />
+      <g fill="#1b64f2" opacity="0.9"><rect x="70" y="120" width="40" height="46" rx="4" /><rect x="116" y="104" width="30" height="62" rx="4" /><path d="M70 120l20-14 20 14z" /></g>
+      <rect x="60" y="54" width="62" height="18" rx="9" fill="#ffffff" opacity="0.9" />
+      <circle cx="70" cy="63" r="3.5" fill="#ef4444" /><text x="78" y="67" class="da__tiny da__strong">Factory film</text>
+      <circle cx="186" cy="112" r="24" fill="#ffffff" />
+      <path d="M180 101 196 112 180 123Z" fill="#1b64f2" />
+      <rect x="40" y="200" width="250" height="4" rx="2" fill="#334155" />
+      <rect x="40" y="200" width="118" height="4" rx="2" fill="#3c8bff" />
+      <circle cx="158" cy="202" r="6" fill="#ffffff" />
+      <text x="300" y="206" class="da__tiny da__light2">0:42</text>
+
+      <!-- Reel phone -->
+      <g class="da__float" style="--d:-1.5s">
+        <g filter={`url(#${id}-sh)`}><rect x="370" y="22" width="124" height="232" rx="22" fill="#ffffff" stroke="#e2edf9" /></g>
+        <rect x="380" y="34" width="104" height="208" rx="15" fill={`url(#${id}-blue)`} />
+        <rect x="412" y="42" width="40" height="6" rx="3" fill="#ffffff" opacity="0.4" />
+        <path d="M380 180c26-16 50-8 104-20v67a15 15 0 0 1-15 15h-74a15 15 0 0 1-15-15Z" fill="#ffffff" opacity="0.18" />
+        <rect x="392" y="64" width="38" height="16" rx="8" fill="#ffffff" opacity="0.92" />
+        <text x="411" y="75.5" text-anchor="middle" class="da__tiny da__strong">Reel</text>
+        <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M470 150c-3-4-9-2-8 2 0 3 8 8 8 8s8-5 8-8c1-4-5-6-8-2z" />
+          <path d="M462 178h16v10h-9l-4 4v-4h-3z" />
+          <path d="m464 206 8-4 8 4-8 4z" />
+        </g>
+        <rect x="392" y="206" width="56" height="6" rx="3" fill="#ffffff" opacity="0.85" />
+        <rect x="392" y="218" width="40" height="5" rx="2.5" fill="#ffffff" opacity="0.55" />
+      </g>
+
+      <!-- Reach chart -->
+      <g class="da__float" style="--d:-3s">
+        <g filter={`url(#${id}-sh)`}><rect x="26" y="244" width="230" height="78" rx="14" fill="#ffffff" /></g>
+        <text x="42" y="266" class="da__mono">REACH</text>
+        {[18, 24, 22, 30, 36, 34, 44].map((h, i) => (
+          <rect x={44 + i * 18} y={310 - h} width="11" height={h} rx="3" fill={i === 6 ? '#1b64f2' : '#cfe0fb'} />
+        ))}
+        <path d="M170 300 196 290 216 294 240 270" fill="none" stroke="#1b64f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="m232 270 8 0 0 8" fill="none" stroke="#1b64f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- Camera tile -->
+      <g class="da__float" style="--d:-4.5s">
+        <g filter={`url(#${id}-sh)`}><rect x="280" y="254" width="62" height="62" rx="18" fill={`url(#${id}-blue)`} /></g>
+        <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+          <path d="M296 274h7l3-5h10l3 5h7v24h-30z" /><circle cx="311" cy="286" r="6" />
+        </g>
+      </g>
+    </g>
+  )}
+</svg>
+<style>
+  .da { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+  .da__mono { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; fill: #64748b; }
+  .da__cap { font-size: 11px; fill: #64748b; }
+  .da__tiny { font-size: 9.5px; fill: #475569; }
+  .da__strong { font-weight: 650; fill: #090d16; }
+  .da__light { fill: #ffffff; }
+  .da__light2 { fill: #94a3b8; }
+  .da__btn { font-size: 9px; font-weight: 650; fill: #ffffff; }
+  .da__aa { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; fill: #090d16; }
+  .da__float { animation: da-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes da-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .da__float { animation: none; } }
+</style>

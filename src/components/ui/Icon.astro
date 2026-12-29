@@ -1,0 +1,23 @@
+---
+/**
+ * Inline line icon from src/data/icons.ts. Decorative by default
+ * (aria-hidden); pass `label` when the icon carries meaning on its own.
+ */
+import { ICONS } from '../../data/icons';
+interface Props { name: string; size?: number; class?: string; label?: string }
+const { name, size = 24, class: cls, label } = Astro.props;
+const body = ICONS[name] ?? ICONS.Layers;
+---
+<svg
+  class:list={['icon', cls]}
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}
+  set:html={body}
+/>

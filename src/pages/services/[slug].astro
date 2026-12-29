@@ -5,6 +5,7 @@ import SectionHead from '../../components/ui/SectionHead.astro';
 import Faq from '../../components/ui/Faq.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { SERVICES, getDivision, type Service } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
 import { getProjects } from '../../lib/projects';
@@ -61,7 +62,7 @@ const next = () => n(sec++);
       <ol role="list" class="cols3">
         {service.problems.map((p, i) => (
           <li data-reveal>
-            <span class="cols3__n" aria-hidden="true">{n(i)}</span>
+            <span class="cols3__top" aria-hidden="true"><span class="itile itile--ink"><Icon name="AlertCircle" /></span><span class="cols3__nm">{n(i)}</span></span>
             <h3 class="h4">{p.title}</h3>
             <p class="muted">{p.body}</p>
           </li>
@@ -76,6 +77,7 @@ const next = () => n(sec++);
       <ol role="list" class="steps">
         {service.approach.map((a, i) => (
           <li data-reveal>
+            <span class="steps__rail" aria-hidden="true"><span class="steps__dot">{n(i)}</span><span class="steps__line"></span></span>
             <span class="label label--muted">Step {n(i)}</span>
             <h3 class="steps__t">{a.step}</h3>
             <p class="muted">{a.body}</p>
@@ -89,7 +91,7 @@ const next = () => n(sec++);
     <div class="container">
       <SectionHead index={next()} slug="Deliverables" title="What you <em>receive.</em>" id="deliv-title" intro="Exact deliverables are confirmed in each proposal and scaled to your needs." />
       <ul role="list" class="deliv">
-        {service.deliverables.map((d, i) => <li data-reveal><span class="label label--muted">{n(i)}</span>{d}</li>)}
+        {service.deliverables.map((d, i) => <li data-reveal><span class="itile itile--sm itile--soft"><Icon name="Check" /></span><span>{d}</span></li>)}
       </ul>
     </div>
   </section>
@@ -98,7 +100,7 @@ const next = () => n(sec++);
     <div class="container">
       <SectionHead index={next()} slug="What it helps with" title="Designed to <em>support —</em>" id="outcome-title" intro="We focus on what we can influence and report honestly. We never promise guaranteed rankings, leads or sales." />
       <ul role="list" class="outc">
-        {service.outcomes.map((o) => <li data-reveal>{o}</li>)}
+        {service.outcomes.map((o) => <li data-reveal><span class="itile itile--sm"><Icon name="TrendingUp" /></span><span>{o}</span></li>)}
       </ul>
     </div>
   </section>

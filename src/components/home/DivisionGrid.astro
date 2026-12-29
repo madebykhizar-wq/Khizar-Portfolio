@@ -1,87 +1,85 @@
 ---
 /**
- * The three divisions as large numbered rows: name, promise, the services
- * inside each, and the wider capabilities. Used on home and /services.
+ * The three divisions as large cards: an icon tile, name, promise, the
+ * services inside each (each with its own icon) and, beside the text, an
+ * illustration of what the client receives (DivisionArt). Rows alternate
+ * the side the picture sits on. Used on home and /services.
  */
 import { DIVISIONS, SERVICES } from '../../data/services';
+import Icon from '../ui/Icon.astro';
+import DivisionArt from './DivisionArt.astro';
 interface Props { headingLevel?: 'h2' | 'h3'; showCaps?: boolean }
 const { headingLevel = 'h3', showCaps = false } = Astro.props;
 const H = headingLevel;
+const TILE = { brand: ['Fingerprint', ''], digital: ['MonitorSmartphone', 'itile--ink'], growth: ['Clapperboard', 'itile--soft'] } as const;
 ---
 <ol role="list" class="dg">
   {DIVISIONS.map((d) => (
     <li class="dg__row" id={`div-${d.key}`} data-accent={d.key}>
-      <span class="dg__n" data-reveal aria-hidden="true">{d.index}</span>
       <div class="dg__main">
+        <div class="dg__top" data-reveal>
+          <span class:list={['itile itile--lg dg__tile', TILE[d.key][1]]}><Icon name={TILE[d.key][0]} /></span>
+          <span class="label label--muted">Division {d.index} · {d.services.length} {d.services.length === 1 ? 'service' : 'services'}</span>
+        </div>
         <H class="dg__name">{d.name}</H>
         <p class="dg__promise" data-reveal>{d.promise}</p>
         <p class="muted dg__sum" data-reveal>{d.summary}</p>
         {showCaps && <ul role="list" class="tags dg__caps" data-reveal>{d.capabilities.map((c) => <li>{c}</li>)}</ul>}
+        <ul role="list" class="dg__svc" data-reveal>
+          {d.services.map((slug) => {
+            const s = SERVICES.find((x) => x.slug === slug)!;
+            return (
+              <li><a href={`/services/${s.slug}`}>
+                <span class="itile itile--sm itile--soft"><Icon name={s.icon} /></span>
+                <span class="dg__svcname">{s.name}</span>
+                <span class="arr" aria-hidden="true">→</span>
+              </a></li>
+            );
+          })}
+        </ul>
       </div>
-      <ul role="list" class="dg__svc" data-reveal>
-        {d.services.map((slug) => {
-          const s = SERVICES.find((x) => x.slug === slug)!;
-          return <li><a href={`/services/${s.slug}`}><span>{s.name}</span><span class="arr" aria-hidden="true">→</span></a></li>;
-        })}
-      </ul>
+      <div class="dg__art" data-reveal="image"><DivisionArt k={d.key} /></div>
     </li>
   ))}
 </ol>
 <style>
   .dg { display: grid; gap: var(--s-5); }
   .dg__row {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap);
-    padding: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap);
+    align-items: center;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
     border-radius: var(--radius-lg);
     background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
     border: 1px solid var(--rule);
     box-shadow: var(--shadow-sm);
     scroll-margin-top: var(--header-h);
-    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2);
+    transition: box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2);
   }
-  .dg__row:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: rgba(27, 100, 242, 0.24);
-  }
-  .dg__n {
-    grid-column: 1 / span 2; align-self: start; justify-self: start;
-    display: inline-grid; place-items: center;
-    min-width: 3.75rem; min-height: 3.75rem;
-    padding: 0.4rem 0.9rem;
-    border-radius: 1rem;
-    background: var(--dc); color: var(--dfg);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--dur-3) var(--ease-out);
-    font-weight: 700; font-size: clamp(1.35rem, 1rem + 1vw, 2rem); letter-spacing: -0.04em; line-height: 1;
-  }
-  .dg__row[data-accent='brand'] { --dc: linear-gradient(155deg, #3c8bff, #155df0); --dfg: #ffffff; }
-  .dg__row[data-accent='digital'] { --dc: #090d16; --dfg: #ffffff; }
-  .dg__row[data-accent='growth'] { --dc: #e4effe; --dfg: #1b64f2; }
-  .dg__row:hover .dg__n { transform: rotate(-4deg) scale(1.06); }
-  .dg__main { grid-column: 3 / span 6; display: grid; gap: var(--s-3); align-content: start; }
+  .dg__row:hover { box-shadow: var(--shadow-md); border-color: rgba(27, 100, 242, 0.24); }
+  .dg__main { grid-column: 1 / span 6; display: grid; gap: var(--s-3); align-content: start; }
+  .dg__art { grid-column: 7 / -1; border-radius: 1.35rem; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(15, 38, 72, 0.06); }
+  .dg__row:nth-child(even) .dg__main { grid-column: 7 / -1; grid-row: 1; }
+  .dg__row:nth-child(even) .dg__art { grid-column: 1 / span 6; grid-row: 1; }
+  .dg__top { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-2); }
+  .dg__row:hover .dg__tile { transform: rotate(-5deg) scale(1.05); }
   .dg__name { font-weight: 700; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.75rem); letter-spacing: -0.035em; line-height: 1.05; }
   .dg__promise { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; color: #1e293b; }
   .dg__sum { max-width: 52ch; }
   .dg__caps { margin-top: var(--s-2); }
-  .dg__svc { grid-column: 9 / -1; align-self: center; display: grid; gap: 0.45rem; }
+  .dg__svc { display: grid; gap: 0.5rem; margin-top: var(--s-3); }
   .dg__svc a {
-    display: flex; justify-content: space-between; align-items: center; gap: var(--s-3);
-    min-height: 46px; padding: 0.5rem 1rem;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-3);
+    min-height: 52px; padding: 0.45rem 1rem 0.45rem 0.45rem;
     border-radius: var(--radius-sm);
     background: var(--white);
     border: 1px solid var(--rule);
     font-size: var(--fs-small);
-    font-weight: 500;
+    font-weight: 550;
     transition: background var(--dur-2) var(--ease-out), color var(--dur-2), border-color var(--dur-2), transform var(--dur-2) var(--ease-out);
   }
-  .dg__svc a:hover {
-    background: var(--blue-soft);
-    color: var(--blue);
-    border-color: rgba(27, 100, 242, 0.3);
-    transform: translateX(3px);
-  }
+  .dg__svc a:hover { background: var(--blue-soft); color: var(--blue); border-color: rgba(27, 100, 242, 0.3); transform: translateX(3px); }
   @media (max-width: 960px) {
-    .dg__n, .dg__main, .dg__svc { grid-column: 1 / -1; }
+    .dg__main, .dg__art, .dg__row:nth-child(even) .dg__main, .dg__row:nth-child(even) .dg__art { grid-column: 1 / -1; grid-row: auto; }
+    .dg__art { order: -1; }
   }
 </style>

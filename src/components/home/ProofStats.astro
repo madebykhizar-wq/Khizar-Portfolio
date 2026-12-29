@@ -1,0 +1,59 @@
+---
+/**
+ * The studio in four numbers, each with its icon (a stats band in the
+ * manner of Stripe's "backbone of global commerce" row). Every figure is
+ * real: years from Khizar, brand count from the same client list as the
+ * hero logos, services and divisions from data/services.ts, reply time from
+ * the promise already made on the contact routes. Keep them true.
+ */
+import Icon from '../ui/Icon.astro';
+import { getBrands } from '../../lib/brands';
+import { SERVICES, DIVISIONS } from '../../data/services';
+const brands = await getBrands();
+const stats = [
+  { icon: 'Award', n: '6+', unit: 'years', label: 'Designing brands, packaging and campaigns for businesses that sell products.', tile: '' },
+  { icon: 'Users', n: String(brands.length), unit: 'brands', label: 'Khizar has created identity, packaging or content for.', tile: 'itile--ink' },
+  { icon: 'Layers', n: String(SERVICES.length), unit: 'services', label: `Under one roof, organised in ${DIVISIONS.length} divisions that plan together.`, tile: 'itile--soft' },
+  { icon: 'Clock', n: '1', unit: 'working day', label: 'Usual reply time. Khizar answers every enquiry personally.', tile: '' },
+];
+---
+<section class="ps" aria-labelledby="ps-title">
+  <div class="container">
+    <div class="rowhead label" data-reveal><span>Studio in numbers</span><span class="label--muted">Founder-led · Gujranwala</span></div>
+    <h2 id="ps-title" class="visually-hidden">Made By Khizar in numbers</h2>
+    <ul role="list" class="ps__grid">
+      {stats.map((s, i) => (
+        <li class="ps__card" data-reveal style={`--i:${i}`}>
+          <span class:list={['itile', s.tile]}><Icon name={s.icon} /></span>
+          <p class="ps__fig"><span class="ps__n">{s.n}</span><span class="ps__u">{s.unit}</span></p>
+          <p class="ps__l">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .ps {
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+    background:
+      radial-gradient(ellipse 50% 80% at 10% 0%, rgba(60, 139, 255, 0.12), transparent 70%),
+      linear-gradient(180deg, #f6faff 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ps .rowhead { margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+  .ps__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .ps__card {
+    display: grid; align-content: start; gap: var(--s-3);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.85rem);
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-sm);
+  }
+  .ps__fig { display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; margin-top: var(--s-2); }
+  .ps__n { font-weight: 700; font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4.25rem); letter-spacing: -0.05em; line-height: 0.95; color: var(--fg); }
+  .ps__u { font-weight: 600; font-size: var(--fs-body); color: var(--blue); letter-spacing: -0.01em; }
+  .ps__l { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; max-width: 30ch; }
+  @media (max-width: 960px) { .ps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .ps__grid { grid-template-columns: 1fr; } }
+</style>
