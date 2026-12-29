@@ -22,7 +22,7 @@ export const STOCK = {
 
   // Services
   'brand-identity': { src: u('photo-1561070791-2526d30994b5'), alt: 'A colour swatch book fanned open on a desk' },
-  'packaging-design': { src: u('photo-1626320290598-03656e931a31'), alt: 'Assorted printed drink cans arranged on a table' },
+  'packaging-design': { src: u('photo-1617825295690-28ae56c56135'), alt: 'Printed product boxes in green and pink packaging' },
   'website-design-development': { src: u('photo-1558655146-d09347e92766'), alt: 'A monitor showing a website design system on a studio desk' },
   'ecommerce-development': { src: u('photo-1700165644892-3dd6b67b25bc'), alt: 'Open cardboard boxes ready for packing online orders' },
   seo: { src: u('photo-1551288049-bebda4e38f71'), alt: 'Performance analytics charts on a laptop screen' },
