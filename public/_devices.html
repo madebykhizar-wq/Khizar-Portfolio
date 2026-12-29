@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Phone preview</title>
+<style>
+  body{margin:0;padding:16px;background:#e5e7eb;font:12px system-ui;display:flex;gap:16px;align-items:flex-start}
+  figure{margin:0} figcaption{margin-bottom:6px;color:#334155}
+  iframe{border:0;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+</style></head>
+<body>
+<script>
+  var p = new URLSearchParams(location.search).get('p') || '/';
+  [[360,780],[390,844],[414,896]].forEach(function(d){
+    var f=document.createElement('figure');
+    f.innerHTML='<figcaption>'+d[0]+' x '+d[1]+'</figcaption><iframe src="'+p+'" width="'+d[0]+'" height="'+d[1]+'"></iframe>';
+    document.body.appendChild(f);
+  });
+</script>
+</body></html>
