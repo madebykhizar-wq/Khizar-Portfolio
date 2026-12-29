@@ -234,7 +234,8 @@ const tools = [
     background: linear-gradient(180deg, #b8dcf7 0%, #dceefb 48%, rgba(247, 251, 255, 0.6) 82%, rgba(255, 255, 255, 0) 100%);
     color: #0b0f19;
     padding-top: calc(var(--header-h) + clamp(2.85rem, 5vw, 4.75rem));
-    padding-bottom: clamp(1rem, 2vw, 2rem);
+    /* Room for the showcase cards' soft shadows to fade out before the edge */
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
     isolation: isolate;
   }
 
