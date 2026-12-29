@@ -3,6 +3,7 @@ import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import remoteSizes from '../data/image-sizes.json';
+import { EXTRA_PROJECTS } from '../data/extra-projects';
 
 /**
  * Projects = media/metadata from public/content/projects.json (exported by
@@ -74,7 +75,9 @@ export function resolveMedia(src: string): Media {
 function readRaw(): RawProject[] {
   const file = path.resolve(process.cwd(), 'public/content/projects.json');
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  return Array.isArray(data.projects) ? data.projects : [];
+  const studio: RawProject[] = Array.isArray(data.projects) ? data.projects : [];
+  // Behance projects not yet in the Studio export; a Studio entry with the same slug wins.
+  return [...studio, ...EXTRA_PROJECTS.filter((x) => !studio.some((p) => p.slug === x.slug))];
 }
 
 export async function getProjects(): Promise<Project[]> {

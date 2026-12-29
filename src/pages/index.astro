@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
-import WorkFeatured from '../components/work/WorkFeatured.astro';
+import WorkShowcase from '../components/work/WorkShowcase.astro';
 import WorkIndex from '../components/work/WorkIndex.astro';
 import Statement from '../components/home/Statement.astro';
 import WorkReel from '../components/home/WorkReel.astro';
@@ -13,14 +13,13 @@ import IndustryList from '../components/home/IndustryList.astro';
 import StartRouter from '../components/home/StartRouter.astro';
 import ProofStats from '../components/home/ProofStats.astro';
 import PhotoStrip from '../components/home/PhotoStrip.astro';
-import { caseStudies, getProjects } from '../lib/projects';
+import { getProjects } from '../lib/projects';
 import { webPage } from '../lib/schema';
 
 const title = 'Brand & Packaging Design Studio in Pakistan | Made By Khizar';
 const description =
   'Brand identity, FMCG packaging and SEO-ready website design for manufacturers, exporters and product brands. Founder-led studio in Gujranwala, Pakistan.';
 
-const featured = (await caseStudies()).slice(0, 3);
 const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 ---
@@ -31,7 +30,7 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
   <section class="section" aria-labelledby="work-title">
     <div class="container">
       <SectionHead index="01" slug="Selected work" note={`${all.length} projects`} title="Work that had to perform <em>in the real world.</em>" id="work-title" intro="Identity systems, packaging and campaign creative for businesses that sell on shelves, in showrooms and online." />
-      <WorkFeatured projects={featured} colour />
+      <WorkShowcase projects={ordered} id="home-showcase" heading="Featured work" headingLevel="h3" />
       <div class="home-index">
         <WorkIndex projects={ordered} headingId="home-index" headingLevel="h3" action={{ href: '/work', label: 'All work' }} />
       </div>

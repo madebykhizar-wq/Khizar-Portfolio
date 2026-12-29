@@ -1,6 +1,6 @@
 ---
 title: BIOXY
-order: 1
+order: 3
 summary: "A health and wellness identity built around vitality and connection: one mark, carried from app icon to foil-stamped stationery and product labels."
 sector: Health & wellness
 engagement: Client project · brand identity

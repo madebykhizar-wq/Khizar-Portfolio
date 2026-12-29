@@ -43,6 +43,10 @@ const skyNav = [
           </nav>
 
           <div class="sky-actions">
+            <button type="button" class="qn-btn" data-qn-open aria-label="Search the site">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span class="qn-btn__k" aria-hidden="true">Search</span>
+            </button>
             <a href="/contact" class="sky-cta" data-cta="header_book_call" aria-current={current === '/contact' ? 'page' : undefined}>
               <svg class="sky-cta__icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -73,7 +77,11 @@ const skyNav = [
         </nav>
 
         <div class="hbar__actions">
-          <button type="button" class="snd" data-music-toggle aria-label="Background music sound" aria-pressed="false" data-state="off">
+          <button type="button" class="qn-btn" data-qn-open aria-label="Search the site">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="qn-btn__k" aria-hidden="true">Search</span>
+            </button>
+            <button type="button" class="snd" data-music-toggle aria-label="Background music sound" aria-pressed="false" data-state="off">
             <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="snd__t" aria-hidden="true">Sound</span>
           </button>
@@ -139,6 +147,11 @@ const skyNav = [
 </header>
 
 <style>
+  .qn-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.75rem; border-radius: 999px; color: inherit; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 22%, transparent); transition: background 0.2s, border-color 0.2s; }
+  .qn-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .qn-btn__k { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.7; }
+  @media (max-width: 900px) { .qn-btn__k { display: none; } .qn-btn { padding: 0; width: 40px; justify-content: center; } }
+
   /* The whole header blends with the page (difference), so white reads as
      black on white sections and white on black ones. Blending must sit on the
      fixed element itself: a blended child would only blend inside the

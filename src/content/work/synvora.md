@@ -1,9 +1,9 @@
 ---
 title: Synvora®
-order: 2
+order: 4
 summary: "A brand guidelines system for an AI company: precise mark architecture, digital-first typography and the rules a technical team needs to stay consistent."
 sector: Technology / AI
-engagement: Client project · brand guidelines
+engagement: Concept project · brand guidelines
 divisions: [brand, digital]
 services: [brand-identity, website-design-development]
 industries: [professional-services]

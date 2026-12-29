@@ -1,6 +1,6 @@
 ---
 title: Hyundai Gujranwala
-order: 5
+order: 7
 summary: Social media advertising creative for a car dealership, aligning local promotions with the manufacturer's brand standards.
 sector: Automotive retail
 engagement: Campaign creative · dealership social media

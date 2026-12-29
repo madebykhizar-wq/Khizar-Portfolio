@@ -1,133 +1,273 @@
 ---
+/**
+ * Footer: one calm, dark panel in three bands.
+ *  1. Invitation: a rolling headline, availability and Gujranwala local time,
+ *     and three ways to start (call, WhatsApp, email).
+ *  2. Index: three short link columns plus the latest projects.
+ *  3. Signature: a giant "Made By Khizar" wordmark whose letters rise in as it
+ *     scrolls into view and catch a soft light under the cursor; legal links
+ *     and a back-to-top button.
+ * Reduced motion: no rolling, no rise, no light.
+ */
 import { SITE } from '../../data/site';
 import { SERVICES } from '../../data/services';
-import { INDUSTRIES } from '../../data/industries';
+import { getProjects } from '../../lib/projects';
 const year = new Date().getFullYear();
 
 type FLink = { href: string; label: string; ext?: boolean };
 const GROUPS: { title: string; links: FLink[] }[] = [
-  { title: 'Services', links: [{ href: '/services', label: 'All services' }, ...SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.navName }))] },
-  { title: 'Industries', links: [{ href: '/industries', label: 'All industries' }, ...INDUSTRIES.map((i) => ({ href: `/industries/${i.slug}`, label: i.short }))] },
+  { title: 'Services', links: SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.navName })) },
   { title: 'Studio', links: [
-    { href: '/work', label: 'Work' }, { href: '/about', label: 'About Khizar' }, { href: '/insights', label: 'Insights' },
-    { href: '/tools/packaging-brief', label: 'Packaging brief tool' }, { href: '/contact', label: 'Contact' },
+    { href: '/work', label: 'Work' }, { href: '/industries', label: 'Industries' }, { href: '/about', label: 'About Khizar' },
+    { href: '/insights', label: 'Insights' }, { href: '/tools/packaging-brief', label: 'Packaging brief tool' }, { href: '/contact', label: 'Contact' },
   ] },
-  { title: 'Elsewhere', links: [
-    { href: SITE.social.linkedin, label: 'LinkedIn', ext: true }, { href: SITE.social.behance, label: 'Behance', ext: true },
+  { title: 'Follow', links: [
+    { href: SITE.social.behance, label: 'Behance', ext: true }, { href: SITE.social.linkedin, label: 'LinkedIn', ext: true },
     { href: SITE.social.instagram, label: 'Instagram', ext: true }, { href: SITE.social.facebook, label: 'Facebook', ext: true },
     { href: SITE.social.threads, label: 'Threads', ext: true },
   ] },
 ];
+const latest = (await getProjects()).filter((p) => p.entry.data.caseStudy).slice(0, 3);
+const words = ['remember.', 'trust.', 'pick up.'];
+const mark = 'Made By Khizar';
 ---
 <footer class="site-footer on-dark" id="site-footer">
   <div class="container">
-    <div class="sf__top">
-      <p class="label label--muted">Have a project in mind?</p>
-      <a class="sf__big" href="/contact" data-cta="footer_lets_talk">
-        <span class="sf__big-t">Let’s talk</span><span class="sf__big-arr" aria-hidden="true">↗</span>
-      </a>
-      <div class="sf__contact">
-        <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <button type="button" class="link sf__copy" data-copy-email={SITE.email}><span data-copy-label>Copy email</span></button>
-        <a class="link" href={SITE.whatsappMessage} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a>
+    <section class="sf__invite" aria-labelledby="sf-h">
+      <div class="sf__lead">
+        <p class="sf__status label">
+          <span class="sf__pulse" aria-hidden="true"></span> Taking new projects
+          <span class="sf__sep" aria-hidden="true">·</span>
+          <span>{SITE.location.city}, <time data-sf-clock>PKT</time></span>
+        </p>
+        <h2 class="sf__h" id="sf-h">
+          Let’s build a brand<br />people <span class="sf__roll" data-sf-roll><span class="sf__roll-in">{words.map((w, i) => <span class:list={['sf__w', i === 0 && 'is-on']} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>)}</span></span>
+        </h2>
+      </div>
+      <ul role="list" class="sf__acts">
+        <li>
+          <a class="sf__act sf__act--main" href={SITE.calendly} target="_blank" rel="noopener" data-cta="footer_calendly">
+            <span class="sf__act-k label">01 · Book</span>
+            <span class="sf__act-t">A free 30-min call</span>
+            <span class="sf__act-arr" aria-hidden="true">↗</span>
+            <span class="visually-hidden">(opens Calendly in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="sf__act" href={SITE.whatsappMessage} target="_blank" rel="noopener" data-cta="footer_whatsapp">
+            <span class="sf__act-k label">02 · WhatsApp</span>
+            <span class="sf__act-t">{SITE.phoneDisplay}</span>
+            <span class="sf__act-arr" aria-hidden="true">↗</span>
+            <span class="visually-hidden">(opens WhatsApp in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <div class="sf__act sf__act--mail">
+            <span class="sf__act-k label">03 · Email</span>
+            <a class="sf__act-t" href={`mailto:${SITE.email}`} data-cta="footer_email">{SITE.email}</a>
+            <button type="button" class="sf__copy label" data-copy-email={SITE.email}><span data-copy-label>Copy</span></button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="sf__mid">
+      <nav class="sf__cols" aria-label="Footer">
+        {GROUPS.map((g) => (
+          <div class="sf__col">
+            <h2 class="label">{g.title}</h2>
+            <ul role="list">
+              {g.links.map((l) => (
+                <li><a href={l.href} {...(l.ext ? { target: '_blank', rel: 'noopener me' } : {})}>{l.label}{l.ext && <span class="visually-hidden"> (opens in a new tab)</span>}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <div class="sf__latest">
+        <h2 class="label">Latest work</h2>
+        <ul role="list">
+          {latest.map((p, i) => (
+            <li>
+              <a href={`/work/${p.slug}`} class="sf__proj">
+                <span class="sf__proj-n label">{String(i + 1).padStart(2, '0')}</span>
+                <span class="sf__proj-t">{p.title}</span>
+                <span class="sf__proj-s">{p.entry.data.sector}</span>
+                <span class="sf__proj-a" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
-
-    <nav class="sf__cols" aria-label="Footer">
-      {GROUPS.map((g) => (
-        <div class="sf__col">
-          <h2 class="label label--muted">{g.title}</h2>
-          <ul role="list">
-            {g.links.map((l) => (
-              <li><a href={l.href} {...(l.ext ? { target: '_blank', rel: 'noopener me' } : {})}>{l.label}{l.ext && <span class="visually-hidden"> (opens in a new tab)</span>}</a></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </nav>
-
-    <div class="sf__base">
-      <p class="muted sf__about">Founder-led studio based in {SITE.location.city}, {SITE.location.country}. Working with businesses in Pakistan and internationally.</p>
-      <ul role="list" class="sf__legal">
-        <li>© {year} {SITE.name}</li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-        <li><a href="/refund-policy">Refund policy</a></li>
-        <li><button type="button" data-cookie-settings>Cookie settings</button></li>
-      </ul>
-    </div>
   </div>
-  <div class="sf__giant" aria-hidden="true">
-    <div class="mq" style="--mq-dur:60s">
-      {[0, 1].map(() => <div class="mq__track"><span>Made By Khizar —&nbsp;</span><span>Building brands —&nbsp;</span><span>Creating digital growth —&nbsp;</span></div>)}
-    </div>
+
+  <div class="sf__sig" data-sf-sig aria-hidden="true">
+    <p class="sf__mark">{[...mark].map((c, i) => <span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</p>
+  </div>
+
+  <div class="container sf__base">
+    <p class="sf__about">Founder-led brand and packaging studio in {SITE.location.city}, {SITE.location.country}. Working with businesses in Pakistan and worldwide.</p>
+    <ul role="list" class="sf__legal">
+      <li>© {year} {SITE.name}</li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="/refund-policy">Refund policy</a></li>
+      <li><button type="button" data-cookie-settings>Cookie settings</button></li>
+    </ul>
+    <button type="button" class="sf__top" data-sf-top aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    position: relative; overflow: hidden;
     padding-top: var(--section);
-    overflow: hidden;
     background:
-      radial-gradient(ellipse 60% 42% at 50% 0%, rgba(43, 116, 255, 0.22) 0%, transparent 72%),
-      #090d16;
-  }
-  .sf__top { display: grid; gap: var(--s-5); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
-  .sf__big {
-    display: inline-flex; align-items: baseline; gap: 0.16em; width: fit-content;
-    font-weight: 700; font-size: clamp(3.2rem, 1.5rem + 7vw, 7.75rem);
-    letter-spacing: -0.045em; line-height: 0.94;
-    color: #ffffff;
-  }
-  .sf__big-t { background: linear-gradient(#60a5fa, #60a5fa) left bottom / 0 3px no-repeat; transition: background-size var(--dur-3) var(--ease-out); padding-bottom: 0.04em; }
-  .sf__big:hover .sf__big-t { background-size: 100% 3px; }
-  .sf__big-arr { font-weight: 300; color: #60a5fa; transition: transform var(--dur-3) var(--ease-out), color var(--dur-2); }
-  .sf__big:hover .sf__big-arr { transform: translate(0.1em, -0.1em); color: #93c5fd; }
-  .sf__contact { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: var(--fs-body); align-items: center; }
-  .sf__contact .link {
-    padding: 0.5rem 1.15rem;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+      radial-gradient(ellipse 55% 40% at 85% 0%, rgba(43, 116, 255, 0.24) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 0% 100%, rgba(96, 165, 250, 0.12) 0%, transparent 70%),
+      #070b14;
     color: #e2e8f0;
-    min-height: 44px;
-    transition: background var(--dur-2), border-color var(--dur-2), color var(--dur-2);
   }
-  .sf__contact .link::after { display: none; }
-  .sf__contact .link:hover { background: var(--blue); border-color: var(--blue); color: #ffffff; }
-  .sf__copy { color: #cbd5e1; }
 
-  .sf__cols {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap);
-    padding-block: var(--s-6) var(--s-8);
-    border-top: 1px solid var(--rule);
-  }
-  .sf__col h2 { color: #e2e8f0; font-weight: 600; }
-  .sf__col ul { margin-top: var(--s-4); display: grid; gap: 0.15rem; }
-  .sf__col a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--fs-small); color: #94a3b8; transition: color var(--dur-1); }
-  .sf__col a:hover { color: #93c5fd; }
+  /* 1 · Invitation */
+  .sf__invite { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-7) var(--col-gap); align-items: end; padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .sf__status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.45rem 0.95rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #cbd5e1; }
+  .sf__pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: sf-pulse 2.2s ease-out infinite; }
+  @keyframes sf-pulse { 70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+  .sf__sep { opacity: 0.5; }
+  .sf__h { margin-top: var(--s-5); font-weight: 700; font-size: clamp(2.4rem, 1.2rem + 4.6vw, 5.4rem); letter-spacing: -0.045em; line-height: 0.98; color: #fff; }
+  .sf__roll { display: inline-block; height: 1.02em; overflow: hidden; vertical-align: bottom; }
+  .sf__roll-in { display: grid; }
+  .sf__w { grid-area: 1 / 1; color: #60a5fa; transform: translateY(105%); transition: transform 0.8s var(--ease-out); }
+  .sf__w.is-on { transform: none; }
+  .sf__w.is-out { transform: translateY(-105%); }
 
-  .sf__base {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4);
-    padding-block: var(--s-5);
-    border-top: 1px solid var(--rule);
-    font-size: var(--fs-small);
+  .sf__acts { display: grid; gap: 0.75rem; }
+  .sf__act {
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.15rem var(--s-4);
+    padding: 1.05rem 1.25rem; border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background var(--dur-2), border-color var(--dur-2), transform var(--dur-3) var(--ease-out);
   }
-  .sf__about { max-width: 46ch; color: #94a3b8; }
+  .sf__act:hover, .sf__act:focus-within { background: rgba(255, 255, 255, 0.08); border-color: rgba(147, 197, 253, 0.45); transform: translateX(4px); }
+  .sf__act--main { background: linear-gradient(135deg, #2b74ff, #134bd6); border-color: transparent; box-shadow: var(--shadow-blue); }
+  .sf__act--main:hover { background: linear-gradient(135deg, #3c8bff, #1b64f2); border-color: transparent; }
+  .sf__act-k { grid-column: 1; color: #94a3b8; }
+  .sf__act--main .sf__act-k { color: #dbeafe; }
+  .sf__act-t { grid-column: 1; font-weight: 600; font-size: var(--fs-lead); color: #fff; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .sf__act-arr { grid-column: 2; grid-row: 1 / span 2; font-size: 1.35rem; color: #fff; transition: transform var(--dur-3) var(--ease-out); }
+  .sf__act:hover .sf__act-arr { transform: translate(3px, -3px); }
+  .sf__act--mail .sf__act-t:hover { color: #93c5fd; }
+  .sf__copy { grid-column: 2; grid-row: 1 / span 2; min-height: 40px; padding: 0 0.95rem; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.18); color: #e2e8f0; transition: background var(--dur-2), color var(--dur-2); }
+  .sf__copy:hover { background: #fff; color: var(--black); }
+
+  /* 2 · Index */
+  .sf__mid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s-7) var(--col-gap); padding-block: var(--s-7); border-top: 1px solid rgba(255, 255, 255, 0.09); }
+  .sf__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--col-gap); }
+  .sf__mid h2 { color: #64748b; font-weight: 600; }
+  .sf__col ul { margin-top: var(--s-4); display: grid; gap: 0.1rem; }
+  .sf__col a { position: relative; display: inline-flex; align-items: center; min-height: 34px; font-size: var(--fs-small); color: #cbd5e1; transition: color var(--dur-1), transform var(--dur-2) var(--ease-out); }
+  .sf__col a::before { content: ''; position: absolute; left: -0.9rem; width: 0.4rem; height: 1px; background: #60a5fa; transform: scaleX(0); transform-origin: right; transition: transform var(--dur-2) var(--ease-out); }
+  .sf__col a:hover { color: #fff; transform: translateX(0.45rem); }
+  .sf__col a:hover::before { transform: scaleX(1); }
+  .sf__latest ul { margin-top: var(--s-4); display: grid; }
+  .sf__proj { display: grid; grid-template-columns: 2rem 1fr auto; grid-template-rows: auto auto; column-gap: var(--s-3); padding-block: 0.8rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .sf__proj-n { grid-row: 1 / span 2; color: #64748b; font-family: var(--font-mono); padding-top: 0.15rem; }
+  .sf__proj-t { font-weight: 600; color: #fff; transition: color var(--dur-2); }
+  .sf__proj-s { grid-column: 2; font-size: var(--fs-small); color: #94a3b8; }
+  .sf__proj-a { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: #60a5fa; transition: transform var(--dur-3) var(--ease-out); }
+  .sf__proj:hover .sf__proj-t { color: #93c5fd; }
+  .sf__proj:hover .sf__proj-a { transform: translateX(4px); }
+
+  /* 3 · Signature */
+  .sf__sig { position: relative; padding-inline: var(--gutter); user-select: none; --lx: 50%; --ly: 50%; }
+  .sf__mark {
+    display: flex; justify-content: center; white-space: nowrap;
+    font-weight: 800; font-size: clamp(3.2rem, 12.6vw, 14.5rem); letter-spacing: -0.06em; line-height: 0.82;
+    padding-bottom: 0.06em;
+  }
+  .sf__mark span {
+    display: inline-block;
+    background: radial-gradient(circle 22vw at var(--lx) var(--ly), #93c5fd 0%, rgba(147, 197, 253, 0.32) 45%, rgba(147, 197, 253, 0.1) 100%) fixed;
+    -webkit-background-clip: text; background-clip: text; color: rgba(147, 197, 253, 0.14);
+    -webkit-text-fill-color: transparent;
+    transform: translateY(var(--rise, 0)); transition: transform 1s var(--ease-out); transition-delay: calc(var(--i) * 35ms);
+  }
+  .sf__sig.is-wait .sf__mark span { --rise: 60%; }
+
+  .sf__base { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s-4) var(--s-6); padding-block: var(--s-5) var(--s-6); border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: var(--fs-small); }
+  .sf__about { color: #94a3b8; max-width: 52ch; }
   .sf__legal { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); align-items: center; color: #94a3b8; }
   .sf__legal a, .sf__legal button { display: inline-flex; align-items: center; min-height: 44px; color: #94a3b8; transition: color var(--dur-1); }
-  .sf__legal a:hover, .sf__legal button:hover { color: #ffffff; }
+  .sf__legal a:hover, .sf__legal button:hover { color: #fff; }
+  .sf__top { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); transition: background var(--dur-2), transform var(--dur-3) var(--ease-out); }
+  .sf__top:hover { background: var(--blue); border-color: var(--blue); transform: translateY(-3px); }
 
-  .sf__giant {
-    font-weight: 700; letter-spacing: -0.045em; line-height: 0.9;
-    font-size: clamp(4rem, 13vw, 13rem); white-space: nowrap;
-    padding-block: 0.5rem 0.25rem;
-    color: rgba(147, 197, 253, 0.14);
-    user-select: none;
+  @media (max-width: 960px) {
+    .sf__invite, .sf__mid { grid-template-columns: 1fr; }
+    .sf__base { grid-template-columns: 1fr auto; }
+    .sf__about { grid-column: 1 / -1; }
   }
-
-  @media (max-width: 860px) {
+  @media (max-width: 620px) {
     .sf__cols { grid-template-columns: 1fr 1fr; }
     .sf__col a { min-height: 44px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .sf__pulse { animation: none; }
+    .sf__w, .sf__mark span { transition: none; }
+    .sf__sig.is-wait .sf__mark span { --rise: 0; }
+  }
 </style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Local time in Gujranwala
+  const clock = document.querySelector<HTMLTimeElement>('[data-sf-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Karachi' });
+    const tick = () => { clock.textContent = `${fmt.format(new Date()).toUpperCase()} PKT`; };
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  // Rolling word in the headline
+  const roll = document.querySelector<HTMLElement>('[data-sf-roll]');
+  if (roll && !reduce) {
+    const ws = Array.from(roll.querySelectorAll<HTMLElement>('.sf__w'));
+    let i = 0, timer = 0;
+    const next = () => {
+      const cur = ws[i]; i = (i + 1) % ws.length; const nx = ws[i];
+      cur.classList.remove('is-on'); cur.classList.add('is-out');
+      nx.classList.remove('is-out'); nx.style.transition = 'none'; nx.style.transform = 'translateY(105%)'; void nx.offsetWidth;
+      nx.style.transition = ''; nx.style.transform = ''; nx.classList.add('is-on');
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(next, 2400);
+    }).observe(roll);
+  }
+
+  // Signature: letters rise in, light follows the cursor
+  const sig = document.querySelector<HTMLElement>('[data-sf-sig]');
+  if (sig && !reduce) {
+    sig.classList.add('is-wait');
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sig.classList.remove('is-wait'); o.disconnect(); } }, { threshold: 0.3 }).observe(sig);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      sig.closest('footer')!.addEventListener('pointermove', (e) => {
+        sig.style.setProperty('--lx', `${e.clientX}px`);
+        sig.style.setProperty('--ly', `${e.clientY}px`);
+      });
+    }
+  }
+
+  document.querySelector('[data-sf-top]')?.addEventListener('click', () => {
+    const l = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
+    if (l && !reduce) l.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector<HTMLElement>('a[href="/"]')?.focus({ preventScroll: true });
+  });
+</script>

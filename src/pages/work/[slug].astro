@@ -97,7 +97,7 @@ const nx = () => n(sec++);
 
     <figure class="cs-cover">
       <div class="container">
-        <div class="frame cs-cover__img" data-reveal="image" style={coverStyle}>
+        <div class="frame cs-cover__img" data-reveal="image" data-lb style={`${coverStyle ?? ''};view-transition-name:cover-${project.slug}`}>
           {d.coverVideo ? (
             <video src={d.coverVideo} poster={project.cover.src} muted loop playsinline autoplay preload="metadata" aria-label={`${project.title}: cover film`}></video>
           ) : (
@@ -153,7 +153,7 @@ const nx = () => n(sec++);
               </div>
               <div class:list={['cs-gal__imgs', `cs-gal__imgs--${Math.min(c.images.length, 4)}`]}>
                 {c.images.map((m, i) => (
-                  <div class="frame cs-gal__img" data-reveal="image" style={ratioStyle(m)}>
+                  <div class="frame cs-gal__img" data-reveal="image" data-lb style={ratioStyle(m)}>
                     <Photo media={m} alt={`${project.title} — ${c.heading} (${i + 1})`} sizes="(min-width: 900px) 45vw, 100vw" />
                   </div>
                 ))}
@@ -170,7 +170,7 @@ const nx = () => n(sec++);
           <div class="rowhead label"><h2 id="more-h" class="label"><span class="idx">{nx()}</span> Gallery</h2><span class="label--muted">{leftovers.length} images</span></div>
           <div class="cs-more">
             {leftovers.map((m, i) => (
-              <div class="frame cs-more__img" data-reveal="image" style={ratioStyle(m)}>
+              <div class="frame cs-more__img" data-reveal="image" data-lb style={ratioStyle(m)}>
                 <Photo media={m} alt={`${project.title} — image ${i + 1}`} sizes="(min-width: 900px) 50vw, 100vw" />
               </div>
             ))}
@@ -227,6 +227,18 @@ const nx = () => n(sec++);
         </span>
       </a>
     </nav>
+
+    <div class="cs-progress" aria-hidden="true"><i data-cs-progress></i></div>
+
+    <dialog class="lb" data-lb-dialog aria-label="Image viewer">
+      <figure class="lb__fig">
+        <img class="lb__img" alt="" data-lb-img />
+        <figcaption class="lb__cap label"><span data-lb-count></span> <span data-lb-alt></span></figcaption>
+      </figure>
+      <button type="button" class="lb__btn lb__close" data-lb-close aria-label="Close image viewer">✕</button>
+      <button type="button" class="lb__btn lb__prev" data-lb-prev aria-label="Previous image">←</button>
+      <button type="button" class="lb__btn lb__next" data-lb-next aria-label="Next image">→</button>
+    </dialog>
 
     <aside class="cs-sticky" data-cs-sticky aria-label="Start a project" hidden>
       <span class="cs-sticky__q">Want this for your brand?</span>
@@ -299,6 +311,24 @@ const nx = () => n(sec++);
   .cs-sticky.is-on { transform: none; }
   .cs-sticky__q { font-size: var(--fs-small); font-weight: 500; }
 
+  [data-lb] { cursor: zoom-in; }
+  .cs-progress { position: fixed; z-index: 120; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; }
+  .cs-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), #60a5fa); transform-origin: left; transform: scaleX(0); }
+  .lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(7, 11, 20, 0.94); color: #fff; }
+  .lb::backdrop { background: transparent; }
+  .lb[open] { display: grid; place-items: center; animation: lb-in 0.35s var(--ease-out); }
+  @keyframes lb-in { from { opacity: 0; } }
+  .lb__fig { display: grid; gap: 0.75rem; justify-items: center; max-width: 92vw; touch-action: pan-y; }
+  .lb__img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; object-fit: contain; border-radius: 0.75rem; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); transition: transform 0.45s var(--ease-out), opacity 0.3s; }
+  .lb__img.is-swap { opacity: 0; transform: scale(0.97); }
+  .lb__cap { color: #94a3b8; text-align: center; }
+  .lb__btn { position: fixed; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; font-size: 1.1rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); transition: background 0.2s; }
+  .lb__btn:hover { background: var(--blue); }
+  .lb__close { top: 1rem; right: 1rem; }
+  .lb__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+  .lb__next { right: 1rem; top: 50%; transform: translateY(-50%); }
+  @media (prefers-reduced-motion: reduce) { .lb[open] { animation: none; } .lb__img { transition: none; } }
+
   @media (max-width: 960px) {
     .cs-hero__sum, .cs-meta, .cs-obj, .cs-story__main, .cs-gal__text, .cs-gal__imgs { grid-column: 1 / -1; position: static; }
     .cs-facts__grid { grid-template-columns: 1fr; }
@@ -324,5 +354,54 @@ const nx = () => n(sec++);
     }
     window.addEventListener('scroll', update, { passive: true });
     update();
+  }
+
+  // Reading progress
+  const prog = document.querySelector<HTMLElement>('[data-cs-progress]');
+  if (prog && article) {
+    const set = () => {
+      const r = article.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      prog.style.transform = `scaleX(${p})`;
+    };
+    window.addEventListener('scroll', set, { passive: true });
+    set();
+  }
+
+  // Lightbox: every case image opens full screen; arrows, swipe and Esc work.
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lb-dialog]');
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-lb]')).filter((f) => f.querySelector('img'));
+  if (dlg && frames.length) {
+    const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+    const altEl = dlg.querySelector<HTMLElement>('[data-lb-alt]')!;
+    let i = 0, opener: HTMLElement | null = null;
+    const show = (k: number) => {
+      i = (k + frames.length) % frames.length;
+      const src = frames[i].querySelector('img')!;
+      img.classList.add('is-swap');
+      const url = src.currentSrc || src.src;
+      const done = () => img.classList.remove('is-swap');
+      img.onload = done; img.src = url; img.alt = src.alt; if (img.complete) requestAnimationFrame(done);
+      count.textContent = `${i + 1} / ${frames.length}`;
+      altEl.textContent = src.alt;
+    };
+    frames.forEach((f, k) => {
+      f.tabIndex = 0;
+      f.setAttribute('role', 'button');
+      f.setAttribute('aria-label', `Open image ${k + 1} full screen`);
+      const open = () => { opener = f; show(k); (window as unknown as { __lenis?: { stop: () => void } }).__lenis?.stop(); dlg.showModal(); };
+      f.addEventListener('click', open);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); });
+    dlg.addEventListener('close', () => { (window as unknown as { __lenis?: { start: () => void } }).__lenis?.start(); opener?.focus(); });
+    let sx = 0;
+    dlg.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+    dlg.addEventListener('pointerup', (e) => { const dx = e.clientX - sx; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
   }
 </script>

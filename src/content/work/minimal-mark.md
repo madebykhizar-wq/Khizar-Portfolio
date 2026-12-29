@@ -1,6 +1,6 @@
 ---
 title: Minimal Mark
-order: 4
+order: 6
 summary: A minimal mark for a leather goods brand, drawn to survive hot-foil stamping, debossing and hardware etching.
 sector: Leather goods
 engagement: Client project · logo design

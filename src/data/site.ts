@@ -23,6 +23,7 @@ export const SITE = {
   whatsappMessage:
     'https://wa.me/923420255825?text=' +
     encodeURIComponent('Hi Khizar, I would like to discuss a project with Made By Khizar.'),
+  calendly: 'https://calendly.com/khizarhayat/30min',
   resume: '/assets/khizar-hayat-resume.pdf',
   logo: '/assets/logo.svg',
   ogImage: '/og/mbk-default.png',
