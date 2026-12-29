@@ -72,7 +72,7 @@
   --s-7: 3rem;
   --s-8: 5rem;
   --s-9: 8rem;
-  --section: clamp(4.25rem, 2.8rem + 5.5vw, 8rem);   /* 68 → 128 */
+  --section: clamp(3rem, 2.2rem + 3.4vw, 5.5rem);   /* 48 → 88 (was 68 → 128; tightened Dec 29) */
 
   /* ---- Layout ---- */
   --max: 1440px;

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
+import StockPhoto from '../../components/ui/StockPhoto.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import Faq from '../../components/ui/Faq.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
@@ -47,7 +48,11 @@ const next = () => n(sec++);
     </div>
   </PageHero>
 
-  <section class="section section--flush-top" aria-labelledby="who-title">
+  <div class="container svc-photo" data-reveal>
+    <StockPhoto k={service.slug} ratio="21 / 8" sizes="(max-width: 1400px) 100vw, 1400px" />
+  </div>
+
+  <section class="section" aria-labelledby="who-title">
     <div class="container">
       <SectionHead index={next()} slug="Who it’s for" title="Is this <em>you?</em>" id="who-title" />
       <ol role="list" class="nlist">
@@ -143,3 +148,8 @@ const next = () => n(sec++);
 
   <CtaBand title={`Ready to talk about <em>${service.navName.toLowerCase()}?</em>`} service={service.slug} cta={`service_${service.slug}`} />
 </BaseLayout>
+
+<style>
+  .svc-photo { margin-block: clamp(0.5rem, 1vw, 1rem) 0; }
+  @media (max-width: 760px) { .svc-photo :global(.sp) { aspect-ratio: 16 / 10; } }
+</style>

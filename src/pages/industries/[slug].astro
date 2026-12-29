@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
+import StockPhoto from '../../components/ui/StockPhoto.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
@@ -29,7 +30,11 @@ const next = () => n(sec++);
     </div>
   </PageHero>
 
-  <section class="section section--flush-top" aria-labelledby="real-title">
+  <div class="container ind-photo" data-reveal>
+    <StockPhoto k={industry.slug} ratio="21 / 8" sizes="(max-width: 1400px) 100vw, 1400px" />
+  </div>
+
+  <section class="section" aria-labelledby="real-title">
     <div class="container">
       <SectionHead index={next()} slug="Sector realities" title="What we know <em>about your world.</em>" id="real-title" />
       <ol role="list" class="cols3">
@@ -102,6 +107,8 @@ const next = () => n(sec++);
 </BaseLayout>
 
 <style>
+  .ind-photo { margin-block: clamp(0.5rem, 1vw, 1rem) 0; }
+  @media (max-width: 760px) { .ind-photo :global(.sp) { aspect-ratio: 16 / 10; } }
   .exp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3) var(--col-gap); margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); }
   .exp .label { grid-column: 1 / span 4; }
   .exp__t { grid-column: 5 / -1; font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -0.01em; max-width: 46ch; }
