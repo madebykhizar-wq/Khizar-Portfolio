@@ -18,7 +18,7 @@ export const STOCK = {
   'fmcg-food': { src: u('photo-1757581560480-382a4922c4fc'), alt: 'Colourful packaged goods lined up on shop shelves' },
   'fashion-textile': { src: u('photo-1636986056375-184676d8ca14'), alt: 'Rows of textile machines and thread spools in a mill' },
   'ecommerce-retail': { src: u('photo-1766040923580-16ad32fae8b4'), alt: 'A large pile of shipping boxes sealed with blue tape' },
-  'professional-services': { src: u('photo-1541746972996-4e0b0f43e02a'), alt: 'A team meeting around a table in a bright office' },
+  'professional-services': { src: u('photo-1497366811353-6870744d04b2'), alt: 'A bright, modern office meeting room' },
 
   // Services
   'brand-identity': { src: u('photo-1561070791-2526d30994b5'), alt: 'A colour swatch book fanned open on a desk' },
@@ -30,7 +30,7 @@ export const STOCK = {
   'content-social-media': { src: u('photo-1764664035133-0d2ca12016dd'), alt: 'Camera, monitor and microphone set up for recording content' },
 
   // Home photo strip
-  shelf: { src: u('photo-1631856954655-966f97d809de'), alt: 'A store aisle stocked with branded products' },
+  shelf: { src: u('photo-1772479918263-6a140e376026'), alt: 'Two printed paper bags with brand lettering' },
   studio: { src: u('photo-1572044162444-ad60f128bdea'), alt: 'A designer working with a drawing tablet, laptop and colour swatches' },
   crew: { src: u('photo-1781127445209-f02336fa36a0'), alt: 'Video cameras and crew working on a studio set' },
 } satisfies Record<string, StockPhoto>;
