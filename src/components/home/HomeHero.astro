@@ -122,12 +122,13 @@ const tools = [
             <rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1" fill="currentColor" />
           </svg>
         </span>
-        <span>Founder-Led Brand, Packaging &amp; Web Studio</span>
+        <span>Founder-led studio · Gujranwala, Pakistan</span>
       </p>
 
-      <h1 class="sky-title" id="hero-title" data-intro style="--i:1">
+      <!-- Keyword-first H1 (what + where), always exactly two lines -->
+      <h1 class="sky-title" id="hero-title" data-intro style="--i:1" data-fit-title>
         <span class="sky-title__row">
-          <span>Design</span>
+          <span>Brand &amp; Packaging</span>
           <span class="sky-mark-tile" data-sky-tile aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path
@@ -136,14 +137,14 @@ const tools = [
               />
             </svg>
           </span>
-          <span>Innovation</span>
         </span>
-        <span class="sky-title__row">for Every Business.</span>
+        <span class="sky-title__row">Design Studio in Pakistan</span>
       </h1>
 
+      <!-- Answer-first summary: who, what, for whom, where (read by Google and AI answers) -->
       <p class="sky-sub" data-intro style="--i:2">
-        Brand identity, packaging systems, and high-converting websites built to help
-        ambitious businesses stand out and win buyers.
+        Made By Khizar designs brand identities, FMCG packaging and fast, SEO-ready websites
+        for manufacturers, exporters and product brands in Pakistan and worldwide.
       </p>
 
       <div class="sky-actions-row" data-intro style="--i:3">
@@ -151,7 +152,7 @@ const tools = [
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
-          <span>Schedule 30 Min Call</span>
+          <span>Book a 30-Min Call</span>
         </a>
       </div>
     </div>
@@ -173,7 +174,7 @@ const tools = [
 
     <!-- Trusted brands strip over the clouds -->
     <div class="sky-trust" aria-label="Brands Khizar has created work for" data-intro style="--i:4">
-      <p class="sky-trust__label">Trusted by design-forward companies:</p>
+      <p class="sky-trust__label">Brands Khizar has designed for</p>
       <div class="sky-trust__rail">
         <div class="mq sky-trust__mq" style="--mq-dur:38s">
           {[0, 1].map((copy) => (
@@ -500,7 +501,7 @@ const tools = [
     gap: 0.08em;
     font-family: var(--font-sans);
     font-stretch: 100%;
-    font-size: clamp(2.35rem, 1.35rem + 4.1vw, 4.7rem);
+    font-size: clamp(2.35rem, 1.3rem + 3.6vw, 4.25rem);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.04em;
@@ -512,7 +513,8 @@ const tools = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    white-space: nowrap;
     gap: 0.22em;
   }
 
@@ -760,13 +762,12 @@ const tools = [
   @media (max-width: 600px) {
     .sky-hero { padding-top: calc(var(--header-h) + 2rem); }
     .sky-hero__copy { gap: 0.95rem; }
-    /* Two clean lines on phones: "Design ✦ Innovation" / "for Every Business." */
+    /* Exactly two lines on phones; the script below shrinks it further if needed */
     .sky-title {
-      font-size: clamp(1.6rem, 8.1vw, 2.55rem);
+      font-size: clamp(1.35rem, 7.4vw, 2.55rem);
       letter-spacing: -0.04em;
       line-height: 1.12;
     }
-    .sky-title__row:first-child { flex-wrap: nowrap; gap: 0.18em; }
     .sky-mark-tile { width: 0.86em; height: 0.86em; }
     .sky-sub { font-size: 0.95rem; line-height: 1.5; max-width: 31ch; }
     .sky-badge {
@@ -1037,5 +1038,27 @@ const tools = [
 
     document.addEventListener('visibilitychange', () => (document.hidden ? stopLoop() : startLoop()));
     startLoop();
+  }
+</script>
+
+<script>
+  // Keep the hero heading on exactly two lines at any width: if either row is
+  // wider than the heading box, scale the font down until it fits.
+  const title = document.querySelector<HTMLElement>('[data-fit-title]');
+  if (title) {
+    const rows = [...title.querySelectorAll<HTMLElement>('.sky-title__row')];
+    const fit = () => {
+      title.style.fontSize = '';
+      const box = title.clientWidth;
+      const widest = Math.max(...rows.map((r) => r.scrollWidth));
+      if (box > 0 && widest > box) {
+        const px = parseFloat(getComputedStyle(title).fontSize);
+        title.style.fontSize = `${Math.floor(px * (box / widest) * 0.98 * 10) / 10}px`;
+      }
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    let t = 0;
+    window.addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(fit, 120); }, { passive: true });
   }
 </script>
