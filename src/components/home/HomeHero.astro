@@ -758,15 +758,27 @@ const tools = [
     .sky-hero__birds { display: none; }
   }
   @media (max-width: 600px) {
-    .sky-hero { padding-top: calc(var(--header-h) + 2.5rem); }
+    .sky-hero { padding-top: calc(var(--header-h) + 2rem); }
+    .sky-hero__copy { gap: 0.95rem; }
+    /* Two clean lines on phones: "Design ✦ Innovation" / "for Every Business." */
     .sky-title {
-      font-size: clamp(2rem, 9.4vw, 2.75rem);
-      letter-spacing: -0.035em;
+      font-size: clamp(1.6rem, 8.1vw, 2.55rem);
+      letter-spacing: -0.04em;
+      line-height: 1.12;
     }
+    .sky-title__row:first-child { flex-wrap: nowrap; gap: 0.18em; }
+    .sky-mark-tile { width: 0.86em; height: 0.86em; }
+    .sky-sub { font-size: 0.95rem; line-height: 1.5; max-width: 31ch; }
     .sky-badge {
-      font-size: 0.72rem;
-      padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+      white-space: nowrap;
+      font-size: clamp(0.62rem, 2.85vw, 0.74rem);
+      padding: 0.28rem 0.7rem 0.28rem 0.32rem;
+      gap: 0.45rem;
     }
+    .sky-badge__icon { width: 1.35rem; height: 1.35rem; }
+    .sky-actions-row { margin-top: 0.25rem; }
+    .sky-primary-btn { min-height: 3rem; padding: 0 1.4rem; font-size: 0.9rem; }
+    .sky-trust { margin-top: 1.9rem; }
     .sky-showcase__track {
       grid-template-columns: 1fr 1fr;
       gap: 0.65rem;
@@ -783,15 +795,15 @@ const tools = [
     .sky-tool { width: calc(var(--s) * 0.62); }
   }
   @media (max-width: 720px) {
+    /* Phones: an even 6 x 2 grid of floating tiles under the call button */
     .sky-tools {
       position: relative;
       inset: auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.7rem 0.85rem;
-      width: min(100%, 22rem);
-      margin-top: 1.6rem;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem clamp(0.45rem, 2.6vw, 0.9rem);
+      width: min(100%, 21rem);
+      margin-top: 1.5rem;
     }
     .sky-tool,
     .sky-tool:nth-child(n) {
@@ -800,8 +812,13 @@ const tools = [
       left: auto;
       top: auto;
       translate: none;
-      width: 2.6rem;
+      width: 100%;
+      max-width: 3.1rem;
+      justify-self: center;
     }
+    /* Alternate columns sit a touch lower so the grid feels hand-placed */
+    .sky-tool:nth-child(even) { margin-top: 0.35rem; }
+    .sky-tool img { filter: drop-shadow(0 6px 8px rgba(17, 52, 110, 0.22)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .sky-tool__float,
