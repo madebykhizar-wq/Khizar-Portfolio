@@ -610,6 +610,7 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
   transition: transform var(--dur-3) var(--ease-out);
 }
 .itile .icon { width: 50%; height: 50%; }
+.itile--sm .icon { width: 56%; height: 56%; stroke-width: 2; }
 .itile--soft {
   background: linear-gradient(160deg, #ffffff 0%, #e8f1ff 100%);
   color: var(--blue);

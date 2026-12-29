@@ -6,6 +6,7 @@ import Faq from '../../components/ui/Faq.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import Icon from '../../components/ui/Icon.astro';
+import DivisionArt from '../../components/home/DivisionArt.astro';
 import { SERVICES, getDivision, type Service } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
 import { getProjects } from '../../lib/projects';
@@ -39,6 +40,7 @@ const next = () => n(sec++);
   schema={[webPage(path, service.title, service.metaDescription), serviceSchema(path, service.name, service.metaDescription, service.name), breadcrumbs(crumbs), faqSchema]}
 >
   <PageHero eyebrow={`${division.name} — ${service.name}`} index={division.index} title={service.headline} intro={service.intro} crumbs={crumbs}>
+    <DivisionArt k={service.division} slot="art" />
     <div class="btn-row" data-reveal>
       <a class="btn" href={`/contact?service=${service.slug}`} data-cta={`service_${service.slug}_enquire`}>Discuss your project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
       <a class="btn btn--ghost" href="#deliverables">See deliverables</a>
@@ -78,7 +80,6 @@ const next = () => n(sec++);
         {service.approach.map((a, i) => (
           <li data-reveal>
             <span class="steps__rail" aria-hidden="true"><span class="steps__dot">{n(i)}</span><span class="steps__line"></span></span>
-            <span class="label label--muted">Step {n(i)}</span>
             <h3 class="steps__t">{a.step}</h3>
             <p class="muted">{a.body}</p>
           </li>
