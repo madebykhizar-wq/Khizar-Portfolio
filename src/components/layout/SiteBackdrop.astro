@@ -1,0 +1,143 @@
+---
+/**
+ * Site-wide animated backdrop, fixed behind every page.
+ * - A slow "colour mesh" of three soft royal-blue and sky glows that drift and
+ *   breathe (the idea behind Stripe's moving gradient, done in plain CSS
+ *   instead of WebGL so it costs almost nothing).
+ * - A fine dot grid that fades out toward the edges and drifts very slowly.
+ * - On mouse and trackpad devices, a soft light that follows the cursor.
+ * Everything is transform/opacity only (GPU), pauses while the tab is hidden,
+ * and stands still for people who ask for reduced motion.
+ * Coloured sections (dark, blue, tinted) paint over it; plain white sections
+ * let it show through.
+ */
+---
+<div class="bd" aria-hidden="true" data-backdrop>
+  <div class="bd__mesh">
+    <span class="bd__glow bd__glow--1"></span>
+    <span class="bd__glow bd__glow--2"></span>
+    <span class="bd__glow bd__glow--3"></span>
+  </div>
+  <div class="bd__grid"></div>
+  <span class="bd__spot" data-backdrop-spot></span>
+</div>
+
+<style>
+  .bd {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #ffffff;
+    contain: strict;
+  }
+  .bd__mesh { position: absolute; inset: 0; }
+  .bd__glow {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    animation: bdDrift var(--t) ease-in-out infinite alternate;
+  }
+  .bd__glow--1 {
+    --t: 26s;
+    width: 70vmax; height: 52vmax;
+    left: -22vmax; top: -16vmax;
+    background: radial-gradient(closest-side, rgba(60, 139, 255, 0.16), rgba(60, 139, 255, 0) 100%);
+  }
+  .bd__glow--2 {
+    --t: 32s;
+    width: 64vmax; height: 56vmax;
+    right: -20vmax; top: 18vh;
+    background: radial-gradient(closest-side, rgba(125, 195, 255, 0.2), rgba(125, 195, 255, 0) 100%);
+    animation-name: bdDrift2;
+  }
+  .bd__glow--3 {
+    --t: 38s;
+    width: 58vmax; height: 46vmax;
+    left: 18vw; bottom: -24vmax;
+    background: radial-gradient(closest-side, rgba(27, 100, 242, 0.1), rgba(27, 100, 242, 0) 100%);
+    animation-name: bdDrift3;
+  }
+  @keyframes bdDrift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(14vw, 10vh, 0) scale(1.18); }
+  }
+  @keyframes bdDrift2 {
+    from { transform: translate3d(0, 0, 0) scale(1.08); }
+    to { transform: translate3d(-16vw, 14vh, 0) scale(0.92); }
+  }
+  @keyframes bdDrift3 {
+    from { transform: translate3d(-8vw, 0, 0) scale(0.95); }
+    to { transform: translate3d(12vw, -18vh, 0) scale(1.15); }
+  }
+
+  /* Fine dot grid, brighter in the middle, gone at the edges */
+  .bd__grid {
+    position: absolute;
+    inset: -28px;
+    background-image: radial-gradient(circle at 1px 1px, rgba(27, 100, 242, 0.16) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+    will-change: transform;
+    animation: bdGrid 18s linear infinite;
+  }
+  @keyframes bdGrid {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(28px, 28px, 0); }
+  }
+
+  /* Cursor light */
+  .bd__spot {
+    position: absolute;
+    left: 0; top: 0;
+    width: 36rem; height: 36rem;
+    margin: -18rem 0 0 -18rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(60, 139, 255, 0.12), rgba(60, 139, 255, 0.04) 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    will-change: transform, opacity;
+  }
+  .bd.is-pointer .bd__spot { opacity: 1; }
+
+  .bd.is-paused .bd__glow,
+  .bd.is-paused .bd__grid { animation-play-state: paused; }
+
+  @media (max-width: 720px) {
+    .bd__grid { background-size: 24px 24px; animation-duration: 22s; }
+    .bd__spot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bd__glow, .bd__grid { animation: none; }
+    .bd__spot { display: none; }
+  }
+  @media print { .bd { display: none; } }
+</style>
+
+<script>
+  const bd = document.querySelector<HTMLElement>('[data-backdrop]');
+  if (bd) {
+    document.addEventListener('visibilitychange', () => bd.classList.toggle('is-paused', document.hidden));
+
+    const spot = bd.querySelector<HTMLElement>('[data-backdrop-spot]');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (spot && fine && !reduced) {
+      let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, raf = 0;
+      const step = () => {
+        x += (tx - x) * 0.12;
+        y += (ty - y) * 0.12;
+        spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+      };
+      addEventListener('pointermove', (e) => {
+        tx = e.clientX; ty = e.clientY;
+        bd.classList.add('is-pointer');
+        if (!raf) raf = requestAnimationFrame(step);
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => bd.classList.remove('is-pointer'));
+    }
+  }
+</script>

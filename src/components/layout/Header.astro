@@ -273,8 +273,8 @@ const skyNav = [
   }
   .sky-pill {
     width: min(100%, 72rem);
-    min-height: 3.75rem;
-    padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+    min-height: 3.1rem;
+    padding: 0.3rem 0.32rem 0.3rem 1.2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -293,11 +293,11 @@ const skyNav = [
   .sky-brand {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 36px;
     color: #0b1220;
     flex: none;
   }
-  .sky-brand :global(.logo__mark) { color: #1b64f2; width: 1.6rem; }
+  .sky-brand :global(.logo__mark) { color: #1b64f2; width: 1.45rem; }
   .sky-brand :global(.logo__name) {
     font-stretch: 100%;
     font-size: 0.95rem;
@@ -312,7 +312,7 @@ const skyNav = [
   .sky-links a {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 36px;
     font-size: 0.875rem;
     font-weight: 500;
     color: #334155;
@@ -326,8 +326,8 @@ const skyNav = [
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: 2.75rem;
-    padding: 0 1.25rem;
+    min-height: 2.4rem;
+    padding: 0 1.15rem;
     border-radius: 999px;
     background: linear-gradient(180deg, #2b74ff 0%, #155df0 100%);
     color: #fff;
@@ -345,13 +345,13 @@ const skyNav = [
     filter: brightness(1.03);
   }
   .sky-cta__icon { flex: none; }
-  .sky-menu-toggle { display: none; color: #0b1220; padding-inline: 0.5rem; }
+  .sky-menu-toggle { display: none; color: #0b1220; padding-inline: 0.5rem; min-height: 38px; }
   .site-header--sky.is-menu-open .sky-nav-wrap { opacity: 0; pointer-events: none; }
 
   @media (max-width: 900px) {
     .sky-links { display: none; }
     .sky-menu-toggle { display: inline-flex; }
-    .sky-pill { padding: 0.35rem 0.45rem 0.35rem 1.05rem; min-height: 3.35rem; }
+    .sky-pill { padding: 0.28rem 0.3rem 0.28rem 1rem; min-height: 2.95rem; }
   }
   @media (max-width: 520px) {
     .sky-cta { display: none; }

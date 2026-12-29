@@ -16,7 +16,9 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 body {
   min-height: 100vh;
-  background: var(--bg);
+  /* Transparent so the fixed animated backdrop (layout/SiteBackdrop) shows
+     through plain sections; html keeps the white base. */
+  background: transparent;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
