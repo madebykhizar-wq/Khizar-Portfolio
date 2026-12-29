@@ -55,16 +55,16 @@ const showcase = [
 // x / y are % of the hero copy stage, size in px (desktop), r = tilt in deg,
 // depth = how far each one moves with the cursor, dur = float cycle in s.
 const tools = [
-  { id: 'ps', name: 'Photoshop', x: 6, y: 4, size: 96, r: -9, depth: 1.6, dur: 7.2 },
+  { id: 'ps', name: 'Photoshop', x: 6, y: 9, size: 96, r: -9, depth: 1.6, dur: 7.2 },
   { id: 'lr', name: 'Lightroom', x: 20, y: 20, size: 50, r: 8, depth: 0.7, dur: 6.1 },
   { id: 'chatgpt', name: 'ChatGPT', x: 1, y: 42, size: 74, r: 6, depth: 1.2, dur: 8.4 },
   { id: 'ai', name: 'Illustrator', x: 15, y: 60, size: 60, r: -5, depth: 0.9, dur: 6.8 },
   { id: 'claude', name: 'Claude', x: 4, y: 82, size: 86, r: 10, depth: 1.5, dur: 7.8 },
   { id: 'id', name: 'InDesign', x: 21, y: 92, size: 44, r: -10, depth: 0.6, dur: 5.9 },
-  { id: 'ae', name: 'After Effects', x: 87, y: 2, size: 90, r: 9, depth: 1.5, dur: 7.6 },
-  { id: 'gemini', name: 'Gemini', x: 76, y: 22, size: 54, r: -7, depth: 0.8, dur: 6.4 },
+  { id: 'ae', name: 'After Effects', x: 87, y: 7, size: 90, r: 9, depth: 1.5, dur: 7.6 },
+  { id: 'gemini', name: 'Gemini', x: 80, y: 25, size: 54, r: -7, depth: 0.8, dur: 6.4 },
   { id: 'pr', name: 'Premiere Pro', x: 93, y: 40, size: 78, r: -6, depth: 1.3, dur: 8.1 },
-  { id: 'perplexity', name: 'Perplexity', x: 79, y: 61, size: 58, r: 8, depth: 0.9, dur: 6.6 },
+  { id: 'perplexity', name: 'Perplexity', x: 81, y: 60, size: 58, r: 8, depth: 0.9, dur: 6.6 },
   { id: 'deepseek', name: 'DeepSeek', x: 91, y: 80, size: 84, r: -9, depth: 1.4, dur: 7.4 },
   { id: 'grok', name: 'Grok', x: 75, y: 93, size: 46, r: 7, depth: 0.6, dur: 6.2 },
 ] as const;
@@ -231,7 +231,7 @@ const tools = [
   .sky-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(180deg, #b8dcf7 0%, #dceefb 48%, #f7fbff 82%, #ffffff 100%);
+    background: linear-gradient(180deg, #b8dcf7 0%, #dceefb 48%, rgba(247, 251, 255, 0.6) 82%, rgba(255, 255, 255, 0) 100%);
     color: #0b0f19;
     padding-top: calc(var(--header-h) + clamp(2.85rem, 5vw, 4.75rem));
     padding-bottom: clamp(1rem, 2vw, 2rem);
@@ -245,6 +245,9 @@ const tools = [
     z-index: -2;
     pointer-events: none;
     overflow: hidden;
+    /* Fade the sky out at the bottom so it melts into the site backdrop */
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
   }
   .sky-hero__photo-wrap {
     position: absolute;
@@ -738,9 +741,8 @@ const tools = [
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.48) 38%,
-      rgba(255, 255, 255, 0.88) 72%,
-      #ffffff 100%
+      rgba(255, 255, 255, 0.28) 45%,
+      rgba(255, 255, 255, 0) 100%
     );
     pointer-events: none;
     z-index: 2;
