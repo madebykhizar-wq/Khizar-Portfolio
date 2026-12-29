@@ -9,7 +9,9 @@
 <body>
 <script>
   var q = new URLSearchParams(location.search); var p = q.get('p') || '/'; var y = +(q.get('y') || 0);
-  [[360,780],[390,844],[414,896]].forEach(function(d){
+  var sizes = q.get('desk') ? [[1440,900],[1024,768]] : [[360,780],[390,844],[414,896]];
+  if (q.get('desk')) document.body.style.cssText += ';flex-direction:column;zoom:0.62';
+  sizes.forEach(function(d){
     var f=document.createElement('figure');
     f.innerHTML='<figcaption>'+d[0]+' x '+d[1]+'</figcaption><iframe src="'+p+'" width="'+d[0]+'" height="'+d[1]+'"></iframe>';
     document.body.appendChild(f);
