@@ -777,10 +777,10 @@ const tools = [
   /* Tool icons: fewer and smaller on tablets, a floating row on phones */
   @media (max-width: 1180px) {
     .sky-tool { width: calc(var(--s) * 0.8); }
+    .sky-tool:nth-child(2), .sky-tool:nth-child(6), .sky-tool:nth-child(8), .sky-tool:nth-child(12) { display: none; }
   }
   @media (max-width: 960px) {
     .sky-tool { width: calc(var(--s) * 0.62); }
-    .sky-tool:nth-child(2), .sky-tool:nth-child(6), .sky-tool:nth-child(8), .sky-tool:nth-child(12) { display: none; }
   }
   @media (max-width: 720px) {
     .sky-tools {
