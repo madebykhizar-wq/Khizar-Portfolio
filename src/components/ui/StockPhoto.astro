@@ -1,0 +1,66 @@
+---
+/**
+ * A stock photo in a soft rounded frame. Astro downloads and resizes it at
+ * build time (WebP, responsive srcset), and it loads lazily below the fold.
+ */
+import { Image } from 'astro:assets';
+import { stock } from '../../data/stock';
+
+interface Props {
+  k: string;
+  /** CSS aspect ratio of the frame, e.g. "16 / 9". */
+  ratio?: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { k, ratio = '16 / 10', sizes = '(max-width: 760px) 100vw, 50vw', eager = false, class: cls } = Astro.props;
+const photo = stock(k);
+---
+{photo && (
+  <figure class:list={['sp', cls]} style={`--sp-ratio:${ratio}`}>
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      inferSize
+      widths={[480, 800, 1200, 1600]}
+      sizes={sizes}
+      format="webp"
+      quality={72}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </figure>
+)}
+<style>
+  .sp {
+    position: relative;
+    margin: 0;
+    aspect-ratio: var(--sp-ratio);
+    border-radius: var(--radius-lg, 1.25rem);
+    overflow: hidden;
+    background: var(--sky-tint);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 22px 54px rgba(15, 38, 72, 0.12), 0 6px 18px rgba(15, 23, 42, 0.05);
+    isolation: isolate;
+  }
+  .sp :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform 1.2s var(--ease-out);
+  }
+  .sp:hover :global(img) { transform: scale(1.06); }
+  /* A faint blue wash keeps photos from different shoots feeling like one set */
+  .sp::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(27, 100, 242, 0) 55%, rgba(9, 13, 22, 0.18) 100%);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp :global(img) { transition: none; transform: none; }
+  }
+</style>

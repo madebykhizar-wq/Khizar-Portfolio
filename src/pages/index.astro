@@ -12,6 +12,7 @@ import ProcessCards from '../components/home/ProcessCards.astro';
 import IndustryList from '../components/home/IndustryList.astro';
 import StartRouter from '../components/home/StartRouter.astro';
 import ProofStats from '../components/home/ProofStats.astro';
+import PhotoStrip from '../components/home/PhotoStrip.astro';
 import { caseStudies, getProjects } from '../lib/projects';
 import { webPage } from '../lib/schema';
 
@@ -49,6 +50,8 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
   <Statement />
 
   <ProofStats />
+
+  <PhotoStrip />
 
   <ProcessCards index="04" />
 

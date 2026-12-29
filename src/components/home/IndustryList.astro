@@ -1,38 +1,33 @@
 ---
 /**
- * Industries as a typographic list, each led by its sector icon tile. On fine pointers a real project image
- * for each sector follows the cursor ([data-preview]); touch shows the
- * touchpoints only.
+ * Industries as a list of rows, each led by its sector icon tile and closed by
+ * a real photo of that sector (free-licence stock, src/data/stock.ts). On
+ * phones the photo sits on top of the row.
  */
 import { getImage } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
 import { INDUSTRIES } from '../../data/industries';
-import { getProjects, resolveMedia, ratio, type Media as MediaT } from '../../lib/projects';
+import { stock } from '../../data/stock';
 
 interface Props { headingLevel?: 'h2' | 'h3' }
 const { headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
-const projects = await getProjects();
-const fromGallery = (slug: string, i: number): MediaT | undefined => projects.find((p) => p.slug === slug)?.gallery[i];
-
-// Sector → project image (project slug, gallery index)
-const IMAGES: Record<string, MediaT | undefined> = {
-  manufacturing: fromGallery('minimal-mark', 0),
-  'fmcg-food': fromGallery('40-social-media-posts', 0),
-  'fashion-textile': fromGallery('minimal-mark', 10),
-  'ecommerce-retail': resolveMedia('/assets/projects/bioxy/10.jpg'),
-  'professional-services': fromGallery('logofolio-vol-1', 1),
-};
-const src = async (m?: MediaT) => (!m ? undefined : m.local ? (await getImage({ src: m.local, width: 720, format: 'webp' })).src : m.src);
-const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: await src(IMAGES[ind.slug]), ratio: ratio(IMAGES[ind.slug]) })));
+const rows = await Promise.all(
+  INDUSTRIES.map(async (ind) => {
+    const photo = stock(ind.slug);
+    const img = photo ? await getImage({ src: photo.src, inferSize: true, width: 640, format: 'webp', quality: 70 }) : undefined;
+    return { ind, img: img?.src, alt: photo?.alt ?? '' };
+  }),
+);
 ---
-<ol role="list" class="il" data-preview>
-  {rows.map(({ ind, preview, ratio: r }, i) => (
+<ol role="list" class="il">
+  {rows.map(({ ind, img, alt }, i) => (
     <li data-reveal>
-      <a href={`/industries/${ind.slug}`} class="il__row" data-preview-src={preview} data-preview-ratio={r}>
+      <a href={`/industries/${ind.slug}`} class="il__row">
         <span class="itile il__tile"><Icon name={ind.icon} /></span>
         <span class="il__nm"><span class="label label--muted il__n">{String(i + 1).padStart(2, '0')}</span><H class="il__name">{ind.name}</H></span>
         <span class="il__tp muted">{ind.touchpoints.slice(0, 3).join(' · ')}</span>
+        {img && <span class="il__ph"><img src={img} alt={alt} width="640" height="400" loading="lazy" decoding="async" /></span>}
         <span class="il__go arr" aria-hidden="true">→</span>
       </a>
     </li>
@@ -58,7 +53,7 @@ const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: aw
   .il > li:hover::before { opacity: 1; }
   .il > li:hover, .il > li:hover .il__tp, .il > li:hover .il__n { color: var(--white); }
   .il__row {
-    display: grid; grid-template-columns: 3.25rem minmax(0, 7fr) minmax(0, 4fr) 2rem;
+    display: grid; grid-template-columns: 3.25rem minmax(0, 6fr) minmax(0, 4fr) clamp(7rem, 4rem + 6vw, 10.5rem) 2rem;
     gap: var(--col-gap); align-items: center;
     padding: clamp(1.1rem, 0.8rem + 1vw, 1.55rem) clamp(1.15rem, 1rem + 1vw, 1.85rem);
   }
@@ -68,6 +63,17 @@ const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: aw
   .il__name { font-weight: 650; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.35rem); letter-spacing: -0.03em; line-height: 1.1; transition: transform var(--dur-3) var(--ease-out); }
   .il__tp { font-size: var(--fs-small); transition: color var(--dur-2); }
   .il__go { justify-self: end; font-size: var(--fs-h4); }
+  .il__ph {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-sm, 0.75rem);
+    overflow: hidden;
+    background: var(--sky-tint);
+    box-shadow: 0 8px 20px rgba(15, 38, 72, 0.12);
+  }
+  .il__ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease-out); }
+  .il > li:hover .il__ph img { transform: scale(1.08); }
+  .il > li:hover .il__ph { box-shadow: 0 10px 26px rgba(4, 22, 70, 0.35); }
   @media (hover: hover) {
     .il .il__row:hover .il__name { transform: translateX(0.35rem); }
   }
@@ -75,6 +81,10 @@ const rows = await Promise.all(INDUSTRIES.map(async (ind) => ({ ind, preview: aw
     .il__row { grid-template-columns: 2.75rem 1fr auto; row-gap: var(--s-2); }
     .il__tile { --t: 2.75rem; }
     .il__tp { grid-column: 2 / -1; }
-    .il__go { grid-row: 1; grid-column: 3; }
+    .il__go { grid-row: 2; grid-column: 3; }
+    .il__tile { grid-row: 2; }
+    .il__nm { grid-row: 2; }
+    .il__tp { grid-row: 3; }
+    .il__ph { grid-row: 1; grid-column: 1 / -1; aspect-ratio: 16 / 7; margin-bottom: var(--s-2); }
   }
 </style>
