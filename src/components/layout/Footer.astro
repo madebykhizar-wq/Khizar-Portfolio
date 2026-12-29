@@ -183,7 +183,7 @@ const mark = 'Made By Khizar';
   .sf__proj:hover .sf__proj-a { transform: translateX(4px); }
 
   /* 3 · Signature */
-  .sf__sig { position: relative; padding-inline: var(--gutter); user-select: none; --lx: 50%; --ly: 50%; }
+  .sf__sig { position: relative; overflow: hidden; padding: 0.25rem var(--gutter) 0; margin-top: var(--s-4); user-select: none; --lx: 50%; --ly: 50%; }
   .sf__mark {
     display: flex; justify-content: center; white-space: nowrap;
     font-weight: 800; font-size: clamp(3.2rem, 12.6vw, 14.5rem); letter-spacing: -0.06em; line-height: 0.82;
@@ -191,12 +191,12 @@ const mark = 'Made By Khizar';
   }
   .sf__mark span {
     display: inline-block;
-    background: radial-gradient(circle 22vw at var(--lx) var(--ly), #93c5fd 0%, rgba(147, 197, 253, 0.32) 45%, rgba(147, 197, 253, 0.1) 100%) fixed;
+    background: radial-gradient(circle 18vw at var(--lx) var(--ly), rgba(147, 197, 253, 0.95) 0%, rgba(147, 197, 253, 0.28) 40%, rgba(147, 197, 253, 0.07) 75%) fixed;
     -webkit-background-clip: text; background-clip: text; color: rgba(147, 197, 253, 0.14);
     -webkit-text-fill-color: transparent;
     transform: translateY(var(--rise, 0)); transition: transform 1s var(--ease-out); transition-delay: calc(var(--i) * 35ms);
   }
-  .sf__sig.is-wait .sf__mark span { --rise: 60%; }
+  .sf__sig.is-wait .sf__mark span { --rise: 105%; }
 
   .sf__base { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s-4) var(--s-6); padding-block: var(--s-5) var(--s-6); border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: var(--fs-small); }
   .sf__about { color: #94a3b8; max-width: 52ch; }

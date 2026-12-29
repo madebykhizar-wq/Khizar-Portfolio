@@ -196,7 +196,7 @@ const total = String(slides.length).padStart(2, '0');
   .ws__info.is-on { opacity: 1; transform: none; transition-delay: 80ms; }
   .ws__title { font-weight: 700; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.85rem); letter-spacing: -0.035em; line-height: 1.04; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ws__sub { color: #94a3b8; font-size: var(--fs-small); margin-top: 0.3rem; }
-  .ws__open { white-space: nowrap; }
+  .ws__open { white-space: nowrap; background: linear-gradient(180deg, #2b74ff, #155df0); color: #fff; border-color: transparent; box-shadow: var(--shadow-blue); }
   .ws__rail { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .ws__rail::-webkit-scrollbar { display: none; }
   .ws__thumb { flex: 0 0 auto; width: 76px; aspect-ratio: 16 / 10; border-radius: 0.6rem; overflow: hidden; opacity: 0.45; outline-offset: 3px; border: 1px solid rgba(255, 255, 255, 0.12); transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out), border-color var(--dur-2); }

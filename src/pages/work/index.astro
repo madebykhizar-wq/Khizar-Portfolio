@@ -19,11 +19,11 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 <BaseLayout title={title} description={description} schema={[webPage('/work', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
   <PageHero eyebrow={`Selected work — ${all.length} projects`} index="W" title="Work that had to hold up <em>off the screen.</em>" intro="Packaging systems, identities, guidelines, logo design and campaign creative. Every project here is real; where details are limited, we say so rather than fill the gaps." crumbs={crumbs} />
 
-  <section class="section section--flush-top" aria-label="Featured work">
+  <div class="section section--flush-top">
     <div class="container">
       <WorkShowcase projects={ordered} id="work-showcase" heading="Featured work" />
     </div>
-  </section>
+  </div>
 
   <section class="section section--flush-top" aria-labelledby="index-title">
     <div class="container">
