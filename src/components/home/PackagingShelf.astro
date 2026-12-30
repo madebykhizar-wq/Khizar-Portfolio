@@ -66,7 +66,7 @@ const tiles = [
                 <img
                   src={`/assets/skus/${file}-560.webp`}
                   srcset={`/assets/skus/${file}-560.webp 560w, /assets/skus/${file}-960.webp 960w`}
-                  sizes="(max-width: 600px) 78vw, 440px"
+                  sizes="(max-width: 600px) 60vw, 340px"
                   alt={copy === 1 ? '' : `${alt}, packaging designed by Made By Khizar`}
                   width="960" height="540" loading="lazy" decoding="async"
                 />
@@ -115,7 +115,7 @@ const tiles = [
 
   .shelf__card {
     flex: none;
-    width: clamp(15.5rem, 34vw, 27.5rem);
+    width: clamp(13rem, 26vw, 21rem);
     aspect-ratio: 16 / 9;
     border-radius: clamp(0.9rem, 1.4vw, 1.35rem);
     overflow: hidden;
