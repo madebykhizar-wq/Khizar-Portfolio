@@ -149,7 +149,7 @@ const total = String(slides.length).padStart(2, '0');
 )}
 
 <style>
-  .ws { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); color: #fff; background: #07140e; border-radius: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem); }
+  .ws { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2rem, 1.6rem + 2vw, 3.5rem); color: #fff; background: #07140e; border-radius: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem); }
   .ws__ambient { position: absolute; inset: -12%; z-index: -1; pointer-events: none; }
   .ws__ambient img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(70px) saturate(1.4); opacity: 0; transform: scale(1.1); transition: opacity 1.1s var(--ease-out); }
   .ws__ambient img.is-on { opacity: 0.5; }
@@ -177,7 +177,7 @@ const total = String(slides.length).padStart(2, '0');
   .ws__card:hover .ws__chip, .ws__card:focus-visible .ws__chip { opacity: 1; transform: none; }
 
   /* 3D mode (JS on) */
-  .ws.is-3d .ws__stage { height: clamp(15rem, 10rem + 30vw, 34rem); perspective: 1800px; perspective-origin: 50% 40%; cursor: grab; touch-action: pan-y; }
+  .ws.is-3d .ws__stage { height: clamp(14rem, 9rem + 24vw, 27rem); perspective: 1800px; perspective-origin: 50% 40%; cursor: grab; touch-action: pan-y; }
   .ws.is-3d .ws__stage.is-drag { cursor: grabbing; }
   .ws.is-3d .ws__track { display: block; overflow: visible; padding: 0; height: 100%; position: relative; transform-style: preserve-3d; }
   .ws.is-3d .ws__slide { position: absolute; left: 50%; top: 50%; width: min(78vw, 860px); margin: 0; transform-style: preserve-3d; will-change: transform, opacity; }
@@ -194,7 +194,7 @@ const total = String(slides.length).padStart(2, '0');
   .ws__titlebox { display: grid; min-width: 0; }
   .ws__info { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity var(--dur-2), transform var(--dur-3) var(--ease-out); pointer-events: none; min-width: 0; }
   .ws__info.is-on { opacity: 1; transform: none; transition-delay: 80ms; }
-  .ws__title { font-weight: 700; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.85rem); letter-spacing: -0.035em; line-height: 1.04; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ws__title { font-weight: 700; font-size: clamp(1.3rem, 0.95rem + 1.4vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.04; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ws__sub { color: #94b8a6; font-size: var(--fs-small); margin-top: 0.3rem; }
   .ws__open { white-space: nowrap; background: linear-gradient(180deg, #149f59, #118b4e); color: #fff; border-color: transparent; box-shadow: var(--shadow-blue); }
   .ws__rail { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
