@@ -488,9 +488,32 @@ const lineup = {
     .gh-title { font-size: clamp(2.1rem, 10.6vw, 3rem); line-height: 1.05; }
     .gh-sub { font-size: 0.98rem; max-width: 34ch; }
     .gh-btn { min-height: 3.2rem; padding: 0 1.6rem; }
-    .gh-stage { width: calc(100% - 1rem); aspect-ratio: 1.55; margin-top: 2.1rem; }
+    .gh-stage { width: 100%; aspect-ratio: 1.5; margin-top: 2rem; }
+    .gh-products { left: 4%; width: 92%; }
     .gh-trust { margin-top: 1.4rem; }
     .gh-trust__item { padding-inline: 1.1rem; }
+  }
+
+
+  /* ---- Wide screens: copy on the left, the product stage on the right ---- */
+  @media (min-width: 1100px) {
+    .gh { padding-top: calc(var(--header-h) + clamp(2.5rem, 4vw, 4rem)); }
+    .gh__inner {
+      width: min(100% - 2 * var(--gutter), 84rem);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3.5rem);
+      text-align: left;
+    }
+    .gh__copy { width: 100%; align-items: flex-start; }
+    .gh-title { align-items: flex-start; font-size: clamp(3rem, 0.6rem + 4vw, 5rem); }
+    .gh-sub { max-width: 31rem; }
+    .gh-actions { flex-direction: row; gap: 1.75rem; }
+    .gh-stage { width: 100%; margin-top: 0; }
+    .gh-floor { width: 220%; left: 50%; }
+    .gh-trust { grid-column: 1 / -1; justify-self: center; margin-top: clamp(1.5rem, 2.5vw, 2.25rem); }
   }
 
   /* Stop the motion when the hero is off screen, and for reduced motion */
