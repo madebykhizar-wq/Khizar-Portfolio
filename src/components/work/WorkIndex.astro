@@ -156,7 +156,7 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
     font-weight: 500;
     transition: background var(--dur-1), color var(--dur-1), box-shadow var(--dur-1);
   }
-  .wx__seg button[aria-pressed='true'] { background: var(--blue); color: #ffffff; box-shadow: var(--shadow-blue); }
+  .wx__seg button[aria-pressed='true'] { background: var(--blue); color: var(--on-accent); box-shadow: var(--shadow-blue); }
   .wx__seg button:hover:not([aria-pressed='true']) { background: #0c1f15; color: var(--blue); }
   .wx__sel .select {
     font-size: 0.8125rem; font-weight: 500; min-height: 44px; padding-block: 0;
@@ -200,7 +200,7 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
     background: var(--blue-soft); color: var(--blue);
     font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
   }
-  .wx__link:hover .wx__no { background: var(--blue); color: #ffffff; }
+  .wx__link:hover .wx__no { background: var(--blue); color: var(--on-accent); }
   @media (hover: hover) {
     .wx__list .wx__link:hover .wx__name { color: var(--blue); transform: translateX(0.35rem); }
   }
