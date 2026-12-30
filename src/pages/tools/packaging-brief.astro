@@ -170,13 +170,13 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
   .pb__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--col-gap); }
   .pb__claims { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-3); min-width: 0; }
   .pb__claims legend { margin-bottom: 0.6rem; }
-  .pb__loading { display: grid; place-items: center; gap: var(--s-4); padding: var(--s-9) var(--s-5); border: 1px solid var(--fg); text-align: center; }
+  .pb__loading { display: grid; place-items: center; gap: var(--s-4); padding: var(--s-9) var(--s-5); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); text-align: center; }
   .pb__loading[hidden] { display: none; }
   .pb__loading svg { width: 4rem; }
   .pb__loading circle, .pb__loading path { fill: none; stroke: currentColor; stroke-width: 1.5; }
   @media (prefers-reduced-motion: no-preference) { .pb__loading svg { animation: spin 2.4s linear infinite; } }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .pb__result { display: grid; gap: var(--s-6); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--fg); }
+  .pb__result { display: grid; gap: var(--s-6); padding: clamp(1.5rem, 1rem + 2vw, 3rem); border: 1px solid var(--rule-strong); border-radius: var(--radius-lg, 1.25rem); background: rgba(255, 255, 255, 0.03); }
   .pb__result[hidden] { display: none; }
   .pb__result section { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--rule); }
   .pb__rhead :global(.tags li) { font-size: var(--fs-small); }

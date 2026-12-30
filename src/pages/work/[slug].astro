@@ -305,7 +305,8 @@ const nx = () => n(sec++);
     position: fixed; z-index: 85; right: var(--gutter); bottom: var(--gutter);
     display: flex; align-items: center; gap: var(--s-4);
     padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
-    background: var(--white); color: var(--black); border: 1px solid var(--black);
+    background: rgba(8, 26, 16, 0.72); color: var(--black); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-pill);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     transform: translateY(160%); transition: transform var(--dur-3) var(--ease-out);
   }
   .cs-sticky.is-on { transform: none; }
