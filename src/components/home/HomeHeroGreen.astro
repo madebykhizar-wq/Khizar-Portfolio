@@ -78,21 +78,21 @@ const lineup = {
 
   <div class="gh__inner">
     <div class="gh__copy">
-      <p class="gh-badge" data-intro style="--i:0">
+      <p class="gh-badge" data-intro="lift" style="--i:0">
         <span class="gh-badge__dot" aria-hidden="true"></span>
         <span>Founder-Led Studio · Gujranwala, Pakistan</span>
       </p>
 
-      <h1 class="gh-title" id="hero-title" data-intro style="--i:1" data-fit-title>
+      <h1 class="gh-title" id="hero-title" data-intro="lift" style="--i:1" data-fit-title>
         <span class="gh-title__row">Brand &amp; Packaging</span>
         <span class="gh-title__row gh-title__row--serif">Built to Command.</span>
       </h1>
 
-      <p class="gh-sub" data-intro style="--i:2">
+      <p class="gh-sub" data-intro="lift" style="--i:2">
         FMCG packaging, brand systems &amp; SEO&#8209;ready websites for manufacturers and exporters worldwide.
       </p>
 
-      <div class="gh-actions" data-intro style="--i:3">
+      <div class="gh-actions" data-intro="lift" style="--i:3">
         <a href="/contact" class="gh-btn" data-cta="hero_start_project">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -106,7 +106,7 @@ const lineup = {
       </div>
     </div>
 
-    <div class="gh-stagewrap" data-intro style="--i:4">
+    <div class="gh-stagewrap" data-intro="lift" style="--i:4">
     <div class="gh-stage">
       <div class="gh-floor" aria-hidden="true"></div>
       <div class="gh-products">
@@ -140,7 +140,7 @@ const lineup = {
     </div>
     </div>
 
-    <div class="gh-trust" aria-label="Brands Khizar has created work for" data-intro style="--i:5">
+    <div class="gh-trust" aria-label="Brands Khizar has created work for" data-intro="lift" style="--i:5">
       <p class="gh-trust__label">Brands Khizar has designed for</p>
       <div class="gh-trust__rail">
         <div class="mq gh-trust__mq" style="--mq-dur:38s">
@@ -476,8 +476,8 @@ const lineup = {
   :global(html.pl-on) .gh-tool img,
   :global(html.pl-on) .gh-tool__float { animation-play-state: paused; }
   @keyframes ghToolIn {
-    from { opacity: 0; scale: 0.5; translate: 0 2cqw; }
-    to { opacity: 1; scale: 1; translate: 0 0; }
+    from { scale: 0.5; translate: 0 2cqw; }
+    to { scale: 1; translate: 0 0; }
   }
 
   /* ---- Brand row ---- */
@@ -610,7 +610,7 @@ const lineup = {
   }
 
   /* Stop the motion when the hero is off screen, and for reduced motion */
-  .gh.is-off *, .gh.is-off *::before, .gh.is-off *::after { animation-play-state: paused !important; }
+  .gh.is-off .gh__grid, .gh.is-off .gh__glow, .gh.is-off .gh-tool__float, .gh.is-off .gh-badge__dot::after { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
     .gh__grid, .gh__glow, .gh-tool__float, .gh-badge__dot::after { animation: none !important; }
     .gh-tool, .gh-sky__tool, .gh-products { transform: none !important; }
