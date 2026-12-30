@@ -38,14 +38,14 @@ const rows = await Promise.all(
   .il > li {
     position: relative; isolation: isolate; overflow: hidden;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(12, 31, 21, 0.81);
     border: 1px solid var(--rule);
     box-shadow: var(--shadow-sm);
     transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2), border-color var(--dur-2);
   }
   .il > li::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(135deg, #2b74ff 0%, #155df0 100%);
+    background: linear-gradient(135deg, #62e39c 0%, #3ccf7f 100%);
     opacity: 0;
     transition: opacity var(--dur-2) var(--ease-out);
   }
@@ -58,7 +58,7 @@ const rows = await Promise.all(
     padding: clamp(1.1rem, 0.8rem + 1vw, 1.55rem) clamp(1.15rem, 1rem + 1vw, 1.85rem);
   }
   .il__tile { --t: 3.25rem; }
-  .il > li:hover .il__tile { background: #ffffff; color: var(--blue); transform: rotate(-5deg) scale(1.05); }
+  .il > li:hover .il__tile { background: #0c1f15; color: var(--blue); transform: rotate(-5deg) scale(1.05); }
   .il__nm { display: grid; gap: 0.2rem; }
   .il__name { font-weight: 650; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.35rem); letter-spacing: -0.03em; line-height: 1.1; transition: transform var(--dur-3) var(--ease-out); }
   .il__tp { font-size: var(--fs-small); transition: color var(--dur-2); }
@@ -69,11 +69,11 @@ const rows = await Promise.all(
     border-radius: var(--radius-sm, 0.75rem);
     overflow: hidden;
     background: var(--sky-tint);
-    box-shadow: 0 8px 20px rgba(15, 38, 72, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.312);
   }
   .il__ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease-out); }
   .il > li:hover .il__ph img { transform: scale(1.08); }
-  .il > li:hover .il__ph { box-shadow: 0 10px 26px rgba(4, 22, 70, 0.35); }
+  .il > li:hover .il__ph { box-shadow: 0 10px 26px rgba(13, 53, 29, 0.35); }
   @media (hover: hover) {
     .il .il__row:hover .il__name { transform: translateX(0.35rem); }
   }

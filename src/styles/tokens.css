@@ -1,35 +1,37 @@
 /* =====================================================================
-   MBK "SKY STUDIO" DESIGN TOKENS
-   Airy daylight whites, soft sky mists, deep obsidian ink, and vibrant
-   royal blue accents. Unified across the entire website.
+   MBK "GREEN STUDIO" DESIGN TOKENS
+   Deep forest greens, soft mint ink and a bright leaf-green accent,
+   taken from the home hero. Unified across the entire website.
    ===================================================================== */
 
 :root {
-  /* ---- Colour ---- */
-  --black: #090d16;       /* Deep obsidian ink */
-  --white: #ffffff;
-  --grey: #475569;        /* Slate secondary text (>7:1 on white) */
-  --grey-muted: #64748b;  /* Subtle captions / meta (>4.6:1 on white) */
-  --grey-light: #f2f7fc;  /* Airy sky-tinted surface */
+  /* ---- Colour: "Green Studio" (matches the hero) ----
+     Token names are kept from the earlier light theme so every component
+     follows: --white is now the page surface, --black is now the ink. */
+  --black: #eef6f1;       /* Ink: near-white text */
+  --white: #07150d;       /* Page surface: deep forest green */
+  --grey: #a9bdb1;        /* Secondary text (>8:1 on the page) */
+  --grey-muted: #8aa394;  /* Captions / meta (>5.5:1 on the page) */
+  --grey-light: #0f2418;  /* Raised surface */
 
-  /* Unified sky-studio accents (preserving legacy token names so every component harmonizes) */
-  --blue: #1b64f2;        /* Primary royal blue */
-  --blue-light: #3c8bff;
-  --blue-deep: #134bd6;
-  --blue-soft: #e8f1ff;
-  --sky-mist: #eef5fc;
-  --sky-tint: #f6faff;
-  --sky-wash: #dceefb;
+  /* Accent greens (legacy names kept) */
+  --blue: #4fdc8e;        /* Primary accent green */
+  --blue-light: #7be8ac;
+  --blue-deep: #2fbf72;
+  --blue-soft: rgba(79, 220, 142, 0.12);
+  --sky-mist: #0d2117;
+  --sky-tint: #0a1b12;
+  --sky-wash: #10281b;
+  --on-accent: #04120a;   /* Text on the bright green */
 
-  /* Mapped legacy accent tokens → harmonious airy blues instead of harsh neon */
-  --orange: #edf4fc;      /* Soft sky-mist panel surface (dark ink >15:1) */
-  --lime: #e4effe;        /* Soft ice-blue panel surface (dark ink >14:1) */
+  --orange: #10261a;      /* Panel surface */
+  --lime: #12301f;        /* Panel surface, a step lighter */
 
   --bg: var(--white);
   --fg: var(--black);
   --muted: var(--grey);
-  --rule: rgba(15, 38, 72, 0.1);
-  --rule-strong: rgba(15, 38, 72, 0.2);
+  --rule: rgba(255, 255, 255, 0.1);
+  --rule-strong: rgba(255, 255, 255, 0.2);
 
   /* ---- Elevation & Radii ---- */
   --radius-sm: 0.75rem;
@@ -37,10 +39,10 @@
   --radius-lg: 1.5rem;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 4px 14px rgba(15, 38, 72, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 12px 34px rgba(18, 56, 108, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 24px 60px rgba(15, 38, 72, 0.13), 0 6px 18px rgba(15, 23, 42, 0.06);
-  --shadow-blue: 0 10px 26px rgba(21, 93, 240, 0.26);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --shadow-blue: 0 10px 28px rgba(79, 220, 142, 0.28);
 
   /* ---- Type ---- */
   --font-sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;

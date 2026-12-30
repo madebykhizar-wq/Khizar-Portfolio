@@ -205,7 +205,7 @@ const skyNav = [
     letter-spacing: 0.04em; text-transform: uppercase;
     transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
   }
-  .hbar__cta:hover { background: #fff; color: #000; }
+  .hbar__cta:hover { background: #4fdc8e; color: #04120a; }
   .hbar__dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
@@ -277,7 +277,7 @@ const skyNav = [
   }
   /* ---- Sky hero floating pill header ---- */
   .site-header--sky { mix-blend-mode: normal; }
-  .site-header--sky .hbar { color: #0f172a; }
+  .site-header--sky .hbar { color: #eef6f1; }
   .sky-nav-wrap {
     width: 100%;
     padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(0.85rem, 2.5vw, 2rem) 0;
@@ -293,24 +293,24 @@ const skyNav = [
     justify-content: space-between;
     gap: 1.5rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 12px 36px rgba(24, 72, 138, 0.08),
-      0 2px 8px rgba(15, 23, 42, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
+    /* Frosted glass over the green page */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%), rgba(6, 22, 13, 0.42);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     transition: box-shadow var(--dur-2) var(--ease-out), background var(--dur-2) var(--ease-out);
   }
   .sky-brand {
     display: inline-flex;
     align-items: center;
     min-height: 36px;
-    color: #0b1220;
+    color: #eef6f1;
     flex: none;
   }
-  .sky-brand :global(.logo__mark) { color: #1b64f2; width: 1.45rem; }
+  .sky-brand :global(.logo__mark) { color: #4fdc8e; width: 1.45rem; }
   .sky-brand :global(.logo__name) {
     font-stretch: 100%;
     font-size: 0.95rem;
@@ -328,12 +328,12 @@ const skyNav = [
     min-height: 36px;
     font-size: 0.875rem;
     font-weight: 500;
-    color: #334155;
+    color: #c3d3c9;
     letter-spacing: -0.01em;
     transition: color var(--dur-1) var(--ease-out);
   }
   .sky-links a:hover,
-  .sky-links a[aria-current='page'] { color: #0b1220; }
+  .sky-links a[aria-current='page'] { color: #ffffff; }
   .sky-actions { display: flex; align-items: center; gap: 0.65rem; flex: none; }
   .sky-cta {
     display: inline-flex;
@@ -342,23 +342,22 @@ const skyNav = [
     min-height: 2.4rem;
     padding: 0 1.15rem;
     border-radius: 999px;
-    background: linear-gradient(180deg, #2b74ff 0%, #155df0 100%);
-    color: #fff;
+    background: linear-gradient(180deg, #6fe6a5 0%, #3ccf7f 100%);
+    color: #04120a;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: -0.01em;
-    box-shadow:
-      0 8px 20px rgba(21, 93, 240, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 22px rgba(79, 220, 142, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), filter var(--dur-1) var(--ease-out);
   }
   .sky-cta:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 26px rgba(21, 93, 240, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    box-shadow: 0 12px 28px rgba(79, 220, 142, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     filter: brightness(1.03);
   }
   .sky-cta__icon { flex: none; }
-  .sky-menu-toggle { display: none; color: #0b1220; padding-inline: 0.5rem; min-height: 38px; }
+  .sky-menu-toggle { display: none; color: #eef6f1; padding-inline: 0.5rem; min-height: 38px; }
   .site-header--sky.is-menu-open .sky-nav-wrap { opacity: 0; pointer-events: none; }
 
   @media (max-width: 900px) {
