@@ -358,7 +358,10 @@ const skyNav = [
   }
   .sky-cta__icon { flex: none; }
   .sky-menu-toggle { display: none; color: #eef6f1; padding-inline: 0.5rem; min-height: 38px; }
-  .site-header--sky.is-menu-open .sky-nav-wrap { opacity: 0; pointer-events: none; }
+  /* Menu open: keep the logo and the Close button, drop the rest of the pill */
+  .site-header--sky.is-menu-open .sky-pill { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header--sky.is-menu-open .sky-actions .qn-btn,
+  .site-header--sky.is-menu-open .sky-cta { opacity: 0; pointer-events: none; }
 
   @media (max-width: 900px) {
     .sky-links { display: none; }
