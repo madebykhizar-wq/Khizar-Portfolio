@@ -13,6 +13,7 @@ import IndustryList from '../components/home/IndustryList.astro';
 import StartRouter from '../components/home/StartRouter.astro';
 import ProofStats from '../components/home/ProofStats.astro';
 import PhotoStrip from '../components/home/PhotoStrip.astro';
+import PackagingShelf from '../components/home/PackagingShelf.astro';
 import { getProjects } from '../lib/projects';
 import { webPage } from '../lib/schema';
 
@@ -37,7 +38,9 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
     </div>
   </section>
 
-  <section class="section section--flush-top" aria-labelledby="divisions-title">
+  <PackagingShelf />
+
+  <section class="section" aria-labelledby="divisions-title">
     <div class="container">
       <SectionHead index="02" slug="What we do" note="Three divisions" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" intro="Hire one on its own or all three together. Planned as one system, so identity, packaging, website and content stop pulling in different directions." />
       <DivisionGrid />

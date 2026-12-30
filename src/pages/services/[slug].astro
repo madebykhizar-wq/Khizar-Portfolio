@@ -6,6 +6,7 @@ import SectionHead from '../../components/ui/SectionHead.astro';
 import Faq from '../../components/ui/Faq.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
+import PackagingShelf from '../../components/home/PackagingShelf.astro';
 import Icon from '../../components/ui/Icon.astro';
 import DivisionArt from '../../components/home/DivisionArt.astro';
 import { SERVICES, getDivision, type Service } from '../../data/services';
@@ -110,6 +111,8 @@ const next = () => n(sec++);
       </ul>
     </div>
   </section>
+
+  {service.slug === 'packaging-design' && <PackagingShelf index={next()} title="Recent SKUs, <em>ready for the shelf.</em>" foot={false} />}
 
   {projects.length > 0 && (
     <section class="section section--flush-top" aria-labelledby="svc-work-title">

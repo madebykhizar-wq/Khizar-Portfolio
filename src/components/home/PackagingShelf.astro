@@ -1,0 +1,155 @@
+---
+/**
+ * Packaging shelf: Khizar's SKU presentation covers on two slow, opposite
+ * moving rails, with a few 3D tool tiles floating at the edges.
+ * Rails pause on hover/focus, stop for reduced motion, and pause off screen.
+ */
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props { index?: string; title?: string; intro?: string; id?: string; foot?: boolean; }
+const {
+  index,
+  title = 'Packaging on the shelf. <em>SKU by SKU.</em>',
+  intro = 'Food, staples, household and confectionery packs for Aura Pantry, Solviva and JOJO: each SKU designed to read in three seconds and print right first time.',
+  id = 'shelf-title',
+  foot = true,
+} = Astro.props;
+
+const skus = [
+  ['01-aura-spaghetti', 'Aura Pantry Enriched Spaghetti Pasta, 500 g pack'],
+  ['02-aura-flour', 'Aura Pantry All-Purpose Wheat Flour, 2 kg bag'],
+  ['03-aura-sauce', 'Aura Pantry Zesty Tomato Pasta Sauce, 700 g jar'],
+  ['04-aura-canola', 'Aura Pantry Pure Canola Cooking Oil, 1 L bottle'],
+  ['05-aura-cleaner', 'Aura Pantry Multi-Surface Cleaner, 1 L spray'],
+  ['06-solviva-rice', 'Solviva Jaya Rice, 10 kg woven carrier bag'],
+  ['07-solviva-sugar', 'Solviva Pure Cane Sugar, 5 kg stand-up pouch'],
+  ['08-solviva-beans', 'Solviva Premium Black Beans, 400 g tin'],
+  ['09-solviva-oil', 'Solviva Vegetable Cooking Oil, 1 L bottle'],
+  ['10-jojo-crunch', 'JOJO Crunch chocolate biscuit pack'],
+  ['11-jojo-fudge', 'JOJO Caramel Fudge window pouch'],
+  ['12-jojo-qatar-box', 'JOJO Qatar gift box, gable carry box'],
+  ['13-jojo-pistachio-pop', 'JOJO Choco Pistachio Pop lollipop'],
+  ['14-jojo-smash', 'JOJO Smash instant drink sachets in five flavours'],
+  ['15-yes-chocolate', 'YES premium chocolate bars in three flavours'],
+] as const;
+const rowA = skus.slice(0, 8);
+const rowB = skus.slice(8);
+
+const tiles = [
+  { id: 'ps', name: 'Photoshop', x: 3, y: 14, s: 64, r: -9, dur: 7.4 },
+  { id: 'ai', name: 'Illustrator', x: 95, y: 10, s: 58, r: 8, dur: 6.6 },
+  { id: 'id', name: 'InDesign', x: 92, y: 88, s: 52, r: -6, dur: 8.2 },
+  { id: 'claude', name: 'Claude', x: 6, y: 90, s: 50, r: 10, dur: 6.9 },
+] as const;
+---
+
+<section class="section shelf" aria-labelledby={id} data-shelf>
+  <ul class="shelf__tiles" role="list" aria-hidden="true">
+    {tiles.map((t, i) => (
+      <li class="shelf__tile" style={`--x:${t.x}%;--y:${t.y}%;--s:${t.s}px;--r:${t.r}deg;--dur:${t.dur}s;--ph:${(-i * 1.3).toFixed(1)}s`}>
+        <img src={`/assets/tools/${t.id}.webp`} alt="" width="192" height="192" loading="lazy" decoding="async" />
+      </li>
+    ))}
+  </ul>
+
+  <div class="container">
+    <SectionHead index={index} slug="Packaging studio" note={`${skus.length} SKUs`} title={title} id={id} intro={intro} />
+  </div>
+
+  <div class="shelf__rails">
+    {[rowA, rowB].map((row, r) => (
+      <div class:list={['shelf__rail', r === 1 && 'shelf__rail--rev']}>
+        {[0, 1].map((copy) => (
+          <ul class="shelf__track" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {row.map(([file, alt]) => (
+              <li class="shelf__card">
+                <img
+                  src={`/assets/skus/${file}-560.webp`}
+                  srcset={`/assets/skus/${file}-560.webp 560w, /assets/skus/${file}-960.webp 960w`}
+                  sizes="(max-width: 600px) 78vw, 440px"
+                  alt={copy === 1 ? '' : `${alt}, packaging designed by Made By Khizar`}
+                  width="960" height="540" loading="lazy" decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  {foot && <div class="container shelf__foot">
+    <a href="/services/packaging-design" class="btn">Packaging design service <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/work/aura-pantry" class="btn btn--ghost">See the Aura Pantry case <span class="arr" aria-hidden="true">→</span></a>
+  </div>}
+</section>
+
+<style>
+  .shelf { position: relative; overflow: hidden; isolation: isolate; }
+  .shelf::before {
+    content: '';
+    position: absolute; inset: 18% -10% auto; height: 70%;
+    z-index: -1;
+    background: radial-gradient(50% 60% at 50% 50%, rgba(46, 170, 96, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .shelf__rails { display: grid; gap: clamp(0.85rem, 1.6vw, 1.5rem); }
+  .shelf__rail {
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .shelf__track {
+    flex: none;
+    display: flex;
+    gap: clamp(0.85rem, 1.6vw, 1.5rem);
+    padding: 0 clamp(0.425rem, 0.8vw, 0.75rem);
+    margin: 0;
+    list-style: none;
+    animation: shelfMove 70s linear infinite;
+  }
+  .shelf__rail--rev .shelf__track { animation-direction: reverse; animation-duration: 64s; }
+  .shelf__rail:hover .shelf__track, .shelf__rail:focus-within .shelf__track, .shelf.is-off .shelf__track { animation-play-state: paused; }
+  @keyframes shelfMove { to { transform: translateX(-100%); } }
+
+  .shelf__card {
+    flex: none;
+    width: clamp(15.5rem, 34vw, 27.5rem);
+    aspect-ratio: 16 / 9;
+    border-radius: clamp(0.9rem, 1.4vw, 1.35rem);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0c1f15;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform var(--dur-3) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  }
+  .shelf__card img { width: 100%; height: 100%; object-fit: cover; }
+  .shelf__card:hover { transform: translateY(-6px) scale(1.02); border-color: rgba(79, 220, 142, 0.45); }
+
+  .shelf__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: clamp(1.75rem, 3vw, 3rem); }
+
+  /* 3D tool tiles, only where there is room beside the rails */
+  .shelf__tiles { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; z-index: 1; display: none; }
+  .shelf__tile {
+    position: absolute; left: var(--x); top: var(--y);
+    width: var(--s); aspect-ratio: 1;
+    translate: -50% -50%;
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+    animation: shelfFloat var(--dur) ease-in-out var(--ph) infinite;
+  }
+  .shelf__tile img { width: 100%; height: 100%; rotate: var(--r); }
+  @keyframes shelfFloat { 50% { transform: translateY(-14px); } }
+  .shelf.is-off .shelf__tile { animation-play-state: paused; }
+  @media (min-width: 900px) { .shelf__tiles { display: block; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf__track, .shelf__tile { animation: none; }
+    .shelf__rail { overflow-x: auto; }
+  }
+</style>
+
+<script>
+  const shelf = document.querySelector<HTMLElement>('[data-shelf]');
+  if (shelf) new IntersectionObserver(([e]) => shelf.classList.toggle('is-off', !e.isIntersecting), { rootMargin: '120px' }).observe(shelf);
+</script>
