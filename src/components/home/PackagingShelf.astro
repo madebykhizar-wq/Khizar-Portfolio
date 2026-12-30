@@ -43,7 +43,7 @@ const tiles = [
 ] as const;
 ---
 
-<section class="section shelf" aria-labelledby={id} data-shelf>
+<section class="section section--dark shelf" aria-labelledby={id} data-shelf>
   <ul class="shelf__tiles" role="list" aria-hidden="true">
     {tiles.map((t, i) => (
       <li class="shelf__tile" style={`--x:${t.x}%;--y:${t.y}%;--s:${t.s}px;--r:${t.r}deg;--dur:${t.dur}s;--ph:${(-i * 1.3).toFixed(1)}s`}>

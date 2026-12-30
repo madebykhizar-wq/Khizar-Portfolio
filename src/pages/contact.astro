@@ -181,8 +181,8 @@ const steps = [
   .ct__formwrap { grid-column: 7 / -1; display: grid; gap: var(--s-6); align-content: start; }
   .ct__intent { display: grid; gap: var(--s-3); }
   .ct__intent-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
-  .ct__intent-opt { display: grid; gap: 0.2rem; text-align: left; padding: var(--s-4); min-height: 44px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rule-strong); transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1); }
-  .ct__intent-opt:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(79, 220, 142, 0.5); }
+  .ct__intent-opt { display: grid; gap: 0.2rem; text-align: left; padding: var(--s-4); min-height: 44px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--rule-strong); transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1); }
+  .ct__intent-opt:hover { background: var(--sky-mist); border-color: rgba(18, 133, 74, 0.45); }
   .ct__intent-opt[aria-checked='true'] { background: linear-gradient(180deg, #62e39c, #3ccf7f); color: var(--on-accent); border-color: transparent; box-shadow: var(--shadow-blue); }
   .ct__intent-opt[aria-checked='true']:hover { background: linear-gradient(180deg, #7be8ac, #4fdc8e); color: var(--on-accent); }
   .ct__intent-name { font-weight: 600; }
@@ -200,7 +200,7 @@ const steps = [
   .ct__privacy a, .ct__status a { text-decoration: underline; text-underline-offset: 0.2em; }
   .ct__status:empty { display: none; }
   .ct__status { padding: var(--s-4); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); font-size: var(--fs-small); }
-  .ct__status[data-kind='success'] { background: var(--blue); color: var(--on-accent); border-color: transparent; }
+  .ct__status[data-kind='success'] { background: var(--blue); color: var(--white); border-color: transparent; }
   .ct__status[data-kind='error'] { border-width: 2px; border-style: dashed; }
   .ct__noscript { padding: var(--s-4); border: 1px solid var(--fg); }
   .ct__noscript a { text-decoration: underline; }
