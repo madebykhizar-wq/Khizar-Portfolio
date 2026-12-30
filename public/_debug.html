@@ -1,0 +1,13 @@
+<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0;font:12px monospace">
+<iframe id="f" src="/" style="width:390px;height:844px;border:0"></iframe><pre id="o">waiting</pre>
+<script>
+const f=document.getElementById('f'),o=document.getElementById('o');
+function dump(){const d=f.contentDocument,w=f.contentWindow;if(!d)return;
+const sel=['html','[data-gh]','.gh__inner','.gh__copy','.gh-title','.gh-stagewrap','.gh-stage','.gh-products img','.gh-trust','.gh-tools'];
+let s='html class: '+d.documentElement.className+'\n';
+for(const q of sel){const e=d.querySelector(q);if(!e){s+=q+': MISSING\n';continue}
+const r=e.getBoundingClientRect(),c=w.getComputedStyle(e);
+s+=q+': x'+r.x.toFixed(0)+' y'+r.y.toFixed(0)+' w'+r.width.toFixed(0)+' h'+r.height.toFixed(0)+' op'+c.opacity+' vis'+c.visibility+' disp'+c.display+' tf'+c.transform+' anim'+c.animationName+'/'+c.animationPlayState+' clip'+c.clipPath+' filt'+c.filter+'\n';}
+o.textContent=s+'t='+performance.now().toFixed(0);}
+setInterval(dump,1000);
+</script>
