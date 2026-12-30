@@ -208,7 +208,7 @@ const usedIndustries = INDUSTRIES.filter((i) => rows.some((r) => r.d.industries.
   .wx__n { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.7; margin-left: 0.15rem; }
   .wx__views { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: var(--radius-pill); background: var(--sky-tint); border: 1px solid var(--rule); }
   .wx__views button { display: grid; place-items: center; width: 40px; height: 38px; border-radius: var(--radius-pill); color: var(--grey); transition: background var(--dur-1), color var(--dur-1); }
-  .wx__views button[aria-pressed='true'] { background: var(--black); color: #fff; }
+  .wx__views button[aria-pressed='true'] { background: var(--black); color: var(--on-accent); }
 
   .wg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem) var(--col-gap); padding-top: var(--s-2); perspective: 1400px; }
   .wg__item { animation: wg-in var(--dur-4) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }

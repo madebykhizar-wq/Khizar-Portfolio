@@ -87,12 +87,12 @@ const id = `da-${k}`;
       <rect x="150" y="33" width="150" height="16" rx="8" fill="#0c1f15" stroke="rgba(255, 255, 255, 0.14)" />
       <text x="225" y="44.5" text-anchor="middle" class="da__tiny">yourbrand.com</text>
       <!-- nav -->
-      <rect x="46" y="72" width="54" height="9" rx="4.5" fill="#04100a" />
+      <rect x="46" y="72" width="54" height="9" rx="4.5" fill="#eef6f1" />
       <g fill="rgba(255, 255, 255, 0.14)"><rect x="240" y="74" width="30" height="6" rx="3" /><rect x="280" y="74" width="30" height="6" rx="3" /><rect x="320" y="74" width="30" height="6" rx="3" /></g>
       <rect x="362" y="69" width="40" height="16" rx="8" fill="#4fdc8e" />
       <!-- hero -->
-      <rect x="46" y="104" width="170" height="14" rx="5" fill="#04100a" />
-      <rect x="46" y="124" width="136" height="14" rx="5" fill="#04100a" />
+      <rect x="46" y="104" width="170" height="14" rx="5" fill="rgba(238, 246, 241, 0.88)" />
+      <rect x="46" y="124" width="136" height="14" rx="5" fill="rgba(238, 246, 241, 0.88)" />
       <rect x="46" y="148" width="150" height="6" rx="3" fill="rgba(255, 255, 255, 0.14)" />
       <rect x="46" y="160" width="120" height="6" rx="3" fill="rgba(255, 255, 255, 0.14)" />
       <rect x="46" y="178" width="92" height="24" rx="12" fill={`url(#${id}-blue)`} />
@@ -126,7 +126,7 @@ const id = `da-${k}`;
 
       <!-- Enquiry toast -->
       <g class="da__float" style="--d:-4s">
-        <g filter={`url(#${id}-sh)`}><rect x="330" y="10" width="170" height="44" rx="22" fill="#04100a" /></g>
+        <g filter={`url(#${id}-sh)`}><rect x="330" y="10" width="170" height="44" rx="22" fill="#10281b" stroke="rgba(255, 255, 255, 0.16)" /></g>
         <circle cx="352" cy="32" r="12" fill="#4fdc8e" />
         <path d="M346 28h12v9h-12z M346 28l6 5 6-5" fill="none" stroke="#0c1f15" stroke-width="1.5" stroke-linejoin="round" />
         <text x="372" y="29" class="da__tiny da__light da__strong">New enquiry</text>
@@ -138,7 +138,7 @@ const id = `da-${k}`;
   {k === 'growth' && (
     <g>
       <!-- Video player -->
-      <g filter={`url(#${id}-sh)`}><rect x="26" y="28" width="320" height="200" rx="16" fill="#04100a" /></g>
+      <g filter={`url(#${id}-sh)`}><rect x="26" y="28" width="320" height="200" rx="16" fill="#10281b" stroke="rgba(255, 255, 255, 0.14)" /></g>
       <rect x="36" y="38" width="300" height="148" rx="10" fill={`url(#${id}-sky)`} />
       <path d="M36 150c40-24 70-10 104-28s70-4 106 10 60 10 90-4v48a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10Z" fill="#0c1f15" opacity="0.6" />
       <g fill="#4fdc8e" opacity="0.9"><path d="M60 166V128l22 12v-12l22 12v-12l22 12v-12l20 10v38Z" /><rect x="132" y="96" width="10" height="40" rx="2" /></g><g fill="#0c1f15" opacity="0.85"><rect x="70" y="148" width="10" height="8" rx="1.5" /><rect x="92" y="148" width="10" height="8" rx="1.5" /><rect x="114" y="148" width="10" height="8" rx="1.5" /><rect x="134" y="148" width="8" height="8" rx="1.5" /></g>
@@ -194,11 +194,11 @@ const id = `da-${k}`;
   .da__mono { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; fill: #8aa394; }
   .da__cap { font-size: 11px; fill: #8aa394; }
   .da__tiny { font-size: 9.5px; fill: #a9bdb1; }
-  .da__strong { font-weight: 650; fill: #04100a; }
-  .da__light { fill: #0c1f15; }
+  .da__strong { font-weight: 650; fill: #eef6f1; }
+  .da__light { fill: #eef6f1; }
   .da__light2 { fill: #8aa394; }
   .da__btn { font-size: 9px; font-weight: 650; fill: #0c1f15; }
-  .da__aa { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; fill: #04100a; }
+  .da__aa { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; fill: #eef6f1; }
   .da__float { animation: da-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes da-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
   @media (prefers-reduced-motion: reduce) { .da__float { animation: none; } }
