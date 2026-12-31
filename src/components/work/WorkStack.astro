@@ -11,7 +11,9 @@
  * over the one before it. Tablets, no JS and reduced motion: a plain grid.
  *
  * Panel art: src/assets/work-panels/<slug>.jpg (square, for phones and
- * tablets) and src/assets/work-wide/<slug>.jpg (16:9, for desktop). A project
+ * tablets), src/assets/work-wide/<slug>.jpg (16:9, for desktop) and
+ * src/assets/work-tall/<slug>.jpg (4:5, for phones; only for art whose
+ * square would lose something when cropped to 4:5). A project
  * without a wide one shows its square on desktop with the name beside it. A project without either
  * shows its whole cover on the dark ground; if that cover is too small for a
  * panel, it is listed as a text link instead.
@@ -35,6 +37,7 @@ const { projects, label, limit, intro } = Astro.props;
 
 const art = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work-panels/*.{jpg,png,webp}', { eager: true });
 const wideArt = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work-wide/*.{jpg,png,webp}', { eager: true });
+const tallArt = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work-tall/*.{jpg,png,webp}', { eager: true });
 const pick = (set: typeof art, slug: string) => Object.entries(set).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === slug)?.[1].default;
 const panelArt = (slug: string) => pick(art, slug);
 
@@ -59,18 +62,20 @@ const jojo = PACKAGING.find((b) => b.id === 'jojo')!;
 items.push(
   range('jojo', 'JOJO', '/work/packaging#jojo', ['Confectionery & snacks', `${jojo.products.length} packs`]),
   range('opal-ember', 'Opal & Ember', productPath('opal-ember-serum'), ['Skincare']),
-  range('ar-cookware', 'AR Cookware', productPath('ar-gold-pressure-cooker'), ['Cookware']),
+  range('habibi', 'Habibi', '/work/packaging#habibi', ['Snacks', `${PACKAGING.find((b) => b.id === 'habibi')!.products.length} packs`]),
 );
 // Editorial order: packaging and identity take turns. Anything new goes last.
-const ORDER = ['aura-pantry', 'jojo', 'bioxy', 'solviva-essentials', 'opal-ember', 'minimal-mark', 'synvora', 'ar-cookware', 'logofolio-vol-1', 'hyundai-gujranwala', '40-social-media-posts'];
+const ORDER = ['aura-pantry', 'opal-ember', 'bioxy', 'solviva-essentials', 'habibi', 'synvora', 'jojo', 'minimal-mark', 'logofolio-vol-1', 'hyundai-gujranwala', '40-social-media-posts'];
 const rank = (x: Item) => (ORDER.includes(x.slug) ? ORDER.indexOf(x.slug) : ORDER.length);
 items.sort((a, b) => rank(a) - rank(b));
 const panels = await Promise.all(items.filter((x) => x.img || x.cover).slice(0, limit).map(async (x) => {
   const wide = pick(wideArt, x.slug);
+  const tall = pick(tallArt, x.slug);
   return {
     ...x,
     square: x.img && (await getImage({ src: x.img, widths: [480, 800, 1200], format: 'webp', quality: 80 })),
     wide: wide && (await getImage({ src: wide, widths: [960, 1440, 2048], format: 'webp', quality: 82 })),
+    tall: tall && (await getImage({ src: tall, widths: [480, 800, 1200], format: 'webp', quality: 80 })),
     ratio: wide ? wide.width / wide.height : 16 / 9,
     side: !wide, // square art: picture on the right, name beside it
   };
@@ -96,6 +101,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
               ? (
                 <picture>
                   {x.wide && <source media="(min-width: 1024px)" type="image/webp" srcset={x.wide.srcSet.attribute} sizes="84vw" width="2048" height="1152" />}
+                  {x.tall && <source media="(max-width: 760px)" type="image/webp" srcset={x.tall.srcSet.attribute} sizes="100vw" width="1200" height="1500" />}
                   <img src={x.square.src} srcset={x.square.srcSet.attribute} sizes="(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 70vh" alt="" width="1200" height="1200" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'low' : undefined} decoding="async" />
                 </picture>
               )
@@ -190,7 +196,14 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   /* Phones: sticky deck. Every panel has the same height, so the one on top
      always covers the one below it. */
   @media (max-width: 760px) {
-    .wk__panel { position: sticky; top: 0; min-height: calc(100vw + 15.5rem); }
+    .wk__panel { position: sticky; top: 0; min-height: calc(125vw + 10.25rem); }
+    .wk__media { aspect-ratio: 4 / 5; }
+    .wk__cap { gap: 0.5rem; padding: 0.9rem 1rem 0; }
+    .wk__name { order: -1; font-size: 1.45rem; }
+    .wk__tags li { padding: 0.18rem 0.6rem; font-size: 0.6875rem; }
+    .wk__facts { font-size: 0.75rem; gap: 0.2rem 0.8rem; }
+    .wk__facts li::before { width: 0.3rem; height: 0.3rem; }
+    .wk__pill { min-height: 2rem; margin: 0.65rem auto 0.9rem; padding: 0 0.85rem; font-size: 0.8125rem; }
     .wk__panel + .wk__panel { box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.45); }
   }
 

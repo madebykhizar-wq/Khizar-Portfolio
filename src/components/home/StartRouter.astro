@@ -103,7 +103,8 @@ const routes = [
   }
   .start__mail { width: fit-content; }
   @media (max-width: 760px) {
-    .start__row { grid-template-columns: 2.75rem 1fr; }
+    .start__row { grid-template-columns: 2.75rem minmax(0, 1fr); }
+    .start__b { overflow-wrap: anywhere; }
     .start__n { --t: 2.75rem; }
     .start__b, .start__go { grid-column: 2; justify-self: start; }
   }

@@ -5,9 +5,9 @@
  * file that fits the screen downloads, and only once the reel is near it.
  *
  * It previews silently behind a large play button. Play opens it full screen
- * (Close, Esc or the end of the reel brings the page back; browsers without
- * element full screen, such as iPhone Safari, get the same view as a page
- * overlay), starts it from the top with its own music and holds the site music (scripts/music); pausing,
+ * (Close, Esc or the end of the reel brings the page back; phones, and browsers
+ * without element full screen, get the same view as a page overlay, because
+ * the browser's own full screen shows a "To exit full screen" message there), starts it from the top with its own music and holds the site music (scripts/music); pausing,
  * muting, reaching the end or scrolling past gives the site music back.
  * Wide screens have 1440p and 1080p in AV1 (1080p in H.264 for browsers
  * without it) and a light 720p. Auto picks one from the connection and the
@@ -202,12 +202,16 @@ const D = '/assets/reel';
       document.documentElement.style.overflow = 'hidden';
       lenis()?.stop();
       awake();
-      if (stage.requestFullscreen) stage.requestFullscreen({ navigationUI: 'hide' }).then(() => { if (!full) document.exitFullscreen().catch(() => {}); }, overlay);
+      if (phone.matches) {
+        overlay();
+        history.pushState({ reel: true }, ''); // the phone's back button closes the reel
+      } else if (stage.requestFullscreen) stage.requestFullscreen({ navigationUI: 'hide' }).then(() => { if (!full) document.exitFullscreen().catch(() => {}); }, overlay);
       else overlay();
     };
     const shutFull = () => {
       if (!full) return;
       full = false;
+      if (history.state?.reel) history.back();
       if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
       if (stage.popover) { stage.hidePopover(); stage.popover = null; }
       stage.classList.remove('is-full');
@@ -227,6 +231,7 @@ const D = '/assets/reel';
       big.focus({ preventScroll: true });
     };
     close.addEventListener('click', leave);
+    addEventListener('popstate', leave);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) leave(); });
     for (const t of ['pointermove', 'pointerdown', 'keydown'] as const) stage.addEventListener(t, awake);
     document.addEventListener('keydown', (e) => {

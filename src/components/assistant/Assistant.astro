@@ -57,7 +57,8 @@ import Avatar from './Avatar.astro';
   .ai__panel {
     position: fixed; z-index: 140;
     right: max(var(--edge), env(safe-area-inset-right)); bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + var(--kb, 0px));
-    display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto;
+    /* One column that never grows past the panel, also with large phone text */
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr);
     width: 22rem; max-height: min(33rem, 100dvh - 7rem, var(--vvh, 100dvh) - 1.5rem);
     overflow: hidden; border-radius: var(--radius-lg);
     background: #fff; color: var(--black);
@@ -70,14 +71,14 @@ import Avatar from './Avatar.astro';
   .ai__who { flex: 1; min-width: 0; line-height: 1.3; }
   .ai__who h2 { font-size: 1rem; font-weight: 650; }
   .ai__who p { font-size: 0.75rem; color: #c3d5ca; }
-  .ai__lang, .ai__x { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 600; }
+  .ai__lang, .ai__x { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 600; }
   .ai__lang { padding-inline: 0.75rem; }
   .ai__lang:hover, .ai__x:hover { background: rgba(255, 255, 255, 0.14); }
   .ai__head :focus-visible { outline-color: var(--leaf); outline-offset: -2px; }
 
   .ai__log { overflow-y: auto; overscroll-behavior: contain; padding: 1rem 0.9rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
   .ai__log:focus-visible { outline-offset: -3px; }
-  .ai__m { max-width: 88%; padding: 0.65rem 0.9rem; border-radius: var(--radius-pill); background: var(--sky-mist); font-size: 0.9375rem; line-height: 1.5; }
+  .ai__m { max-width: 88%; overflow-wrap: anywhere; padding: 0.65rem 0.9rem; border-radius: var(--radius-pill); background: var(--sky-mist); font-size: 0.9375rem; line-height: 1.5; }
   .ai__m--me { align-self: flex-end; border-radius: var(--radius-pill); background: var(--blue); color: #fff; }
   .ai__m[lang='ur'], .ai__chips[lang='ur'] button, .ai__chips[lang='ur'] a, .ai__lang[lang='ur'], .ai__note[lang='ur'], .ai__form input[lang='ur'] { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Geeza Pro', Tahoma, sans-serif; line-height: 2; }
   .ai__m--wait { display: flex; gap: 4px; padding-block: 1rem; }
@@ -85,7 +86,8 @@ import Avatar from './Avatar.astro';
   .ai__m--wait i:nth-child(2) { animation-delay: 0.2s; }
   .ai__m--wait i:nth-child(3) { animation-delay: 0.4s; }
   @keyframes ai-dot { from { opacity: 0.25; } to { opacity: 1; } }
-  .ai__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ai__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 100%; }
+  .ai__chips > * { max-width: 100%; }
   .ai__chips button, .ai__chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.2rem 0.95rem; border: 1px solid var(--blue); border-radius: var(--radius-pill); color: var(--blue-deep); font-size: 0.875rem; font-weight: 600; }
   .ai__chips a.is-main { background: var(--blue); color: #fff; }
   .ai__chips button:hover, .ai__chips a:hover { background: var(--blue-soft); }

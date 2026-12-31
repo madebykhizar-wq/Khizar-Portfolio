@@ -3,7 +3,8 @@
  * Home hero: the headline and actions beside the packaging line-up.
  * - Moving background: drifting grid, slow green glows and a cursor light.
  * - The last word of the headline changes every few seconds: its letters
- *   dissolve upwards one after another as the next word's come in. The page source and screen
+ *   dissolve upwards one after another as the next word's come in, with a
+ *   touch of the brand green while they move. The page source and screen
  *   readers keep the first word.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
@@ -428,6 +429,8 @@ const lineup = {
       const em = (el: HTMLElement) => `${(el.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize)).toFixed(3)}em`;
       const away = (y: string) => ({ opacity: 0, filter: 'blur(0.14em)', transform: `translateY(${y})` });
       const rest = { opacity: 1, filter: 'blur(0)', transform: 'none' };
+      const green = '#0f9a54';
+      const grey = getComputedStyle(word).color;
       const letters = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions, wait = 0) =>
         [...el.children].map((c, i) => c.animate(frames, { ...opts, delay: wait + i * step, fill: 'both' }));
       window.setInterval(() => {
@@ -444,8 +447,10 @@ const lineup = {
         word.style.transitionDelay = parseFloat(to) < parseFloat(word.style.width) ? '580ms' : '0ms';
         void word.offsetWidth;
         word.style.width = to; // in em, so it follows the headline size
-        letters(old, [rest, away('-0.42em')], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
-        const last = letters(next, [away('0.42em'), rest], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }, 320).pop()!;
+        letters(old, [{ ...rest, color: grey }, { color: green, offset: 0.4 }, { ...away('-0.42em'), color: green }], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
+        letters(next, [away('0.42em'), rest], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }, 320);
+        // Green only while the word changes; it rests in grey.
+        const last = letters(next, [{ color: green }, { color: green, offset: 0.35 }, { color: grey }], { duration: 950, easing: 'ease-out' }, 320).pop()!;
         last.finished.catch(() => {}).then(() => {
           old.remove();
           next.classList.remove('is-in');
