@@ -446,9 +446,9 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
 .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .line-mask > span { display: inline-block; }
 
-.js-motion [data-reveal]:not([data-reveal='image']):not(.is-in) { opacity: 0; transform: translateY(28px); }
-.js-motion [data-reveal='image']:not(.is-in) { clip-path: inset(100% 0 0 0); }
-.js-motion [data-rule]:not(.is-in) { transform: scaleX(0); }
+.js-motion:not(.js-late) [data-reveal]:not([data-reveal='image']):not(.is-in) { opacity: 0; transform: translateY(28px); }
+.js-motion:not(.js-late) [data-reveal='image']:not(.is-in) { clip-path: inset(100% 0 0 0); }
+.js-motion:not(.js-late) [data-rule]:not(.is-in) { transform: scaleX(0); }
 [data-rule] { transform-origin: left; }
 
 /* Hero intro (CSS, so it runs before JS) */

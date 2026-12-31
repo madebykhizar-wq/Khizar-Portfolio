@@ -206,14 +206,53 @@ const mark = 'Made By Khizar';
   .sf__top { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); transition: background var(--dur-2), transform var(--dur-3) var(--ease-out); }
   .sf__top:hover { background: var(--blue); border-color: var(--blue); transform: translateY(-3px); }
 
+  /* Desktop: a low footer, about one laptop screen */
+  @media (min-width: 961px) {
+    .site-footer { padding-top: clamp(2.25rem, 3.4vw, 3.5rem); }
+    .sf__invite { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); align-items: center; padding-bottom: clamp(1.75rem, 2.4vw, 2.5rem); }
+    .sf__h { margin-top: 0.9rem; font-size: clamp(2.2rem, 3.4vw, 3.75rem); }
+    .sf__acts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .sf__acts li:last-child { grid-column: 1 / -1; }
+    .sf__act { padding: 0.65rem 1rem; }
+    .sf__act-t { font-size: 1rem; }
+    .sf__mid { padding-block: 1.6rem 1rem; }
+    .sf__col ul { margin-top: 0.6rem; gap: 0; }
+    .sf__col a { min-height: 28px; }
+    .sf__latest ul { margin-top: 0.4rem; }
+    .sf__proj { grid-template-columns: 2rem auto 1fr auto; grid-template-rows: auto; align-items: center; min-height: 36px; padding-block: 0; }
+    .sf__proj-n, .sf__proj-a { grid-row: 1; padding-top: 0; }
+    .sf__proj-s { grid-column: 3; }
+    .sf__proj-a { grid-column: 4; }
+    .sf__sig { margin-top: 0; }
+    .sf__mark { font-size: clamp(4rem, 7.4vw, 8.5rem); line-height: 1.05; }
+    .sf__base { padding-block: 0.6rem 0.8rem; }
+    .sf__top { width: 44px; height: 44px; }
+  }
+  @media (min-width: 1200px) {
+    .sf__cols .sf__col:not(:last-child) ul { grid-template-columns: repeat(2, max-content); column-gap: clamp(1rem, 2vw, 2.25rem); }
+  }
+  /* Clear of the round music button */
+  @media (min-width: 961px) and (max-width: 1500px) { .sf__about { padding-left: 2.75rem; } }
   @media (max-width: 960px) {
     .sf__invite, .sf__mid { grid-template-columns: 1fr; }
     .sf__base { grid-template-columns: 1fr auto; }
     .sf__about { grid-column: 1 / -1; }
   }
   @media (max-width: 620px) {
-    .sf__cols { grid-template-columns: 1fr 1fr; }
+    .site-footer { padding-top: 2.75rem; }
+    .sf__invite { row-gap: 1.75rem; padding-bottom: 1.75rem; }
+    .sf__h { margin-top: 1rem; font-size: clamp(2.2rem, 10.4vw, 3rem); }
+    .sf__acts { gap: 0.55rem; }
+    .sf__act { padding: 0.7rem 1rem; }
+    .sf__mid { padding-block: 1.75rem 0.75rem; }
+    .sf__cols { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .sf__col ul { margin-top: 0.5rem; gap: 0; }
     .sf__col a { min-height: 44px; }
+    .sf__col:last-child { grid-column: 1 / -1; }
+    .sf__col:last-child ul { display: flex; flex-wrap: wrap; column-gap: 1.35rem; }
+    .sf__latest { display: none; } /* the same projects are one tap away under Work */
+    .sf__sig { margin-top: 0; }
+    .sf__base { row-gap: 0.5rem; padding-block: 1rem 4.75rem; } /* clear of the round buttons */
   }
   @media (prefers-reduced-motion: reduce) {
     .sf__pulse { animation: none; }

@@ -47,7 +47,9 @@ const fullSchema = [organization(), person(), website(), ...schema];
     <meta name="format-detection" content="telephone=no" />
     <script is:inline>
       // Progressive enhancement flag. Hidden reveal states only exist when JS
-      // runs and motion is allowed; a failsafe removes them if the module never loads.
+      // runs and motion is allowed. On a slow line 'js-late' shows that content while
+      // the script is still on its way; the scrolling sections keep their layout and
+      // start when it arrives. Motion is dropped only if the script fails or never comes.
       (function (d) {
         var h = d.documentElement;
         h.classList.remove('no-js');
@@ -65,7 +67,10 @@ const fullSchema = [organization(), person(), website(), ...schema];
               window.dispatchEvent(new Event('mbk:intro-done'));
             }, 6000);
           }
-          setTimeout(function () { if (!window.__mbkReady) h.classList.remove('js-motion'); }, 2500);
+          var drop = function () { if (!window.__mbkReady) h.classList.remove('js-motion', 'js-late'); };
+          setTimeout(function () { if (!window.__mbkReady) h.classList.add('js-late'); }, 2500);
+          setTimeout(drop, 25000);
+          window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && /BaseLayout/.test(e.target.src)) drop(); }, true);
         }
       })(document);
     </script>

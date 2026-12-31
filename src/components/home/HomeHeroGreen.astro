@@ -30,17 +30,17 @@ const tools = [
 // Wide screens: the same tiles float across the whole hero, clear of the text.
 const sky = [
   { id: 'ps', name: 'Photoshop', x: 45, y: 19, s: 80, r: -9, dp: 1.4, dur: 7.2 },
-  { id: 'lr', name: 'Lightroom', x: 5, y: 17, s: 54, r: 7, dp: 0.8, dur: 6.1 },
+  { id: 'lr', name: 'Lightroom', x: 20, y: 12.5, s: 54, r: 7, dp: 0.8, dur: 6.1 },
   { id: 'chatgpt', name: 'ChatGPT', x: 94.5, y: 24, s: 70, r: -5, dp: 1.2, dur: 8.4 },
-  { id: 'ai', name: 'Illustrator', x: 60.5, y: 88, s: 72, r: -10, dp: 1.1, dur: 6.8 },
-  { id: 'claude', name: 'Claude', x: 83, y: 88, s: 76, r: 10, dp: 1.3, dur: 7.8 },
-  { id: 'id', name: 'InDesign', x: 71.5, y: 91, s: 56, r: 6, dp: 0.9, dur: 5.9 },
+  { id: 'ai', name: 'Illustrator', x: 61.5, y: 92, s: 72, r: -10, dp: 1.1, dur: 6.8 },
+  { id: 'claude', name: 'Claude', x: 80.5, y: 92, s: 76, r: 10, dp: 1.3, dur: 7.8 },
+  { id: 'id', name: 'InDesign', x: 71.5, y: 93, s: 56, r: 6, dp: 0.9, dur: 5.9 },
   { id: 'ae', name: 'After Effects', x: 14, y: 92, s: 58, r: -10, dp: 1.5, dur: 7.6 },
-  { id: 'gemini', name: 'Gemini', x: 26, y: 17.5, s: 56, r: 6, dp: 1, dur: 6.4 },
-  { id: 'pr', name: 'Premiere Pro', x: 43.5, y: 82, s: 62, r: -8, dp: 1.3, dur: 8.1 },
-  { id: 'perplexity', name: 'Perplexity', x: 29.5, y: 91, s: 52, r: 4, dp: 1, dur: 6.6 },
+  { id: 'gemini', name: 'Gemini', x: 30.5, y: 17, s: 56, r: 6, dp: 1, dur: 6.4 },
+  { id: 'pr', name: 'Premiere Pro', x: 41.5, y: 90, s: 62, r: -8, dp: 1.3, dur: 8.1 },
+  { id: 'perplexity', name: 'Perplexity', x: 79, y: 16, s: 54, r: 4, dp: 1, dur: 6.6 },
   { id: 'deepseek', name: 'DeepSeek', x: 62, y: 14.5, s: 60, r: -8, dp: 1.4, dur: 7.4 },
-  { id: 'grok', name: 'Grok', x: 79, y: 16, s: 54, r: 10, dp: 1.2, dur: 6.2 },
+  { id: 'grok', name: 'Grok', x: 28, y: 91, s: 52, r: 10, dp: 1.2, dur: 6.2 },
 ] as const;
 
 const lineup = {
@@ -119,6 +119,7 @@ const lineup = {
           fetchpriority="high"
           decoding="async"
         />
+        <img class="gh-products__reflect" src={lineup.src} srcset={lineup.srcset} sizes={lineup.sizes} width="1406" height="675" alt="" aria-hidden="true" loading="eager" decoding="async" />
       </div>
 
       <ul class="gh-tools" role="list" aria-label="Tools Khizar designs with">
@@ -238,7 +239,7 @@ const lineup = {
   }
   .gh__copy {
     position: relative;
-    z-index: 3; /* above the floor light, which would wash out the headline */
+    z-index: 3; /* above the floor */
     width: min(100% - 2 * var(--gutter), 56rem);
     display: flex;
     flex-direction: column;
@@ -364,29 +365,19 @@ const lineup = {
     aspect-ratio: 1.6;
     container-type: inline-size;
   }
+  /* The dark studio floor: it runs the full width, from a horizon just above
+     the feet of the packs to the bottom of the hero. */
   .gh-floor {
     position: absolute;
     left: 50%;
-    width: 150vw;
-    max-width: 2400px;
+    width: 300vw;
     translate: -50% 0;
-    top: 52%;
-    bottom: -14%;
+    top: 57%;
+    bottom: -100vh;
     background:
-      radial-gradient(48% 70% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 72%),
-      linear-gradient(180deg, #dcebe2 0%, #e4f0e8 40%, rgba(236, 245, 239, 0) 100%);
-    mask-image: linear-gradient(90deg, transparent 4%, #000 30%, #000 70%, transparent 96%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 30%, #000 70%, transparent 96%);
-  }
-  .gh-floor::before {
-    /* Soft horizon line where the wall meets the floor */
-    content: '';
-    position: absolute;
-    left: 20%;
-    right: 20%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(10, 60, 34, 0.14), transparent);
+      radial-gradient(62cqw 15cqw at 50% 3cqw, rgba(168, 188, 176, 0.42), transparent 100%),
+      linear-gradient(180deg, #2b332e 0, #1b221e 5rem, #101613 11rem, #0b100d 18rem);
+    box-shadow: 0 -1px 0 rgba(10, 40, 24, 0.35), 0 -14px 30px -14px rgba(10, 40, 24, 0.28);
   }
   .gh-products {
     position: absolute;
@@ -400,7 +391,20 @@ const lineup = {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 1.8cqw 2cqw rgba(9, 40, 24, 0.28));
+    filter: drop-shadow(0 1.1cqw 1.1cqw rgba(0, 0, 0, 0.5));
+  }
+  .gh-products__reflect {
+    position: absolute;
+    left: 0;
+    top: 96%;
+    width: 100%;
+    height: auto;
+    transform: scaleY(-1);
+    opacity: 0.2;
+    filter: blur(1.5px);
+    mask-image: linear-gradient(0deg, #000 0%, transparent 32%);
+    -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 32%);
+    pointer-events: none;
   }
 
   .gh-tools { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
@@ -488,7 +492,7 @@ const lineup = {
     padding: 0 1.15rem 0 0.95rem;
     border-radius: 999px;
     border: 1px solid rgba(10, 60, 34, 0.14);
-    background: rgba(255, 255, 255, 0.88);
+    background: #fff;
     color: #12301f;
     font-size: 0.92rem;
     font-weight: 600;
@@ -497,7 +501,7 @@ const lineup = {
     box-shadow: 0 8px 22px -8px rgba(11, 42, 26, 0.3);
     transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
   }
-  .gh-play:hover, .gh.is-play .gh-play { background: #0b2a1a; color: #fff; }
+  .gh-play:hover, .gh.is-play .gh-play { background: var(--g); border-color: transparent; color: #fff; }
   .gh-play:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
   .gh-play svg { animation: ghDice 5s var(--ease-out) 3s infinite; }
   @keyframes ghDice { 0%, 82%, 100% { rotate: 0deg; } 87% { rotate: -16deg; } 92% { rotate: 13deg; } 96% { rotate: -5deg; } }
@@ -518,7 +522,6 @@ const lineup = {
     transition: opacity 0.4s ease, translate 0.4s var(--ease-out);
   }
   .gh.is-play .gh-hint { opacity: 1; translate: -50% 0; }
-  .gh-floor { transition: opacity 0.4s ease; }
   .gh.is-play .gh-tool__float { animation-play-state: paused; }
   .gh.is-play .gh-sky { z-index: 4; }
   .gh.is-play :is(.gh-tool, .gh-sky__tool) { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
@@ -526,9 +529,8 @@ const lineup = {
   .gh.is-play :is(.gh-tool, .gh-sky__tool) img { pointer-events: none; -webkit-user-drag: none; }
   .gh.is-return :is(.gh-tool, .gh-sky__tool) { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
   @media (max-width: 899px) {
-    /* The tiles may fly over the copy, so the floor light steps aside while playing */
+    /* The tiles may fly over the copy while playing */
     .gh.is-play .gh-stagewrap { position: relative; z-index: 4; pointer-events: none; }
-    .gh.is-play .gh-floor { opacity: 0; }
     .gh__inner { padding-bottom: 2.9rem; }
     /* The hint takes the badge's place while playing */
     .gh-badge { transition: opacity 0.3s ease; }
@@ -552,6 +554,7 @@ const lineup = {
     .gh__inner { padding-bottom: 3.3rem; }
     .gh-play { font-size: 0.86rem; padding: 0 1rem 0 0.8rem; bottom: 0.75rem; }
     .gh-products { left: 4%; width: 92%; }
+    .gh-floor { top: 69%; }
   }
 
   /* ---- Wide screens: copy on the left, products on the right, tiles across the hero ---- */
@@ -576,20 +579,22 @@ const lineup = {
       column-gap: clamp(1rem, 2vw, 2.25rem);
       text-align: left;
     }
-    .gh__copy { width: 100%; align-items: flex-start; grid-row: 1; grid-column: 1; }
+    /* The copy keeps to the light wall, above the floor */
+    .gh__inner { padding-bottom: clamp(4.5rem, 14svh, 9rem); }
+    .gh__copy { width: 100%; align-items: flex-start; grid-row: 1; grid-column: 1; padding-bottom: 4rem; }
     .gh-title { align-items: flex-start; font-size: clamp(2.7rem, 5.05vw, 4.55rem); }
     .gh-sub { max-width: 31rem; }
     .gh-actions { flex-flow: row wrap; gap: 0.75rem 1.75rem; }
     .gh-btn, .gh-link { white-space: nowrap; }
-    .gh-stagewrap { grid-row: 1; grid-column: 2; width: 100%; margin-top: 0; }
+    .gh-stagewrap { grid-row: 1; grid-column: 2; width: 100%; margin-top: 0; place-items: end center; }
     .gh-stage { width: min(100cqw, 200cqh); aspect-ratio: 2; }
     .gh-products { left: -4%; width: 104%; top: 0; }
-    .gh-floor { width: 200%; top: 74%; bottom: -40%; }
+    .gh-floor { top: 86%; }
   }
-  @media (min-width: 1700px) { .gh-products { left: -2%; width: 118%; } }
+  @media (min-width: 1700px) { .gh-products { left: -2%; width: 118%; } .gh-floor { top: 97%; } }
   /* Short laptops: tighter copy */
   @media (min-width: 900px) and (max-height: 820px) {
-    .gh__copy { padding-bottom: 2.75rem; }
+    .gh__copy { padding-bottom: 3.4rem; }
     .gh-title { margin-top: 0.8rem; font-size: clamp(2.7rem, min(5.05vw, 12.5svh), 4.55rem); }
     .gh-sub { margin-top: 0.85rem; }
     .gh-actions { margin-top: 1.25rem; }

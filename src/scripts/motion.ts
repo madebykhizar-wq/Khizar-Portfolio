@@ -91,7 +91,7 @@ function splitWords(el: HTMLElement, masked = true) {
 
 /* ------------------------------------------------------------------ */
 function initFades() {
-  const els = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="image"])');
+  const els = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="image"]):not(.is-in)');
   ScrollTrigger.batch(els, {
     start: START,
     once: true,
@@ -112,7 +112,7 @@ function initFades() {
 }
 
 function initImages() {
-  for (const el of gsap.utils.toArray<HTMLElement>('[data-reveal="image"]')) {
+  for (const el of gsap.utils.toArray<HTMLElement>('[data-reveal="image"]:not(.is-in)')) {
     const media = el.querySelector('[data-duo]') || el.querySelector('img, video');
     ScrollTrigger.create({
       trigger: el,
@@ -130,7 +130,7 @@ function initImages() {
 }
 
 function initRules() {
-  for (const el of gsap.utils.toArray<HTMLElement>('[data-rule]')) {
+  for (const el of gsap.utils.toArray<HTMLElement>('[data-rule]:not(.is-in)')) {
     ScrollTrigger.create({
       trigger: el, start: START, once: true,
       onEnter: () => gsap.to(el, { scaleX: 1, duration: 1.2, ease: 'expo.inOut', onComplete: () => { el.classList.add('is-in'); gsap.set(el, { clearProps: 'transform' }); } }),

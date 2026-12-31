@@ -59,7 +59,7 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
   let pad = solid();
   // Keep tiles clear of the round site buttons: above them on phones, between them on wide screens.
   const wide = W >= 900;
-  const left = wide ? 74 : 4, right = wide ? 88 : 4;
+  const left = wide ? 74 : 4, right = wide ? 172 : 4;
   const ground = () => (wide ? H - 6 : pad.t - 5);
 
   const step = (dt: number) => {
