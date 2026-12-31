@@ -242,13 +242,13 @@ const D = '/assets/reel';
     });
 
     big.addEventListener('click', () => {
-      openFull();
       const carry = resume;
       resume = false;
       wantSound = true;
       state = 'play';
       if (!load(best(), carry) && !carry) v.currentTime = 0;
       sync();
+      openFull(); // after play(): going full screen uses up the click that allows sound
       pause.focus({ preventScroll: true });
       track('reel_play', { event_category: 'Engagement', event_label: 'Home reel' });
     });
