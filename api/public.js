@@ -2,20 +2,23 @@
  * Single entry point for the public (unauthenticated) website endpoints.
  *
  * The Vercel Hobby plan allows at most 12 serverless functions per
- * deployment, so the contact form and the packaging brief tool share this
- * one function. vercel.json rewrites keep their public URLs unchanged:
+ * deployment, so the contact form, the packaging brief tool and the site
+ * assistant share this one function. vercel.json rewrites keep their public URLs unchanged:
  *   /api/contact            → /api/public?endpoint=contact
  *   /api/ai/packaging-brief → /api/public?endpoint=packaging-brief
+ *   /api/assistant          → /api/public?endpoint=assistant
  * The handlers themselves live in api/_handlers/ (underscore folders are
  * not deployed as separate functions).
  */
 import contact from './_handlers/contact.js';
 import packagingBrief from './_handlers/packaging-brief.js';
+import assistant from './_handlers/assistant.js';
 import { sendJson } from './_utils/auth.js';
 
 const HANDLERS = {
   contact,
   'packaging-brief': packagingBrief,
+  assistant,
 };
 
 function endpointFrom(req) {

@@ -24,7 +24,7 @@ const description =
 const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 ---
-<BaseLayout title={title} description={description} headerVariant="sky" schema={[webPage('/', title, description)]}>
+<BaseLayout title={title} description={description} headerVariant="sky" assistant schema={[webPage('/', title, description)]}>
   <HomeHero />
   <VideoReel />
 

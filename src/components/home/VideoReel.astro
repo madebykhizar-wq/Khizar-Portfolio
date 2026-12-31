@@ -3,22 +3,29 @@
  * The 30-second work reel under the home hero: 16:9 on wide screens, 9:16 on
  * phones, in public/assets/reel/. The poster is a normal lazy image; only the
  * file that fits the screen downloads, and only once the reel is near it.
- * Plays muted, pauses off screen, and has pause and sound buttons. Reduced
- * motion or data saver: nothing plays until the visitor presses play.
+ *
+ * It previews silently behind a large play button. Play starts it from the
+ * top with its own music and holds the site music (scripts/music); pausing,
+ * muting, reaching the end or scrolling past gives the site music back.
+ * Reduced motion or data saver: a still frame until the visitor presses play.
  */
 const D = '/assets/reel';
 ---
 <section class="vreel" aria-labelledby="vreel-title" data-vreel data-sab-hide>
   <h2 id="vreel-title" class="visually-hidden">Work reel 2026</h2>
-  <div class="vreel__stage">
+  <div class="vreel__stage" data-state="still">
     <picture>
       <source media="(max-width: 760px)" srcset={`${D}/reel-tall.webp`} width="720" height="1280" />
       <img src={`${D}/reel-wide.webp`} width="1280" height="720" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
     </picture>
-    <video muted loop playsinline preload="none" data-wide={`${D}/reel-wide.mp4`} data-tall={`${D}/reel-tall.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
+    <video muted loop playsinline preload="none" data-wide={`${D}/reel-wide-v2.mp4`} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
+    <button class="vreel__big" type="button" data-play hidden>
+      <span class="vreel__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor" /></svg></span>
+      <span class="vreel__t">Play the reel</span>
+    </button>
     <div class="vreel__ctl" hidden>
-      <button type="button" data-play>Play</button>
-      <button type="button" data-sound>Sound on</button>
+      <button type="button" data-pause>Pause</button>
+      <button type="button" data-sound>Sound off</button>
     </div>
   </div>
 </section>
@@ -29,41 +36,90 @@ const D = '/assets/reel';
   .vreel__stage img, .vreel__stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .vreel__stage video { opacity: 0; transition: opacity var(--dur-2); }
   .vreel__stage video.is-ready { opacity: 1; }
-  .vreel__ctl { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.4rem; }
-  .vreel__ctl[hidden] { display: none; }
-  .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border: 0; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); color: #fff; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+  .vreel__big { position: absolute; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: 0.85rem; color: #fff; }
+  .vreel__disc { display: grid; place-items: center; width: clamp(4.5rem, 3.8rem + 2.4vw, 6.25rem); aspect-ratio: 1; border-radius: 50%; background: var(--leaf); color: var(--forest); transition: transform var(--dur-2) var(--ease-out); }
+  .vreel__disc svg { transform: translateX(1px); }
+  .vreel__t { padding: 0.4rem 0.95rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); font-size: 0.9375rem; font-weight: 600; }
+  .vreel__big:hover .vreel__disc { transform: scale(1.07); }
+  .vreel__big:focus-visible { outline: 3px solid var(--leaf); outline-offset: -8px; border-radius: var(--radius-lg); }
+  /* Centred: the corners belong to the music button and the assistant */
+  .vreel__ctl { position: absolute; left: 50%; bottom: 0.75rem; translate: -50% 0; display: flex; gap: 0.4rem; }
+  .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
   .vreel__ctl button:hover { background: var(--leaf); color: var(--forest); }
   .vreel__ctl button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
   @media (max-width: 760px) { .vreel__stage { aspect-ratio: 9 / 16; } }
+  @media (prefers-reduced-motion: reduce) { .vreel__disc { transition: none; } }
 </style>
 
 <script>
+  import { holdMusic } from '../../scripts/music';
+  import { track } from '../../scripts/analytics';
+
+  /**
+   * preview: silent loop behind the play button (only while on screen)
+   * play:    from the top with sound (or muted by the visitor), once through
+   * still:   stopped; the play button resumes a reel paused part-way
+   */
+  type State = 'preview' | 'play' | 'still';
   const root = document.querySelector<HTMLElement>('[data-vreel]');
   if (root) {
+    const stage = root.querySelector<HTMLElement>('.vreel__stage')!;
     const v = root.querySelector('video')!;
     const ctl = root.querySelector<HTMLElement>('.vreel__ctl')!;
-    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
-    const soundBtn = root.querySelector<HTMLButtonElement>('[data-sound]')!;
+    const big = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const sound = root.querySelector<HTMLButtonElement>('[data-sound]')!;
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !saver;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!saver;
+    let state: State = calm ? 'still' : 'preview';
+    let resume = false; // paused part-way, so play carries on instead of restarting
     let near = false;
-    ctl.hidden = false;
+    let wantSound = true;
+
     const sync = () => {
-      if (wanted && near && !document.hidden) {
+      const run = state === 'play' ? !document.hidden : state === 'preview' && near && !document.hidden;
+      v.loop = state !== 'play';
+      v.muted = state !== 'play' || !wantSound;
+      holdMusic(state === 'play' && wantSound);
+      if (run) {
         if (!v.src) v.src = (matchMedia('(max-width: 760px)').matches ? v.dataset.tall : v.dataset.wide)!;
         // A refused autoplay (low power mode) leaves the poster and the play button.
-        v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') { wanted = false; label(); } });
+        v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') go('still'); });
       } else v.pause();
+      stage.dataset.state = state;
+      big.hidden = state === 'play';
+      ctl.hidden = state === 'still';
+      sound.hidden = state !== 'play';
+      sound.textContent = wantSound ? 'Sound off' : 'Sound on';
+      pause.setAttribute('aria-label', state === 'play' ? 'Pause the reel' : 'Pause the silent preview');
     };
-    const label = () => {
-      playBtn.textContent = wanted ? 'Pause' : 'Play';
-      soundBtn.textContent = v.muted ? 'Sound on' : 'Sound off';
-    };
+    const go = (s: State) => { state = s; sync(); };
+
+    big.addEventListener('click', () => {
+      if (!resume && v.src) v.currentTime = 0;
+      resume = false;
+      wantSound = true;
+      go('play');
+      pause.focus({ preventScroll: true });
+      track('reel_play', { event_category: 'Engagement', event_label: 'Home reel' });
+    });
+    pause.addEventListener('click', () => {
+      resume = state === 'play';
+      go('still');
+      big.focus({ preventScroll: true });
+    });
+    sound.addEventListener('click', () => { wantSound = !wantSound; sync(); });
     v.addEventListener('playing', () => v.classList.add('is-ready'));
-    playBtn.addEventListener('click', () => { wanted = !wanted; label(); sync(); });
-    soundBtn.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) wanted = true; label(); sync(); });
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(root.querySelector('.vreel__stage')!);
+    v.addEventListener('ended', () => { resume = false; go(calm ? 'still' : 'preview'); });
+    // The visitor turned the site music on while the reel had sound.
+    document.addEventListener('mbk:music-on', () => { if (state === 'play') { wantSound = false; sync(); } });
     document.addEventListener('visibilitychange', sync);
-    label();
+    new IntersectionObserver(([e]) => {
+      near = e.intersectionRatio >= 0.15;
+      // Scrolled past while it had the sound: stop, and the site music returns.
+      if (state === 'play' && e.intersectionRatio < 0.35) { resume = false; state = calm ? 'still' : 'preview'; }
+      sync();
+    }, { threshold: [0, 0.15, 0.35] }).observe(stage);
+    sync();
   }
 </script>

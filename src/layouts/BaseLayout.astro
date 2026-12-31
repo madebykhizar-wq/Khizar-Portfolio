@@ -14,6 +14,8 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import CookieConsent from '../components/layout/CookieConsent.astro';
 import StickyActionBar from '../components/layout/StickyActionBar.astro';
+import MusicButton from '../components/layout/MusicButton.astro';
+import Assistant from '../components/assistant/Assistant.astro';
 import { organization, person, website } from '../lib/schema';
 
 interface Props {
@@ -27,10 +29,12 @@ interface Props {
   bodyClass?: string;
   /** Mobile sticky 'Start a project' bar. Off on pages that are the destination (contact). */
   stickyBar?: boolean;
+  /** Hira, the assistant, bottom right. On for the home page. */
+  assistant?: boolean;
   /** Header visual style. 'sky' renders the floating white pill bar for the sky hero. */
   headerVariant?: 'default' | 'sky';
 }
-const { schema = [], bodyClass, stickyBar = true, headerVariant = 'sky', ...seo } = Astro.props;
+const { schema = [], bodyClass, stickyBar = true, assistant = false, headerVariant = 'sky', ...seo } = Astro.props;
 const fullSchema = [organization(), person(), website(), ...schema];
 ---
 <!doctype html>
@@ -80,6 +84,8 @@ const fullSchema = [organization(), person(), website(), ...schema];
     </main>
     <Footer />
     {stickyBar && <StickyActionBar />}
+    <MusicButton />
+    {assistant && <Assistant />}
     <CookieConsent />
     <script>
       import '../scripts/site';

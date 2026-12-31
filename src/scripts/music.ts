@@ -16,6 +16,10 @@
  *   remembered (localStorage 'mbk-music'), so a visitor who turned it off is
  *   never surprised again on the next page.
  * - Pauses while the tab is hidden.
+ * - holdMusic(true) silences it while something else plays sound (the work
+ *   reel); holdMusic(false) brings it back if the visitor had not turned it
+ *   off. Turning the music on during a hold fires 'mbk:music-on', so the
+ *   other player can stop.
  */
 const KEY = 'mbk-music';
 const TRACK_KEY = 'mbk-track';
@@ -58,6 +62,9 @@ let nextTime = 0;
 let step = 0;
 let timer = 0;
 let playing = false;
+let pref: State = 'on';
+let held = false;
+let render = () => {};
 
 function build() {
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -281,10 +288,11 @@ function tick() {
 }
 
 async function start(): Promise<boolean> {
+  if (held) return false;
   if (!ctx) build();
   // A blocked context never settles resume(), so give it a moment and move on.
   try { await Promise.race([ctx!.resume(), new Promise((r) => setTimeout(r, 300))]); } catch {}
-  if (ctx!.state !== 'running') return false;
+  if (held || ctx!.state !== 'running') return false;
   if (!playing) {
     playing = true;
     nextTime = ctx!.currentTime + 0.05;
@@ -312,6 +320,21 @@ function readTrack() {
   try { const n = parseInt(localStorage.getItem(TRACK_KEY) || '0', 10); return n >= 0 && n < TRACKS.length ? n : 0; } catch { return 0; }
 }
 
+/** Silence the music while another player has sound; the saved choice is untouched. */
+export function holdMusic(on: boolean) {
+  if (on === held) return;
+  held = on;
+  if (on) stop();
+  else if (pref === 'on' && !document.hidden) start().then(render);
+  render();
+}
+/** The visitor asked for the site music while it was held: that wins. */
+function takeOver() {
+  if (!held) return;
+  held = false;
+  document.dispatchEvent(new CustomEvent('mbk:music-on'));
+}
+
 /** Switch track on the next 16th, so the change is immediate but on the grid. */
 function setTrack(n: number) {
   track = ((n % TRACKS.length) + TRACKS.length) % TRACKS.length;
@@ -324,10 +347,10 @@ export function initMusic() {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-music-toggle]')];
   const nexts = [...document.querySelectorAll<HTMLButtonElement>('[data-music-next]')];
   const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-music-track]')];
-  let pref = readPref();
+  pref = readPref();
   track = readTrack();
   setTiming();
-  const render = () => {
+  render = () => {
     buttons.forEach((b) => {
       b.setAttribute('aria-pressed', String(playing));
       b.dataset.state = playing ? 'on' : 'off';
@@ -343,6 +366,7 @@ export function initMusic() {
   const choose = async (n: number) => {
     setTrack(n);
     pref = 'on';
+    takeOver();
     savePref(pref);
     if (!playing) await start();
     render();
@@ -361,7 +385,7 @@ export function initMusic() {
   async function onGesture(e: Event) {
     if (pref === 'off' || playing) { unlisten(); return; }
     if ((e.target as HTMLElement | null)?.closest?.('[data-music-toggle],[data-music-next],[data-music-track]')) return; // the button handles itself
-    if (trying) return;
+    if (trying || held) return;
     trying = true;
     const ok = await start();
     trying = false;
@@ -371,7 +395,7 @@ export function initMusic() {
   buttons.forEach((b) =>
     b.addEventListener('click', async () => {
       if (playing) { stop(); pref = 'off'; unlisten(); }
-      else { pref = 'on'; await start(); }
+      else { pref = 'on'; takeOver(); await start(); }
       savePref(pref);
       render();
     }),

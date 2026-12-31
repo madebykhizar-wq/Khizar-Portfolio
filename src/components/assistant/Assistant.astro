@@ -1,0 +1,114 @@
+---
+/**
+ * Hira, the site assistant: a small round button bottom right that opens a
+ * compact panel. It never opens by itself. She answers from
+ * lib/assistant/brain.js and guides a visitor through a short brief that ends
+ * in a prefilled WhatsApp message. When the server has an AI key, typed
+ * questions go to /api/assistant first (see api/_handlers/assistant.js).
+ */
+import Avatar from './Avatar.astro';
+---
+<div class="ai is-top" data-ai>
+  <button class="ai__btn" type="button" data-ai-open aria-haspopup="dialog" aria-expanded="false" aria-controls="ai-panel">
+    <span class="ai__face"><Avatar size={56} /></span>
+    <span class="ai__tip">Ask Hira</span>
+    <span class="visually-hidden">, MBK’s virtual assistant</span>
+  </button>
+
+  <section class="ai__panel" id="ai-panel" role="dialog" aria-labelledby="ai-title" data-ai-panel hidden>
+    <header class="ai__head">
+      <Avatar size={40} />
+      <div class="ai__who"><h2 id="ai-title">Hira</h2><p>MBK virtual assistant</p></div>
+      <button class="ai__lang" type="button" data-ai-lang lang="ur">اردو</button>
+      <button class="ai__x" type="button" data-ai-close aria-label="Close the assistant"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+    </header>
+    <div class="ai__log" data-ai-log role="log" aria-live="polite" tabindex="0" aria-label="Conversation" data-lenis-prevent></div>
+    <form class="ai__form" data-ai-form>
+      <label class="visually-hidden" for="ai-q">Your question</label>
+      <input id="ai-q" name="q" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" dir="auto" required />
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+    </form>
+    <p class="ai__note" data-ai-note></p>
+  </section>
+</div>
+
+<style is:global>
+  .ai { --edge: clamp(0.75rem, 2vw, 1.5rem); }
+  .ai__btn {
+    position: fixed; z-index: 95;
+    right: max(var(--edge), env(safe-area-inset-right));
+    bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + var(--dock-r, 0px));
+    border-radius: 50%;
+    transition: bottom var(--dur-2) var(--ease-out);
+  }
+  .ai__face { display: block; border-radius: 50%; border: 2px solid #fff; box-shadow: var(--shadow-lg); overflow: hidden; transition: transform var(--dur-2) var(--ease-out); }
+  .ai__tip {
+    position: absolute; right: calc(100% + 0.6rem); top: 50%; translate: 0 -50%;
+    padding: 0.45rem 0.85rem; border-radius: var(--radius-pill);
+    background: #fff; color: var(--black); box-shadow: var(--shadow-md); font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity var(--dur-2);
+  }
+  /* The label shows on the first screen, then only on hover or focus */
+  .ai.is-top .ai__tip, .ai__btn:hover .ai__tip, .ai__btn:focus-visible .ai__tip { opacity: 1; }
+  .ai__btn:hover .ai__face { transform: scale(1.06); }
+  .ai.is-open .ai__btn { visibility: hidden; }
+
+  .ai__panel {
+    position: fixed; z-index: 140;
+    right: max(var(--edge), env(safe-area-inset-right)); bottom: max(var(--edge), env(safe-area-inset-bottom));
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto;
+    width: 22rem; max-height: min(33rem, 100dvh - 7rem);
+    overflow: hidden; border-radius: var(--radius-lg);
+    background: #fff; color: var(--black);
+    border: 1px solid rgba(7, 21, 13, 0.1);
+    box-shadow: var(--shadow-lg);
+  }
+  .ai__head { display: flex; align-items: center; gap: 0.7rem; padding: 0.75rem 0.6rem 0.75rem 0.9rem; background: var(--forest); color: #fff; }
+  .ai__head svg { flex: none; }
+  .ai__who { flex: 1; min-width: 0; line-height: 1.3; }
+  .ai__who h2 { font-size: 1rem; font-weight: 650; }
+  .ai__who p { font-size: 0.75rem; color: #c3d5ca; }
+  .ai__lang, .ai__x { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 600; }
+  .ai__lang { padding-inline: 0.75rem; }
+  .ai__lang:hover, .ai__x:hover { background: rgba(255, 255, 255, 0.14); }
+  .ai__head :focus-visible { outline-color: var(--leaf); outline-offset: -2px; }
+
+  .ai__log { overflow-y: auto; overscroll-behavior: contain; padding: 1rem 0.9rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .ai__log:focus-visible { outline-offset: -3px; }
+  .ai__m { max-width: 88%; padding: 0.65rem 0.9rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: var(--sky-mist); font-size: 0.9375rem; line-height: 1.5; }
+  .ai__m--me { align-self: flex-end; border-radius: 1.1rem 1.1rem 0.3rem 1.1rem; background: var(--blue); color: #fff; }
+  .ai__m[lang='ur'], .ai__chips[lang='ur'] button, .ai__chips[lang='ur'] a, .ai__lang[lang='ur'], .ai__note[lang='ur'], .ai__form input[lang='ur'] { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Geeza Pro', Tahoma, sans-serif; line-height: 2; }
+  .ai__m--wait { display: flex; gap: 4px; padding-block: 1rem; }
+  .ai__m--wait i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: ai-dot 0.9s ease-in-out infinite alternate; }
+  .ai__m--wait i:nth-child(2) { animation-delay: 0.2s; }
+  .ai__m--wait i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes ai-dot { from { opacity: 0.25; } to { opacity: 1; } }
+  .ai__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ai__chips button, .ai__chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.2rem 0.95rem; border: 1px solid var(--blue); border-radius: var(--radius-pill); color: var(--blue-deep); font-size: 0.875rem; font-weight: 600; }
+  .ai__chips a.is-main { background: var(--blue); color: #fff; }
+  .ai__chips button:hover, .ai__chips a:hover { background: var(--blue-soft); }
+  .ai__chips a.is-main:hover { background: var(--blue-deep); }
+
+  .ai__form { display: flex; align-items: center; gap: 0.4rem; margin: 0 0.75rem; padding: 0.25rem 0.25rem 0.25rem 1rem; border: 1px solid rgba(7, 21, 13, 0.45); border-radius: var(--radius-pill); }
+  .ai__form:focus-within { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+  .ai__form input { flex: 1; min-width: 0; height: 2.75rem; border: 0; background: none; font-size: 1rem; outline: none; }
+  .ai__form input::placeholder { color: #56665d; opacity: 1; }
+  .ai__form button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--leaf); color: var(--forest); }
+  .ai__form button:hover { background: var(--blue); color: #fff; }
+  .ai__note { padding: 0.4rem 1rem 0.65rem; text-align: center; font-size: 0.75rem; color: #56665d; }
+
+  @media (max-width: 760px) {
+    .ai__btn svg { width: 50px; height: 50px; }
+    .ai__tip { display: none; }
+  }
+  @media (max-width: 480px) {
+    .ai__panel { left: 0.75rem; right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); width: auto; max-height: min(33rem, 100dvh - 6rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ai__btn, .ai__face { transition: none; } .ai__m--wait i { animation: none; } }
+  @media print { .ai { display: none; } }
+</style>
+
+<script>
+  import { initAssistant } from '../../scripts/assistant';
+  initAssistant();
+</script>

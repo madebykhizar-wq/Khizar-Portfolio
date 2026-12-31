@@ -198,6 +198,10 @@
     {
       "source": "/api/ai/packaging-brief",
       "destination": "/api/public?endpoint=packaging-brief"
+    },
+    {
+      "source": "/api/assistant",
+      "destination": "/api/public?endpoint=assistant"
     }
   ]
 }
