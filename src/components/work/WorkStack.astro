@@ -1,0 +1,164 @@
+---
+/**
+ * Work stack: one large square panel per project.
+ *
+ * Phones: panels run edge to edge and are sticky, so each project slides up
+ * over the one before it. Tablets (and desktops with reduced motion or no
+ * JS): a plain grid. Desktop: the row is pinned and scrolls sideways
+ * ([data-hscroll] in scripts/motion.ts) while panels grow into place.
+ *
+ * Panel art lives in src/assets/work-panels/<slug>.jpg: square, composed so
+ * that no logo or text is cut and the bottom-right corner is free for the
+ * pill. A project without one shows its whole cover on the dark ground; if
+ * that cover is too small for a panel, it is listed as a text link instead.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { Project } from '../../lib/projects';
+import { SERVICES } from '../../data/services';
+import { PACKAGING, PRODUCTS, productPath } from '../../data/packaging';
+import { SITE } from '../../data/site';
+
+interface Props {
+  projects: Project[];
+  label: string;
+  /** Show only the first n projects and end with a link to /work. */
+  limit?: number;
+}
+const { projects, label, limit } = Astro.props;
+
+const art = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work-panels/*.{jpg,png,webp}', { eager: true });
+const panelArt = (slug: string) => Object.entries(art).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === slug)?.[1].default;
+
+type Item = { slug: string; title: string; img?: ImageMetadata; cover?: Project['cover']; href?: string; external: boolean; tags: string[]; facts: string[] };
+const items: Item[] = projects.map((p) => {
+  const d = p.entry.data;
+  const isCase = d.caseStudy;
+  return {
+    slug: p.slug,
+    title: p.title,
+    img: panelArt(p.slug),
+    cover: p.cover.local || (p.cover.w ?? 0) >= 800 ? p.cover : undefined,
+    href: isCase ? `/work/${p.slug}` : p.behance,
+    external: !isCase,
+    tags: d.services.map((s) => SERVICES.find((x) => x.slug === s)?.navName).filter(Boolean).slice(0, 2) as string[],
+    facts: [d.sector, d.engagement?.startsWith('Concept') ? 'Concept' : '', p.year].filter(Boolean),
+  };
+});
+// Packaging ranges without a case study link into the packaging library.
+const range = (slug: string, title: string, href: string, facts: string[]): Item => ({ slug, title, img: panelArt(slug), href, external: false, tags: ['Packaging design'], facts });
+const jojo = PACKAGING.find((b) => b.id === 'jojo')!;
+items.push(
+  range('jojo', 'JOJO', '/work/packaging#jojo', ['Confectionery & snacks', `${jojo.products.length} packs`]),
+  range('opal-ember', 'Opal & Ember', productPath('opal-ember-serum'), ['Skincare']),
+  range('ar-cookware', 'AR Cookware', productPath('ar-gold-pressure-cooker'), ['Cookware']),
+);
+// Editorial order: packaging and identity take turns. Anything new goes last.
+const ORDER = ['aura-pantry', 'jojo', 'bioxy', 'solviva-essentials', 'opal-ember', 'minimal-mark', 'synvora', 'ar-cookware', 'logofolio-vol-1', 'hyundai-gujranwala', '40-social-media-posts'];
+const rank = (x: Item) => (ORDER.includes(x.slug) ? ORDER.indexOf(x.slug) : ORDER.length);
+items.sort((a, b) => rank(a) - rank(b));
+const panels = items.filter((x) => x.img || x.cover).slice(0, limit);
+const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
+---
+<div class="wk on-dark" data-hscroll data-sab-hide>
+  <div class="wk__view">
+    <ul role="list" class="wk__track" data-hscroll-track aria-label={label}>
+      {panels.map((x, i) => (
+        <li class="wk__panel">
+          <div class="wk__media" data-hscroll-grow>
+            {x.img
+              ? <Image src={x.img} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 62vh" format="webp" quality={80} loading={i === 0 ? 'eager' : 'lazy'} />
+              : <img class="wk__whole" src={x.cover!.local?.src ?? x.cover!.src} alt="" width={x.cover!.w} height={x.cover!.h} loading="lazy" decoding="async" />}
+            {x.href && <span class="wk__pill" aria-hidden="true">{x.external ? 'View on Behance' : 'View project'} <span class="wk__arr">↗</span></span>}
+          </div>
+          <div class="wk__cap">
+            <ul role="list" class="wk__tags">{x.tags.map((t) => <li>{t}</li>)}</ul>
+            <ul role="list" class="wk__facts">{x.facts.map((t) => <li>{t}</li>)}</ul>
+            <h3 class="wk__name">
+              {x.href
+                ? <a href={x.href} {...(x.external ? { target: '_blank', rel: 'noopener' } : {})}>{x.title}{x.external && <span class="visually-hidden"> (opens Behance in a new tab)</span>}</a>
+                : x.title}
+            </h3>
+          </div>
+        </li>
+      ))}
+      <li class="wk__end">
+        <p class="wk__big">{limit ? 'All work' : 'More work'}</p>
+        {limit
+          ? <p class="wk__note">Every project, plus the packaging library with {PRODUCTS.length} packs.</p>
+          : <p class="wk__note">Earlier and smaller projects are on Behance{small.length > 0 && <>, including {small.map((x, i) => <>{i > 0 && ', '}<a class="wk__link" href={x.href} target="_blank" rel="noopener">{x.title}<span class="visually-hidden"> (opens in a new tab)</span></a></>)}</>}.</p>}
+        {limit
+          ? <a class="btn" href="/work" data-cta="work_stack_all">See all <span class="arr arr--ne" aria-hidden="true">↗</span></a>
+          : <a class="btn" href={SITE.social.behance} target="_blank" rel="noopener">More work on Behance <span class="arr arr--ne" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>}
+      </li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .wk { background: var(--forest); color: var(--white); }
+  .wk__track { list-style: none; margin: 0; padding: 0; }
+  .wk__panel { position: relative; background: var(--forest); }
+  .wk__media { position: relative; aspect-ratio: 1; overflow: hidden; background: #0b1f17; }
+  .wk__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .wk__media .wk__whole { object-fit: contain; }
+  .wk__pill {
+    position: absolute; right: 1rem; bottom: 1rem;
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    min-height: 2.5rem; padding: 0 1.05rem;
+    border-radius: var(--radius-pill);
+    background: var(--black); color: var(--white);
+    font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em;
+    transition: background var(--dur-2), color var(--dur-2);
+  }
+  .wk__arr { transition: transform var(--dur-2) var(--ease-out); }
+  .wk__cap { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; padding: 1.35rem 1rem 1.75rem; text-align: center; }
+  .wk__tags, .wk__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+  .wk__tags { gap: 0.4rem; }
+  .wk__tags li { padding: 0.32rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.42); border-radius: var(--radius-pill); font-size: 0.8125rem; line-height: 1.3; }
+  .wk__facts { gap: 0.3rem 1rem; color: #c3d3c9; font-size: 0.875rem; }
+  .wk__facts li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .wk__facts li::before { content: ''; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--leaf); }
+  .wk__name { margin: 0; font-weight: 700; font-size: clamp(2.1rem, 9.6vw, 3rem); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+  .wk__name a { color: inherit; text-decoration: none; }
+  /* The whole panel is the link's hit area */
+  .wk__name a::after { content: ''; position: absolute; inset: 0; }
+  .wk__name a:focus-visible { outline: none; }
+  .wk__name a:focus-visible::after { outline: 3px solid var(--leaf); outline-offset: -3px; }
+  .wk__panel:hover .wk__pill, .wk__panel:focus-within .wk__pill { background: var(--leaf); color: var(--on-accent); }
+  .wk__panel:hover .wk__arr { transform: translate(2px, -2px); }
+
+  .wk__end { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; padding: 3.5rem 1.25rem; text-align: center; background: var(--white); color: var(--black); }
+  .wk__big { margin: 0; font-weight: 750; font-size: clamp(3.6rem, 18vw, 6rem); line-height: 0.92; letter-spacing: -0.06em; }
+  .wk__note { max-width: 34ch; color: var(--grey); }
+  .wk__link { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
+  .on-dark .wk__end .btn { background: var(--black); color: var(--white); }
+
+  /* Phones: sticky deck. Every panel has the same height, so the one on top
+     always covers the one below it. */
+  @media (max-width: 760px) {
+    .wk__panel { position: sticky; top: 0; min-height: calc(100vw + 12.75rem); }
+    .wk__panel + .wk__panel { box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.45); }
+  }
+
+  @media (min-width: 761px) {
+    .wk__view { padding: clamp(2rem, 4vw, 4rem) var(--gutter); }
+    .wk__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+    .wk__media { border-radius: var(--radius-md); }
+    .wk__name { font-size: clamp(2rem, 3.4vw, 3.1rem); }
+    .wk__end { border-radius: var(--radius-md); }
+  }
+  @media (min-width: 1024px) {
+    .wk__track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    :global(html.js-motion) .wk__view { height: 100vh; min-height: 34rem; overflow: clip; display: flex; align-items: center; padding: 0 var(--gutter); }
+    :global(html.js-motion) .wk__track { display: flex; gap: clamp(2rem, 4vw, 4.5rem); width: max-content; }
+    :global(html.js-motion) .wk__panel { flex: none; width: max(22rem, calc(100vh - 17.5rem)); }
+    :global(html.js-motion) .wk__media { transform-origin: 50% 100%; }
+    :global(html.js-motion) .wk__end { flex: none; width: min(60vw, 46rem); }
+    :global(html.js-motion) .wk__big { font-size: clamp(5rem, 9vw, 9rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wk__panel { position: relative; }
+    .wk__arr, .wk__pill { transition: none; }
+  }
+</style>

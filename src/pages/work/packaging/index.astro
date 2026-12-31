@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import WorkNav from '../../../components/work/WorkNav.astro';
+import CtaBand from '../../../components/ui/CtaBand.astro';
+import { PACKAGING, PRODUCTS, productImage, productPath } from '../../../data/packaging';
+import { breadcrumbs, webPage } from '../../../lib/schema';
+
+const title = 'Packaging Design Portfolio: Food, Snacks & Retail | Made By Khizar';
+const description = `${PRODUCTS.length} packs designed by Khizar Hayat for ${PACKAGING.length} brands: pouches, bags, jars, bottles, tins, cartons and retail display boxes.`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: 'Packaging', path: '/work/packaging' }];
+---
+<BaseLayout title={title} description={description} schema={[webPage('/work/packaging', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+  <div class="work-page">
+    <PageHero eyebrow={`Packaging — ${PRODUCTS.length} packs`} index="P" title="Packs that earn <em>their shelf space.</em>" crumbs={crumbs}>
+      <WorkNav current="/work/packaging" />
+    </PageHero>
+  </div>
+
+  <div class="container pk">
+    <nav class="pk__brands" aria-label="Brands">
+      <ul role="list">{PACKAGING.map((b) => <li><a class="link" href={`#${b.id}`}>{b.name}</a></li>)}</ul>
+    </nav>
+    {PACKAGING.map((b, bi) => (
+      <section class="pk__brand" id={b.id} aria-labelledby={`${b.id}-t`}>
+        <header class="pk__head">
+          <h2 class="h2" id={`${b.id}-t`}>{b.name}</h2>
+          <p>{b.line}{b.caseStudy && <> <a class="link" href={b.caseStudy}>Read the case study</a></>}</p>
+        </header>
+        <ul role="list" class="pk__grid">
+          {b.products.map((x, i) => (
+            <li class="pk__card">
+              <a href={productPath(x.slug)}>
+                <img src={productImage(x.slug, x.lead, 720)} srcset={`${productImage(x.slug, x.lead, 720)} 720w, ${productImage(x.slug, x.lead, 1344)} 1344w`} sizes="(max-width: 760px) 62vw, 32vw" width="720" height="405" alt="" loading={bi === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <span class="pk__name">{x.name}</span>
+                <span class="pk__fmt">{x.format}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .pk { padding-bottom: var(--section); }
+  .pk__brands ul { list-style: none; margin: 0; padding: 0 0 var(--s-5); display: flex; flex-wrap: wrap; gap: 0.35rem 1.35rem; border-bottom: 1px solid var(--rule); }
+  .pk__brands a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pk__brand { padding-top: clamp(2.5rem, 1.8rem + 3vw, 4.5rem); }
+  .pk__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem var(--s-6); margin-bottom: var(--s-5); }
+  .pk__head p { color: var(--muted); }
+  .pk__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+  .pk__card a { display: grid; gap: 0.15rem; color: inherit; text-decoration: none; }
+  .pk__card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); background: var(--grey-light); margin-bottom: 0.55rem; transition: opacity var(--dur-2); }
+  .pk__name { font-weight: 650; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); letter-spacing: -0.02em; line-height: 1.2; }
+  .pk__fmt { color: var(--muted); font-size: var(--fs-small); line-height: 1.35; }
+  .pk__card a:hover .pk__name { color: var(--blue); }
+  .pk__card a:hover img { opacity: 0.88; }
+  @media (min-width: 900px) { .pk__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--col-gap); } .pk__card img { border-radius: var(--radius-md); } }
+</style>

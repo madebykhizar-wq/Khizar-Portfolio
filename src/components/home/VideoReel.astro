@@ -1,0 +1,69 @@
+---
+/**
+ * The 30-second work reel under the home hero: 16:9 on wide screens, 9:16 on
+ * phones, in public/assets/reel/. The poster is a normal lazy image; only the
+ * file that fits the screen downloads, and only once the reel is near it.
+ * Plays muted, pauses off screen, and has pause and sound buttons. Reduced
+ * motion or data saver: nothing plays until the visitor presses play.
+ */
+const D = '/assets/reel';
+---
+<section class="vreel" aria-labelledby="vreel-title" data-vreel data-sab-hide>
+  <h2 id="vreel-title" class="visually-hidden">Work reel 2026</h2>
+  <div class="vreel__stage">
+    <picture>
+      <source media="(max-width: 760px)" srcset={`${D}/reel-tall.webp`} width="720" height="1280" />
+      <img src={`${D}/reel-wide.webp`} width="1280" height="720" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
+    </picture>
+    <video muted loop playsinline preload="none" data-wide={`${D}/reel-wide.mp4`} data-tall={`${D}/reel-tall.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
+    <div class="vreel__ctl" hidden>
+      <button type="button" data-play>Play</button>
+      <button type="button" data-sound>Sound on</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vreel { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0; }
+  .vreel__stage { position: relative; width: min(100% - 2 * var(--gutter), 84rem); margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: var(--forest); }
+  .vreel__stage img, .vreel__stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vreel__stage video { opacity: 0; transition: opacity var(--dur-2); }
+  .vreel__stage video.is-ready { opacity: 1; }
+  .vreel__ctl { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.4rem; }
+  .vreel__ctl[hidden] { display: none; }
+  .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border: 0; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); color: #fff; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+  .vreel__ctl button:hover { background: var(--leaf); color: var(--forest); }
+  .vreel__ctl button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+  @media (max-width: 760px) { .vreel__stage { aspect-ratio: 9 / 16; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-vreel]');
+  if (root) {
+    const v = root.querySelector('video')!;
+    const ctl = root.querySelector<HTMLElement>('.vreel__ctl')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const soundBtn = root.querySelector<HTMLButtonElement>('[data-sound]')!;
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !saver;
+    let near = false;
+    ctl.hidden = false;
+    const sync = () => {
+      if (wanted && near && !document.hidden) {
+        if (!v.src) v.src = (matchMedia('(max-width: 760px)').matches ? v.dataset.tall : v.dataset.wide)!;
+        // A refused autoplay (low power mode) leaves the poster and the play button.
+        v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') { wanted = false; label(); } });
+      } else v.pause();
+    };
+    const label = () => {
+      playBtn.textContent = wanted ? 'Pause' : 'Play';
+      soundBtn.textContent = v.muted ? 'Sound on' : 'Sound off';
+    };
+    v.addEventListener('playing', () => v.classList.add('is-ready'));
+    playBtn.addEventListener('click', () => { wanted = !wanted; label(); sync(); });
+    soundBtn.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) wanted = true; label(); sync(); });
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(root.querySelector('.vreel__stage')!);
+    document.addEventListener('visibilitychange', sync);
+    label();
+  }
+</script>

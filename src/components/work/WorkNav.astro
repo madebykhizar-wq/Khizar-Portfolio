@@ -1,0 +1,28 @@
+---
+/** Browse-by-type links under the /work and /work/packaging heroes. */
+import { PRODUCTS } from '../../data/packaging';
+interface Props { current?: string }
+const { current = '/work' } = Astro.props;
+const links = [
+  ['/work', 'Projects'],
+  ['/work/packaging', 'Packaging', PRODUCTS.length],
+  ['/portfolio#brand-identity', 'Brand identity'],
+  ['/portfolio#logos', 'Logos'],
+  ['/portfolio#fashion', 'Fashion'],
+  ['/portfolio#social-media', 'Social media'],
+] as const;
+---
+<nav class="wnav" aria-label="Browse work by type">
+  <ul role="list">
+    {links.map(([href, label, n]) => (
+      <li><a href={href} aria-current={href === current ? 'page' : undefined}>{label}{n && <span class="wnav__n">{n}</span>}</a></li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .wnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .wnav a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 1.05rem; border-radius: var(--radius-pill); border: 1px solid var(--rule-strong); background: var(--white); color: var(--black); font-size: 0.9375rem; font-weight: 550; transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1); }
+  .wnav a:hover { border-color: var(--blue); color: var(--blue); }
+  .wnav a[aria-current] { background: var(--black); border-color: var(--black); color: var(--white); }
+  .wnav__n { font-size: 0.8125rem; font-weight: 500; opacity: 0.7; }
+</style>

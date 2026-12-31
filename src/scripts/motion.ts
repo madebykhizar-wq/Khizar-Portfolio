@@ -11,6 +11,7 @@
  *   [data-scrub-words]       paragraph: each word goes 0.78 → 1 opacity with scroll (stays AA)
  *   [data-rotator]           stacked words cycle through a mask (hero "we make ___")
  *   [data-hscroll]           desktop: pinned section whose track scrolls sideways
+ *   [data-hscroll-grow]      inside such a track: scales up as it comes in
  *   [data-preview]           list with a cursor-following image preview (fine pointers)
  *
  * Hidden start states exist only under html.js-motion (set inline in <head>,
@@ -198,10 +199,24 @@ function initHScroll() {
         const cs = getComputedStyle(vp);
         return Math.max(0, track.scrollWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) - vp.clientWidth);
       };
-      gsap.to(track, {
+      const slide = gsap.to(track, {
         x: () => -dist(),
         ease: 'none',
         scrollTrigger: { trigger: sec, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+      });
+      // Panels grow from their base as they travel in from the right.
+      for (const el of track.querySelectorAll<HTMLElement>('[data-hscroll-grow]')) {
+        if (el.getBoundingClientRect().left < window.innerWidth * 0.6) continue;
+        gsap.fromTo(el, { scale: 0.62 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, containerAnimation: slide, start: 'left right', end: 'center 62%', scrub: true } });
+      }
+      // Keyboard focus on an item that is off to the side scrolls it into view.
+      track.addEventListener('focusin', (e) => {
+        const item = (e.target as HTMLElement).closest<HTMLElement>('[data-hscroll-track] > *');
+        const st = slide.scrollTrigger;
+        if (!item || !st || !(e.target as HTMLElement).matches(':focus-visible')) return;
+        const x = item.offsetLeft - track.offsetLeft - (vp.clientWidth - item.offsetWidth) / 2;
+        const y = st.start + Math.min(Math.max(x, 0), dist());
+        lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y);
       });
     }
   });

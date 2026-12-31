@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
-import WorkIndex from '../../components/work/WorkIndex.astro';
-import WorkShowcase from '../../components/work/WorkShowcase.astro';
+import WorkStack from '../../components/work/WorkStack.astro';
+import WorkNav from '../../components/work/WorkNav.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import PortfolioBand from '../../components/work/PortfolioBand.astro';
 import { getProjects } from '../../lib/projects';
-import { SITE } from '../../data/site';
 import { breadcrumbs, webPage } from '../../lib/schema';
 
 const title = 'Work — Brand Identity, Packaging & Campaign Case Studies | Made By Khizar';
@@ -18,28 +17,18 @@ const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 ---
 <BaseLayout title={title} description={description} schema={[webPage('/work', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
-  <PageHero eyebrow={`Selected work — ${all.length} projects`} index="W" title="Work that had to hold up <em>off the screen.</em>" intro="Packaging systems, identities, guidelines, logo design and campaign creative. Every project here is real; where details are limited, we say so rather than fill the gaps." crumbs={crumbs} />
-
-  <div class="section section--flush-top">
-    <div class="container">
-      <WorkShowcase projects={ordered} id="work-showcase" heading="Featured work" />
-    </div>
+  <div class="work-page">
+    <PageHero eyebrow="Selected work" index="W" title="Work that had to hold up <em>off the screen.</em>" crumbs={crumbs}>
+      <WorkNav />
+    </PageHero>
   </div>
 
-  <section class="section section--flush-top" aria-labelledby="index-title">
-    <div class="container">
-      <WorkIndex projects={ordered} filters views />
-      <div class="wmore">
-        <a class="btn btn--ghost" href={SITE.social.behance} target="_blank" rel="noopener">More work on Behance <span class="arr arr--ne" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-      </div>
-    </div>
+  <section aria-labelledby="work-title">
+    <h2 class="visually-hidden" id="work-title">Projects</h2>
+    <WorkStack projects={ordered} label="Projects" />
   </section>
 
   <PortfolioBand cta="work_portfolio" />
 
   <CtaBand />
 </BaseLayout>
-
-<style>
-  .wmore { margin-top: var(--s-6); }
-</style>

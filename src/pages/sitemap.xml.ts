@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
 import { SERVICES } from '../data/services';
 import { INDUSTRIES } from '../data/industries';
+import { PRODUCTS, productPath } from '../data/packaging';
 
-const STATIC = ['/', '/services', '/industries', '/work', '/portfolio', '/about', '/insights', '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy'];
+const STATIC = ['/', '/services', '/industries', '/work', '/work/packaging', '/portfolio', '/about', '/insights', '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy'];
 
 export const GET: APIRoute = async () => {
   const work = (await getCollection('work')).filter((w) => w.data.caseStudy);
@@ -14,6 +15,7 @@ export const GET: APIRoute = async () => {
     ...SERVICES.map((s) => ({ loc: `/services/${s.slug}` })),
     ...INDUSTRIES.map((i) => ({ loc: `/industries/${i.slug}` })),
     ...work.map((w) => ({ loc: `/work/${w.id}` })),
+    ...PRODUCTS.map((x) => ({ loc: productPath(x.product.slug) })),
     ...insights.map((i) => ({ loc: `/insights/${i.id}`, lastmod: (i.data.updated ?? i.data.published).toISOString().slice(0, 10) })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

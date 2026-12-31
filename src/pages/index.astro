@@ -2,10 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHeroGreen.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
-import WorkShowcase from '../components/work/WorkShowcase.astro';
-import WorkIndex from '../components/work/WorkIndex.astro';
+import WorkStack from '../components/work/WorkStack.astro';
 import Statement from '../components/home/Statement.astro';
-import WorkReel from '../components/home/WorkReel.astro';
+import VideoReel from '../components/home/VideoReel.astro';
 import Ticker from '../components/home/Ticker.astro';
 import DivisionGrid from '../components/home/DivisionGrid.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
@@ -27,16 +26,13 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 ---
 <BaseLayout title={title} description={description} headerVariant="sky" schema={[webPage('/', title, description)]}>
   <HomeHero />
-  <WorkReel />
+  <VideoReel />
 
   <section class="section" aria-labelledby="work-title">
     <div class="container">
       <SectionHead index="01" slug="Selected work" note={`${all.length} projects`} title="Work that had to perform <em>in the real world.</em>" id="work-title" intro="Identity systems, packaging and campaign creative for businesses that sell on shelves, in showrooms and online." />
-      <WorkShowcase projects={ordered} id="home-showcase" heading="Featured work" headingLevel="h3" />
-      <div class="home-index">
-        <WorkIndex projects={ordered} headingId="home-index" headingLevel="h3" action={{ href: '/work', label: 'All work' }} />
-      </div>
     </div>
+    <WorkStack projects={ordered} label="Selected projects" limit={6} />
   </section>
 
   <PackagingShelf />
@@ -69,7 +65,3 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 
   <StartRouter label="06 · Start" ctaPrefix="home_router" />
 </BaseLayout>
-
-<style>
-  .home-index { margin-top: clamp(2.25rem, 1.8rem + 2.2vw, 4rem); }
-</style>
