@@ -176,7 +176,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__corners a:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
 
   .wk__end { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 4rem 1.25rem; text-align: center; background: var(--white); color: var(--black); }
-  .wk__big { font-family: var(--font-display); position: relative; margin: 0; font-weight: 700; font-size: clamp(3rem, 15vw, 8.5rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+  .wk__big { font-family: var(--font-display); position: relative; margin: 0; font-weight: 700; font-size: clamp(2.6rem, 13vw, 8rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
   .wk__tagpill { position: absolute; padding: 0.42em 1em; border: 1px solid currentColor; border-radius: 99px; background: var(--white); font-size: clamp(0.72rem, 1.15vw, 1.15rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; white-space: nowrap; }
   .wk__tagpill:nth-of-type(1) { left: 47%; top: -14%; rotate: -11deg; }
   .wk__tagpill:nth-of-type(2) { left: 9%; top: 56%; rotate: 12deg; }
@@ -221,7 +221,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     :global(html.js-motion) .wk__cap { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: clamp(0.5rem, 1.6vh, 1.1rem) 1rem; padding: clamp(0.7rem, 1.9vh, 1.2rem) 1rem 0; transform-origin: 0 0; }
     :global(html.js-motion) .wk__name { grid-column: 1 / -1; font-size: clamp(1.9rem, min(3.4vw, 6.4vh), 3.6rem); }
     :global(html.js-motion) .wk__end { width: 100vw; }
-    :global(html.js-motion) .wk__big { font-size: min(14.5vw, 38vh); }
+    :global(html.js-motion) .wk__big { font-size: min(12.4vw, 33vh); }
     /* Until the strip has been placed */
     :global(html.js-motion) .wk:not(.is-set) .wk__panel, :global(html.js-motion) .wk:not(.is-set) .wk__end { visibility: hidden; }
   }
