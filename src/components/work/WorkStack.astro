@@ -100,7 +100,6 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
                 </picture>
               )
               : <img class="wk__whole" src={x.cover!.local?.src ?? x.cover!.src} alt="" width={x.cover!.w} height={x.cover!.h} loading="lazy" decoding="async" />}
-            {x.href && <span class="wk__pill" aria-hidden="true">{x.external ? 'View on Behance' : 'View project'} <span class="wk__arr">↗</span></span>}
           </div>
           <div class="wk__cap" data-g-cap>
             <ul role="list" class="wk__tags">{x.tags.map((t) => <li>{t}</li>)}</ul>
@@ -111,6 +110,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
                 : x.title}
             </h3>
           </div>
+          {x.href && <span class="wk__pill" aria-hidden="true">{x.external ? 'View on Behance' : 'View project'} <span class="wk__arr">↗</span></span>}
         </li>
       ))}
       <li class="wk__end" data-g-end>
@@ -137,12 +137,13 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__media picture { display: contents; }
   .wk__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .wk__media .wk__whole { object-fit: contain; }
+  /* Under the name, so the cover stays whole; in the moving strip it sits in
+     the corner of the picture. The panel's link lies over it. */
   .wk__pill {
-    position: absolute; right: 1rem; bottom: 1rem;
-    display: inline-flex; align-items: center; gap: 0.45rem;
+    display: flex; align-items: center; gap: 0.45rem; width: max-content; margin: -0.5rem auto 1.75rem;
     min-height: 2.5rem; padding: 0 1.05rem;
     border-radius: var(--radius-pill);
-    background: var(--black); color: var(--white);
+    background: var(--leaf); color: var(--on-accent); pointer-events: none;
     font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em;
     transition: background var(--dur-2), color var(--dur-2);
   }
@@ -189,7 +190,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   /* Phones: sticky deck. Every panel has the same height, so the one on top
      always covers the one below it. */
   @media (max-width: 760px) {
-    .wk__panel { position: sticky; top: 0; min-height: calc(100vw + 12.75rem); }
+    .wk__panel { position: sticky; top: 0; min-height: calc(100vw + 15.5rem); }
     .wk__panel + .wk__panel { box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.45); }
   }
 
@@ -227,7 +228,8 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     :global(html.js-motion) .wk__panel--side .wk__media { width: var(--h); margin-left: auto; }
     :global(html.js-motion) .wk__panel--side .wk__cap { width: calc(100% - var(--h)); max-width: none; padding: 0 1.5rem 1.6rem; background: none; }
     :global(html.js-motion) .wk__panel--side .wk__name { flex: 0 0 100%; }
-    :global(html.js-motion) .wk__pill { right: 1.25rem; bottom: 1.25rem; }
+    :global(html.js-motion) .wk__pill { position: absolute; right: 1.25rem; bottom: 1.25rem; margin: 0; }
+    :global(html.js-motion) .wk__panel:not(:hover, :focus-within) .wk__pill { background: var(--black); color: var(--white); }
     :global(html.js-motion) .wk__end { width: 100vw; }
     :global(html.js-motion) .wk__big { font-size: min(13.8vw, 36vh); }
     /* Until the strip has been placed */

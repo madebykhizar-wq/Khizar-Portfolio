@@ -3,8 +3,7 @@
  * Home hero: the headline and actions beside the packaging line-up.
  * - Moving background: drifting grid, slow green glows and a cursor light.
  * - The last word of the headline changes every few seconds: its letters
- *   dissolve upwards one after another as the next word's come in, passing
- *   through the brand green on the way. The page source and screen
+ *   dissolve upwards one after another as the next word's come in. The page source and screen
  *   readers keep the first word.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
@@ -232,7 +231,6 @@ const lineup = {
   }
   .gh-title__row { display: block; white-space: nowrap; }
   .gh-title em { font-style: normal; color: var(--kw); }
-  /* The changing word: one line tall window, so words roll in and out of it */
   /* The changing word. Its box glides to the width of the next one. */
   .gh-word { position: relative; display: inline-block; text-align: left; white-space: nowrap; transition: width 0.6s cubic-bezier(0.3, 0, 0.1, 1); }
   .gh-word :global(span.is-in) { position: absolute; left: 0; top: 0; }
@@ -321,18 +319,36 @@ const lineup = {
     height: auto;
     filter: drop-shadow(0 1.6cqw 1.8cqw rgba(9, 40, 24, 0.3));
   }
+  /* ---- One column: headline centred in the free space, buttons and
+     line-up at the bottom ---- */
+  @media (max-width: 899px) {
+    .gh__inner { grid-template-rows: minmax(0, 1fr) auto; }
+    .gh__copy { height: 100%; }
+    .gh-badge { margin-top: auto; }
+    .gh-sub { margin-bottom: auto; }
+    .gh-actions { flex-direction: row; gap: 1.5rem; }
+    .gh-btn, .gh-link { white-space: nowrap; }
+    .gh-stagewrap { height: auto; aspect-ratio: 2.2; max-height: 38svh; }
+    .gh-stage { width: min(100cqw, 220cqh); aspect-ratio: 2.2; }
+    .gh-products { top: 0; }
+  }
   /* ---- Phones ---- */
   @media (max-width: 600px) {
     .gh { padding-top: calc(var(--header-h) + clamp(0.6rem, 2svh, 1.5rem)); padding-bottom: clamp(0.8rem, 2.4svh, 1.5rem); }
     .gh-badge { font-size: clamp(0.66rem, 3vw, 0.78rem); padding: 0.36rem 0.8rem 0.36rem 0.65rem; gap: 0.45rem; }
     .gh-title { margin-top: clamp(0.6rem, 1.8svh, 1.2rem); font-size: clamp(1.9rem, 10.8vw, 4rem); }
     .gh-sub { margin-top: clamp(1.1rem, 3.2svh, 1.75rem); font-size: min(0.98rem, 3.9cqi); line-height: 1.5; }
-    .gh-actions { margin-top: clamp(1.2rem, 3.6svh, 1.9rem); gap: clamp(0.25rem, 1svh, 0.9rem); }
-    .gh-btn { min-height: clamp(2.6rem, 6svh, 3.2rem); padding: 0 1.5rem; font-size: 0.96rem; }
-    .gh-link { min-height: 2rem; font-size: 0.88rem; }
-    .gh-stagewrap { width: 100%; margin-top: clamp(0.4rem, 1.4svh, 1.25rem); }
-    .gh-stage { width: min(100cqw, 176cqh); aspect-ratio: 1.76; }
+    .gh-actions { margin-top: clamp(1.2rem, 3.6svh, 1.9rem); gap: 4cqi; }
+    .gh-btn { min-height: 3rem; padding: 0 4cqi; gap: 0.5rem; font-size: min(0.96rem, 3.8cqi); }
+    .gh-link { min-height: 2.75rem; font-size: min(0.9rem, 3.5cqi); }
+    .gh-stagewrap { width: 100%; margin-top: clamp(1.1rem, 3.4svh, 2rem); aspect-ratio: 2.12; }
+    .gh-stage { width: min(100cqw, 212cqh); aspect-ratio: 2.12; }
     .gh-products { left: 4%; width: 92%; }
+  }
+  @media (max-width: 349px) {
+    .gh-actions { flex-direction: column; gap: 0.2rem; }
+    .gh-btn { font-size: 0.9rem; padding: 0 1.4rem; }
+    .gh-link { min-height: 2.25rem; font-size: 0.85rem; }
   }
 
   /* ---- Wide screens: copy on the left, products on the right ---- */
@@ -370,6 +386,9 @@ const lineup = {
     .gh-products { transform: none !important; }
     .gh__cursor { display: none; }
   }
+  /* The corner buttons (music, assistant) stay away while the hero is on screen */
+  :global(.mus), :global(.ai__btn) { transition: opacity 0.35s ease, visibility 0.35s, translate var(--dur-2) var(--ease-out); }
+  :global(:root:has([data-gh]:not(.is-past)) :is(.mus, .ai__btn)) { opacity: 0; visibility: hidden; }
 </style>
 
 <script>
@@ -397,6 +416,9 @@ const lineup = {
     // Pause every animation while the hero is out of view.
     new IntersectionObserver(([e]) => hero.classList.toggle('is-off', !e.isIntersecting), { rootMargin: '80px' }).observe(hero);
 
+    // Bring the corner buttons in once most of the hero has scrolled away.
+    new IntersectionObserver(([e]) => hero.classList.toggle('is-past', !e.isIntersecting), { rootMargin: '-35% 0px 0px 0px' }).observe(hero);
+
     // The last word dissolves into the next one, letter by letter.
     const word = hero.querySelector<HTMLElement>('[data-words]');
     const words = word?.dataset.words?.split('|') ?? [];
@@ -406,8 +428,6 @@ const lineup = {
       const em = (el: HTMLElement) => `${(el.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize)).toFixed(3)}em`;
       const away = (y: string) => ({ opacity: 0, filter: 'blur(0.14em)', transform: `translateY(${y})` });
       const rest = { opacity: 1, filter: 'blur(0)', transform: 'none' };
-      const green = '#0f9a54';
-      const grey = getComputedStyle(word).color;
       const letters = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions, wait = 0) =>
         [...el.children].map((c, i) => c.animate(frames, { ...opts, delay: wait + i * step, fill: 'both' }));
       window.setInterval(() => {
@@ -424,10 +444,8 @@ const lineup = {
         word.style.transitionDelay = parseFloat(to) < parseFloat(word.style.width) ? '580ms' : '0ms';
         void word.offsetWidth;
         word.style.width = to; // in em, so it follows the headline size
-        letters(old, [{ ...rest, color: grey }, { color: green, offset: 0.4 }, { ...away('-0.42em'), color: green }], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
-        letters(next, [away('0.42em'), rest], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }, 320);
-        // Each letter lands green, then settles to grey.
-        const last = letters(next, [{ color: green }, { color: green, offset: 0.4 }, { color: grey }], { duration: 1250, easing: 'ease-in-out' }, 320).pop()!;
+        letters(old, [rest, away('-0.42em')], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
+        const last = letters(next, [away('0.42em'), rest], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }, 320).pop()!;
         last.finished.catch(() => {}).then(() => {
           old.remove();
           next.classList.remove('is-in');
