@@ -60,6 +60,7 @@ const hasArt = Astro.slots.has('art');
   .phero__title { max-width: 15ch; }
   /* Optional illustration beside the headline (wide screens only) */
   .phero__wrap { position: relative; }
+  @media (min-width: 1100px) { .phero__wrap .phero__title { max-width: min(15ch, 54%); } }
   .phero__art {
     position: absolute; right: var(--gutter); top: clamp(4rem, 3rem + 3vw, 6.5rem);
     width: min(40vw, 34rem);

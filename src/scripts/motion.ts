@@ -11,7 +11,7 @@
  *   [data-scrub-words]       paragraph: each word goes 0.78 → 1 opacity with scroll (stays AA)
  *   [data-rotator]           stacked words cycle through a mask (hero "we make ___")
  *   [data-hscroll]           desktop: pinned section whose track scrolls sideways
- *   [data-hscroll-grow]      inside such a track: scales up as it comes in
+ *   [data-gallery]           desktop: pinned work strip, panels grow as they travel left
  *   [data-preview]           list with a cursor-following image preview (fine pointers)
  *
  * Hidden start states exist only under html.js-motion (set inline in <head>,
@@ -216,11 +216,6 @@ function initHScroll() {
         ease: 'none',
         scrollTrigger: { trigger: sec, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
       });
-      // Panels grow from their base as they travel in from the right.
-      for (const el of track.querySelectorAll<HTMLElement>('[data-hscroll-grow]')) {
-        if (el.getBoundingClientRect().left < window.innerWidth * 0.6) continue;
-        gsap.fromTo(el, { scale: 0.62 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, containerAnimation: slide, start: 'left right', end: 'center 62%', scrub: true } });
-      }
       // Keyboard focus on an item that is off to the side scrolls it into view.
       track.addEventListener('focusin', (e) => {
         const item = (e.target as HTMLElement).closest<HTMLElement>('[data-hscroll-track] > *');
@@ -231,6 +226,84 @@ function initHScroll() {
         lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y);
       });
     }
+  });
+}
+
+/**
+ * Work gallery. The strip moves one panel width per step. During a step the
+ * panel leaving on the left stays full size, the next one grows from SMALL to
+ * 1 and rises to the top, and the ones after it wait small and low, so every
+ * panel always touches its neighbours.
+ */
+function initGallery() {
+  const SMALL = 0.36;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    const undo: (() => void)[] = [];
+    for (const sec of gsap.utils.toArray<HTMLElement>('[data-gallery]')) {
+      const view = sec.firstElementChild as HTMLElement;
+      const intro = sec.querySelector<HTMLElement>('[data-g-intro]');
+      const end = sec.querySelector<HTMLElement>('[data-g-end]');
+      const panels = [...sec.querySelectorAll<HTMLElement>('[data-g-panel]')].map((el) => ({
+        el, media: el.querySelector<HTMLElement>('[data-g-media]')!, cap: el.querySelector<HTMLElement>('[data-g-cap]')!, w: 0,
+      }));
+      if (!panels.length || !end) continue;
+      const pills = end.querySelectorAll('[data-g-pill]');
+      let lead = 0, vw = 0, vh = 0, h = 0, total = 0, starts: number[] = [];
+      const measure = () => {
+        lead = intro?.offsetWidth ?? 0;
+        vw = view.clientWidth;
+        vh = view.clientHeight;
+        h = panels[0].media.offsetHeight;
+        total = lead;
+        starts = panels.map((p) => { p.w = p.el.offsetWidth; const s = total; total += p.w; return s; });
+      };
+      const pos = { d: 0 };
+      const pop = gsap.fromTo(pills, { scale: 0 }, { scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.12, paused: true });
+      const draw = () => {
+        const d = pos.d * total;
+        const low = vh * 0.86 - h * SMALL; // top of a waiting panel
+        let x = -d;
+        if (intro) gsap.set(intro, { x });
+        x += lead;
+        panels.forEach((p, i) => {
+          // 0 while waiting, 1 when its left edge reaches the left of the screen
+          const from = i ? starts[i - 1] : 0;
+          const f = i || lead ? gsap.utils.clamp(0, 1, (d - from) / (starts[i] - from)) : 1;
+          const s = SMALL + (1 - SMALL) * f;
+          gsap.set(p.el, { x });
+          gsap.set(p.media, { y: (i ? low : vh * 0.16) * (1 - f), scale: s });
+          gsap.set(p.cap, { scale: s, opacity: gsap.utils.clamp(0, 1, (f - 0.8) / 0.18) });
+          x += p.w * s;
+        });
+        gsap.set(end, { x });
+        pop[x < vw * 0.45 ? 'play' : 'reverse']();
+      };
+      measure();
+      const move = gsap.to(pos, {
+        d: 1, ease: 'none', onUpdate: draw,
+        scrollTrigger: { trigger: sec, start: 'top top', end: () => { measure(); return `+=${total}`; }, pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: () => { measure(); draw(); } },
+      });
+      draw();
+      sec.classList.add('is-set');
+      // Keyboard focus on a link that is off to the side brings its panel in.
+      const focus = (e: FocusEvent) => {
+        const st = move.scrollTrigger;
+        const t = e.target as HTMLElement;
+        if (!st || !t.matches(':focus-visible')) return;
+        const i = panels.findIndex((p) => p.el.contains(t));
+        const y = st.start + (i >= 0 ? starts[i] : end.contains(t) ? total : 0);
+        view.scrollLeft = 0;
+        lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y);
+      };
+      sec.addEventListener('focusin', focus);
+      undo.push(() => {
+        sec.removeEventListener('focusin', focus);
+        sec.classList.remove('is-set');
+        gsap.set([intro, end, ...pills, ...panels.flatMap((p) => [p.el, p.media, p.cap])].filter(Boolean), { clearProps: 'transform,opacity' });
+      });
+    }
+    return () => undo.forEach((fn) => fn());
   });
 }
 
@@ -295,6 +368,7 @@ export function initMotion() {
   initParallax();
   initScrubWords();
   initRotators();
+  initGallery();
   initHScroll();
   initPreview();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

@@ -40,7 +40,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   .ins > li { border-bottom: 1px solid var(--rule); }
   .ins__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3) var(--col-gap); padding-block: clamp(1.5rem, 1rem + 2vw, 3rem); align-items: start; }
   .ins__meta { grid-column: 1 / span 3; display: grid; gap: var(--s-1); padding-top: 0.4em; }
-  .ins__title { grid-column: 4 / span 6; font-stretch: var(--wide); font-weight: 750; font-size: var(--fs-h3); letter-spacing: -0.035em; line-height: 1.02; transition: transform var(--dur-3) var(--ease-out); }
+  .ins__title { font-family: var(--font-display); grid-column: 4 / span 6; font-weight: 700; font-size: var(--fs-h3); letter-spacing: -0.03em; line-height: 1.02; transition: transform var(--dur-3) var(--ease-out); }
   .ins__row--lead .ins__title { font-size: clamp(1.75rem, 1rem + 3vw, 4rem); letter-spacing: -0.045em; }
   .ins__desc { grid-column: 4 / span 6; max-width: 56ch; }
   .ins__go { grid-column: 11 / -1; grid-row: 1; justify-self: end; padding-top: 0.4em; }

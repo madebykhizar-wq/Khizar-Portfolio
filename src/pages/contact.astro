@@ -22,12 +22,12 @@ const timelines = [
   { v: '3-6-months', l: '3–6 months' },
   { v: 'flexible', l: 'Flexible' },
 ];
-// Intent routing: the choice only prefills the service and shows a shortcut;
+// Intent routing: the choice only prefills the service;
 // the form itself (and generate_lead) is the same for every intent.
 const intents = [
-  { key: 'project', label: 'A new project', sub: 'Brand, website, content', service: '' },
-  { key: 'packaging', label: 'Packaging', sub: 'New SKUs or a redesign', service: 'packaging-design' },
-  { key: 'question', label: 'A quick question', sub: 'Not sure where to start', service: 'not-sure' },
+  { key: 'project', label: 'A new project', service: '' },
+  { key: 'packaging', label: 'Packaging', service: 'packaging-design' },
+  { key: 'question', label: 'A quick question', service: 'not-sure' },
 ];
 const steps = [
   { t: 'You send the brief', b: 'A few lines is enough. Attachments can follow by email.' },
@@ -43,76 +43,50 @@ const steps = [
 
   <section class="ct">
     <div class="container">
-      <Breadcrumbs items={crumbs} />
       <div class="ct__grid">
         <div class="ct__intro">
-          <p class="label ct__eyebrow"><span class="idx">C</span> Start a project</p>
           <h1 class="h1 ct__title">Tell us what <em>you’re building.</em></h1>
-          <p class="lead" data-intro="lift" style="--i:3">Share a few details and you will hear back from Khizar directly, not a sales team.</p>
-
-          <ol role="list" class="ct__steps" data-reveal>
-            {steps.map((s, i) => (
-              <li><span class="label label--muted">{String(i + 1).padStart(2, '0')}</span><div><strong>{s.t}</strong><p class="muted">{s.b}</p></div></li>
-            ))}
-          </ol>
-
-          <div class="ct__alt" data-reveal>
-            <p class="label label--muted">Prefer to write directly?</p>
-            <a class="ct__alt-link link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <button type="button" class="ct__copy link label" data-copy-email={SITE.email}><span data-copy-label>Copy email</span></button>
+          <p class="lead ct__lead" data-intro="lift" style="--i:3">Share a few details and you will hear back from Khizar directly, not a sales team.</p>
+          <div class="ct__alt">
             <a class="ct__alt-link link" href={SITE.whatsappMessage} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a>
             <a class="ct__alt-link link" href={`tel:${SITE.phone}`}>Call {SITE.phoneDisplay}</a>
+            <span class="ct__mail"><a class="ct__alt-link link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <button type="button" class="ct__copy link label" data-copy-email={SITE.email}><span data-copy-label>Copy email</span></button></span>
           </div>
         </div>
 
         <div class="ct__formwrap">
           <div class="ct__intent" data-intent>
-            <p class="label label--muted" id="intent-label">What brings you here?</p>
-            <div class="ct__intent-opts" role="radiogroup" aria-labelledby="intent-label">
+            <div class="ct__intent-opts" role="radiogroup" aria-label="What brings you here?">
               {intents.map((it, i) => (
                 <button type="button" role="radio" class="ct__intent-opt" data-intent-key={it.key} aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-                  <span class="ct__intent-name">{it.label}</span>
-                  <span class="ct__intent-sub">{it.sub}</span>
+                  {it.label}
                 </button>
               ))}
             </div>
-            <div class="ct__intent-note" data-intent-note="packaging" hidden>
-              <p>Launching or redesigning SKUs? The <a href="/tools/packaging-brief" data-cta="contact_intent_brief">packaging brief tool</a> turns your range, sizes and print details into a structured brief. Or describe it below.</p>
-            </div>
-            <div class="ct__intent-note" data-intent-note="question" hidden>
-              <p>For a quick answer, <a href={SITE.whatsappMessage} target="_blank" rel="noopener">WhatsApp Khizar</a> or <a href={`mailto:${SITE.email}`}>email</a>. You can still use the form below.</p>
-            </div>
           </div>
           <form class="ct__form" action="/api/contact" method="post" novalidate data-contact-form>
-            <fieldset class="ct__fs">
-              <legend class="visually-hidden">Your details</legend>
-              <div class="ct__row">
-                <div class="field">
-                  <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="e-name" />
-                  <p class="field__error" id="e-name" data-error-for="name"></p>
-                </div>
-                <div class="field">
-                  <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" />
-                  <p class="field__error" id="e-email" data-error-for="email"></p>
-                </div>
-              </div>
-              <div class="ct__row">
-                <div class="field">
-                  <label for="f-company">Company / brand <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="f-company" name="company" autocomplete="organization" required minlength="2" maxlength="160" aria-describedby="e-company" />
-                  <p class="field__error" id="e-company" data-error-for="company"></p>
-                </div>
-                <div class="field">
-                  <label for="f-website">Website <span class="muted">(optional)</span></label>
-                  <input class="input" id="f-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com" aria-describedby="e-website" />
-                  <p class="field__error" id="e-website" data-error-for="website"></p>
-                </div>
-              </div>
-            </fieldset>
-
             <div class="field">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="e-name" />
+              <p class="field__error" id="e-name" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" />
+              <p class="field__error" id="e-email" data-error-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Company / brand <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-company" name="company" autocomplete="organization" required minlength="2" maxlength="160" aria-describedby="e-company" />
+              <p class="field__error" id="e-company" data-error-for="company"></p>
+            </div>
+            <div class="field">
+              <label for="f-website">Website <span class="muted">(optional)</span></label>
+              <input class="input" id="f-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com" aria-describedby="e-website" />
+              <p class="field__error" id="e-website" data-error-for="website"></p>
+            </div>
+            <div class="field ct__wide">
               <label for="f-service">What do you need? <span class="req" aria-hidden="true">*</span></label>
               <select class="select" id="f-service" name="service" required aria-describedby="e-service">
                 <option value="">Choose a service…</option>
@@ -121,27 +95,27 @@ const steps = [
               </select>
               <p class="field__error" id="e-service" data-error-for="service"></p>
             </div>
-
             <div class="field">
+              <label for="f-budget">Budget, USD <span class="muted">(optional)</span></label>
+              <select class="select" id="f-budget" name="budget" aria-describedby="e-budget">
+                <option value="">Choose…</option>
+                {budgets.map((b) => <option value={b.v}>{b.l}</option>)}
+              </select>
+              <p class="field__error" id="e-budget" data-error-for="budget"></p>
+            </div>
+            <div class="field">
+              <label for="f-timeline">Timeline <span class="muted">(optional)</span></label>
+              <select class="select" id="f-timeline" name="timeline" aria-describedby="e-timeline">
+                <option value="">Choose…</option>
+                {timelines.map((t) => <option value={t.v}>{t.l}</option>)}
+              </select>
+              <p class="field__error" id="e-timeline" data-error-for="timeline"></p>
+            </div>
+            <div class="field ct__wide">
               <label for="f-message">Project overview <span class="req" aria-hidden="true">*</span></label>
-              <textarea class="textarea" id="f-message" name="message" required minlength="20" maxlength="4000" aria-describedby="h-message e-message" placeholder="What are you building or improving, who is it for, and what does success look like?"></textarea>
-              <p class="field__hint" id="h-message">A few sentences is plenty.</p>
+              <textarea class="textarea" id="f-message" name="message" required minlength="20" maxlength="4000" rows="2" aria-describedby="e-message" placeholder="What are you building, and who is it for?"></textarea>
               <p class="field__error" id="e-message" data-error-for="message"></p>
             </div>
-
-            <fieldset class="field ct__choices">
-              <legend>Budget range <span class="muted">(optional, USD)</span></legend>
-              <div class="choices">
-                {budgets.map((b) => <label class="choice"><input type="radio" name="budget" value={b.v} /><span>{b.l}</span></label>)}
-              </div>
-            </fieldset>
-
-            <fieldset class="field ct__choices">
-              <legend>Timeline <span class="muted">(optional)</span></legend>
-              <div class="choices">
-                {timelines.map((t) => <label class="choice"><input type="radio" name="timeline" value={t.v} /><span>{t.l}</span></label>)}
-              </div>
-            </fieldset>
 
             <div class="ct__hp" aria-hidden="true">
               <label for="f-fax">Fax (leave empty)</label>
@@ -155,46 +129,52 @@ const steps = [
               <button type="submit" class="btn" data-submit>
                 <span data-submit-label>Send enquiry</span><span class="arr arr--ne" aria-hidden="true">↗</span>
               </button>
-              <p class="muted ct__privacy">By sending, you agree to our <a href="/privacy">privacy policy</a>. We never share your details.</p>
+              <p class="muted ct__privacy">By sending, you agree to our <a href="/privacy">privacy policy</a>.</p>
             </div>
             <div class="ct__status" role="status" aria-live="polite" data-status></div>
           </form>
           <noscript><p class="ct__noscript">This form needs JavaScript. Please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or message us on WhatsApp instead.</p></noscript>
         </div>
       </div>
+
+      <ol role="list" class="ct__steps" data-reveal>
+        {steps.map((s, i) => (
+          <li><span class="label label--muted">{String(i + 1).padStart(2, '0')}</span><strong>{s.t}</strong><p class="muted">{s.b}</p></li>
+        ))}
+      </ol>
+      <Breadcrumbs items={crumbs} />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .ct { padding-top: calc(var(--header-h) + var(--s-4)); padding-bottom: var(--section); }
-  .ct__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); margin-top: clamp(2rem, 1rem + 5vw, 6rem); }
-  .ct__intro { grid-column: 1 / span 5; display: grid; gap: var(--s-6); align-content: start; }
-  .ct__title { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6.5rem); }
-  .ct__steps { border-top: 1px solid var(--rule-strong); }
-  .ct__steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--s-3); padding-block: var(--s-3); border-bottom: 1px solid var(--rule); font-size: var(--fs-small); }
-  .ct__steps strong { font-weight: 600; font-size: var(--fs-body); }
-  .ct__alt { display: grid; justify-items: start; gap: 0; }
-  .ct__alt .label--muted { margin-bottom: var(--s-2); }
+  /* The whole form fits one screen, on a laptop and on a phone */
+  .ct { padding-top: calc(var(--header-h) + clamp(0.75rem, 2.6svh, 2.5rem)); padding-bottom: var(--section); }
+  .ct__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: calc(100svh - var(--header-h) - 2 * clamp(0.75rem, 2.6svh, 2.5rem)); }
+  .ct__intro { display: grid; gap: clamp(1rem, 3svh, 2rem); align-content: center; }
+  .ct__title { font-size: clamp(2.4rem, min(0.8rem + 2.9vw, 11svh), 3.9rem); }
+  .ct__alt { display: grid; justify-items: start; }
+  .ct__mail { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   .ct__copy { color: var(--muted); }
+  .ct__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin-block: var(--s-7) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); font-size: var(--fs-small); }
+  .ct__steps li { display: grid; gap: 0.35rem; align-content: start; }
+  .ct__steps strong { font-weight: 600; font-size: var(--fs-body); }
 
-  .ct__formwrap { grid-column: 7 / -1; display: grid; gap: var(--s-6); align-content: start; }
-  .ct__intent { display: grid; gap: var(--s-3); }
-  .ct__intent-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
-  .ct__intent-opt { display: grid; gap: 0.2rem; text-align: left; padding: var(--s-4); min-height: 44px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--rule-strong); transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1); }
+  .ct__formwrap { display: grid; gap: clamp(0.7rem, 2svh, 1.4rem); align-content: center; }
+  .ct__intent-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .ct__intent-opt { padding: 0 0.5rem; min-height: 44px; border-radius: 0.9rem; background: #ffffff; border: 1px solid var(--rule-strong); font-weight: 600; font-size: 0.95rem; line-height: 1.15; text-align: center; transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1); }
   .ct__intent-opt:hover { background: var(--sky-mist); border-color: rgba(18, 133, 74, 0.45); }
-  .ct__intent-opt[aria-checked='true'] { background: linear-gradient(180deg, #62e39c, #3ccf7f); color: var(--on-accent); border-color: transparent; box-shadow: var(--shadow-blue); }
+  .ct__intent-opt[aria-checked='true'] { background: linear-gradient(180deg, #62e39c, #3ccf7f); color: var(--on-accent); border-color: transparent; }
   .ct__intent-opt[aria-checked='true']:hover { background: linear-gradient(180deg, #7be8ac, #4fdc8e); color: var(--on-accent); }
-  .ct__intent-name { font-weight: 600; }
-  .ct__intent-sub { font-size: var(--fs-small); opacity: 0.75; }
-  .ct__intent-note { font-size: var(--fs-small); padding: var(--s-3) var(--s-4); border-left: 2px solid var(--blue); }
-  .ct__intent-note a { text-decoration: underline; text-underline-offset: 0.2em; }
 
-  .ct__form { display: grid; gap: var(--s-6); }
-  .ct__fs { border: 0; padding: 0; display: grid; gap: var(--s-6); min-width: 0; }
-  .ct__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--col-gap); }
+  .ct__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.8svh, 1.25rem) 1rem; }
+  .ct__form > :global(.cf-turnstile), .ct__submit, .ct__status, .ct__wide { grid-column: 1 / -1; }
+  .ct__form .field { gap: 0.3rem; align-content: start; }
+  .ct__form .field > label { font-size: 0.875rem; line-height: 1.25; }
+  .ct__form .input, .ct__form .select { min-height: 0; height: clamp(2.75rem, 6.6svh, 3.25rem); padding-block: 0; }
+  .ct__form .textarea { min-height: 0; height: clamp(4.25rem, 13svh, 8rem); padding-block: 0.6rem; }
   .ct__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .ct__submit { display: grid; gap: var(--s-3); justify-items: start; padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); }
+  .ct__submit { display: flex; align-items: center; gap: 0.75rem 1.25rem; }
   .ct__submit .btn { min-width: 14rem; }
   .ct__privacy { font-size: var(--fs-small); }
   .ct__privacy a, .ct__status a { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -205,13 +185,38 @@ const steps = [
   .ct__noscript { padding: var(--s-4); border: 1px solid var(--fg); }
   .ct__noscript a { text-decoration: underline; }
 
+  /* Laptops: service, budget and timeline share one row */
+  @media (min-width: 961px) {
+    .ct__form { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .ct__form > .field { grid-column: span 6; }
+    .ct__form > .field:nth-of-type(5) { grid-column: span 6; }
+    .ct__form > .field:nth-of-type(6), .ct__form > .field:nth-of-type(7) { grid-column: span 3; }
+    .ct__form > .field:nth-of-type(8) { grid-column: 1 / -1; }
+  }
   @media (max-width: 960px) {
-    .ct__intro, .ct__formwrap { grid-column: 1 / -1; }
+    .ct { padding-top: calc(var(--header-h) + 0.5rem); }
+    .ct__grid { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; min-height: 0; }
+    .ct__intro { display: contents; }
+    .ct__title { order: 1; font-size: clamp(1.2rem, 5.7vw, 2.75rem); line-height: 1.15; }
+    .ct__title :global(br) { display: none; }
+    .ct__lead { display: none; }
+    .ct__formwrap { order: 2; gap: 0.6rem; }
+    .ct__alt { order: 3; margin-top: var(--s-4); }
+    .ct__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* The music button moves up into the header row, off the Send button */
+  @media (max-width: 960px) {
+    :global(body:has(.ct) .mus) { inset: calc((var(--header-h) - 2.5rem) / 2) 6.5rem auto auto; translate: none; width: 2.5rem; height: 2.5rem; box-shadow: none; }
   }
   @media (max-width: 560px) {
-    .ct__row { grid-template-columns: 1fr; }
-    .ct__intent-opts { grid-template-columns: 1fr; }
+    .ct__intent-opt { font-size: 0.8125rem; padding-inline: 0.25rem; }
+    .ct__form .textarea { height: clamp(3.75rem, 11svh, 8rem); }
+    .ct__form { gap: 0.5rem 0.6rem; }
+    .ct__form .field > label { font-size: 0.8125rem; white-space: nowrap; }
+    .ct__form .input, .ct__form .select, .ct__form .textarea { padding-inline: 0.75rem; }
+    .ct__submit { flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
     .ct__submit .btn { width: 100%; }
+    .ct__privacy { font-size: 0.75rem; }
   }
 </style>
 
@@ -239,7 +244,6 @@ const steps = [
       const choose = (btn: HTMLButtonElement, focus = false) => {
         const key = btn.dataset.intentKey!;
         opts.forEach((o) => { const on = o === btn; o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
-        intentBox.querySelectorAll<HTMLElement>('[data-intent-note]').forEach((n) => (n.hidden = n.dataset.intentNote !== key));
         if (key !== 'project' || ['packaging-design', 'not-sure'].includes(select.value)) select.value = services[key];
         if (focus) btn.focus();
       };

@@ -58,7 +58,7 @@ async function localLogo(b: Brand): Promise<Brand> {
     // Empty margins inside the file are cut first, so they do not shrink the mark.
     const art = await ink(sharp(Buffer.from(await res.arrayBuffer()), { density: 300 }));
     const { w, h } = fit(art.info.width / art.info.height);
-    const data = await sharp(art.data).resize({ width: w * 3, height: h * 3, fit: 'fill' }).webp({ quality: 90, alphaQuality: 100 }).toBuffer();
+    const data = await sharp(art.data).resize({ width: w * 4, height: h * 4, fit: 'fill' }).webp({ quality: 90, alphaQuality: 100 }).toBuffer();
     const file = `${createHash('sha256').update(data).digest('hex').slice(0, 12)}.webp`;
     logoFiles.set(file, data);
     return { name: b.name, logo: `/assets/logos/${file}`, w, h };
