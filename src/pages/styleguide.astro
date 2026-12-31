@@ -19,7 +19,7 @@ const type = [
   { cls: 'h3', px: '22 → 32', use: 'Card and list titles', sample: 'Packaging that wins the shelf' },
   { cls: 'h4', px: '18 → 22', use: 'Small headings', sample: 'What you receive' },
   { cls: 'lead', px: '19 → 24', use: 'Intro paragraphs', sample: 'Brand, packaging, websites and content, planned as one system.' },
-  { cls: '', px: '16 → 18', use: 'Body (Manrope)', sample: 'Brand, packaging, websites and content for established businesses, built to win buyers.' },
+  { cls: '', px: '16 → 18', use: 'Body (Geist)', sample: 'Brand, packaging, websites and content for established businesses, built to win buyers.' },
   { cls: 'label', px: '12', use: 'Mono labels, indexes, meta (Geist Mono)', sample: '(01) Selected work' },
 ];
 ---
@@ -43,7 +43,7 @@ const type = [
 
   <section class="section section--flush-top">
     <div class="container">
-      <SectionHead index="02" slug="Type" title="Syne + <em>Manrope.</em>" />
+      <SectionHead index="02" slug="Type" title="Bricolage Grotesque + <em>Geist.</em>" />
       <ul role="list" class="sg-type">
         {type.map((t) => <li><span class="label label--muted">{t.cls || 'body'} · {t.px}px<br />{t.use}</span><span class={t.cls} set:html={t.sample} /></li>)}
       </ul>

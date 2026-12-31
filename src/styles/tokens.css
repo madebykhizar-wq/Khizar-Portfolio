@@ -47,8 +47,8 @@
   --shadow-blue: 0 10px 26px rgba(17, 139, 78, 0.26);
 
   /* ---- Type ---- */
-  --font-display: 'Syne Variable', 'Syne', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings, 700 */
-  --font-sans: 'Manrope Variable', 'Manrope', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings, 700 */
+  --font-sans: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans);
   --wide: 100%;   /* Clean modern geometric proportions matching the hero */
 
@@ -59,8 +59,8 @@
   --fs-lead: clamp(1.0625rem, 1rem + 0.27vw, 1.25rem);         /* 17 → 20 (Dec 30 smaller) */
   --fs-h4: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);       /* 18 → 22 */
   --fs-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.6rem);            /* 20 → 26 (Dec 30 smaller) */
-  --fs-h2: clamp(1.65rem, 1.2rem + 1.7vw, 2.65rem);            /* 26 → 42 (Syne runs wide) */
-  --fs-h1: clamp(2.2rem, 1.15rem + 3.8vw, 4.25rem);            /* 35 → 68 (Syne runs wide) */
+  --fs-h2: clamp(1.8rem, 1.28rem + 2vw, 3.1rem);               /* 29 → 50 */
+  --fs-h1: clamp(2.4rem, 1.15rem + 4.8vw, 5rem);               /* 38 → 80 */
   --fs-mega: clamp(3rem, 1.3rem + 7.2vw, 8.5rem);              /* 48 → 136 */
 
   --lh-tight: 1.04;
