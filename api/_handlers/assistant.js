@@ -6,6 +6,7 @@
  * its built-in answers. ASSISTANT_MODEL can name another Gemini model.
  */
 import { sendJson, parseJsonBody } from '../_utils/auth.js';
+import { geminiError } from '../_utils/gemini.js';
 import { FACTS, namesPrice } from '../../src/lib/assistant/brain.js';
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -68,7 +69,7 @@ export default async function handler(req, res) {
   const contents = cleanMessages(body?.messages);
   if (!contents.length || contents[contents.length - 1].role !== 'user') return sendJson(res, 400, { error: 'no_question' });
 
-  const models = [...new Set([process.env.ASSISTANT_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean))];
+  const models = [...new Set([process.env.ASSISTANT_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-flash-latest'].filter(Boolean))];
   const signal = AbortSignal.timeout(10000);
   for (const model of models) {
     try {
@@ -78,10 +79,10 @@ export default async function handler(req, res) {
         body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { temperature: 0.3, maxOutputTokens: 1500 } }),
         signal,
       });
-      if (r.status === 404) continue; // model retired: try the next name
       if (!r.ok) {
-        console.warn('assistant: model error', r.status);
-        break;
+        console.warn('assistant:', model, await geminiError(r));
+        if (r.status === 401 || r.status === 403) break; // the key itself: no other model will answer
+        continue; // retired, busy or over its limit: try the next one
       }
       const c = (await r.json()).candidates?.[0];
       const reply = (c?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').replace(/[*_#`]/g, '').trim();

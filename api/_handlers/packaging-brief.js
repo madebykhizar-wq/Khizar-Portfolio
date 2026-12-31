@@ -1,4 +1,5 @@
 import { sendJson, parseJsonBody } from '../_utils/auth.js';
+import { geminiError } from '../_utils/gemini.js';
 
 // In-memory sliding window rate limiter
 // Limits each IP to 5 requests per 10 minutes
@@ -208,7 +209,7 @@ export default async function handler(req, res) {
 
   const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
 
-  // If Gemini API Key is available, invoke Gemini 2.5 Flash with structured JSON
+  // If Gemini API Key is available, invoke Gemini with structured JSON
   if (geminiApiKey) {
     try {
       const prompt = `You are the Executive Brand Identity & Print Packaging Design Strategist for Made by Khizar Studio.
@@ -256,10 +257,10 @@ Return a single JSON object with EXACTLY this structure:
 }`;
 
       const aiResponse = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiApiKey },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
@@ -270,7 +271,8 @@ Return a single JSON object with EXACTLY this structure:
         }
       );
 
-      if (aiResponse.ok) {
+      if (!aiResponse.ok) console.warn('packaging-brief:', await geminiError(aiResponse));
+      else {
         const aiJson = await aiResponse.json();
         const candidateText = aiJson.candidates?.[0]?.content?.parts?.[0]?.text;
         if (candidateText) {

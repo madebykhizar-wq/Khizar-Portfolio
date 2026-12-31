@@ -32,7 +32,7 @@ const D = '/assets/reel';
 
 <style>
   .vreel { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0; }
-  .vreel__stage { position: relative; width: min(100% - 2 * var(--gutter), 84rem); margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: var(--forest); }
+  .vreel__stage { position: relative; width: min(100% - 2 * var(--gutter), 60rem, 66svh * 16 / 9); margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: var(--forest); }
   .vreel__stage img, .vreel__stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .vreel__stage video { opacity: 0; transition: opacity var(--dur-2); }
   .vreel__stage video.is-ready { opacity: 1; }
@@ -47,7 +47,7 @@ const D = '/assets/reel';
   .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
   .vreel__ctl button:hover { background: var(--leaf); color: var(--forest); }
   .vreel__ctl button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
-  @media (max-width: 760px) { .vreel__stage { aspect-ratio: 9 / 16; } }
+  @media (max-width: 760px) { .vreel__stage { width: calc(100% - 2 * var(--gutter)); aspect-ratio: 9 / 16; } }
   @media (prefers-reduced-motion: reduce) { .vreel__disc { transition: none; } }
 </style>
 

@@ -92,6 +92,17 @@ test('assistant endpoint: invented prices, cut-off replies and errors fall back'
   await withModel(async () => { throw new Error('down'); }, async () => assert.equal((await call({ ip: '10.0.0.6' })).body.reply, null));
 });
 
+test('assistant endpoint: a busy model hands over to the next, a refused key does not', async () => {
+  const fail = (status) => ({ ok: false, status, json: async () => ({ error: { status: 'X', message: 'no' } }) });
+  let calls = 0;
+  await withModel(async (...a) => (++calls === 1 ? fail(429) : model('Yes, we design packaging.')(...a)), async () =>
+    assert.equal((await call({ ip: '10.0.0.7' })).body.reply, 'Yes, we design packaging.'));
+  assert.equal(calls, 2);
+  calls = 0;
+  await withModel(async () => { calls++; return fail(403); }, async () => assert.equal((await call({ ip: '10.0.0.8' })).body.reply, null));
+  assert.equal(calls, 1);
+});
+
 test('assistant endpoint: rejects empty questions and limits each visitor', async () => {
   await withModel(model('Hello.'), async () => {
     assert.equal((await call({ ip: '10.0.0.7', body: { messages: [] } })).code, 400);
