@@ -2,15 +2,15 @@
 /**
  * Home hero: the headline and actions beside the packaging line-up.
  * - Moving background: drifting grid, slow green glows and a cursor light.
- * - The last word of the headline sits on a raised tile. The tile stays put
- *   and the word on it rolls over every few seconds. The page source and screen
+ * - The last word of the headline changes every few seconds: its letters
+ *   dissolve upwards one after another as the next word's come in. The page source and screen
  *   readers keep the first word.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
  */
 
-// "Built to ...": the first word sets the width of the tile, so keep the
-// others no wider than it.
+// "Built to ...": keep each word no wider than "Command.", so the headline
+// stays on two lines at the same size.
 const words = ['Command.', 'Sell.', 'Export.', 'Compete.', 'Lead.', 'Grow.'];
 
 const lineup = {
@@ -39,7 +39,7 @@ const lineup = {
 
       <h1 class="gh-title" id="hero-title" data-intro="lift" style="--i:1" data-fit-title aria-label={`Brand & Packaging Built to ${words[0]}`}>
         <span class="gh-title__row">Brand &amp; Packaging</span>
-        <span class="gh-title__row">Built to <em class="gh-word" data-size={words[0]} data-words={words.join('|')}><span class="gh-word__win"><span>{words[0]}</span></span></em></span>
+        <span class="gh-title__row">Built to <em class="gh-word" data-words={words.join('|')}><span>{[...words[0]].map((c) => <i>{c}</i>)}</span></em></span>
       </h1>
 
       <p class="gh-sub" data-intro="lift" style="--i:2">
@@ -232,19 +232,10 @@ const lineup = {
   .gh-title__row { display: block; white-space: nowrap; }
   .gh-title em { font-style: normal; color: var(--kw); }
   /* The changing word: one line tall window, so words roll in and out of it */
-  /* The tile: a raised key in brand green, always as wide as the first word */
-  .gh-title .gh-word {
-    position: relative; display: inline-block; margin-left: 0.04em; padding: 0 0.17em; line-height: 1.12;
-    color: #fff; border-radius: 0.2em;
-    background: linear-gradient(180deg, #2fbd74 0%, #14924f 52%, #0d7d42 100%);
-    box-shadow:
-      inset 0 0.028em 0 rgba(255, 255, 255, 0.55), inset 0 -0.03em 0.05em rgba(3, 48, 24, 0.35),
-      0 0.075em 0 #085a2e, 0 0.09em 0.03em rgba(5, 45, 24, 0.5), 0 0.22em 0.32em -0.06em rgba(6, 60, 32, 0.45);
-  }
-  .gh-word::before { content: attr(data-size); visibility: hidden; }
-  .gh-word__win { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
-  .gh-word__win :global(span) { position: absolute; inset: 0; text-align: center; white-space: nowrap; text-shadow: 0 0.025em 0.04em rgba(3, 48, 24, 0.45); }
-  .gh-title__row + .gh-title__row { margin-top: 0.07em; }
+  /* The changing word. Its box glides to the width of the next one. */
+  .gh-word { position: relative; display: inline-block; text-align: left; white-space: nowrap; transition: width 0.6s cubic-bezier(0.3, 0, 0.1, 1); }
+  .gh-word :global(span.is-in) { position: absolute; left: 0; top: 0; }
+  .gh-word :global(i) { display: inline-block; font-style: normal; }
 
   .gh-sub {
     margin-top: clamp(1.5rem, 2.3vw, 2.1rem);
@@ -405,25 +396,39 @@ const lineup = {
     // Pause every animation while the hero is out of view.
     new IntersectionObserver(([e]) => hero.classList.toggle('is-off', !e.isIntersecting), { rootMargin: '80px' }).observe(hero);
 
-    // The word on the tile rolls over to the next one. The tile does not move.
-    const tile = hero.querySelector<HTMLElement>('[data-words]');
-    const win = tile?.firstElementChild;
-    const words = tile?.dataset.words?.split('|') ?? [];
-    if (win && words.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // The last word dissolves into the next one, letter by letter.
+    const word = hero.querySelector<HTMLElement>('[data-words]');
+    const words = word?.dataset.words?.split('|') ?? [];
+    if (word && words.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let at = 0;
-      const opts = { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.25, 1)' };
+      const step = 38; // ms between letters
+      const em = (el: HTMLElement) => `${(el.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize)).toFixed(3)}em`;
+      const away = (y: string) => ({ opacity: 0, filter: 'blur(0.14em)', transform: `translateY(${y})` });
+      const rest = { opacity: 1, filter: 'blur(0)', transform: 'none' };
+      const letters = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions, wait = 0) =>
+        [...el.children].map((c, i) => c.animate(frames, { ...opts, delay: wait + i * step, fill: 'both' }));
       window.setInterval(() => {
-        if (document.hidden || hero.classList.contains('is-off')) return;
-        const old = win.lastElementChild as HTMLElement;
+        if (document.hidden || hero.classList.contains('is-off') || word.children.length > 1) return;
+        const old = word.lastElementChild as HTMLElement;
         const next = document.createElement('span');
         at = (at + 1) % words.length;
-        next.textContent = words[at];
-        win.append(next);
-        next.animate([{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], opts);
-        old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { ...opts, fill: 'forwards' }).finished
-          .catch(() => {})
-          .then(() => old.remove());
-      }, 2800);
+        next.className = 'is-in';
+        next.append(...[...words[at]].map((c) => Object.assign(document.createElement('i'), { textContent: c })));
+        word.style.width = em(old);
+        word.append(next);
+        const to = em(next);
+        // Centred headline: wait for a longer word to fade before closing up.
+        word.style.transitionDelay = parseFloat(to) < parseFloat(word.style.width) ? '580ms' : '0ms';
+        void word.offsetWidth;
+        word.style.width = to; // in em, so it follows the headline size
+        letters(old, [rest, away('-0.42em')], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
+        const last = letters(next, [away('0.42em'), rest], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }, 320).pop()!;
+        last.finished.catch(() => {}).then(() => {
+          old.remove();
+          next.classList.remove('is-in');
+          next.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+        });
+      }, 3200);
     }
 
     // Cursor light and a little parallax, fine pointers only.
