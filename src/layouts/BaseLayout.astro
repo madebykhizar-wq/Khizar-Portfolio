@@ -12,7 +12,6 @@ import Intro from '../components/layout/Intro.astro';
 import SiteBackdrop from '../components/layout/SiteBackdrop.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import QuickNav from '../components/layout/QuickNav.astro';
 import CookieConsent from '../components/layout/CookieConsent.astro';
 import StickyActionBar from '../components/layout/StickyActionBar.astro';
 import { organization, person, website } from '../lib/schema';
@@ -80,7 +79,6 @@ const fullSchema = [organization(), person(), website(), ...schema];
       <slot />
     </main>
     <Footer />
-    <QuickNav />
     {stickyBar && <StickyActionBar />}
     <CookieConsent />
     <script>
