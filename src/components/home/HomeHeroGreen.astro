@@ -2,9 +2,16 @@
 /**
  * Home hero: the headline and actions beside the packaging line-up.
  * - Moving background: drifting grid, slow green glows and a cursor light.
+ * - The last word of the headline rolls over to the next one every few
+ *   seconds, and a marker line is drawn under it. The page source and screen
+ *   readers keep the first word.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
  */
+
+// "Built to ...": keep each word no wider than about "Command.", so the
+// headline stays on two lines at the same size.
+const words = ['Command.', 'Sell.', 'Export.', 'Compete.', 'Lead.', 'Grow.'];
 
 const lineup = {
   src: '/assets/hero/lineup-1100.webp',
@@ -30,9 +37,9 @@ const lineup = {
         <span>Founder-Led Studio · Gujranwala, Pakistan</span>
       </p>
 
-      <h1 class="gh-title" id="hero-title" data-intro="lift" style="--i:1" data-fit-title>
+      <h1 class="gh-title" id="hero-title" data-intro="lift" style="--i:1" data-fit-title aria-label={`Brand & Packaging Built to ${words[0]}`}>
         <span class="gh-title__row">Brand &amp; Packaging</span>
-        <span class="gh-title__row">Built to <em>Command.</em></span>
+        <span class="gh-title__row">Built to <em class="gh-word" data-words={words.join('|')}><span>{words[0]}</span></em></span>
       </h1>
 
       <p class="gh-sub" data-intro="lift" style="--i:2">
@@ -222,6 +229,18 @@ const lineup = {
   }
   .gh-title__row { display: block; white-space: nowrap; }
   .gh-title em { font-style: normal; color: var(--kw); }
+  /* The changing word: one line tall window, so words roll in and out of it */
+  .gh-title .gh-word { color: #55625a; } /* a deeper grey, to read on the marker */
+  .gh-word { position: relative; display: inline-block; clip-path: inset(-0.06em -4em -0.14em -0.1em); transition: width 0.5s var(--ease-out); }
+  .gh-word :global(span) { position: relative; isolation: isolate; display: inline-block; white-space: nowrap; }
+  .gh-word :global(span.is-in) { position: absolute; left: 0; top: 0; }
+  .gh-word :global(span)::before {
+    content: ''; position: absolute; z-index: -1; left: -0.03em; right: -0.02em; bottom: 0.02em; height: 0.34em;
+    background: #8fe8b5; transform-origin: left;
+    animation: ghMark 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.42s both;
+  }
+  .gh-word > span:first-child::before { animation-delay: 1.1s; }
+  @keyframes ghMark { from { transform: scaleX(0); } }
 
   .gh-sub {
     margin-top: clamp(1rem, 2vw, 1.4rem);
@@ -350,7 +369,7 @@ const lineup = {
   /* Stop the motion when the hero is off screen, and for reduced motion */
   .gh.is-off .gh__grid, .gh.is-off .gh__glow, .gh.is-off .gh-badge__dot::after { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
-    .gh__grid, .gh__glow, .gh-badge__dot::after { animation: none !important; }
+    .gh__grid, .gh__glow, .gh-badge__dot::after, .gh-word :global(span)::before { animation: none !important; }
     .gh-products { transform: none !important; }
     .gh__cursor { display: none; }
   }
@@ -361,12 +380,36 @@ const lineup = {
   if (hero) {
     // Two lines at any width: the largest size at which both fit the column.
     const title = hero.querySelector<HTMLElement>('[data-fit-title]');
+    const word = hero.querySelector<HTMLElement>('[data-words]');
+    const words = word?.dataset.words?.split('|') ?? [];
+    const make = (text: string) => {
+      const el = document.createElement('span');
+      el.className = 'is-in';
+      el.textContent = text;
+      return el;
+    };
     if (title) {
       const rows = [...title.querySelectorAll<HTMLElement>('.gh-title__row')];
       const fit = () => {
         title.style.fontSize = '';
         const box = title.clientWidth;
+        // Measure with the widest of the changing words in place.
+        const held = word?.style.width ?? '';
+        if (word) {
+          const probes = words.map(make);
+          probes.forEach((p) => { p.style.visibility = 'hidden'; });
+          word.append(...probes);
+          const w = Math.max(...probes.map((p) => p.offsetWidth));
+          probes.forEach((p) => p.remove());
+          word.style.transition = 'none';
+          word.style.width = `${w}px`;
+        }
         const widest = Math.max(...rows.map((r) => r.scrollWidth));
+        if (word) {
+          word.style.width = held;
+          void word.offsetWidth;
+          word.style.transition = '';
+        }
         if (box > 0 && widest > box) {
           const px = parseFloat(getComputedStyle(title).fontSize);
           title.style.fontSize = `${Math.floor(px * (box / widest) * 0.98 * 10) / 10}px`;
@@ -380,6 +423,28 @@ const lineup = {
 
     // Pause every animation while the hero is out of view.
     new IntersectionObserver(([e]) => hero.classList.toggle('is-off', !e.isIntersecting), { rootMargin: '80px' }).observe(hero);
+
+    // The last word rolls over to the next one.
+    if (word && words.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let at = 0;
+      const ease = 'cubic-bezier(0.3, 0.7, 0.2, 1)';
+      const em = (el: HTMLElement) => `${(el.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize)).toFixed(3)}em`;
+      window.setInterval(() => {
+        if (document.hidden || hero.classList.contains('is-off')) return;
+        const old = word.lastElementChild as HTMLElement;
+        at = (at + 1) % words.length;
+        const next = make(words[at]);
+        word.style.width = em(old);
+        word.append(next);
+        const to = em(next);
+        void word.offsetWidth;
+        word.style.width = to; // in em, so it follows the headline size
+        old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-105%)', opacity: 0 }], { duration: 420, easing: ease, fill: 'forwards' });
+        next.animate([{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: ease }).finished
+          .catch(() => {})
+          .then(() => { old.remove(); next.classList.remove('is-in'); });
+      }, 3000);
+    }
 
     // Cursor light and a little parallax, fine pointers only.
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
