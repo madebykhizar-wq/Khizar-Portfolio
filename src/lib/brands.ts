@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import sharp from 'sharp';
+import sharp, { type Sharp } from 'sharp';
 import { BRANDS_WORKED_ON, MORE_CLIENTS } from '../data/site';
 
 export interface Brand {
@@ -29,9 +29,21 @@ export const logoFiles = new Map<string, Buffer>();
 
 /** Same visual weight for every logo: a round badge gets more height than a long wordmark. */
 const fit = (ratio: number) => {
-  const h = Math.min(44, 116 / ratio, Math.sqrt(2900 / ratio));
+  const h = Math.min(44, 108 / ratio, Math.sqrt(2500 / ratio));
   return { w: Math.round(h * ratio), h: Math.round(h) };
 };
+
+/** One dark ink on transparent: anything that is not white paper becomes ink, white details stay open. */
+async function ink(art: Sharp) {
+  const { data, info } = await art.flatten({ background: '#fff' }).toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const out = Buffer.alloc(info.width * info.height * 4);
+  for (let i = 0; i < out.length / 4; i++) {
+    const p = i * info.channels;
+    out[i * 4] = 10; out[i * 4 + 1] = 31; out[i * 4 + 2] = 20;
+    out[i * 4 + 3] = Math.max(0, Math.min(255, ((237 - Math.min(data[p], data[p + 1], data[p + 2])) * 255) / 110));
+  }
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).trim({ threshold: 10 }).png().toBuffer({ resolveWithObject: true });
+}
 
 /*
  * Supabase sends logos as "no-cache", so browsers fetched them again on every
@@ -44,7 +56,7 @@ async function localLogo(b: Brand): Promise<Brand> {
     const res = await fetch(b.logo, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return b;
     // Empty margins inside the file are cut first, so they do not shrink the mark.
-    const art = await sharp(Buffer.from(await res.arrayBuffer()), { density: 300 }).trim().png().toBuffer({ resolveWithObject: true });
+    const art = await ink(sharp(Buffer.from(await res.arrayBuffer()), { density: 300 }));
     const { w, h } = fit(art.info.width / art.info.height);
     const data = await sharp(art.data).resize({ width: w * 3, height: h * 3, fit: 'fill' }).webp({ quality: 90, alphaQuality: 100 }).toBuffer();
     const file = `${createHash('sha256').update(data).digest('hex').slice(0, 12)}.webp`;

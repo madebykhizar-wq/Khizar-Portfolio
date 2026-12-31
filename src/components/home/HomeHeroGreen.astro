@@ -142,13 +142,13 @@ const lineup = {
     <div class="gh-trust" aria-label="Brands Khizar has created work for" data-intro="lift" style="--i:5">
       <p class="gh-trust__label">Brands Khizar has designed for</p>
       <div class="gh-trust__rail">
-        <div class="mq gh-trust__mq" style="--mq-dur:58s">
+        <div class="mq gh-trust__mq" style="--mq-dur:52s">
           {[0, 1].map((copy) => (
             <ul role="list" class="mq__track gh-trust__list" aria-hidden={copy === 1 ? 'true' : undefined}>
               {brands.map((b) => (
                 <li class="gh-trust__item">
                   {b.logo ? (
-                    <img class:list={{ 'is-full': !b.w }} src={b.logo} width={b.w ?? 148} height={b.h ?? 64} style={b.w && `--w:${b.w};--h:${b.h}`} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
+                    <img src={b.logo} width={b.w} height={b.h} style={b.w && `--w:${b.w};--h:${b.h}`} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
                   ) : (
                     <span class="gh-trust__word">{b.name}</span>
                   )}
@@ -488,27 +488,22 @@ const lineup = {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
   .gh-trust__list { display: flex; align-items: center; padding-block: 0.6rem; }
-  /* Logos keep their own colours, each on the same light tile */
+  /* One dark ink, straight on the background (made in lib/brands.ts) */
   .gh-trust__item {
     --u: 1px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
     flex: none;
-    width: calc(148 * var(--u));
-    height: calc(64 * var(--u));
-    margin-inline: calc(6 * var(--u));
-    border-radius: calc(16 * var(--u));
-    background: #fff;
-    overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(10, 60, 34, 0.08), 0 4px 12px -6px rgba(10, 60, 34, 0.16);
+    padding-inline: clamp(1.1rem, 2.2vw, 2rem);
+    opacity: 0.8;
+    transition: opacity var(--dur-2) var(--ease-out);
   }
+  .gh-trust__item:hover { opacity: 1; }
   .gh-trust__item img {
     display: block;
     width: calc(var(--w, 104) * var(--u));
     height: calc(var(--h, 40) * var(--u));
-    object-fit: contain;
   }
-  .gh-trust__item img.is-full { width: 100%; height: 100%; object-fit: cover; }
   .gh-trust__word {
     font-size: 1.05rem;
     font-weight: 700;
@@ -559,7 +554,7 @@ const lineup = {
     .gh-stage { width: min(100cqw, 150cqh); aspect-ratio: 1.5; }
     .gh-products { left: 4%; width: 92%; }
     .gh-trust__label { font-size: 0.7rem; }
-    .gh-trust__item { --u: 0.75px; }
+    .gh-trust__item { --u: 0.8px; }
     .gh-trust__rail { width: calc(100vw - 8.25rem); }
   }
 
