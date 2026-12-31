@@ -6,6 +6,7 @@ import WorkStack from '../components/work/WorkStack.astro';
 import Statement from '../components/home/Statement.astro';
 import BrandMarquee from '../components/home/BrandMarquee.astro';
 import VideoReel from '../components/home/VideoReel.astro';
+import ToolPlay from '../components/home/ToolPlay.astro';
 import Ticker from '../components/home/Ticker.astro';
 import DivisionWheel from '../components/home/DivisionWheel.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
@@ -27,7 +28,7 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 ---
 <BaseLayout title={title} description={description} headerVariant="sky" assistant schema={[webPage('/', title, description)]}>
   <HomeHero />
-  <section aria-labelledby="work-title">
+  <section id="work" aria-labelledby="work-title">
     <WorkStack projects={ordered} label="Selected projects" limit={8} intro />
   </section>
 
@@ -35,7 +36,7 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 
   <PackagingShelf />
 
-  <VideoReel />
+  <ToolPlay><VideoReel /></ToolPlay>
 
   <BrandMarquee />
 

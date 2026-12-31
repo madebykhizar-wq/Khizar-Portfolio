@@ -11,7 +11,7 @@
  *   [data-scrub-words]       paragraph: each word goes 0.78 → 1 opacity with scroll (stays AA)
  *   [data-rotator]           stacked words cycle through a mask (hero "we make ___")
  *   [data-hscroll]           desktop: pinned section whose track scrolls sideways
- *   [data-gallery]           desktop: pinned work strip, panels grow as they travel left
+ *   [data-gallery]           desktop: pinned work strip, one project at a time fills the centre
  *   [data-preview]           list with a cursor-following image preview (fine pointers)
  *
  * Hidden start states exist only under html.js-motion (set inline in <head>,
@@ -230,13 +230,14 @@ function initHScroll() {
 }
 
 /**
- * Work gallery. The strip moves one panel width per step. During a step the
- * panel leaving on the left stays full size, the next one grows from SMALL to
- * 1 and rises to the top, and the ones after it wait small and low, so every
- * panel always touches its neighbours.
+ * Work gallery. One stop per project: at its stop a project fills the screen in
+ * the centre, with the one before waiting small on the left and the next one on
+ * the right. Between stops they trade places and sizes. The white title panel
+ * opens the strip and the white end panel closes it.
  */
 function initGallery() {
-  const SMALL = 0.36;
+  const SMALL = 0.56; // size of a waiting project
+  const HOLD = 0.16; // part of each step, at both ends, where a project rests
   const mm = gsap.matchMedia();
   mm.add('(min-width: 1024px)', () => {
     const undo: (() => void)[] = [];
@@ -249,40 +250,53 @@ function initGallery() {
       }));
       if (!panels.length || !end) continue;
       const pills = end.querySelectorAll('[data-g-pill]');
-      let lead = 0, vw = 0, vh = 0, h = 0, total = 0, starts: number[] = [];
+      const first = intro ? 1 : 0; // stop of the first project
+      const stops = first + panels.length; // the end panel is the last stop
+      let lead = 0, vw = 0, vh = 0, h = 0, gap = 0, step = 0;
       const measure = () => {
         lead = intro?.offsetWidth ?? 0;
         vw = view.clientWidth;
         vh = view.clientHeight;
-        h = panels[0].media.offsetHeight;
-        total = lead;
-        starts = panels.map((p) => { p.w = p.el.offsetWidth; const s = total; total += p.w; return s; });
+        h = panels[0].el.offsetHeight;
+        gap = vw * 0.018;
+        step = vw * 0.6;
+        for (const p of panels) p.w = p.el.offsetWidth;
       };
       const pos = { d: 0 };
       const pop = gsap.fromTo(pills, { scale: 0 }, { scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.12, paused: true });
+      const ease = gsap.parseEase('sine.inOut');
       const draw = () => {
-        const d = pos.d * total;
-        const low = vh * 0.86 - h * SMALL; // top of a waiting panel
-        let x = -d;
-        if (intro) gsap.set(intro, { x });
-        x += lead;
+        const at = Math.min(pos.d * stops, stops - 1e-6);
+        const k = Math.floor(at);
+        const t = ease(gsap.utils.clamp(0, 1, (at - k - HOLD) / (1 - 2 * HOLD)));
+        const now = k + t;
+        // Lay the strip out from 0, then slide it so the current stop is centred.
+        const size = panels.map((_, i) => gsap.utils.clamp(0, 1, 1 - Math.abs(i + first - now)));
+        const centre = intro ? [vw / 2] : [];
+        const left: number[] = [];
+        let x = intro ? lead + gap : 0;
         panels.forEach((p, i) => {
-          // 0 while waiting, 1 when its left edge reaches the left of the screen
-          const from = i ? starts[i - 1] : 0;
-          const f = i || lead ? gsap.utils.clamp(0, 1, (d - from) / (starts[i] - from)) : 1;
-          const s = SMALL + (1 - SMALL) * f;
-          gsap.set(p.el, { x });
-          gsap.set(p.media, { y: (i ? low : vh * 0.16) * (1 - f), scale: s });
-          gsap.set(p.cap, { scale: s, opacity: gsap.utils.clamp(0, 1, (f - 0.8) / 0.18) });
-          x += p.w * s;
+          const w = p.w * (SMALL + (1 - SMALL) * size[i]);
+          left.push(x);
+          centre.push(x + w / 2);
+          x += w + gap;
         });
-        gsap.set(end, { x });
-        pop[x < vw * 0.45 ? 'play' : 'reverse']();
+        centre.push(x + vw / 2);
+        const shift = vw / 2 - gsap.utils.interpolate(centre[k], centre[k + 1], t);
+        if (intro) gsap.set(intro, { x: shift });
+        panels.forEach((p, i) => {
+          const s = SMALL + (1 - SMALL) * size[i];
+          gsap.set(p.el, { x: left[i] + shift, y: (vh - h * s) / 2, scale: s });
+          gsap.set(p.media, { opacity: 0.5 + 0.5 * size[i] });
+          gsap.set(p.cap, { opacity: gsap.utils.clamp(0, 1, (size[i] - 0.8) / 0.18) });
+        });
+        gsap.set(end, { x: x + shift });
+        pop[x + shift < vw * 0.45 ? 'play' : 'reverse']();
       };
       measure();
       const move = gsap.to(pos, {
         d: 1, ease: 'none', onUpdate: draw,
-        scrollTrigger: { trigger: sec, start: 'top top', end: () => { measure(); return `+=${total}`; }, pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: () => { measure(); draw(); } },
+        scrollTrigger: { trigger: sec, start: 'top top', end: () => { measure(); return `+=${step * stops}`; }, pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: () => { measure(); draw(); } },
       });
       draw();
       sec.classList.add('is-set');
@@ -292,7 +306,7 @@ function initGallery() {
         const t = e.target as HTMLElement;
         if (!st || !t.matches(':focus-visible')) return;
         const i = panels.findIndex((p) => p.el.contains(t));
-        const y = st.start + (i >= 0 ? starts[i] : end.contains(t) ? total : 0);
+        const y = st.start + step * (i >= 0 ? i + first : end.contains(t) ? stops : 0);
         view.scrollLeft = 0;
         lenis ? lenis.scrollTo(y, { immediate: true }) : window.scrollTo(0, y);
       };

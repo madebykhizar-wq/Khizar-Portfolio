@@ -50,7 +50,7 @@ const D = '/assets/reel';
 
 <style>
   .vreel { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0; }
-  .vreel__stage { position: relative; width: min(100% - 2 * var(--gutter), 60rem, 66svh * 16 / 9); margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: var(--forest); }
+  .vreel__stage { position: relative; width: var(--reel-w, min(100% - 2 * var(--gutter), 60rem, 66svh * 16 / 9)); margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: var(--forest); }
   .vreel__stage img, .vreel__stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .vreel__stage video { opacity: 0; transition: opacity var(--dur-2); }
   .vreel__stage video.is-ready { opacity: 1; }
@@ -66,9 +66,9 @@ const D = '/assets/reel';
   .vreel__ctl button:hover { background: var(--leaf); color: var(--forest); }
   .vreel__ctl button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
   .vreel__q { position: relative; }
-  .vreel__menu { position: absolute; right: 0; bottom: calc(100% + 0.5rem); display: grid; min-width: 9rem; padding: 0.35rem; border-radius: 1rem; background: rgba(7, 21, 13, 0.94); }
+  .vreel__menu { position: absolute; right: 0; bottom: calc(100% + 0.5rem); display: grid; min-width: 9rem; padding: 0.35rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.94); }
   .vreel__menu button[hidden] { display: none; }
-  .vreel__menu button { justify-content: flex-start; padding: 0 0.9rem; border-radius: 0.7rem; background: none; text-align: left; }
+  .vreel__menu button { justify-content: flex-start; padding: 0 0.9rem; border-radius: 0; background: none; text-align: left; }
   .vreel__menu button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.14); }
   /* Full screen: the whole frame, never cropped */
   .vreel__stage.is-full { position: fixed; inset: 0; z-index: 3000; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; aspect-ratio: auto; background: #030a06; }

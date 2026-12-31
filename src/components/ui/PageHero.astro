@@ -64,7 +64,7 @@ const hasArt = Astro.slots.has('art');
   .phero__art {
     position: absolute; right: var(--gutter); top: clamp(4rem, 3rem + 3vw, 6.5rem);
     width: min(40vw, 34rem);
-    border-radius: 1.35rem; overflow: hidden;
+    border-radius: var(--radius-md); overflow: hidden;
     box-shadow: var(--shadow-lg);
   }
   @media (max-width: 1099px) { .phero__art { display: none; } }

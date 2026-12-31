@@ -36,10 +36,12 @@
   --rule-strong: rgba(15, 72, 44, 0.2);
 
   /* ---- Elevation & Radii ---- */
-  --radius-sm: 0.75rem;
-  --radius-md: 1.15rem;
-  --radius-lg: 1.5rem;
-  --radius-pill: 999px;
+  /* Square corners for pictures, cards and panels; a hair of radius on small
+     controls. Only true circles (play, avatar, round icon buttons) stay round. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0.25rem;
 
   --shadow-sm: 0 4px 14px rgba(15, 72, 44, 0.05), 0 1px 2px rgba(15, 42, 29, 0.03);
   --shadow-md: 0 12px 34px rgba(18, 108, 63, 0.08), 0 2px 8px rgba(15, 42, 29, 0.04);
@@ -47,9 +49,9 @@
   --shadow-blue: 0 10px 26px rgba(17, 139, 78, 0.26);
 
   /* ---- Type ---- */
-  --font-display: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings, 700 */
+  --font-display: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings, 700 */
   --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* helper: highlighted words and small headings, 400 + italic */
-  --font-sans: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans);
   --wide: 100%;   /* Clean modern geometric proportions matching the hero */
 

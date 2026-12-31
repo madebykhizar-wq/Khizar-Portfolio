@@ -81,7 +81,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfo
   .pf-ch { scroll-margin-top: 1.5rem; }
   .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem); }
   .pf-wide { grid-column: 1 / -1; }
-  .pf-s { display: block; border-radius: 0.6rem; overflow: hidden; background: var(--grey-light); box-shadow: 0 0 0 1px var(--rule), var(--shadow-sm); transition: box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
+  .pf-s { display: block; border-radius: var(--radius-md); overflow: hidden; background: var(--grey-light); box-shadow: 0 0 0 1px var(--rule), var(--shadow-sm); transition: box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
   .pf-s img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .pf-s:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--rule-strong), var(--shadow-lg); }
   .pf-s:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }

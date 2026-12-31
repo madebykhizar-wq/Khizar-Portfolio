@@ -1,0 +1,103 @@
+---
+/**
+ * The 3D tool tiles around the reel, and "Play with me": the tiles drop, bounce
+ * off the reel and each other, and can be dragged and thrown (scripts/tile-play,
+ * loaded on the first click). The reel goes in the slot.
+ * Wide screens: six tiles float on each side of the reel. Phones and tablets:
+ * two rows under it. Reduced motion: still tiles, no button.
+ */
+// side: l / r. x = centre between the screen edge (0) and the reel (1), y = % of the
+// block height, s = size, r = tilt in deg, dur = float cycle in s.
+const tools = [
+  { id: 'ps', name: 'Photoshop', side: 'l', x: 0.7, y: 14, s: 84, r: -9, dur: 7.2 },
+  { id: 'lr', name: 'Lightroom', side: 'l', x: 0.27, y: 25, s: 60, r: 7, dur: 6.1 },
+  { id: 'ai', name: 'Illustrator', side: 'l', x: 0.64, y: 42, s: 76, r: -10, dur: 6.8 },
+  { id: 'gemini', name: 'Gemini', side: 'l', x: 0.24, y: 54, s: 62, r: 6, dur: 6.4 },
+  { id: 'ae', name: 'After Effects', side: 'l', x: 0.7, y: 69, s: 66, r: 8, dur: 7.6 },
+  { id: 'deepseek', name: 'DeepSeek', side: 'l', x: 0.3, y: 83, s: 66, r: -8, dur: 7.4 },
+  { id: 'claude', name: 'Claude', side: 'r', x: 0.68, y: 17, s: 80, r: 10, dur: 7.8 },
+  { id: 'id', name: 'InDesign', side: 'r', x: 0.25, y: 29, s: 60, r: -7, dur: 5.9 },
+  { id: 'chatgpt', name: 'ChatGPT', side: 'r', x: 0.7, y: 46, s: 72, r: -5, dur: 8.4 },
+  { id: 'pr', name: 'Premiere Pro', side: 'r', x: 0.27, y: 57, s: 70, r: 8, dur: 8.1 },
+  { id: 'grok', name: 'Grok', side: 'r', x: 0.66, y: 73, s: 62, r: 10, dur: 6.2 },
+  { id: 'perplexity', name: 'Perplexity', side: 'r', x: 0.26, y: 82, s: 62, r: -4, dur: 6.6 },
+] as const;
+---
+<div class="tp" data-play>
+  <slot />
+  <ul class="tp__tiles" role="list" aria-label="Tools Khizar designs with">
+    {tools.map((t, i) => (
+      <li class:list={['tp__tile', t.side === 'r' && 'tp__tile--r']} data-play-tile style={`--x:${t.x};--y:${t.y}%;--s:${t.s};--r:${t.r}deg;--dur:${t.dur}s;--ph:${(-i * 0.85).toFixed(2)}s`}>
+        <img src={`/assets/tools/${t.id}.webp`} alt={t.name} width="192" height="192" loading="lazy" decoding="async" />
+      </li>
+    ))}
+  </ul>
+  <div class="tp__bar">
+    <button type="button" class="tp__btn" data-play-btn aria-pressed="false" data-cta="reel_play_tiles">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="9.5" width="11" height="11" rx="2" /><path d="M14.5 13.2l4.6-1.3a2 2 0 0 0 1.4-2.5l-1.3-4.6a2 2 0 0 0-2.5-1.4l-4.6 1.3a2 2 0 0 0-1.4 2.5l.3 1.1" /><path d="M7 14h.01M10 17h.01" />
+      </svg>
+      <span data-play-label>Play with me</span>
+    </button>
+    <p class="tp__hint" aria-hidden="true">Drag them. Throw them. Tap to make them jump.</p>
+  </div>
+</div>
+
+<style>
+  .tp { position: relative; }
+  .tp__tiles { list-style: none; margin: 1.5rem auto 0; padding: 0 var(--gutter); max-width: 34rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.9rem 0.6rem; }
+  .tp__tile { display: grid; place-items: center; }
+  .tp__tile img { display: block; width: 100%; max-width: 4rem; height: auto; rotate: var(--r); animation: tpFloat var(--dur) ease-in-out var(--ph) infinite; filter: drop-shadow(0 8px 10px rgba(9, 40, 24, 0.22)); }
+  @keyframes tpFloat {
+    0%, 100% { translate: 0 0; rotate: var(--r); }
+    25% { translate: 6% -7%; rotate: calc(var(--r) + 5deg); }
+    50% { translate: 1% -14%; rotate: calc(var(--r) + 1deg); }
+    75% { translate: -6% -6%; rotate: calc(var(--r) - 5deg); }
+  }
+  .tp__bar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 1.4rem; }
+  .tp__btn {
+    display: inline-flex; align-items: center; gap: 0.55rem; min-height: 46px; padding: 0 1.25rem 0 1rem;
+    border-radius: var(--radius-pill); background: var(--forest); color: #fff; font-size: 0.95rem; font-weight: 600; white-space: nowrap;
+    transition: background var(--dur-2) var(--ease-out);
+  }
+  .tp__btn:hover, .tp.is-play .tp__btn { background: var(--blue); }
+  .tp__btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+  .tp__btn svg { animation: tpDice 5s var(--ease-out) 3s infinite; }
+  @keyframes tpDice { 0%, 82%, 100% { rotate: 0deg; } 87% { rotate: -16deg; } 92% { rotate: 13deg; } 96% { rotate: -5deg; } }
+  .tp__hint { margin: 0; font-size: 0.86rem; color: var(--grey); transition: opacity var(--dur-2); }
+  .tp.is-play .tp__hint { opacity: 0; }
+
+  /* Six tiles on each side of the reel */
+  @media (min-width: 900px) {
+    .tp { --reel-w: min(100% - 23rem, 60rem, 66svh * 16 / 9); padding-bottom: 8.75rem; }
+    .tp__tiles { position: absolute; inset: 0; z-index: 1; display: block; max-width: none; margin: 0; padding: 0; pointer-events: none; }
+    .tp__tile { position: absolute; top: var(--y); left: calc((100% - var(--reel-w)) / 2 * var(--x)); width: calc(var(--s) * clamp(0.8px, 0.066vw, 1.2px)); margin: calc(var(--s) * clamp(0.8px, 0.066vw, 1.2px) / -2); }
+    .tp__tile--r { left: calc(100% - (100% - var(--reel-w)) / 2 * var(--x)); }
+    .tp__tile img { max-width: none; }
+    .tp__bar { position: absolute; left: 50%; bottom: 1rem; z-index: 2; width: max-content; margin: 0; translate: -50% 0; }
+  }
+
+  .tp.is-off .tp__tile img, .tp.is-off .tp__btn svg, .tp.is-play .tp__tile img, .tp.is-play .tp__btn svg { animation-play-state: paused; }
+  .tp.is-play .tp__tile { position: relative; z-index: 3; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+  @media (min-width: 900px) { .tp.is-play .tp__tile { position: absolute; } }
+  .tp.is-play .tp__tile.is-held { cursor: grabbing; z-index: 4; }
+  .tp.is-play .tp__tile img { pointer-events: none; -webkit-user-drag: none; }
+  .tp.is-return .tp__tile { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  @media (prefers-reduced-motion: reduce) {
+    .tp__tile img { animation: none; }
+    .tp__bar { display: none; }
+    .tp { padding-bottom: 0; }
+  }
+</style>
+
+<script>
+  const area = document.querySelector<HTMLElement>('[data-play]');
+  const btn = area?.querySelector<HTMLButtonElement>('[data-play-btn]');
+  if (area && btn) {
+    new IntersectionObserver(([e]) => area.classList.toggle('is-off', !e.isIntersecting), { rootMargin: '80px' }).observe(area);
+    btn.addEventListener('click', async () => {
+      const { togglePlay } = await import('../../scripts/tile-play');
+      togglePlay(area, btn);
+    });
+  }
+</script>

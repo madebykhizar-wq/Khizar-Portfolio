@@ -77,8 +77,8 @@ import Avatar from './Avatar.astro';
 
   .ai__log { overflow-y: auto; overscroll-behavior: contain; padding: 1rem 0.9rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
   .ai__log:focus-visible { outline-offset: -3px; }
-  .ai__m { max-width: 88%; padding: 0.65rem 0.9rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: var(--sky-mist); font-size: 0.9375rem; line-height: 1.5; }
-  .ai__m--me { align-self: flex-end; border-radius: 1.1rem 1.1rem 0.3rem 1.1rem; background: var(--blue); color: #fff; }
+  .ai__m { max-width: 88%; padding: 0.65rem 0.9rem; border-radius: var(--radius-pill); background: var(--sky-mist); font-size: 0.9375rem; line-height: 1.5; }
+  .ai__m--me { align-self: flex-end; border-radius: var(--radius-pill); background: var(--blue); color: #fff; }
   .ai__m[lang='ur'], .ai__chips[lang='ur'] button, .ai__chips[lang='ur'] a, .ai__lang[lang='ur'], .ai__note[lang='ur'], .ai__form input[lang='ur'] { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Geeza Pro', Tahoma, sans-serif; line-height: 2; }
   .ai__m--wait { display: flex; gap: 4px; padding-block: 1rem; }
   .ai__m--wait i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: ai-dot 0.9s ease-in-out infinite alternate; }

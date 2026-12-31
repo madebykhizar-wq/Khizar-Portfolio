@@ -188,7 +188,7 @@ const skyNav = [
   .hbar__cta {
     display: inline-flex; align-items: center; gap: 0.55rem;
     min-height: 2.5rem; padding: 0.5rem 1rem;
-    border: 1px solid currentColor; border-radius: 999px;
+    border: 1px solid currentColor; border-radius: var(--radius-pill);
     font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
     letter-spacing: 0.04em; text-transform: uppercase;
     transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
@@ -213,7 +213,7 @@ const skyNav = [
   .trk:hover { opacity: 1; }
   @media (max-width: 560px) { .trk { display: none; } }
   .mmenu__tracks { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
-  .mmenu__track { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: var(--fs-small); }
+  .mmenu__track { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); font-size: var(--fs-small); }
   .mmenu__track[aria-pressed='true'] { background: var(--lime); color: var(--black); border-color: var(--lime); }
 
   .menu-toggle {
@@ -329,7 +329,7 @@ const skyNav = [
     min-height: 2.75rem;
     padding: 0 1.2rem;
     border: 1px solid rgba(10, 31, 20, 0.28);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: -0.01em;

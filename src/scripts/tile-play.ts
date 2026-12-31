@@ -1,10 +1,11 @@
 /**
- * "Play with me" in the hero: the floating tool tiles fall to the floor, bump
- * into each other and can be dragged and thrown. Loaded on the first click only.
+ * "Play with me" around the reel (components/home/ToolPlay): the tool tiles
+ * fall, bounce off the reel and each other, and can be dragged and thrown.
+ * Loaded on the first click only.
  */
 type Body = {
   el: HTMLElement;
-  ox: number; oy: number; // resting centre, in hero pixels
+  ox: number; oy: number; // resting centre, in area pixels
   x: number; y: number; vx: number; vy: number;
   a: number; va: number; // extra rotation, degrees
   r: number;
@@ -25,18 +26,18 @@ function place(b: Body) {
   b.el.style.transform = `translate3d(${(b.x - b.ox).toFixed(1)}px, ${(b.y - b.oy).toFixed(1)}px, 0) rotate(${b.a.toFixed(1)}deg)`;
 }
 
-export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
+export function togglePlay(area: HTMLElement, btn: HTMLButtonElement) {
   if (stop) { stop(); return; }
-  const label = btn.querySelector<HTMLElement>('[data-gh-play-label]');
-  const tiles = [...hero.querySelectorAll<HTMLElement>('.gh-tool, .gh-sky__tool')].filter((el) => el.offsetWidth > 0);
+  const label = btn.querySelector<HTMLElement>('[data-play-label]');
+  const tiles = [...area.querySelectorAll<HTMLElement>('[data-play-tile]')].filter((el) => el.offsetWidth > 0);
   if (!tiles.length) return;
 
-  hero.classList.remove('is-return');
-  hero.classList.add('is-play');
+  area.classList.remove('is-return');
+  area.classList.add('is-play');
   btn.setAttribute('aria-pressed', 'true');
   if (label) label.textContent = 'Put them back';
 
-  const box = hero.getBoundingClientRect();
+  const box = area.getBoundingClientRect();
   let W = box.width, H = box.height;
   const centre = (el: HTMLElement) => {
     const q = el.getBoundingClientRect();
@@ -51,16 +52,21 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
     return b;
   });
 
-  // The button is solid, so tiles roll off it and it always stays reachable.
-  const solid = () => {
-    const q = btn.getBoundingClientRect(), h = hero.getBoundingClientRect();
+  // Solid blocks: the button, so tiles roll off it and it always stays reachable,
+  // and on wide screens the reel. On phones the reel fills the width, so tiles pass in front.
+  const wide = innerWidth >= 900;
+  const reel = wide ? area.querySelector<HTMLElement>('.vreel__stage') : null;
+  type Rect = { l: number; r: number; t: number; b: number };
+  const rect = (el: HTMLElement): Rect => {
+    const q = el.getBoundingClientRect(), h = area.getBoundingClientRect();
     return { l: q.left - h.left, r: q.right - h.left, t: q.top - h.top, b: q.bottom - h.top };
   };
-  let pad = solid();
-  // Keep tiles clear of the round site buttons: above them on phones, between them on wide screens.
-  const wide = W >= 900;
-  const left = wide ? 74 : 4, right = wide ? 172 : 4;
-  const ground = () => (wide ? H - 6 : pad.t - 5);
+  // The reel reaches up past the top, so no tile gets stuck on it.
+  const measure = () => (reel ? [rect(btn), { ...rect(reel), t: -400 }] : [rect(btn)]);
+  let solids = measure();
+  // On wide screens the walls stay clear of the music and assistant buttons in the corners.
+  const EDGE = 6, L = wide ? 78 : EDGE, R = wide ? 92 : EDGE;
+  const ground = () => (wide ? H - EDGE : solids[0].t - 5);
 
   const step = (dt: number) => {
     for (const b of bodies) {
@@ -95,19 +101,27 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
       }
     }
     for (const b of bodies) {
-      // Button
-      const cx = clamp(b.x, pad.l, pad.r), cy = clamp(b.y, pad.t, pad.b);
-      const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy);
-      if (d < b.r && held?.b !== b) {
-        const nx = d ? dx / d : 0, ny = d ? dy / d : -1;
-        b.x = cx + nx * b.r; b.y = cy + ny * b.r;
+      for (const o of solids) {
+        if (held?.b === b) break;
+        const cx = clamp(b.x, o.l, o.r), cy = clamp(b.y, o.t, o.b);
+        let nx = b.x - cx, ny = b.y - cy;
+        const d = Math.hypot(nx, ny);
+        if (d >= b.r) continue;
+        if (d) { nx /= d; ny /= d; b.x = cx + nx * b.r; b.y = cy + ny * b.r; }
+        else {
+          // Let go on top of a block: leave by the nearest side
+          const out = [b.x - o.l, o.r - b.x, b.y - o.t, o.b - b.y];
+          const k = out.indexOf(Math.min(...out));
+          nx = [-1, 1, 0, 0][k]; ny = [0, 0, -1, 1][k];
+          b.x += nx * 1400 * dt; b.y += ny * 1400 * dt;
+        }
         const v = b.vx * nx + b.vy * ny;
         if (v < 0) { b.vx -= 1.4 * v * nx; b.vy -= 1.4 * v * ny; }
-        if (ny < -0.9) b.vx += (b.x < (pad.l + pad.r) / 2 ? -1 : 1) * 260 * dt;
+        if (ny < -0.9) b.vx += (b.x < (o.l + o.r) / 2 ? -1 : 1) * 260 * dt;
       }
       // Walls, ceiling, floor
-      if (b.x < left + b.r) { b.x = left + b.r; b.vx = Math.abs(b.vx) * BOUNCE; }
-      if (b.x > W - right - b.r) { b.x = W - right - b.r; b.vx = -Math.abs(b.vx) * BOUNCE; }
+      if (b.x < L + b.r) { b.x = L + b.r; b.vx = Math.abs(b.vx) * BOUNCE; }
+      if (b.x > W - R - b.r) { b.x = W - R - b.r; b.vx = -Math.abs(b.vx) * BOUNCE; }
       if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * BOUNCE; }
       const floor = ground() - b.r;
       if (b.y > floor) {
@@ -129,12 +143,12 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
     last = now;
     for (let i = 0; i < 4; i++) step(dt / 4);
     bodies.forEach(place);
-    if (!hero.classList.contains('is-off')) raf = requestAnimationFrame(loop);
+    if (!area.classList.contains('is-off')) raf = requestAnimationFrame(loop);
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 
-  const find = (e: Event) => bodies.find((b) => b.el === (e.target as HTMLElement).closest?.('.gh-tool, .gh-sky__tool'));
-  const at = (e: PointerEvent) => { const h = hero.getBoundingClientRect(); return [e.clientX - h.left, e.clientY - h.top]; };
+  const find = (e: Event) => bodies.find((b) => b.el === (e.target as HTMLElement).closest?.('[data-play-tile]'));
+  const at = (e: PointerEvent) => { const h = area.getBoundingClientRect(); return [e.clientX - h.left, e.clientY - h.top]; };
   const down = (e: PointerEvent) => {
     const b = find(e);
     if (!b || held || e.button > 0) return;
@@ -151,7 +165,7 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
     const now = performance.now(), dt = Math.max(8, now - held.t) / 1000, b = held.b;
     b.vx = b.vx * 0.5 + ((x - held.x) / dt) * 0.5;
     b.vy = b.vy * 0.5 + ((y - held.y) / dt) * 0.5;
-    b.x = clamp(x + held.dx, left + b.r, W - right - b.r);
+    b.x = clamp(x + held.dx, L + b.r, W - R - b.r);
     b.y = clamp(y + held.dy, b.r, ground() - b.r);
     held.x = x; held.y = y; held.t = now;
   };
@@ -167,16 +181,16 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
 
   // Resizing changes every resting place, so the tiles simply go home.
   const w0 = innerWidth;
-  const resize = () => { if (innerWidth !== w0) stop?.(); else { const h = hero.getBoundingClientRect(); W = h.width; H = h.height; pad = solid(); } };
+  const resize = () => { if (innerWidth !== w0) stop?.(); else { const h = area.getBoundingClientRect(); W = h.width; H = h.height; solids = measure(); } };
   const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) requestAnimationFrame(() => { if (stop) wake(); }); }, { rootMargin: '80px' });
 
-  hero.addEventListener('pointerdown', down);
+  area.addEventListener('pointerdown', down);
   addEventListener('pointermove', move, { passive: true });
   addEventListener('pointerup', up);
   addEventListener('pointercancel', up);
   addEventListener('resize', resize, { passive: true });
-  seen.observe(hero);
-  requestAnimationFrame(() => { pad = solid(); });
+  seen.observe(area);
+  requestAnimationFrame(() => { solids = measure(); });
   wake();
 
   stop = () => {
@@ -186,23 +200,23 @@ export function togglePlay(hero: HTMLElement, btn: HTMLButtonElement) {
     cancelAnimationFrame(raf);
     raf = 0;
     seen.disconnect();
-    hero.removeEventListener('pointerdown', down);
+    area.removeEventListener('pointerdown', down);
     removeEventListener('pointermove', move);
     removeEventListener('pointerup', up);
     removeEventListener('pointercancel', up);
     removeEventListener('resize', resize);
     btn.setAttribute('aria-pressed', 'false');
     if (label) label.textContent = 'Play with me';
-    hero.classList.add('is-return');
+    area.classList.add('is-return');
     const mine = bodies;
     bodies = [];
     for (const b of mine) { b.a %= 360; place(b); }
-    void hero.offsetWidth;
+    void area.offsetWidth;
     for (const b of mine) b.el.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
     setTimeout(() => {
       if (stop) return; // playing again already
       for (const b of mine) b.el.style.transform = '';
-      hero.classList.remove('is-play', 'is-return');
+      area.classList.remove('is-play', 'is-return');
     }, 950);
   };
 }

@@ -1,47 +1,10 @@
 ---
 /**
- * Dark green "studio floor" hero for Made By Khizar.
+ * Home hero: the headline and actions beside the packaging line-up.
  * - Moving background: drifting grid, slow green glows and a cursor light.
- * - Product lineup standing on a dark floor, with soft shadow and reflection.
- * - The 12 3D tool tiles float in front of the products, with gentle cursor
- *   parallax on fine pointers.
- * - "Play with me": the tiles drop to the floor and can be dragged and thrown.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
  */
-
-// Phones: x / y = centre of each tile as % of the stage (ym on small phones), k = tile width in % of the
-// stage width, r = tilt in deg, dp = parallax depth, dur = float cycle in s.
-const tools = [
-  { id: 'ps', name: 'Photoshop', x: 17, y: 58, ym: 67, k: 10, r: -8, dp: 1.3, dur: 7.2 },
-  { id: 'lr', name: 'Lightroom', x: 30, y: 64, ym: 73, k: 9, r: 6, dp: 0.9, dur: 6.1 },
-  { id: 'chatgpt', name: 'ChatGPT', x: 43.5, y: 58, ym: 67, k: 9.4, r: -4, dp: 1.1, dur: 8.4 },
-  { id: 'ai', name: 'Illustrator', x: 57, y: 63, ym: 72, k: 9.4, r: -10, dp: 1, dur: 6.8 },
-  { id: 'claude', name: 'Claude', x: 70, y: 58, ym: 67, k: 9.6, r: 10, dp: 1.2, dur: 7.8 },
-  { id: 'id', name: 'InDesign', x: 83, y: 62, ym: 71, k: 9.2, r: 6, dp: 0.9, dur: 5.9 },
-  { id: 'ae', name: 'After Effects', x: 17, y: 85, ym: 91, k: 10, r: -10, dp: 1.5, dur: 7.6 },
-  { id: 'gemini', name: 'Gemini', x: 30.5, y: 84, ym: 90, k: 9.6, r: 6, dp: 1.2, dur: 6.4 },
-  { id: 'pr', name: 'Premiere Pro', x: 43.5, y: 83, ym: 89.5, k: 10, r: -8, dp: 1.4, dur: 8.1 },
-  { id: 'perplexity', name: 'Perplexity', x: 57, y: 86, ym: 91.5, k: 9.4, r: 4, dp: 1.1, dur: 6.6 },
-  { id: 'deepseek', name: 'DeepSeek', x: 70, y: 80, ym: 88, k: 10, r: -8, dp: 1.5, dur: 7.4 },
-  { id: 'grok', name: 'Grok', x: 83, y: 87, ym: 92, k: 10, r: 10, dp: 1.3, dur: 6.2 },
-] as const;
-
-// Wide screens: the same tiles float across the whole hero, clear of the text.
-const sky = [
-  { id: 'ps', name: 'Photoshop', x: 45, y: 19, s: 80, r: -9, dp: 1.4, dur: 7.2 },
-  { id: 'lr', name: 'Lightroom', x: 20, y: 12.5, s: 54, r: 7, dp: 0.8, dur: 6.1 },
-  { id: 'chatgpt', name: 'ChatGPT', x: 94.5, y: 24, s: 70, r: -5, dp: 1.2, dur: 8.4 },
-  { id: 'ai', name: 'Illustrator', x: 61.5, y: 92, s: 72, r: -10, dp: 1.1, dur: 6.8 },
-  { id: 'claude', name: 'Claude', x: 80.5, y: 92, s: 76, r: 10, dp: 1.3, dur: 7.8 },
-  { id: 'id', name: 'InDesign', x: 71.5, y: 93, s: 56, r: 6, dp: 0.9, dur: 5.9 },
-  { id: 'ae', name: 'After Effects', x: 14, y: 92, s: 58, r: -10, dp: 1.5, dur: 7.6 },
-  { id: 'gemini', name: 'Gemini', x: 30.5, y: 17, s: 56, r: 6, dp: 1, dur: 6.4 },
-  { id: 'pr', name: 'Premiere Pro', x: 41.5, y: 90, s: 62, r: -8, dp: 1.3, dur: 8.1 },
-  { id: 'perplexity', name: 'Perplexity', x: 79, y: 16, s: 54, r: 4, dp: 1, dur: 6.6 },
-  { id: 'deepseek', name: 'DeepSeek', x: 62, y: 14.5, s: 60, r: -8, dp: 1.4, dur: 7.4 },
-  { id: 'grok', name: 'Grok', x: 28, y: 91, s: 52, r: 10, dp: 1.2, dur: 6.2 },
-] as const;
 
 const lineup = {
   src: '/assets/hero/lineup-1100.webp',
@@ -60,19 +23,6 @@ const lineup = {
     <div class="gh__grain"></div>
   </div>
 
-  <ul class="gh-sky" role="list" aria-label="Tools Khizar designs with">
-    {sky.map((t, i) => (
-      <li
-        class="gh-sky__tool"
-        style={`--x:${t.x}%;--y:${t.y}%;--s:${t.s};--r:${t.r}deg;--dp:${t.dp};--dur:${t.dur}s;--d:${(0.7 + i * 0.06).toFixed(2)}s;--ph:${(-i * 0.85).toFixed(2)}s`}
-      >
-        <span class="gh-tool__float">
-          <img src={`/assets/tools/${t.id}.webp`} alt={t.name} width="192" height="192" loading="eager" decoding="async" fetchpriority="low" />
-        </span>
-      </li>
-    ))}
-  </ul>
-
   <div class="gh__inner">
     <div class="gh__copy">
       <p class="gh-badge" data-intro="lift" style="--i:0">
@@ -82,7 +32,7 @@ const lineup = {
 
       <h1 class="gh-title" id="hero-title" data-intro="lift" style="--i:1" data-fit-title>
         <span class="gh-title__row">Brand &amp; Packaging</span>
-        <span class="gh-title__row gh-title__row--accent">Built to Command.</span>
+        <span class="gh-title__row gh-title__row--accent">Built to <em>Command.</em></span>
       </h1>
 
       <p class="gh-sub" data-intro="lift" style="--i:2">
@@ -96,7 +46,7 @@ const lineup = {
           </svg>
           <span>Book a 30-Min Call</span>
         </a>
-        <a href="#work-title" class="gh-link" data-cta="hero_explore_work">
+        <a href="#work" class="gh-link" data-cta="hero_explore_work">
           <span>Explore Selected Work</span>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
         </a>
@@ -105,7 +55,6 @@ const lineup = {
 
     <div class="gh-stagewrap" data-intro="lift" style="--i:4">
     <div class="gh-stage">
-      <div class="gh-floor" aria-hidden="true"></div>
       <div class="gh-products">
         <img
           class="gh-products__img"
@@ -119,32 +68,11 @@ const lineup = {
           fetchpriority="high"
           decoding="async"
         />
-        <img class="gh-products__reflect" src={lineup.src} srcset={lineup.srcset} sizes={lineup.sizes} width="1406" height="675" alt="" aria-hidden="true" loading="eager" decoding="async" />
       </div>
-
-      <ul class="gh-tools" role="list" aria-label="Tools Khizar designs with">
-        {tools.map((t, i) => (
-          <li
-            class="gh-tool"
-            style={`--x:${t.x}%;--y:${t.y}%;--ym:${t.ym}%;--k:${t.k};--r:${t.r}deg;--dp:${t.dp};--dur:${t.dur}s;--d:${(0.7 + i * 0.06).toFixed(2)}s;--ph:${(-i * 0.85).toFixed(2)}s`}
-          >
-            <span class="gh-tool__float">
-              <img src={`/assets/tools/${t.id}.webp`} alt={t.name} width="192" height="192" loading="eager" decoding="async" fetchpriority="low" />
-            </span>
-          </li>
-        ))}
-      </ul>
     </div>
     </div>
   </div>
 
-  <button type="button" class="gh-play" data-gh-play aria-pressed="false" data-cta="hero_play">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect class="gh-play__a" x="3" y="9.5" width="11" height="11" rx="3" /><path d="M14.5 13.2l4.6-1.3a2 2 0 0 0 1.4-2.5l-1.3-4.6a2 2 0 0 0-2.5-1.4l-4.6 1.3a2 2 0 0 0-1.4 2.5l.3 1.1" /><path d="M7 14h.01M10 17h.01" />
-    </svg>
-    <span data-gh-play-label>Play with me</span>
-  </button>
-  <p class="gh-hint" data-gh-hint aria-hidden="true">Drag them. Throw them. Tap to make them jump.</p>
 </section>
 
 <style>
@@ -158,7 +86,6 @@ const lineup = {
     overflow: hidden;
     color: var(--ink);
     background: #f3f8f4;
-    border-radius: 0 0 clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem);
     --px: 0;
     --py: 0;
     /* The whole hero fits one screen */
@@ -252,7 +179,7 @@ const lineup = {
     align-items: center;
     gap: 0.6rem;
     padding: 0.45rem 1.05rem 0.45rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.75);
     border: 1px solid rgba(10, 60, 34, 0.12);
     backdrop-filter: blur(10px);
@@ -297,6 +224,8 @@ const lineup = {
   .gh-title__row--accent {
     color: var(--g);
   }
+  /* The last word in the helper serif */
+  .gh-title em { font-family: var(--font-accent); font-weight: 400; font-style: italic; font-size: 1.12em; line-height: 0.8; letter-spacing: -0.02em; }
 
   .gh-sub {
     margin-top: clamp(1rem, 2vw, 1.4rem);
@@ -321,7 +250,7 @@ const lineup = {
     gap: 0.65rem;
     min-height: 3.35rem;
     padding: 0 1.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: #0b2a1a;
     color: #fff;
     font-size: 1.02rem;
@@ -348,7 +277,7 @@ const lineup = {
   .gh-link svg { transition: translate var(--dur-2) var(--ease-out); }
   .gh-link:hover svg { translate: 0 2px; }
 
-  /* ---- Stage: products on the floor, tools in front ---- */
+  /* ---- Stage: the line-up ---- */
   .gh-stagewrap {
     /* The stage takes whatever height is left, and keeps its shape */
     width: min(100% - 2 * var(--gutter), 54rem);
@@ -365,20 +294,6 @@ const lineup = {
     aspect-ratio: 1.6;
     container-type: inline-size;
   }
-  /* The dark studio floor: it runs the full width, from a horizon just above
-     the feet of the packs to the bottom of the hero. */
-  .gh-floor {
-    position: absolute;
-    left: 50%;
-    width: 300vw;
-    translate: -50% 0;
-    top: 57%;
-    bottom: -100vh;
-    background:
-      radial-gradient(62cqw 15cqw at 50% 3cqw, rgba(168, 188, 176, 0.42), transparent 100%),
-      linear-gradient(180deg, #2b332e 0, #1b221e 5rem, #101613 11rem, #0b100d 18rem);
-    box-shadow: 0 -1px 0 rgba(10, 40, 24, 0.35), 0 -14px 30px -14px rgba(10, 40, 24, 0.28);
-  }
   .gh-products {
     position: absolute;
     left: 7.5%;
@@ -391,154 +306,8 @@ const lineup = {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 1.1cqw 1.1cqw rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 1.6cqw 1.8cqw rgba(9, 40, 24, 0.3));
   }
-  .gh-products__reflect {
-    position: absolute;
-    left: 0;
-    top: 96%;
-    width: 100%;
-    height: auto;
-    transform: scaleY(-1);
-    opacity: 0.2;
-    filter: blur(1.5px);
-    mask-image: linear-gradient(0deg, #000 0%, transparent 32%);
-    -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 32%);
-    pointer-events: none;
-  }
-
-  .gh-tools { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-  .gh-tool {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: calc(var(--k) * 1cqw);
-    aspect-ratio: 1;
-    margin: calc(var(--k) * -0.5cqw) 0 0 calc(var(--k) * -0.5cqw);
-    transform: translate3d(calc(var(--px) * var(--dp) * 1.1cqw), calc(var(--py) * var(--dp) * 0.8cqw), 0);
-  }
-  .gh-tool__float {
-    display: block;
-    width: 100%;
-    height: 100%;
-    rotate: var(--r);
-    animation: ghFloat var(--dur) ease-in-out var(--ph) infinite;
-    will-change: translate, rotate;
-  }
-  .gh-tool img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: auto;
-    filter: drop-shadow(0 calc(var(--k) * 0.14cqw) calc(var(--k) * 0.16cqw) rgba(9, 40, 24, 0.26))
-      drop-shadow(0 1px 2px rgba(9, 40, 24, 0.18));
-    transition: scale 0.5s var(--ease-out);
-  }
-  .gh-tool img:hover { scale: 1.1; }
-  @keyframes ghFloat {
-    0%, 100% { translate: 0 0; rotate: var(--r); }
-    50% { translate: 0 calc(var(--k) * -0.13cqw); rotate: calc(var(--r) + 4deg); }
-  }
-  :global(.js-motion) .gh-tool img { animation: ghToolIn 0.9s var(--ease-out) var(--d) backwards; }
-  :global(html.pl-on) .gh-tool img,
-  :global(html.pl-on) .gh-tool__float { animation-play-state: paused; }
-  @keyframes ghToolIn {
-    from { scale: 0.5; translate: 0 2cqw; }
-    to { scale: 1; translate: 0 0; }
-  }
-
-  /* ---- Desktop sky tiles (hidden on narrow screens) ---- */
-  .gh-sky { display: none; }
-  .gh-sky__tool {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: calc(var(--s) * clamp(0.62px, 0.07vw, 1.05px));
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    transform: translate3d(calc(var(--px) * var(--dp) * 16px), calc(var(--py) * var(--dp) * 12px), 0);
-  }
-  .gh-sky__tool img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: auto;
-    filter: drop-shadow(0 10px 14px rgba(9, 40, 24, 0.24)) drop-shadow(0 1px 2px rgba(9, 40, 24, 0.18));
-    transition: scale 0.5s var(--ease-out);
-  }
-  .gh-sky__tool img:hover { scale: 1.1; }
-  .gh-sky__tool .gh-tool__float { animation-name: ghSkyFloat; }
-  @keyframes ghSkyFloat {
-    0%, 100% { translate: 0 0; rotate: var(--r); }
-    25% { translate: 9% -13%; rotate: calc(var(--r) + 5deg); }
-    50% { translate: 2% -24%; rotate: calc(var(--r) + 1deg); }
-    75% { translate: -9% -10%; rotate: calc(var(--r) - 5deg); }
-  }
-  :global(.js-motion) .gh-sky__tool img { animation: ghToolIn 0.9s var(--ease-out) var(--d) backwards; }
-  :global(html.pl-on) .gh-sky__tool img { animation-play-state: paused; }
-
-  /* ---- Play with me ---- */
-  .gh-play {
-    position: absolute;
-    left: 50%;
-    bottom: clamp(0.9rem, 2.6svh, 1.6rem);
-    translate: -50% 0;
-    z-index: 5;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0 1.15rem 0 0.95rem;
-    border-radius: 999px;
-    border: 1px solid rgba(10, 60, 34, 0.14);
-    background: #fff;
-    color: #12301f;
-    font-size: 0.92rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 8px 22px -8px rgba(11, 42, 26, 0.3);
-    transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
-  }
-  .gh-play:hover, .gh.is-play .gh-play { background: var(--g); border-color: transparent; color: #fff; }
-  .gh-play:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
-  .gh-play svg { animation: ghDice 5s var(--ease-out) 3s infinite; }
-  @keyframes ghDice { 0%, 82%, 100% { rotate: 0deg; } 87% { rotate: -16deg; } 92% { rotate: 13deg; } 96% { rotate: -5deg; } }
-  .gh.is-off .gh-play svg, .gh.is-play .gh-play svg { animation: none; }
-  .gh-hint {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--header-h) + 0.35rem);
-    translate: -50% -6px;
-    z-index: 5;
-    margin: 0;
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--muted);
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease, translate 0.4s var(--ease-out);
-  }
-  .gh.is-play .gh-hint { opacity: 1; translate: -50% 0; }
-  .gh.is-play .gh-tool__float { animation-play-state: paused; }
-  .gh.is-play .gh-sky { z-index: 4; }
-  .gh.is-play :is(.gh-tool, .gh-sky__tool) { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
-  .gh.is-play :is(.gh-tool, .gh-sky__tool).is-held { cursor: grabbing; z-index: 2; }
-  .gh.is-play :is(.gh-tool, .gh-sky__tool) img { pointer-events: none; -webkit-user-drag: none; }
-  .gh.is-return :is(.gh-tool, .gh-sky__tool) { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-  @media (max-width: 899px) {
-    /* The tiles may fly over the copy while playing */
-    .gh.is-play .gh-stagewrap { position: relative; z-index: 4; pointer-events: none; }
-    .gh__inner { padding-bottom: 2.9rem; }
-    /* The hint takes the badge's place while playing */
-    .gh-badge { transition: opacity 0.3s ease; }
-    .gh.is-play .gh-badge { opacity: 0; }
-    .gh-hint { top: calc(var(--header-h) + clamp(0.9rem, 2.6svh, 2rem)); font-size: 0.82rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { .gh-play, .gh-hint { display: none; } }
-
   /* ---- Phones ---- */
   @media (max-width: 600px) {
     .gh { padding-top: calc(var(--header-h) + clamp(0.6rem, 2svh, 1.5rem)); padding-bottom: clamp(0.8rem, 2.4svh, 1.5rem); }
@@ -550,26 +319,11 @@ const lineup = {
     .gh-link { min-height: 2rem; font-size: 0.88rem; }
     .gh-stagewrap { width: 100%; margin-top: clamp(0.4rem, 1.4svh, 1.25rem); }
     .gh-stage { width: min(100cqw, 176cqh); aspect-ratio: 1.76; }
-    .gh-tool { top: var(--ym); }
-    .gh__inner { padding-bottom: 3.3rem; }
-    .gh-play { font-size: 0.86rem; padding: 0 1rem 0 0.8rem; bottom: 0.75rem; }
     .gh-products { left: 4%; width: 92%; }
-    .gh-floor { top: 69%; }
   }
 
-  /* ---- Wide screens: copy on the left, products on the right, tiles across the hero ---- */
+  /* ---- Wide screens: copy on the left, products on the right ---- */
   @media (min-width: 900px) {
-    .gh-sky {
-      display: block;
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      pointer-events: none;
-    }
-    .gh-tools { display: none; }
     .gh__inner {
       width: min(100% - 2 * var(--gutter), 84rem);
       margin-inline: auto;
@@ -579,22 +333,18 @@ const lineup = {
       column-gap: clamp(1rem, 2vw, 2.25rem);
       text-align: left;
     }
-    /* The copy keeps to the light wall, above the floor */
-    .gh__inner { padding-bottom: clamp(4.5rem, 14svh, 9rem); }
-    .gh__copy { width: 100%; align-items: flex-start; grid-row: 1; grid-column: 1; padding-bottom: 4rem; }
+    .gh__copy { width: 100%; align-items: flex-start; grid-row: 1; grid-column: 1; }
     .gh-title { align-items: flex-start; font-size: clamp(2.7rem, 5.05vw, 4.55rem); }
     .gh-sub { max-width: 31rem; }
     .gh-actions { flex-flow: row wrap; gap: 0.75rem 1.75rem; }
     .gh-btn, .gh-link { white-space: nowrap; }
-    .gh-stagewrap { grid-row: 1; grid-column: 2; width: 100%; margin-top: 0; place-items: end center; }
+    .gh-stagewrap { grid-row: 1; grid-column: 2; width: 100%; margin-top: 0; place-items: center; }
     .gh-stage { width: min(100cqw, 200cqh); aspect-ratio: 2; }
-    .gh-products { left: -4%; width: 104%; top: 0; }
-    .gh-floor { top: 86%; }
+    .gh-products { left: -2%; width: 103%; top: 0; }
   }
-  @media (min-width: 1700px) { .gh-products { left: -2%; width: 118%; } .gh-floor { top: 97%; } }
+  @media (min-width: 1700px) { .gh-products { left: -2%; width: 118%; } }
   /* Short laptops: tighter copy */
   @media (min-width: 900px) and (max-height: 820px) {
-    .gh__copy { padding-bottom: 3.4rem; }
     .gh-title { margin-top: 0.8rem; font-size: clamp(2.7rem, min(5.05vw, 12.5svh), 4.55rem); }
     .gh-sub { margin-top: 0.85rem; }
     .gh-actions { margin-top: 1.25rem; }
@@ -602,10 +352,10 @@ const lineup = {
   }
 
   /* Stop the motion when the hero is off screen, and for reduced motion */
-  .gh.is-off .gh__grid, .gh.is-off .gh__glow, .gh.is-off .gh-tool__float, .gh.is-off .gh-badge__dot::after { animation-play-state: paused; }
+  .gh.is-off .gh__grid, .gh.is-off .gh__glow, .gh.is-off .gh-badge__dot::after { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
-    .gh__grid, .gh__glow, .gh-tool__float, .gh-badge__dot::after { animation: none !important; }
-    .gh-tool, .gh-sky__tool, .gh-products { transform: none !important; }
+    .gh__grid, .gh__glow, .gh-badge__dot::after { animation: none !important; }
+    .gh-products { transform: none !important; }
     .gh__cursor { display: none; }
   }
 </style>
@@ -635,7 +385,7 @@ const lineup = {
     // Pause every animation while the hero is out of view.
     new IntersectionObserver(([e]) => hero.classList.toggle('is-off', !e.isIntersecting), { rootMargin: '80px' }).observe(hero);
 
-    // Cursor light and tile parallax, fine pointers only.
+    // Cursor light and a little parallax, fine pointers only.
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(pointer: fine)').matches;
     const glow = hero.querySelector<HTMLElement>('[data-gh-cursor]');
@@ -662,14 +412,6 @@ const lineup = {
         hero.classList.remove('is-pointer');
         tx = 0; ty = 0;
         if (!raf) raf = requestAnimationFrame(tick);
-      });
-    }
-
-    const playBtn = hero.querySelector<HTMLButtonElement>('[data-gh-play]');
-    if (playBtn && !reduced) {
-      playBtn.addEventListener('click', async () => {
-        const { togglePlay } = await import('../../scripts/hero-play');
-        togglePlay(hero, playBtn);
       });
     }
   }

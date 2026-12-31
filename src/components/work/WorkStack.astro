@@ -3,16 +3,16 @@
  * Work gallery.
  *
  * Desktop with motion: a pinned, full-screen strip that moves sideways with
- * the scroll ([data-gallery] in scripts/motion.ts). Panels sit edge to edge;
- * each one comes in small and low on the right, grows as it travels left and
- * shows its name once it is full size. A white title panel can open it
- * (`intro`) and a white panel closes it.
+ * the scroll ([data-gallery] in scripts/motion.ts). One project at a time
+ * grows to nearly the whole screen in the centre and shows its name, with the
+ * one before on its left and the next on its right. A white title panel can
+ * open it (`intro`) and a white panel closes it.
  * Phones: panels run edge to edge and are sticky, so each project slides up
  * over the one before it. Tablets, no JS and reduced motion: a plain grid.
  *
  * Panel art: src/assets/work-panels/<slug>.jpg (square, for phones and
  * tablets) and src/assets/work-wide/<slug>.jpg (16:9, for desktop). A project
- * without a wide one keeps its square on desktop. A project without either
+ * without a wide one shows its square on desktop with the name beside it. A project without either
  * shows its whole cover on the dark ground; if that cover is too small for a
  * panel, it is listed as a text link instead.
  */
@@ -71,7 +71,8 @@ const panels = await Promise.all(items.filter((x) => x.img || x.cover).slice(0, 
     ...x,
     square: x.img && (await getImage({ src: x.img, widths: [480, 800, 1200], format: 'webp', quality: 80 })),
     wide: wide && (await getImage({ src: wide, widths: [960, 1440, 2048], format: 'webp', quality: 82 })),
-    ratio: wide ? wide.width / wide.height : 1,
+    ratio: wide ? wide.width / wide.height : 16 / 9,
+    side: !wide, // square art: picture on the right, name beside it
   };
 }));
 const corners = [['Instagram', SITE.social.instagram], ['Behance', SITE.social.behance], ['Facebook', SITE.social.facebook], ['LinkedIn', SITE.social.linkedin]];
@@ -89,12 +90,12 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     )}
     <ul role="list" class="wk__track" aria-label={label}>
       {panels.map((x, i) => (
-        <li class="wk__panel" data-g-panel style={`--ratio:${x.ratio.toFixed(4)}`}>
+        <li class:list={['wk__panel', x.side && 'wk__panel--side']} data-g-panel style={`--ratio:${x.ratio.toFixed(4)}`}>
           <div class="wk__media" data-g-media>
             {x.square
               ? (
                 <picture>
-                  {x.wide && <source media="(min-width: 1024px)" type="image/webp" srcset={x.wide.srcSet.attribute} sizes="66vw" width="2048" height="1152" />}
+                  {x.wide && <source media="(min-width: 1024px)" type="image/webp" srcset={x.wide.srcSet.attribute} sizes="84vw" width="2048" height="1152" />}
                   <img src={x.square.src} srcset={x.square.srcSet.attribute} sizes="(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 70vh" alt="" width="1200" height="1200" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'low' : undefined} decoding="async" />
                 </picture>
               )
@@ -177,7 +178,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
 
   .wk__end { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 4rem 1.25rem; text-align: center; background: var(--white); color: var(--black); }
   .wk__big { font-family: var(--font-display); position: relative; margin: 0; font-weight: 700; font-size: clamp(2.83rem, 14.19vw, 8.73rem); line-height: 0.95; letter-spacing: -0.035em; text-transform: uppercase; }
-  .wk__tagpill { font-family: var(--font-sans); position: absolute; padding: 0.42em 1em; border: 1px solid currentColor; border-radius: 99px; background: var(--white); font-size: clamp(0.72rem, 1.15vw, 1.15rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; white-space: nowrap; }
+  .wk__tagpill { font-family: var(--font-sans); position: absolute; padding: 0.42em 1em; border: 1px solid currentColor; border-radius: var(--radius-pill); background: var(--white); font-size: clamp(0.72rem, 1.15vw, 1.15rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; white-space: nowrap; }
   .wk__tagpill:nth-of-type(1) { left: 47%; top: -14%; rotate: -11deg; }
   .wk__tagpill:nth-of-type(2) { left: 9%; top: 56%; rotate: 12deg; }
   .wk__tagpill:nth-of-type(3) { left: 60%; top: 72%; rotate: -14deg; }
@@ -205,21 +206,28 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     .wk__panel .wk__media { aspect-ratio: 16 / 9; }
     .wk__panel .wk__media img { object-fit: contain; }
 
-    /* The moving strip. --w and --h (full panel size) come from here; motion.ts
-       only sets transforms, so the strip is the same size before it runs. */
-    :global(html.js-motion) .wk__view { position: relative; height: 100vh; min-height: 30rem; overflow: clip; padding: 0; }
-    :global(html.js-motion) .wk__view { --h: min(68vh, 37vw); }
+    /* The moving strip. The full panel size comes from here; motion.ts only
+       sets transforms, so nothing changes size before it runs. */
+    :global(html.js-motion) .wk__view { --h: min(92vh, 47.25vw); position: relative; height: 100vh; min-height: 30rem; overflow: clip; padding: 0; }
     :global(html.js-motion) .wk__track { display: block; }
     :global(html.js-motion) .wk__intro,
     :global(html.js-motion) .wk__panel,
-    :global(html.js-motion) .wk__end { position: absolute; top: 0; left: 0; height: 100%; min-height: 0; border-radius: 0; will-change: transform; }
+    :global(html.js-motion) .wk__end { position: absolute; top: 0; left: 0; min-height: 0; will-change: transform; }
+    :global(html.js-motion) .wk__intro, :global(html.js-motion) .wk__end { height: 100%; }
     :global(html.js-motion) .wk__intro { width: 60vw; }
     :global(html.js-motion) .wk__corners li:nth-child(3) { left: 5.25rem; } /* clear of the music button */
-    :global(html.js-motion) .wk__panel { width: calc(var(--h) * var(--ratio)); background: none; }
-    :global(html.js-motion) .wk__media { height: var(--h); aspect-ratio: auto; border-radius: 0; transform-origin: 0 0; will-change: transform; }
-    :global(html.js-motion) .wk__media img { object-fit: cover; }
-    :global(html.js-motion) .wk__cap { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: clamp(0.5rem, 1.6vh, 1.1rem) 1rem; padding: clamp(0.7rem, 1.9vh, 1.2rem) 1rem 0; transform-origin: 0 0; }
-    :global(html.js-motion) .wk__name { grid-column: 1 / -1; font-size: clamp(2rem, min(3.6vw, 6.8vh), 3.8rem); }
+    :global(html.js-motion) .wk__panel { width: calc(var(--h) * var(--ratio)); height: var(--h); transform-origin: 0 0; }
+    :global(html.js-motion) .wk__panel .wk__media { height: 100%; aspect-ratio: auto; }
+    :global(html.js-motion) .wk__panel .wk__media img { object-fit: cover; }
+    :global(html.js-motion) .wk__panel .wk__media .wk__whole { object-fit: contain; }
+    /* The name sits in a notch at the corner of the picture */
+    :global(html.js-motion) .wk__cap { position: absolute; left: 0; bottom: 0; max-width: 76%; flex-flow: row wrap; justify-content: flex-start; gap: 0.4rem 1.1rem; padding: 0.8rem 1.4rem 0 0; background: var(--forest); text-align: left; }
+    :global(html.js-motion) .wk__name { order: -1; font-size: clamp(1.7rem, min(2.4vw, 5vh), 2.6rem); }
+    :global(html.js-motion) .wk__panel--side { background: #0b1f17; }
+    :global(html.js-motion) .wk__panel--side .wk__media { width: var(--h); margin-left: auto; }
+    :global(html.js-motion) .wk__panel--side .wk__cap { width: calc(100% - var(--h)); max-width: none; padding: 0 1.5rem 1.6rem; background: none; }
+    :global(html.js-motion) .wk__panel--side .wk__name { flex: 0 0 100%; }
+    :global(html.js-motion) .wk__pill { right: 1.25rem; bottom: 1.25rem; }
     :global(html.js-motion) .wk__end { width: 100vw; }
     :global(html.js-motion) .wk__big { font-size: min(13.8vw, 36vh); }
     /* Until the strip has been placed */
