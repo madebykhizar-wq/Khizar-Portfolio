@@ -137,10 +137,10 @@ const mark = 'Made By Khizar';
   .sf__pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: sf-pulse 2.2s ease-out infinite; }
   @keyframes sf-pulse { 70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
   .sf__sep { opacity: 0.5; }
-  .sf__h { font-family: var(--font-display); margin-top: var(--s-5); font-weight: 700; font-size: clamp(2.62rem, 1.31rem + 5.02vw, 5.9rem); letter-spacing: -0.035em; line-height: 0.98; color: #fff; }
+  .sf__h { font-family: var(--font-display); margin-top: var(--s-5); font-weight: var(--w-head); font-size: clamp(2.62rem, 1.31rem + 5.02vw, 5.9rem); letter-spacing: -0.035em; line-height: 0.98; color: #fff; }
   .sf__roll { display: inline-block; height: 1.18em; margin-bottom: -0.16em; padding-right: 0.08em; overflow: hidden; vertical-align: top; }
   .sf__roll-in { display: grid; }
-  .sf__w { grid-area: 1 / 1; font-family: var(--font-accent); font-weight: 400; font-size: 1.1em; line-height: 0.95; letter-spacing: -0.01em; font-style: italic; color: #7be8ac; transform: translateY(125%); transition: transform 0.8s var(--ease-out); }
+  .sf__w { grid-area: 1 / 1; color: var(--kw-dark); transform: translateY(125%); transition: transform 0.8s var(--ease-out); }
   .sf__w.is-on { transform: none; }
   .sf__w.is-out { transform: translateY(-125%); }
 
@@ -186,7 +186,7 @@ const mark = 'Made By Khizar';
   .sf__sig { position: relative; overflow: hidden; padding: 0.25rem var(--gutter) 0; margin-top: var(--s-4); user-select: none; --lx: 50%; --ly: 50%; }
   .sf__mark {
     display: flex; justify-content: center; white-space: nowrap;
-    font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 12.6vw, 15.4rem); letter-spacing: -0.035em; line-height: 0.95;
+    font-family: var(--font-display); font-weight: var(--w-head); font-size: clamp(2.2rem, 12.6vw, 15.4rem); letter-spacing: -0.035em; line-height: 0.95;
     padding-bottom: 0.06em;
   }
   .sf__mark span {

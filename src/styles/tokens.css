@@ -48,9 +48,15 @@
   --shadow-lg: 0 24px 60px rgba(15, 72, 44, 0.13), 0 6px 18px rgba(15, 42, 29, 0.06);
   --shadow-blue: 0 10px 26px rgba(17, 139, 78, 0.26);
 
+  /* Highlighted words in headings: a step lighter than the heading, never a brand colour */
+  --kw: #75827b;
+  --kw-dark: #9cada3;
+  --kw-green: #cfe6d8;
+
   /* ---- Type ---- */
-  --font-display: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings, 700 */
-  --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* helper: highlighted words and small headings, 400 + italic */
+  --font-display: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings */
+  --w-head: 600;          /* heading weight */
+  --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* helper: small headings, 400 */
   --font-sans: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans);
   --wide: 100%;   /* Clean modern geometric proportions matching the hero */

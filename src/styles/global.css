@@ -141,9 +141,9 @@ main:focus { outline: none; }
 /* =====================================================================
    Type
    ===================================================================== */
-h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); font-weight: 700; font-synthesis-weight: none; }
+h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); font-weight: var(--w-head); font-synthesis-weight: none; }
 .mega, .h1, .h2, .display {
-  font-weight: 700;
+  font-weight: var(--w-head);
   letter-spacing: -0.035em;
   line-height: var(--lh-tight);
 }
@@ -153,20 +153,15 @@ h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); f
 .h3 { font-family: var(--font-accent); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.012em; line-height: 1.12; }
 .h4 { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 :is(.mega, .h1, .h2, .display, .h3) em {
-  /* Highlighted words: the helper serif in italic, brand green */
-  font-family: var(--font-accent);
-  font-weight: 400;
-  font-size: 1.1em;
-  line-height: 0.9;
-  letter-spacing: -0.015em;
-  font-style: italic;
-  color: var(--blue);
+  /* Highlighted words: same type as the heading, in grey */
+  font-style: normal;
+  color: var(--kw);
 }
 .section--dark :is(.mega, .h1, .h2, .display, .h3) em,
 .on-dark :is(.mega, .h1, .h2, .display, .h3) em {
-  color: var(--leaf);
+  color: var(--kw-dark);
 }
-.section--blue :is(.mega, .h1, .h2, .display, .h3, .shead__title) em { color: #c8f7dc; }
+.section--blue :is(.mega, .h1, .h2, .display, .h3, .shead__title) em { color: var(--kw-green); }
 .h4 em, .lead em { font-style: normal; font-weight: 600; }
 .lead { font-size: var(--fs-lead); line-height: 1.5; letter-spacing: -0.012em; max-width: 44ch; }
 .muted { color: var(--muted); }
@@ -600,20 +595,6 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
 @keyframes glyph-turn { 0%, 35% { transform: rotate(0); } 50%, 85% { transform: rotate(90deg); } 100% { transform: rotate(180deg); } }
 @keyframes glyph-spin { to { transform: rotate(360deg); } }
 
-/* Clean sky-tinted emphasis instead of harsh neon highlighter */
-:is(.shead__title, .phero__title) em {
-  color: var(--blue);
-  background: none;
-  padding-inline: 0;
-}
-.section--dark :is(.shead__title, .phero__title) em, .on-dark :is(.shead__title, .phero__title) em {
-  color: var(--leaf);
-  background: none;
-}
-:is(.section--lime, .section--orange) :is(.shead__title, .phero__title) em {
-  color: var(--blue);
-  background: none;
-}
 
 /* =====================================================================
    Icon tiles (components/ui/Icon.astro). The same royal-blue tile as the
