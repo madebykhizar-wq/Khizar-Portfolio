@@ -9,9 +9,11 @@
  * element full screen, such as iPhone Safari, get the same view as a page
  * overlay), starts it from the top with its own music and holds the site music (scripts/music); pausing,
  * muting, reaching the end or scrolling past gives the site music back.
- * Wide screens get the sharp 1080p file. A slow connection gets the light 720p
- * one, and so does a visitor whose sharp file stops to buffer (it carries on
- * from the same second). On a very slow line nothing downloads until play.
+ * Wide screens have 1440p and 1080p in AV1 (1080p in H.264 for browsers
+ * without it) and a light 720p. Auto picks one from the connection and the
+ * screen and steps down if it stops to buffer, carrying on from the same
+ * second; the Quality menu overrides it. The preview is never above 1080p.
+ * On a very slow line nothing downloads until play.
  * Reduced motion or data saver: a still frame until the visitor presses play.
  */
 const D = '/assets/reel';
@@ -23,7 +25,7 @@ const D = '/assets/reel';
       <source media="(max-width: 760px)" srcset={`${D}/reel-tall-v2.webp`} width="1080" height="1920" />
       <img src={`${D}/reel-wide-v2.webp`} width="1600" height="900" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
     </picture>
-    <video muted loop playsinline preload="none" data-wide={`${D}/reel-wide-hd.mp4`} data-light={`${D}/reel-wide-v2.mp4`} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
+    <video muted loop playsinline preload="none" data-dir={D} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
     <button class="vreel__big" type="button" data-play hidden>
       <span class="vreel__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor" /></svg></span>
       <span class="vreel__t">Play the reel</span>
@@ -31,6 +33,14 @@ const D = '/assets/reel';
     <div class="vreel__ctl" hidden>
       <button type="button" data-pause>Pause</button>
       <button type="button" data-sound>Sound off</button>
+      <div class="vreel__q" data-q-wrap hidden>
+        <button type="button" data-q aria-haspopup="true" aria-expanded="false" aria-controls="vreel-q">Quality</button>
+        <div class="vreel__menu" id="vreel-q" role="group" aria-label="Video quality" hidden>
+          {[['auto', 'Auto'], ['1440', '1440p'], ['1080', '1080p'], ['720', '720p']].map(([v, t]) => (
+            <button type="button" data-level={v} aria-pressed="false">{t}</button>
+          ))}
+        </div>
+      </div>
     </div>
     <button class="vreel__close" type="button" data-close aria-label="Close the full screen reel" hidden>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
@@ -56,6 +66,11 @@ const D = '/assets/reel';
   .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
   .vreel__ctl button:hover { background: var(--leaf); color: var(--forest); }
   .vreel__ctl button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+  .vreel__q { position: relative; }
+  .vreel__menu { position: absolute; right: 0; bottom: calc(100% + 0.5rem); display: grid; min-width: 9rem; padding: 0.35rem; border-radius: 1rem; background: rgba(7, 21, 13, 0.94); }
+  .vreel__menu button[hidden] { display: none; }
+  .vreel__menu button { justify-content: flex-start; padding: 0 0.9rem; border-radius: 0.7rem; background: none; text-align: left; }
+  .vreel__menu button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.14); }
   /* Full screen: the whole frame, never cropped */
   .vreel__stage.is-full { position: fixed; inset: 0; z-index: 3000; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; aspect-ratio: auto; background: #030a06; }
   .vreel__stage.is-full img, .vreel__stage.is-full video { object-fit: contain; }
@@ -92,7 +107,7 @@ const D = '/assets/reel';
     const sound = root.querySelector<HTMLButtonElement>('[data-sound]')!;
     const close = root.querySelector<HTMLButtonElement>('[data-close]')!;
     const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection;
-    const speed = net?.downlink ?? 10; // Mbit/s; browsers that do not say start sharp and fall back if it stalls
+    const speed = net?.downlink ?? 10; // Mbit/s; browsers that do not say start sharp and step down if it stalls
     const crawl = !!net?.saveData || /2g|3g/.test(net?.effectiveType ?? '');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || crawl;
     let state: State = calm ? 'still' : 'preview';
@@ -100,13 +115,51 @@ const D = '/assets/reel';
     let near = false;
     let wantSound = true;
 
+    /* ---- Quality (wide screens; phones have one tall file) ---- */
+    type Level = '1440' | '1080' | '1080s' | '720'; // 1080s: the same 1080p at half the data (AV1 only)
+        const phone = matchMedia('(max-width: 760px)');
+    const av1 = v.canPlayType('video/mp4; codecs="av01.0.12M.10"') === 'probably';
+    const LEVELS: Level[] = av1 ? ['1440', '1080', '1080s', '720'] : ['1080', '720'];
+    const file = (l: Level) => `${v.dataset.dir}/reel-${l}${l === '720' || !av1 ? '' : '-av1'}.mp4`;
+    const qWrap = root.querySelector<HTMLElement>('[data-q-wrap]')!;
+    const qBtn = root.querySelector<HTMLButtonElement>('[data-q]')!;
+    const qMenu = root.querySelector<HTMLElement>('.vreel__menu')!;
+    let cap = 0; // Auto: highest step still allowed after a stall
+    let choice: 'auto' | Level = 'auto';
+    try { const s = localStorage.getItem('mbk-reel-q'); if (LEVELS.includes(s as Level) && s !== '1080s') choice = s as Level; } catch { /* private mode */ }
+    let level: Level = '1080';
+    const best = (): Level => {
+      if (state === 'play' && choice !== 'auto') return choice;
+      const px = Math.max(screen.width, screen.height) * devicePixelRatio;
+      const want: Level = crawl || speed < 1.5 ? '720' : speed < 5 ? (av1 ? '1080s' : speed < 3 ? '720' : '1080') : state === 'play' && speed >= 8 && av1 && px > 1920 ? '1440' : '1080';
+      return LEVELS[Math.max(LEVELS.indexOf(want), cap)];
+    };
+    /** Load the file for a level, carrying on from the same second if asked. */
+    const load = (l: Level, keep: boolean) => {
+      const url = phone.matches ? v.dataset.tall! : file(l);
+      level = l;
+      if (v.getAttribute('src') === url) return false;
+      const at = keep ? v.currentTime : 0;
+      if (!keep) v.classList.remove('is-ready');
+      v.src = url;
+      if (at) v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+      return true;
+    };
+    const paintQ = () => {
+      qBtn.textContent = choice === 'auto' ? `Auto (${parseInt(level)}p)` : `${choice}p`;
+      qBtn.setAttribute('aria-label', `Video quality: ${qBtn.textContent}`);
+      for (const b of qMenu.querySelectorAll<HTMLElement>('[data-level]')) b.setAttribute('aria-pressed', String(b.dataset.level === choice));
+    };
+    if (!av1) qMenu.querySelector<HTMLElement>('[data-level="1440"]')!.hidden = true;
+    const menu = (open: boolean) => { qMenu.hidden = !open; qBtn.setAttribute('aria-expanded', String(open)); };
+
     const sync = () => {
       const run = state === 'play' ? !document.hidden : state === 'preview' && near && !document.hidden;
       v.loop = state !== 'play';
       v.muted = state !== 'play' || !wantSound;
       holdMusic(state === 'play' && wantSound);
       if (run) {
-        if (!v.src) v.src = (matchMedia('(max-width: 760px)').matches ? v.dataset.tall : crawl || speed < 5 ? v.dataset.light : v.dataset.wide)!;
+        if (!v.src) load(best(), false);
         // A refused autoplay (low power mode) leaves the poster and the play button.
         v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') go('still'); });
       } else v.pause();
@@ -114,6 +167,9 @@ const D = '/assets/reel';
       big.hidden = state === 'play';
       ctl.hidden = state === 'still';
       sound.hidden = state !== 'play';
+      qWrap.hidden = state !== 'play' || phone.matches;
+      if (qWrap.hidden) menu(false);
+      paintQ();
       sound.textContent = wantSound ? 'Sound off' : 'Sound on';
       pause.setAttribute('aria-label', state === 'play' ? 'Pause the reel' : 'Pause the silent preview');
     };
@@ -125,7 +181,7 @@ const D = '/assets/reel';
     const awake = () => {
       clearTimeout(idle);
       stage.classList.remove('is-idle');
-      if (full) idle = window.setTimeout(() => stage.classList.toggle('is-idle', full && state === 'play'), 2600);
+      if (full) idle = window.setTimeout(() => stage.classList.toggle('is-idle', full && state === 'play' && !!qMenu.hidden), 2600);
     };
     const lenis = () => (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
     /** The same view without the Fullscreen API, in the top layer where the browser has one. */
@@ -176,7 +232,7 @@ const D = '/assets/reel';
     for (const t of ['pointermove', 'pointerdown', 'keydown'] as const) stage.addEventListener(t, awake);
     document.addEventListener('keydown', (e) => {
       if (!full) return;
-      if (e.key === 'Escape') { e.preventDefault(); leave(); }
+      if (e.key === 'Escape') { e.preventDefault(); leave(); return; }
       if (e.key === 'Tab') {
         const items = [...stage.querySelectorAll<HTMLButtonElement>('button')].filter((b) => b.offsetParent !== null);
         const at = items.indexOf(document.activeElement as HTMLButtonElement);
@@ -187,10 +243,12 @@ const D = '/assets/reel';
 
     big.addEventListener('click', () => {
       openFull();
-      if (!resume && v.src) v.currentTime = 0;
+      const carry = resume;
       resume = false;
       wantSound = true;
-      go('play');
+      state = 'play';
+      if (!load(best(), carry) && !carry) v.currentTime = 0;
+      sync();
       pause.focus({ preventScroll: true });
       track('reel_play', { event_category: 'Engagement', event_label: 'Home reel' });
     });
@@ -201,18 +259,36 @@ const D = '/assets/reel';
       big.focus({ preventScroll: true });
     });
     sound.addEventListener('click', () => { wantSound = !wantSound; sync(); });
+    qBtn.addEventListener('click', () => {
+      menu(!!qMenu.hidden);
+      if (!qMenu.hidden) qMenu.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+      awake();
+    });
+    qMenu.addEventListener('click', (e) => {
+      const l = (e.target as HTMLElement).closest<HTMLElement>('[data-level]')?.dataset.level as 'auto' | Level | undefined;
+      if (!l) return;
+      choice = l;
+      cap = 0;
+      try { localStorage.setItem('mbk-reel-q', l); } catch { /* private mode */ }
+      load(best(), true);
+      menu(false);
+      sync();
+      qBtn.focus({ preventScroll: true });
+      awake();
+    });
+    stage.addEventListener('click', (e) => { if (!qWrap.contains(e.target as Node)) menu(false); });
     v.addEventListener('playing', () => { clearTimeout(stall); v.classList.add('is-ready'); });
     let stall = 0;
     v.addEventListener('waiting', () => {
       clearTimeout(stall);
-      if (v.getAttribute('src') !== v.dataset.wide) return;
+      if (phone.matches || level === '720' || (state === 'play' && choice !== 'auto')) return;
       stall = window.setTimeout(() => {
         if (v.readyState > 2 || v.paused) return;
-        const at = v.currentTime;
-        v.src = v.dataset.light!;
-        v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+        cap = LEVELS.indexOf(level) + 1;
+        load(LEVELS[cap], true);
+        paintQ();
         v.play().catch(() => {});
-      }, 1800);
+      }, 2500);
     });
     v.addEventListener('ended', () => { resume = false; shutFull(); go(calm ? 'still' : 'preview'); });
     // The visitor turned the site music on while the reel had sound.
