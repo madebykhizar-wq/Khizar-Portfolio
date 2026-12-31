@@ -5,7 +5,7 @@ import { BRANDS_WORKED_ON } from '../data/site';
 export interface Brand {
   name: string;
   logo?: string;
-  /** Pixel size of the logo file, so the row never jumps while logos load. */
+  /** Display size in px (see fit), so the row never jumps while logos load. */
   w?: number;
   h?: number;
 }
@@ -27,6 +27,12 @@ let cache: Promise<Brand[]> | undefined;
 /** Logo files made at build time, served by pages/assets/logos/[file].ts. */
 export const logoFiles = new Map<string, Buffer>();
 
+/** Same visual weight for every logo: a round badge gets more height than a long wordmark. */
+const fit = (ratio: number) => {
+  const h = Math.min(44, 116 / ratio, Math.sqrt(2900 / ratio));
+  return { w: Math.round(h * ratio), h: Math.round(h) };
+};
+
 /*
  * Supabase sends logos as "no-cache", so browsers fetched them again on every
  * visit. Each one becomes a small WebP on this site that browsers keep. If a
@@ -37,13 +43,13 @@ async function localLogo(b: Brand): Promise<Brand> {
   try {
     const res = await fetch(b.logo, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return b;
-    const { data, info } = await sharp(Buffer.from(await res.arrayBuffer()), { density: 300 })
-      .resize({ height: 96 })
-      .webp({ quality: 88, alphaQuality: 95 })
-      .toBuffer({ resolveWithObject: true });
+    // Empty margins inside the file are cut first, so they do not shrink the mark.
+    const art = await sharp(Buffer.from(await res.arrayBuffer()), { density: 300 }).trim().png().toBuffer({ resolveWithObject: true });
+    const { w, h } = fit(art.info.width / art.info.height);
+    const data = await sharp(art.data).resize({ width: w * 3, height: h * 3, fit: 'fill' }).webp({ quality: 90, alphaQuality: 100 }).toBuffer();
     const file = `${createHash('sha256').update(data).digest('hex').slice(0, 12)}.webp`;
     logoFiles.set(file, data);
-    return { name: b.name, logo: `/assets/logos/${file}`, w: info.width, h: info.height };
+    return { name: b.name, logo: `/assets/logos/${file}`, w, h };
   } catch {
     return b;
   }

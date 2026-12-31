@@ -149,7 +149,7 @@ const lineup = {
               {brands.map((b) => (
                 <li class="gh-trust__item">
                   {b.logo ? (
-                    <img src={b.logo} width={b.w} height={b.h} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
+                    <img src={b.logo} width={b.w} height={b.h} style={b.w && `--w:${b.w};--h:${b.h}`} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
                   ) : (
                     <span class="gh-trust__word">{b.name}</span>
                   )}
@@ -505,30 +505,31 @@ const lineup = {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
   .gh-trust__list { display: flex; align-items: center; padding-block: 0.25rem; }
+  /* Logos keep their own colours, each on the same light tile */
   .gh-trust__item {
-    display: flex;
-    align-items: center;
-    padding-inline: clamp(1.25rem, 2.6vw, 2.4rem);
-    opacity: 0.78;
-    transition: opacity var(--dur-2) var(--ease-out);
+    --u: 1px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(148 * var(--u));
+    height: calc(64 * var(--u));
+    margin-inline: calc(6 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: #f6faf7;
   }
-  .gh-trust__item:hover { opacity: 1; }
   .gh-trust__item img {
     display: block;
-    height: clamp(1.4rem, 1.1rem + 0.7vw, 1.9rem);
-    width: auto;
-    max-width: 8rem;
+    width: calc(var(--w, 104) * var(--u));
+    height: calc(var(--h, 40) * var(--u));
     object-fit: contain;
-    /* Any logo (dark on transparent, or on a white box) turns into a light mark on the dark hero */
-    filter: grayscale(1) invert(1) contrast(1.2);
-    mix-blend-mode: screen;
   }
   .gh-trust__word {
     font-size: 1.05rem;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: rgba(240, 246, 242, 0.85);
-    white-space: nowrap;
+    color: var(--forest);
+    text-align: center;
+    line-height: 1.1;
   }
 
   /* ---- Desktop sky tiles (hidden on narrow screens) ---- */
@@ -572,8 +573,7 @@ const lineup = {
     .gh-stage { width: min(100cqw, 150cqh); aspect-ratio: 1.5; }
     .gh-products { left: 4%; width: 92%; }
     .gh-trust__label { font-size: 0.7rem; }
-    .gh-trust__item { padding-inline: 1rem; }
-    .gh-trust__item img { height: clamp(1.05rem, 2.8svh, 1.4rem); }
+    .gh-trust__item { --u: 0.75px; }
   }
 
   /* ---- Wide screens: copy on the left, products on the right, tiles across the hero ---- */

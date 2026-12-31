@@ -103,6 +103,13 @@ test('assistant endpoint: a busy model hands over to the next, a refused key doe
   assert.equal(calls, 1);
 });
 
+test('assistant endpoint: a reply with letters from another alphabet is not shown', async () => {
+  let calls = 0;
+  await withModel(async (...a) => model(++calls === 1 ? 'می\u0c21\u0c4d بائے خضر' : 'جی ہاں، ہم پیکجنگ بناتے ہیں۔')(...a), async () =>
+    assert.equal((await call({ ip: '10.0.0.9' })).body.reply, 'جی ہاں، ہم پیکجنگ بناتے ہیں۔'));
+  assert.equal(calls, 2);
+});
+
 test('assistant endpoint: rejects empty questions and limits each visitor', async () => {
   await withModel(model('Hello.'), async () => {
     assert.equal((await call({ ip: '10.0.0.7', body: { messages: [] } })).code, 400);
