@@ -175,10 +175,28 @@ export function initAssistant() {
     if (asking) ask(); else hello();
   });
 
+  // Phones: the keyboard covers the page instead of resizing it, so keep the
+  // panel inside the part that is still visible, with the newest message in view.
+  const vv = window.visualViewport;
+  const seat = () => {
+    if (!vv || panel.hidden || vv.scale > 1.05) return;
+    const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
+    const typing = innerHeight - vv.height > 120;
+    panel.style.setProperty('--kb', `${kb}px`);
+    panel.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+    if (typing !== root.classList.contains('is-typing')) {
+      root.classList.toggle('is-typing', typing);
+      log.scrollTop = log.scrollHeight;
+    }
+  };
+  vv?.addEventListener('resize', seat);
+  vv?.addEventListener('scroll', seat);
+
   const setOpen = (on: boolean) => {
     panel.hidden = !on;
     root.classList.toggle('is-open', on);
     openBtn.setAttribute('aria-expanded', String(on));
+    seat();
     if (on) {
       if (!log.children.length) { hello(); track('assistant_open', { event_category: 'Engagement', event_label: 'Home' }); }
       // A focused text field would pop the keyboard over the options on a phone.
