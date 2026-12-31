@@ -3,7 +3,7 @@
  * The three divisions as large cards: an icon tile, name, promise, the
  * services inside each (each with its own icon) and, beside the text, an
  * illustration of what the client receives (DivisionArt). Rows alternate
- * the side the picture sits on. Used on home and /services.
+ * the side the picture sits on. Used on /services.
  */
 import { DIVISIONS, SERVICES } from '../../data/services';
 import Icon from '../ui/Icon.astro';
@@ -81,5 +81,9 @@ const TILE = { brand: ['Fingerprint', ''], digital: ['MonitorSmartphone', 'itile
   @media (max-width: 960px) {
     .dg__main, .dg__art, .dg__row:nth-child(even) .dg__main, .dg__row:nth-child(even) .dg__art { grid-column: 1 / -1; grid-row: auto; }
     .dg__art { order: -1; }
+  }
+  /* Phones: name, promise and services only */
+  @media (max-width: 700px) {
+    .dg__art, .dg__sum, .dg__caps { display: none; }
   }
 </style>

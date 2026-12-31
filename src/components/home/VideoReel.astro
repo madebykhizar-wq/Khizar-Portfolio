@@ -42,9 +42,8 @@ const D = '/assets/reel';
         </div>
       </div>
     </div>
-    <button class="vreel__close" type="button" data-close aria-label="Close the full screen reel" hidden>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-      Close <kbd>Esc</kbd>
+    <button class="vreel__close" type="button" data-close aria-label="Close the full screen reel" title="Close (Esc)" hidden>
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
     </button>
   </div>
 </section>
@@ -78,11 +77,11 @@ const D = '/assets/reel';
   .vreel__stage.is-full .vreel__ctl { bottom: max(1.25rem, env(safe-area-inset-bottom)); transition: opacity var(--dur-2); }
   .vreel__stage.is-full.is-idle { cursor: none; }
   .vreel__stage.is-full.is-idle .vreel__ctl:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
-  .vreel__close { position: absolute; z-index: 1; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.1rem; border-radius: var(--radius-pill); background: #fff; color: #0a1f14; font-size: 0.95rem; font-weight: 600; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
-  .vreel__close:hover { background: var(--leaf); }
+  /* Small and quiet: a 32px disc in the corner, with a 44px touch area */
+  .vreel__close { position: absolute; z-index: 1; top: max(0.9rem, env(safe-area-inset-top)); right: max(0.9rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: rgba(7, 21, 13, 0.45); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background var(--dur-2), color var(--dur-2); }
+  .vreel__close::before { content: ''; position: absolute; inset: -6px; }
+  .vreel__close:hover { background: #fff; color: #0a1f14; }
   .vreel__close:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
-  .vreel__close kbd { padding: 0.1rem 0.4rem; border: 1px solid rgba(10, 31, 20, 0.25); border-radius: 5px; font: inherit; font-size: 0.75rem; }
-  @media (hover: none) { .vreel__close kbd { display: none; } }
   @media (max-width: 760px) { .vreel__stage { width: calc(100% - 2 * var(--gutter)); aspect-ratio: 9 / 16; } }
   @media (prefers-reduced-motion: reduce) { .vreel__disc { transition: none; } }
 </style>

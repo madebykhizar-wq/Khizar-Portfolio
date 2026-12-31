@@ -7,7 +7,7 @@ import Statement from '../components/home/Statement.astro';
 import BrandMarquee from '../components/home/BrandMarquee.astro';
 import VideoReel from '../components/home/VideoReel.astro';
 import Ticker from '../components/home/Ticker.astro';
-import DivisionGrid from '../components/home/DivisionGrid.astro';
+import DivisionWheel from '../components/home/DivisionWheel.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
 import IndustryList from '../components/home/IndustryList.astro';
 import StartRouter from '../components/home/StartRouter.astro';
@@ -31,6 +31,8 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
     <WorkStack projects={ordered} label="Selected projects" limit={8} intro />
   </section>
 
+  <DivisionWheel />
+
   <PackagingShelf />
 
   <VideoReel />
@@ -38,13 +40,6 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
   <BrandMarquee />
 
   <PortfolioBand cta="home_portfolio" />
-
-  <section class="section" aria-labelledby="divisions-title">
-    <div class="container">
-      <SectionHead index="02" slug="What we do" note="Three divisions" title="Three divisions. <em>One connected studio.</em>" id="divisions-title" intro="Hire one on its own or all three together. Planned as one system, so identity, packaging, website and content stop pulling in different directions." />
-      <DivisionGrid />
-    </div>
-  </section>
 
   <Ticker />
 
