@@ -169,7 +169,7 @@
       ]
     },
     {
-      "source": "/assets/(packaging|reel)/(.*)",
+      "source": "/assets/(packaging|reel|clients)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

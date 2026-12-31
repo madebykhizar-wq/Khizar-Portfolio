@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { BRANDS_WORKED_ON } from '../data/site';
+import { BRANDS_WORKED_ON, MORE_CLIENTS } from '../data/site';
 
 export interface Brand {
   name: string;
@@ -55,6 +55,11 @@ async function localLogo(b: Brand): Promise<Brand> {
   }
 }
 
+const more = (have: Brand[]): Brand[] => {
+  const names = new Set(have.map((b) => b.name.toLowerCase()));
+  return MORE_CLIENTS.filter((c) => !names.has(c.name.toLowerCase())).map(({ name, file, w, h }) => ({ name, logo: `/assets/clients/${file}.webp`, w, h }));
+};
+
 async function load(): Promise<Brand[]> {
   const fallback = BRANDS_WORKED_ON.map((name) => ({ name }));
   try {
@@ -71,7 +76,7 @@ async function load(): Promise<Brand[]> {
       .filter((r) => r.name && r.name.trim())
       .map((r) => ({ name: r.name!.trim(), logo: r.logo_image_url?.trim() || undefined }))
       .filter((b) => !b.logo || /^https:\/\//.test(b.logo));
-    return brands.length ? await Promise.all(brands.map(localLogo)) : fallback;
+    return brands.length ? [...(await Promise.all(brands.map(localLogo))), ...more(brands)] : fallback;
   } catch {
     return fallback;
   }

@@ -98,6 +98,24 @@ export const BRANDS_WORKED_ON = [
   'Wirsa Restaurant',
 ] as const;
 
+/**
+ * More clients for the logo row, after the ones managed in the Studio admin
+ * (a name already there is skipped). Files in public/assets/clients.
+ * w/h: display size in px. Without them the picture fills the whole tile.
+ */
+export const MORE_CLIENTS: { name: string; file: string; w?: number; h?: number }[] = [
+  { name: 'Table Nest', file: 'table-nest', w: 44, h: 44 },
+  { name: 'Move Energy', file: 'move-energy' },
+  { name: 'Sequoia Outdoor', file: 'sequoia-outdoor', w: 87, h: 33 },
+  { name: 'Al-Haram Consultants', file: 'al-haram' },
+  { name: 'IK Marketing Solutions', file: 'ik-marketing', w: 59, h: 44 },
+  { name: 'AR Cookware', file: 'ar-cookware' },
+  { name: 'Bernini’s Bistro', file: 'berninis-bistro', w: 44, h: 44 },
+  { name: 'Stacktonic', file: 'stacktonic' },
+  { name: 'Al-Aziz', file: 'al-aziz', w: 48, h: 44 },
+  { name: 'Staks', file: 'staks', w: 85, h: 34 },
+];
+
 export const CAREER = [
   {
     role: 'Graphic Designer · FMCG packaging',

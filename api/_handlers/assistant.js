@@ -75,17 +75,14 @@ export default async function handler(req, res) {
   const contents = cleanMessages(body?.messages);
   if (!contents.length || contents[contents.length - 1].role !== 'user') return sendJson(res, 400, { error: 'no_question' });
 
-  // Best Urdu first; the light model answers when the others are busy or over the free limit.
-  const pick = process.env.VERCEL_ENV === 'preview' && /^gemini-[\w.-]+$/.test(body.model || '') ? [body.model] : null; // preview only: compare models
-  const models = pick || [...new Set([process.env.ASSISTANT_MODEL, 'gemini-helium', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'].filter(Boolean))];
-  const signal = AbortSignal.timeout(10000);
+  const models = [...new Set([process.env.ASSISTANT_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.6-flash'].filter(Boolean))];
   for (const model of models) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'low' } } }),
-        signal,
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'minimal' } } }),
+        signal: AbortSignal.timeout(5500), // a slow model hands over to the next
       });
       if (!r.ok) {
         console.warn('assistant:', model, await geminiError(r));
@@ -99,8 +96,7 @@ export default async function handler(req, res) {
       if (reply && c.finishReason === 'STOP' && !namesPrice(reply)) return sendJson(res, 200, { live: true, reply: reply.slice(0, 900) });
       break;
     } catch (e) {
-      console.warn('assistant: request failed', e.name);
-      break;
+      console.warn('assistant:', model, e.name);
     }
   }
   return sendJson(res, 200, { live: true, reply: null });
