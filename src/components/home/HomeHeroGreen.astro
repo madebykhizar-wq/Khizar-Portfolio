@@ -31,12 +31,12 @@ const sky = [
   { id: 'ps', name: 'Photoshop', x: 46, y: 22, s: 84, r: -9, dp: 1.4, dur: 7.2 },
   { id: 'lr', name: 'Lightroom', x: 43, y: 84, s: 54, r: 7, dp: 0.8, dur: 6.1 },
   { id: 'chatgpt', name: 'ChatGPT', x: 94, y: 22, s: 70, r: -5, dp: 1.2, dur: 8.4 },
-  { id: 'ai', name: 'Illustrator', x: 57, y: 70, s: 76, r: -10, dp: 1.1, dur: 6.8 },
+  { id: 'ai', name: 'Illustrator', x: 60, y: 76, s: 76, r: -10, dp: 1.1, dur: 6.8 },
   { id: 'claude', name: 'Claude', x: 88, y: 72, s: 82, r: 10, dp: 1.3, dur: 7.8 },
   { id: 'id', name: 'InDesign', x: 73, y: 77, s: 58, r: 6, dp: 0.9, dur: 5.9 },
   { id: 'ae', name: 'After Effects', x: 13, y: 91, s: 70, r: -10, dp: 1.5, dur: 7.6 },
   { id: 'gemini', name: 'Gemini', x: 30, y: 93, s: 50, r: 6, dp: 1, dur: 6.4 },
-  { id: 'pr', name: 'Premiere Pro', x: 48, y: 48, s: 62, r: -8, dp: 1.3, dur: 8.1 },
+  { id: 'pr', name: 'Premiere Pro', x: 47, y: 67, s: 62, r: -8, dp: 1.3, dur: 8.1 },
   { id: 'perplexity', name: 'Perplexity', x: 95, y: 47, s: 52, r: 4, dp: 1, dur: 6.6 },
   { id: 'deepseek', name: 'DeepSeek', x: 63, y: 17, s: 60, r: -8, dp: 1.4, dur: 7.4 },
   { id: 'grok', name: 'Grok', x: 80, y: 14, s: 50, r: 10, dp: 1.2, dur: 6.2 },
@@ -80,8 +80,8 @@ const lineup = {
       </p>
 
       <h1 class="gh-title" id="hero-title" data-intro="lift" style="--i:1" data-fit-title>
-        <span class="gh-title__row"><span>Brand &amp;</span> <span>Packaging</span></span>
-        <span class="gh-title__row gh-title__row--accent"><span>Built to</span> <span>Command.</span></span>
+        <span class="gh-title__row">Brand &amp; Packaging</span>
+        <span class="gh-title__row gh-title__row--accent">Built to Command.</span>
       </h1>
 
       <p class="gh-sub" data-intro="lift" style="--i:2">
@@ -279,15 +279,14 @@ const lineup = {
     align-items: center;
     font-size: clamp(2.5rem, 1.25rem + 4.6vw, 5.4rem);
     font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
     color: var(--ink);
   }
   .gh-title__row { display: block; white-space: nowrap; }
   .gh-title__row--accent {
     color: var(--g);
   }
-  .gh-title__row > span { display: block; }
 
   .gh-sub {
     margin-top: clamp(1rem, 2vw, 1.4rem);
@@ -468,7 +467,7 @@ const lineup = {
   @media (max-width: 600px) {
     .gh { padding-top: calc(var(--header-h) + clamp(0.6rem, 2svh, 1.5rem)); padding-bottom: clamp(0.8rem, 2.4svh, 1.5rem); }
     .gh-badge { font-size: clamp(0.66rem, 3vw, 0.78rem); padding: 0.36rem 0.8rem 0.36rem 0.65rem; gap: 0.45rem; }
-    .gh-title { margin-top: clamp(0.6rem, 1.8svh, 1.2rem); font-size: clamp(1.9rem, min(10.4vw, 5.6svh), 3rem); }
+    .gh-title { margin-top: clamp(0.6rem, 1.8svh, 1.2rem); font-size: 3rem; margin-inline: -0.2rem; width: calc(100% + 0.4rem); }
     .gh-sub { margin-top: clamp(0.45rem, 1.3svh, 0.9rem); font-size: clamp(0.84rem, 2.1svh, 0.98rem); line-height: 1.45; max-width: 34ch; }
     .gh-actions { margin-top: clamp(0.7rem, 2svh, 1.4rem); gap: clamp(0.25rem, 1svh, 0.9rem); }
     .gh-btn { min-height: clamp(2.6rem, 6svh, 3.2rem); padding: 0 1.5rem; font-size: 0.96rem; }
@@ -494,14 +493,14 @@ const lineup = {
     .gh__inner {
       width: min(100% - 2 * var(--gutter), 84rem);
       margin-inline: auto;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
       grid-template-rows: minmax(0, 1fr);
       align-items: center;
-      column-gap: clamp(1.5rem, 3vw, 3.5rem);
+      column-gap: clamp(1rem, 2vw, 2.25rem);
       text-align: left;
     }
     .gh__copy { width: 100%; align-items: flex-start; grid-row: 1; grid-column: 1; }
-    .gh-title { align-items: flex-start; font-size: clamp(2.6rem, min(0.4rem + 4.2vw, 9.4svh), 5rem); }
+    .gh-title { align-items: flex-start; font-size: 4rem; }
     .gh-sub { max-width: 31rem; }
     .gh-actions { flex-flow: row wrap; gap: 0.75rem 1.75rem; }
     .gh-btn, .gh-link { white-space: nowrap; }
@@ -511,6 +510,7 @@ const lineup = {
   /* Narrow laptops: no room for After Effects beside the wrapped actions */
   @media (min-width: 900px) and (max-width: 1200px) {
     .gh-sky__tool:nth-child(7) { display: none; }
+    .gh-sky__tool:nth-child(9) { --x: 49% !important; --y: 82% !important; }
     .gh-sky__tool:nth-child(8) { --x: 63% !important; --y: 90% !important; }
   }
   /* Short laptops: tighter copy, and the two lower tiles move clear of the buttons */
@@ -519,7 +519,7 @@ const lineup = {
     .gh-sky__tool:nth-child(7) { --x: 45% !important; --y: 85% !important; }
     .gh-sky__tool:nth-child(8) { --x: 63% !important; --y: 90% !important; }
     .gh__copy { padding-bottom: 3rem; }
-    .gh-title { margin-top: 1rem; font-size: clamp(2.3rem, min(4.6vw, 9.2svh), 4.6rem); }
+    .gh-title { margin-top: 1rem; font-size: 4rem; }
     .gh-sub { margin-top: 1rem; }
     .gh-actions { margin-top: 1.25rem; }
     .gh-badge { font-size: 0.8rem; }
@@ -537,7 +537,7 @@ const lineup = {
 <script>
   const hero = document.querySelector<HTMLElement>('[data-gh]');
   if (hero) {
-    // Never let a headline line run wider than its column.
+    // Two lines at any width: the largest size at which both fit the column.
     const title = hero.querySelector<HTMLElement>('[data-fit-title]');
     if (title) {
       const rows = [...title.querySelectorAll<HTMLElement>('.gh-title__row')];
