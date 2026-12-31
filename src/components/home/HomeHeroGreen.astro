@@ -5,47 +5,48 @@
  * - Product lineup standing on a dark floor, with soft shadow and reflection.
  * - The 12 3D tool tiles float in front of the products, with gentle cursor
  *   parallax on fine pointers.
+ * - "Play with me": the tiles drop to the floor and can be dragged and thrown.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
  */
 
-// Phones: x / y = centre of each tile as % of the stage, k = tile width in % of the
+// Phones: x / y = centre of each tile as % of the stage (ym on small phones), k = tile width in % of the
 // stage width, r = tilt in deg, dp = parallax depth, dur = float cycle in s.
 const tools = [
-  { id: 'ps', name: 'Photoshop', x: 17, y: 58, k: 10, r: -8, dp: 1.3, dur: 7.2 },
-  { id: 'lr', name: 'Lightroom', x: 30, y: 64, k: 9, r: 6, dp: 0.9, dur: 6.1 },
-  { id: 'chatgpt', name: 'ChatGPT', x: 43.5, y: 58, k: 9.4, r: -4, dp: 1.1, dur: 8.4 },
-  { id: 'ai', name: 'Illustrator', x: 57, y: 63, k: 9.4, r: -10, dp: 1, dur: 6.8 },
-  { id: 'claude', name: 'Claude', x: 70, y: 58, k: 9.6, r: 10, dp: 1.2, dur: 7.8 },
-  { id: 'id', name: 'InDesign', x: 83, y: 62, k: 9.2, r: 6, dp: 0.9, dur: 5.9 },
-  { id: 'ae', name: 'After Effects', x: 17, y: 85, k: 10, r: -10, dp: 1.5, dur: 7.6 },
-  { id: 'gemini', name: 'Gemini', x: 30.5, y: 84, k: 9.6, r: 6, dp: 1.2, dur: 6.4 },
-  { id: 'pr', name: 'Premiere Pro', x: 43.5, y: 83, k: 10, r: -8, dp: 1.4, dur: 8.1 },
-  { id: 'perplexity', name: 'Perplexity', x: 57, y: 86, k: 9.4, r: 4, dp: 1.1, dur: 6.6 },
-  { id: 'deepseek', name: 'DeepSeek', x: 70, y: 80, k: 10, r: -8, dp: 1.5, dur: 7.4 },
-  { id: 'grok', name: 'Grok', x: 83, y: 87, k: 10, r: 10, dp: 1.3, dur: 6.2 },
+  { id: 'ps', name: 'Photoshop', x: 17, y: 58, ym: 67, k: 10, r: -8, dp: 1.3, dur: 7.2 },
+  { id: 'lr', name: 'Lightroom', x: 30, y: 64, ym: 73, k: 9, r: 6, dp: 0.9, dur: 6.1 },
+  { id: 'chatgpt', name: 'ChatGPT', x: 43.5, y: 58, ym: 67, k: 9.4, r: -4, dp: 1.1, dur: 8.4 },
+  { id: 'ai', name: 'Illustrator', x: 57, y: 63, ym: 72, k: 9.4, r: -10, dp: 1, dur: 6.8 },
+  { id: 'claude', name: 'Claude', x: 70, y: 58, ym: 67, k: 9.6, r: 10, dp: 1.2, dur: 7.8 },
+  { id: 'id', name: 'InDesign', x: 83, y: 62, ym: 71, k: 9.2, r: 6, dp: 0.9, dur: 5.9 },
+  { id: 'ae', name: 'After Effects', x: 17, y: 85, ym: 91, k: 10, r: -10, dp: 1.5, dur: 7.6 },
+  { id: 'gemini', name: 'Gemini', x: 30.5, y: 84, ym: 90, k: 9.6, r: 6, dp: 1.2, dur: 6.4 },
+  { id: 'pr', name: 'Premiere Pro', x: 43.5, y: 83, ym: 89.5, k: 10, r: -8, dp: 1.4, dur: 8.1 },
+  { id: 'perplexity', name: 'Perplexity', x: 57, y: 86, ym: 91.5, k: 9.4, r: 4, dp: 1.1, dur: 6.6 },
+  { id: 'deepseek', name: 'DeepSeek', x: 70, y: 80, ym: 88, k: 10, r: -8, dp: 1.5, dur: 7.4 },
+  { id: 'grok', name: 'Grok', x: 83, y: 87, ym: 92, k: 10, r: 10, dp: 1.3, dur: 6.2 },
 ] as const;
 
 // Wide screens: the same tiles float across the whole hero, clear of the text.
 const sky = [
-  { id: 'ps', name: 'Photoshop', x: 46, y: 22, s: 84, r: -9, dp: 1.4, dur: 7.2 },
-  { id: 'lr', name: 'Lightroom', x: 43, y: 84, s: 54, r: 7, dp: 0.8, dur: 6.1 },
-  { id: 'chatgpt', name: 'ChatGPT', x: 94, y: 22, s: 70, r: -5, dp: 1.2, dur: 8.4 },
-  { id: 'ai', name: 'Illustrator', x: 60, y: 76, s: 76, r: -10, dp: 1.1, dur: 6.8 },
-  { id: 'claude', name: 'Claude', x: 88, y: 72, s: 82, r: 10, dp: 1.3, dur: 7.8 },
-  { id: 'id', name: 'InDesign', x: 73, y: 77, s: 58, r: 6, dp: 0.9, dur: 5.9 },
-  { id: 'ae', name: 'After Effects', x: 13, y: 91, s: 70, r: -10, dp: 1.5, dur: 7.6 },
-  { id: 'gemini', name: 'Gemini', x: 30, y: 93, s: 50, r: 6, dp: 1, dur: 6.4 },
-  { id: 'pr', name: 'Premiere Pro', x: 47, y: 67, s: 62, r: -8, dp: 1.3, dur: 8.1 },
-  { id: 'perplexity', name: 'Perplexity', x: 95, y: 47, s: 52, r: 4, dp: 1, dur: 6.6 },
-  { id: 'deepseek', name: 'DeepSeek', x: 63, y: 17, s: 60, r: -8, dp: 1.4, dur: 7.4 },
-  { id: 'grok', name: 'Grok', x: 80, y: 14, s: 50, r: 10, dp: 1.2, dur: 6.2 },
+  { id: 'ps', name: 'Photoshop', x: 45, y: 19, s: 80, r: -9, dp: 1.4, dur: 7.2 },
+  { id: 'lr', name: 'Lightroom', x: 5, y: 17, s: 54, r: 7, dp: 0.8, dur: 6.1 },
+  { id: 'chatgpt', name: 'ChatGPT', x: 94.5, y: 24, s: 70, r: -5, dp: 1.2, dur: 8.4 },
+  { id: 'ai', name: 'Illustrator', x: 60.5, y: 88, s: 72, r: -10, dp: 1.1, dur: 6.8 },
+  { id: 'claude', name: 'Claude', x: 83, y: 88, s: 76, r: 10, dp: 1.3, dur: 7.8 },
+  { id: 'id', name: 'InDesign', x: 71.5, y: 91, s: 56, r: 6, dp: 0.9, dur: 5.9 },
+  { id: 'ae', name: 'After Effects', x: 14, y: 92, s: 58, r: -10, dp: 1.5, dur: 7.6 },
+  { id: 'gemini', name: 'Gemini', x: 26, y: 17.5, s: 56, r: 6, dp: 1, dur: 6.4 },
+  { id: 'pr', name: 'Premiere Pro', x: 43.5, y: 82, s: 62, r: -8, dp: 1.3, dur: 8.1 },
+  { id: 'perplexity', name: 'Perplexity', x: 29.5, y: 91, s: 52, r: 4, dp: 1, dur: 6.6 },
+  { id: 'deepseek', name: 'DeepSeek', x: 62, y: 14.5, s: 60, r: -8, dp: 1.4, dur: 7.4 },
+  { id: 'grok', name: 'Grok', x: 79, y: 16, s: 54, r: 10, dp: 1.2, dur: 6.2 },
 ] as const;
 
 const lineup = {
   src: '/assets/hero/lineup-1100.webp',
   srcset: '/assets/hero/lineup-720.webp 720w, /assets/hero/lineup-1100.webp 1100w, /assets/hero/lineup-1406.webp 1406w',
-  sizes: '(max-width: 960px) 90vw, 820px',
+  sizes: '(max-width: 899px) 90vw, (max-width: 1500px) 56vw, 860px',
 };
 ---
 
@@ -124,7 +125,7 @@ const lineup = {
         {tools.map((t, i) => (
           <li
             class="gh-tool"
-            style={`--x:${t.x}%;--y:${t.y}%;--k:${t.k};--r:${t.r}deg;--dp:${t.dp};--dur:${t.dur}s;--d:${(0.7 + i * 0.06).toFixed(2)}s;--ph:${(-i * 0.85).toFixed(2)}s`}
+            style={`--x:${t.x}%;--y:${t.y}%;--ym:${t.ym}%;--k:${t.k};--r:${t.r}deg;--dp:${t.dp};--dur:${t.dur}s;--d:${(0.7 + i * 0.06).toFixed(2)}s;--ph:${(-i * 0.85).toFixed(2)}s`}
           >
             <span class="gh-tool__float">
               <img src={`/assets/tools/${t.id}.webp`} alt={t.name} width="192" height="192" loading="eager" decoding="async" fetchpriority="low" />
@@ -135,6 +136,14 @@ const lineup = {
     </div>
     </div>
   </div>
+
+  <button type="button" class="gh-play" data-gh-play aria-pressed="false" data-cta="hero_play">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect class="gh-play__a" x="3" y="9.5" width="11" height="11" rx="3" /><path d="M14.5 13.2l4.6-1.3a2 2 0 0 0 1.4-2.5l-1.3-4.6a2 2 0 0 0-2.5-1.4l-4.6 1.3a2 2 0 0 0-1.4 2.5l.3 1.1" /><path d="M7 14h.01M10 17h.01" />
+    </svg>
+    <span data-gh-play-label>Play with me</span>
+  </button>
+  <p class="gh-hint" data-gh-hint aria-hidden="true">Drag them. Throw them. Tap to make them jump.</p>
 </section>
 
 <style>
@@ -277,14 +286,16 @@ const lineup = {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: clamp(2.5rem, 1.25rem + 4.6vw, 5.4rem);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.032em;
+    font-size: clamp(2.6rem, 11vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
     color: var(--ink);
   }
   .gh-title__row { display: block; white-space: nowrap; }
   .gh-title__row--accent {
+    font-style: italic;
+    letter-spacing: -0.02em;
     color: var(--g);
   }
 
@@ -458,22 +469,90 @@ const lineup = {
   .gh-sky__tool .gh-tool__float { animation-name: ghSkyFloat; }
   @keyframes ghSkyFloat {
     0%, 100% { translate: 0 0; rotate: var(--r); }
-    50% { translate: 0 -12%; rotate: calc(var(--r) + 5deg); }
+    25% { translate: 9% -13%; rotate: calc(var(--r) + 5deg); }
+    50% { translate: 2% -24%; rotate: calc(var(--r) + 1deg); }
+    75% { translate: -9% -10%; rotate: calc(var(--r) - 5deg); }
   }
   :global(.js-motion) .gh-sky__tool img { animation: ghToolIn 0.9s var(--ease-out) var(--d) backwards; }
   :global(html.pl-on) .gh-sky__tool img { animation-play-state: paused; }
+
+  /* ---- Play with me ---- */
+  .gh-play {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(0.9rem, 2.6svh, 1.6rem);
+    translate: -50% 0;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.15rem 0 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(10, 60, 34, 0.14);
+    background: rgba(255, 255, 255, 0.88);
+    color: #12301f;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -8px rgba(11, 42, 26, 0.3);
+    transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+  .gh-play:hover, .gh.is-play .gh-play { background: #0b2a1a; color: #fff; }
+  .gh-play:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
+  .gh-play svg { animation: ghDice 5s var(--ease-out) 3s infinite; }
+  @keyframes ghDice { 0%, 82%, 100% { rotate: 0deg; } 87% { rotate: -16deg; } 92% { rotate: 13deg; } 96% { rotate: -5deg; } }
+  .gh.is-off .gh-play svg, .gh.is-play .gh-play svg { animation: none; }
+  .gh-hint {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--header-h) + 0.35rem);
+    translate: -50% -6px;
+    z-index: 5;
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, translate 0.4s var(--ease-out);
+  }
+  .gh.is-play .gh-hint { opacity: 1; translate: -50% 0; }
+  .gh-floor { transition: opacity 0.4s ease; }
+  .gh.is-play .gh-tool__float { animation-play-state: paused; }
+  .gh.is-play .gh-sky { z-index: 4; }
+  .gh.is-play :is(.gh-tool, .gh-sky__tool) { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+  .gh.is-play :is(.gh-tool, .gh-sky__tool).is-held { cursor: grabbing; z-index: 2; }
+  .gh.is-play :is(.gh-tool, .gh-sky__tool) img { pointer-events: none; -webkit-user-drag: none; }
+  .gh.is-return :is(.gh-tool, .gh-sky__tool) { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  @media (max-width: 899px) {
+    /* The tiles may fly over the copy, so the floor light steps aside while playing */
+    .gh.is-play .gh-stagewrap { position: relative; z-index: 4; pointer-events: none; }
+    .gh.is-play .gh-floor { opacity: 0; }
+    .gh__inner { padding-bottom: 2.9rem; }
+    /* The hint takes the badge's place while playing */
+    .gh-badge { transition: opacity 0.3s ease; }
+    .gh.is-play .gh-badge { opacity: 0; }
+    .gh-hint { top: calc(var(--header-h) + clamp(0.9rem, 2.6svh, 2rem)); font-size: 0.82rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gh-play, .gh-hint { display: none; } }
 
   /* ---- Phones ---- */
   @media (max-width: 600px) {
     .gh { padding-top: calc(var(--header-h) + clamp(0.6rem, 2svh, 1.5rem)); padding-bottom: clamp(0.8rem, 2.4svh, 1.5rem); }
     .gh-badge { font-size: clamp(0.66rem, 3vw, 0.78rem); padding: 0.36rem 0.8rem 0.36rem 0.65rem; gap: 0.45rem; }
-    .gh-title { margin-top: clamp(0.6rem, 1.8svh, 1.2rem); font-size: 3rem; margin-inline: -0.2rem; width: calc(100% + 0.4rem); }
+    .gh-title { margin-top: clamp(0.6rem, 1.8svh, 1.2rem); font-size: clamp(2.6rem, min(13.4vw, 8.6svh), 4rem); }
     .gh-sub { margin-top: clamp(0.45rem, 1.3svh, 0.9rem); font-size: clamp(0.84rem, 2.1svh, 0.98rem); line-height: 1.45; max-width: 34ch; }
     .gh-actions { margin-top: clamp(0.7rem, 2svh, 1.4rem); gap: clamp(0.25rem, 1svh, 0.9rem); }
     .gh-btn { min-height: clamp(2.6rem, 6svh, 3.2rem); padding: 0 1.5rem; font-size: 0.96rem; }
     .gh-link { min-height: 2rem; font-size: 0.88rem; }
     .gh-stagewrap { width: 100%; margin-top: clamp(0.4rem, 1.4svh, 1.25rem); }
-    .gh-stage { width: min(100cqw, 150cqh); aspect-ratio: 1.5; }
+    .gh-stage { width: min(100cqw, 176cqh); aspect-ratio: 1.76; }
+    .gh-tool { top: var(--ym); }
+    .gh__inner { padding-bottom: 3.3rem; }
+    .gh-play { font-size: 0.86rem; padding: 0 1rem 0 0.8rem; bottom: 0.75rem; }
     .gh-products { left: 4%; width: 92%; }
   }
 
@@ -493,34 +572,28 @@ const lineup = {
     .gh__inner {
       width: min(100% - 2 * var(--gutter), 84rem);
       margin-inline: auto;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
       grid-template-rows: minmax(0, 1fr);
       align-items: center;
       column-gap: clamp(1rem, 2vw, 2.25rem);
       text-align: left;
     }
     .gh__copy { width: 100%; align-items: flex-start; grid-row: 1; grid-column: 1; }
-    .gh-title { align-items: flex-start; font-size: clamp(3rem, 5.35vw, 5.6rem); }
+    .gh-title { align-items: flex-start; font-size: clamp(3.6rem, 6.7vw, 7.25rem); }
     .gh-sub { max-width: 31rem; }
     .gh-actions { flex-flow: row wrap; gap: 0.75rem 1.75rem; }
     .gh-btn, .gh-link { white-space: nowrap; }
     .gh-stagewrap { grid-row: 1; grid-column: 2; width: 100%; margin-top: 0; }
-    .gh-floor { width: 220%; }
+    .gh-stage { width: min(100cqw, 200cqh); aspect-ratio: 2; }
+    .gh-products { left: -4%; width: 104%; top: 0; }
+    .gh-floor { width: 200%; top: 74%; bottom: -40%; }
   }
-  /* Narrow laptops: no room for After Effects beside the wrapped actions */
-  @media (min-width: 900px) and (max-width: 1200px) {
-    .gh-sky__tool:nth-child(7) { display: none; }
-    .gh-sky__tool:nth-child(9) { --x: 49% !important; --y: 82% !important; }
-    .gh-sky__tool:nth-child(8) { --x: 63% !important; --y: 90% !important; }
-  }
-  /* Short laptops: tighter copy, and the two lower tiles move clear of the buttons */
+  @media (min-width: 1700px) { .gh-products { left: -2%; width: 118%; } }
+  /* Short laptops: tighter copy */
   @media (min-width: 900px) and (max-height: 820px) {
-    .gh-sky__tool:nth-child(2) { display: none; }
-    .gh-sky__tool:nth-child(7) { --x: 45% !important; --y: 85% !important; }
-    .gh-sky__tool:nth-child(8) { --x: 63% !important; --y: 90% !important; }
-    .gh__copy { padding-bottom: 3rem; }
-    .gh-title { margin-top: 1rem; font-size: clamp(2.8rem, min(5.35vw, 13svh), 5.2rem); }
-    .gh-sub { margin-top: 1rem; }
+    .gh__copy { padding-bottom: 2.75rem; }
+    .gh-title { margin-top: 0.8rem; font-size: clamp(3.4rem, min(6.7vw, 15.5svh), 6.9rem); }
+    .gh-sub { margin-top: 0.85rem; }
     .gh-actions { margin-top: 1.25rem; }
     .gh-badge { font-size: 0.8rem; }
   }
@@ -586,6 +659,14 @@ const lineup = {
         hero.classList.remove('is-pointer');
         tx = 0; ty = 0;
         if (!raf) raf = requestAnimationFrame(tick);
+      });
+    }
+
+    const playBtn = hero.querySelector<HTMLButtonElement>('[data-gh-play]');
+    if (playBtn && !reduced) {
+      playBtn.addEventListener('click', async () => {
+        const { togglePlay } = await import('../../scripts/hero-play');
+        togglePlay(hero, playBtn);
       });
     }
   }

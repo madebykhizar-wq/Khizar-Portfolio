@@ -14,8 +14,8 @@
     "scan:secrets": "node scripts/scan-secrets.js"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^6.0.0",
-    "@fontsource-variable/montserrat": "^6.0.2",
+    "@fontsource-variable/inter-tight": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.1",
     "@supabase/supabase-js": "^2.118.0",
     "astro": "^7.4.14",
     "gsap": "^3.15.1",
