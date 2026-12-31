@@ -18,6 +18,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfo
 ---
 <BaseLayout title={title} description={description} image={PORTFOLIO.ogImage} stickyBar={false} schema={[webPage('/portfolio', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
   <PageHero eyebrow={`Portfolio 2026 — ${PORTFOLIO.total} slides`} index="P" title="The full portfolio, <em>in one place.</em>" intro="Logos, brand identity, packaging, fashion and social media work from 2021 to 2026. Browse every slide here, or download the original PDF." crumbs={crumbs}>
+    <img slot="art" src={slide(1, 1920)} alt="" width="1920" height="1080" decoding="async" style="display:block;width:100%;height:auto" />
     <div class="btn-row">
       <a class="btn" href={PORTFOLIO.pdf} download={PORTFOLIO.fileName} data-cta="portfolio_download_hero">Download PDF ({PORTFOLIO.size}) <span aria-hidden="true">↓</span></a>
       <a class="btn btn--ghost" href={slide(1, 1920)} data-pf-open="1" data-cta="portfolio_view_hero">View full screen</a>
@@ -30,7 +31,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfo
       return (
         <section class="section section--flush-top pf-ch" id={c.id} aria-labelledby={`${c.id}-title`}>
           <div class="container">
-            <SectionHead index={String(ci + 1).padStart(2, '0')} slug={c.name} note={`Slides ${c.from}–${c.to}`} title={c.title} id={`${c.id}-title`} intro={c.intro} />
+            <SectionHead index={ci ? String(ci).padStart(2, '0') : undefined} slug={c.name} note={`Slides ${c.from}–${c.to}`} title={c.title} id={`${c.id}-title`} intro={c.intro} />
             <ol role="list" class="pf-grid">
               {slides.map((s, i) => (
                 <li class:list={[i === 0 && 'pf-wide']}>
@@ -83,7 +84,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfo
   .pf-s:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--rule-strong), var(--shadow-lg); }
   .pf-s:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 
-  .pf-bar { position: fixed; z-index: 90; left: 50%; bottom: max(0.85rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.35rem; max-width: calc(100vw - 1.5rem); padding: 0.35rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.95); border: 1px solid var(--rule); box-shadow: var(--shadow-lg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transform: translate(-50%, 180%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); }
+  .pf-bar { position: fixed; z-index: 90; left: 50%; bottom: max(0.85rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.35rem; max-width: calc(100vw - 1.5rem); padding: 0.35rem; border-radius: var(--radius-pill); background: var(--white); border: 1px solid var(--rule); box-shadow: var(--shadow-lg); transform: translate(-50%, 180%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); }
   .pf-bar.is-on { transform: translate(-50%, 0); visibility: visible; }
   .pf-bar ul { display: flex; overflow-x: auto; scrollbar-width: none; min-width: 0; border-radius: var(--radius-pill); }
   .pf-bar ul::-webkit-scrollbar { display: none; }
