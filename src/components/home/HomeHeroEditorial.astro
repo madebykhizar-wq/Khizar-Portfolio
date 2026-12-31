@@ -1,0 +1,172 @@
+---
+/**
+ * Home hero: one oversized headline across the page, then the offer and the
+ * founder on the left and a strip of real packaging on the right.
+ * Wide screens: the strip is a shelf. The first project is open; hovering or
+ * focusing another one opens it (CSS only). Phones and tablets: the same
+ * projects in a row that scrolls sideways, after the text and buttons.
+ * The corner buttons (music, assistant) wait until the hero has passed.
+ */
+import { getImage } from 'astro:assets';
+import portrait from '../../assets/khizar-portrait.jpg';
+import { productPath } from '../../data/packaging';
+
+const face = await getImage({ src: portrait, width: 144, height: 144, format: 'webp', quality: 82 });
+
+// at: where the pack sits in the picture (%), so a narrow slice still shows it.
+// open: the same for the wide shelf, when it differs.
+const shelf = [
+  { img: 'jojo-pingos/01', brand: 'JOJO', what: 'Pingos corn rings', href: '/work/packaging#jojo', at: 70, open: 53, alt: 'JOJO Pingos snack bags in cheese onion and fire masala' },
+  { img: 'aura-pasta-sauce/01', brand: 'Aura Pantry', what: 'Pasta sauce', href: '/work/aura-pantry', at: 50, alt: 'Aura Pantry zesty tomato pasta sauce jar' },
+  { img: 'solviva-rice/01', brand: 'Solviva', what: 'Jaya rice', href: '/work/solviva-essentials', at: 50, alt: 'Solviva Jaya Rice 10 kg carrier bag' },
+  { img: 'opal-ember-serum/01', brand: 'Opal & Ember', what: 'Facial serum', href: productPath('opal-ember-serum'), at: 38, alt: 'Opal & Ember facial serum bottle and carton' },
+];
+---
+<section class="eh" aria-labelledby="hero-title" data-hero data-eh>
+  <div class="container eh__in">
+    <div class="eh__top" data-intro="lift" style="--i:0">
+      <p class="eh__eyebrow">Founder-led creative studio <span aria-hidden="true">·</span> <span class="eh__nb">Gujranwala, Pakistan</span></p>
+      <p class="eh__open"><i aria-hidden="true"></i>Available for new projects</p>
+    </div>
+
+    <h1 class="eh__title" id="hero-title" data-intro="lift" style="--i:1">
+      <span class="eh__row"><span>Good Products</span> <span>Deserve</span></span>
+      {' '}<span class="eh__row eh__row--g">Better Branding.</span>
+    </h1>
+
+    <div class="eh__low">
+      <div class="eh__copy">
+        <p class="eh__sub" data-intro="lift" style="--i:2">We build distinctive brand identities, market-ready FMCG packaging and digital experiences that help ambitious businesses stand out and grow.</p>
+        <div class="eh__cta" data-intro="lift" style="--i:3">
+          <a class="eh__btn" href="/contact" data-cta="hero_start_project">Book a Discovery Call</a>
+          <a class="eh__link" href="#work" data-cta="hero_explore_work">Explore Selected Work
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          </a>
+        </div>
+        <a class="eh__founder" href="/about" data-cta="hero_founder" data-intro="lift" style="--i:4">
+          <img src={face.src} width="48" height="48" alt="" decoding="async" />
+          <span><b>Khizar Hayat</b><span>Founder. 6+ years in brand design</span></span>
+        </a>
+      </div>
+
+      <div class="eh__shelf" data-intro="lift" style="--i:3">
+        <ul role="list" aria-label="Packaging projects">
+          {shelf.map((p, i) => (
+            <li>
+              <a href={p.href} data-cta={`hero_shelf_${i + 1}`} style={`--at:${p.at}%;--wide:${p.open ?? p.at}%`}>
+                <img
+                  src={`/assets/packaging/${p.img}-1344.webp`}
+                  srcset={`/assets/packaging/${p.img}-720.webp 720w, /assets/packaging/${p.img}-1344.webp 1344w`}
+                  sizes="(max-width: 1179px) 125vw, min(76vh, 60vw)"
+                  width="1344" height="756" alt={p.alt}
+                  loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async"
+                />
+                <span class="eh__cap"><b>{p.brand}</b><span>{p.what}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eh {
+    --green: #0f8a4c;
+    position: relative;
+    color: var(--black);
+    background: linear-gradient(180deg, #e9f5ee 0%, #f7fbf8 46%, #fbfdfb 100%);
+  }
+  .eh__in { display: flex; flex-direction: column; padding-top: calc(var(--header-h) + clamp(0.75rem, 2.6svh, 2rem)); padding-bottom: clamp(1.25rem, 3.4svh, 2.5rem); }
+
+  /* ---- Top line ---- */
+  .eh__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; font-family: var(--font-accent); font-size: 0.8125rem; line-height: 1.4; color: #3c4f44; }
+  .eh__eyebrow { font-weight: 600; letter-spacing: 0.055em; text-transform: uppercase; }
+  .eh__nb { white-space: nowrap; }
+  .eh__open { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+  .eh__open i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(15, 138, 76, 0.16); }
+
+  /* ---- Headline ---- */
+  .eh__title { margin: clamp(0.9rem, 2.6svh, 1.9rem) 0 0 -0.045em; font-weight: var(--w-head); font-size: clamp(2.6rem, 12.9vw, 5.6rem); line-height: 0.94; letter-spacing: -0.052em; text-wrap: initial; }
+  .eh__row, .eh__row > span { display: block; white-space: nowrap; }
+  .eh__row--g { color: var(--green); }
+
+  /* ---- Offer ---- */
+  .eh__copy { display: flex; flex-direction: column; align-items: flex-start; margin-top: 1.4rem; }
+  .eh__sub { max-width: 35rem; font-family: var(--font-accent); font-size: clamp(1.03rem, 0.98rem + 0.24vw, 1.25rem); line-height: 1.5; letter-spacing: -0.005em; color: #33453b; text-wrap: pretty; }
+  .eh__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; }
+  .eh__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.35rem; padding: 0 1.7rem; border-radius: var(--radius-pill); background: var(--black); color: #fff; font-size: 1.02rem; font-weight: 600; letter-spacing: -0.012em; transition: background var(--dur-2) var(--ease-out); }
+  .eh__btn:hover { background: var(--green); }
+  .eh__btn:active { background: #0b6f3c; }
+  .eh__link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-weight: 500; letter-spacing: -0.01em; text-decoration: underline; text-decoration-color: rgba(10, 23, 17, 0.32); text-decoration-thickness: 1px; text-underline-offset: 0.42em; transition: color var(--dur-2), text-decoration-color var(--dur-2); }
+  .eh__link:hover { color: var(--green); text-decoration-color: currentColor; }
+  .eh__link svg { transition: translate var(--dur-2) var(--ease-out); }
+  .eh__link:hover svg { translate: 0 3px; }
+  .eh__founder { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 1.4rem; font-size: 0.9375rem; line-height: 1.3; }
+  .eh__founder img { width: 2.9rem; height: 2.9rem; border-radius: 50%; object-fit: cover; background: #dfe9e3; }
+  .eh__founder b { display: block; font-weight: 600; letter-spacing: -0.01em; }
+  .eh__founder span span { font-family: var(--font-accent); color: #4a5a51; }
+  .eh__founder:hover b { color: var(--green); }
+  .eh a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+  /* ---- Packaging: a row to swipe ---- */
+  .eh__shelf { margin: 1.9rem calc(-1 * var(--gutter)) 0; }
+  .eh__shelf ul { list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .eh__shelf ul::-webkit-scrollbar { display: none; }
+  .eh__shelf li { flex: 0 0 min(72vw, 21rem); scroll-snap-align: start; }
+  .eh__shelf a { position: relative; display: block; height: 100%; overflow: hidden; background: #e4ddd2; }
+  .eh__shelf img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--at) 50%; }
+  .eh__cap { position: absolute; left: 0; bottom: 0; display: flex; align-items: baseline; gap: 0.6rem; padding: 0.6rem 0.9rem 0.55rem; background: #fbfdfb; font-size: 0.9rem; line-height: 1.2; white-space: nowrap; }
+  .eh__cap b { font-weight: 600; letter-spacing: -0.01em; }
+  .eh__cap span { font-family: var(--font-accent); color: #4a5a51; }
+
+  @media (max-width: 599px) { .eh__eyebrow > [aria-hidden] { display: none; } .eh__nb { display: block; } }
+  @media (min-width: 600px) and (max-width: 1179px) {
+    .eh__title { font-size: clamp(3.3rem, 8.8vw, 6.4rem); }
+    .eh__row > span { display: inline; }
+    .eh__shelf li { flex-basis: min(44vw, 21rem); }
+  }
+
+  /* ---- Wide screens: everything on one screen, the packs on a shelf ---- */
+  @media (min-width: 1180px) {
+    .eh__in { max-height: max(100svh, 34rem); }
+    .eh__title { font-size: min(8.6vw, 18.4svh, 8.2rem); }
+    .eh__row > span { display: inline; }
+    /* The shelf keeps a wide shape, so each slice is wide enough for its pack */
+    .eh__low { flex: 0 1 calc((min(100vw, var(--max)) - 2 * var(--gutter)) * 0.245); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 3.6vw, 4rem); margin-top: clamp(1.1rem, 3.6svh, 2.75rem); }
+    .eh__copy { margin: 0; }
+    .eh__founder { margin-top: auto; }
+    .eh__shelf { margin: 0; min-height: 0; container-type: size; }
+    .eh__shelf ul { height: 100cqh; padding: 0; gap: 0.6rem; overflow: hidden; }
+    /* Shut: a slice with the pack in it. Open: the whole 16:9 picture where it fits. */
+    .eh__shelf li { flex: 1 1 0; min-width: 0; transition: flex-basis 0.7s var(--ease-out), flex-grow 0.7s var(--ease-out); }
+    .eh__shelf ul:not(:has(a:hover, a:focus-visible)) li:first-child,
+    .eh__shelf li:has(a:hover), .eh__shelf ul:not(:has(a:hover)) li:has(a:focus-visible) { flex: 0 0 min(177.8cqh, 100cqw - 126cqh - 1.8rem); }
+    .eh__shelf img { height: 100%; aspect-ratio: auto; object-position: var(--wide) 50%; }
+    .eh__shelf a:focus-visible { outline-offset: -3px; }
+    .eh__cap { opacity: 0; transition: opacity 0.2s; }
+    .eh__shelf ul:not(:has(a:hover, a:focus-visible)) li:first-child .eh__cap,
+    .eh__shelf li:has(a:hover) .eh__cap, .eh__shelf ul:not(:has(a:hover)) li:has(a:focus-visible) .eh__cap { opacity: 1; transition: opacity 0.4s 0.25s; }
+  }
+  /* Short laptops */
+  @media (min-width: 1180px) and (max-height: 700px), (min-width: 1180px) and (max-width: 1320px) {
+    .eh__sub { font-size: 1.02rem; line-height: 1.45; }
+    .eh__cta { margin-top: 1.05rem; gap: 0.5rem 1.4rem; }
+    .eh__btn { min-height: 2.95rem; padding: 0 1.3rem; font-size: 0.97rem; }
+    .eh__link { font-size: 0.95rem; }
+    .eh__founder img { width: 2.4rem; height: 2.4rem; }
+    .eh__founder { font-size: 0.875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .eh__shelf li, .eh__cap, .eh__link svg { transition: none !important; } }
+
+  /* No floating buttons over the hero. Music that is playing keeps its off switch. */
+  :global(html:has(.eh:not(.is-past)) .mus[data-state='off']),
+  :global(html:has(.eh:not(.is-past)) .ai:not(.is-open) .ai__btn) { opacity: 0; visibility: hidden; }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-eh]');
+  // Past once the hero has left the upper part of the screen.
+  if (hero) new IntersectionObserver(([e]) => hero.classList.toggle('is-past', !e.isIntersecting), { rootMargin: '0px 0px -55% 0px' }).observe(hero);
+</script>

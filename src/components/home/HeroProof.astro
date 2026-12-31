@@ -1,0 +1,39 @@
+---
+/**
+ * Three credibility facts under the hero. All from the résumé and the
+ * packaging library (see PROOF in data/site.ts and data/packaging.ts):
+ * keep them true, and keep saying where the SKU count comes from.
+ */
+const facts = [
+  { big: '450+', small: 'Packaging SKUs', note: 'Designed in-house for a high-volume FMCG manufacturer.' },
+  { big: 'Global', small: 'Markets', note: 'Packs designed for shelves in Pakistan, Qatar and the Caribbean.' },
+  { big: 'FMCG', small: 'Experience', note: 'In-house brand team, agency and the retail floor.' },
+];
+---
+<section class="hp" aria-label="Experience">
+  <ul role="list" class="container hp__in">
+    {facts.map((f, i) => (
+      <li data-reveal style={`--i:${i}`}>
+        <p class="hp__fig"><b>{f.big}</b> <span>{f.small}</span></p>
+        <p class="hp__note">{f.note}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .hp { background: #fbfdfb; border-top: 1px solid rgba(15, 72, 44, 0.16); }
+  .hp__in { list-style: none; margin-block: 0; padding: 0 var(--gutter); display: grid; }
+  .hp li { padding-block: 1.35rem; }
+  .hp li + li { border-top: 1px solid rgba(15, 72, 44, 0.16); }
+  .hp__fig { display: flex; align-items: baseline; gap: 0.6rem; color: var(--black); }
+  .hp__fig b { font-weight: var(--w-head); font-size: clamp(2.1rem, 1.5rem + 2vw, 3.4rem); line-height: 1; letter-spacing: -0.045em; }
+  .hp__fig span { font-weight: 500; font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem); letter-spacing: -0.015em; }
+  .hp__note { margin-top: 0.55rem; max-width: 34ch; font-family: var(--font-accent); font-size: 0.9375rem; line-height: 1.45; color: var(--grey); }
+  @media (min-width: 761px) {
+    .hp__in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hp li { padding: clamp(1.6rem, 1rem + 1.6vw, 2.75rem) 1.5rem clamp(1.6rem, 1rem + 1.6vw, 2.75rem) 0; }
+    .hp li + li { border-top: 0; border-left: 1px solid rgba(15, 72, 44, 0.16); padding-left: clamp(1.25rem, 2.4vw, 2.5rem); }
+  }
+  @media (min-width: 761px) and (max-width: 1023px) { .hp__fig { flex-direction: column; gap: 0.25rem; } }
+</style>

@@ -1,11 +1,10 @@
 ---
-// Type: Geist (headings and text) + Instrument Serif (helper: small headings).
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-ext-400.css';
+// Type: Geist (headings and text) + Instrument Sans (supporting text, small headings).
+import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource-variable/geist/wght.css';
 import '../styles/global.css';
 import sansWoff2 from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import displayWoff2 from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import supportWoff2 from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 
 import Seo from '../components/layout/Seo.astro';
 import Intro from '../components/layout/Intro.astro';
@@ -74,7 +73,7 @@ const fullSchema = [organization(), person(), website(), ...schema];
       })(document);
     </script>
     <link rel="preload" href={sansWoff2} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={displayWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={supportWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />

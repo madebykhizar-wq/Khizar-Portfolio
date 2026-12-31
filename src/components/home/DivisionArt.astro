@@ -62,7 +62,7 @@ const id = `da-${k}`;
       <g filter={`url(#${id}-sh)`}><rect x="280" y="178" width="120" height="134" rx="2" fill="#ffffff" /></g>
       <text x="298" y="204" class="da__mono">TYPE</text>
       <text x="296" y="262" class="da__aa">Aa</text>
-      <text x="298" y="292" class="da__cap">Instrument Serif</text>
+      <text x="298" y="292" class="da__cap">Instrument Sans</text>
 
       <!-- Packaging carton (isometric) -->
       <g class="da__float" style="--d:-2s">
@@ -198,7 +198,7 @@ const id = `da-${k}`;
   .da__light { fill: #ffffff; }
   .da__light2 { fill: #94b8a6; }
   .da__btn { font-size: 9px; font-weight: 650; fill: #ffffff; }
-  .da__aa { font-family: var(--font-accent); font-size: 78px; font-weight: 400; letter-spacing: -0.015em; fill: #0a1711; }
+  .da__aa { font-family: var(--font-accent); font-size: 78px; font-weight: var(--w-accent); letter-spacing: -0.015em; fill: #0a1711; }
   .da__float { animation: da-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes da-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
   @media (prefers-reduced-motion: reduce) { .da__float { animation: none; } }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HomeHero from '../components/home/HomeHeroGreen.astro';
+import HomeHero from '../components/home/HomeHeroEditorial.astro';
+import HeroProof from '../components/home/HeroProof.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import WorkStack from '../components/work/WorkStack.astro';
 import Statement from '../components/home/Statement.astro';
@@ -28,6 +29,7 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 ---
 <BaseLayout title={title} description={description} headerVariant="sky" assistant schema={[webPage('/', title, description)]}>
   <HomeHero />
+  <HeroProof />
   <section id="work" aria-labelledby="work-title">
     <WorkStack projects={ordered} label="Selected projects" limit={8} intro />
   </section>

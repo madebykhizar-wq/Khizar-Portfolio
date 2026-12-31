@@ -56,7 +56,8 @@
   /* ---- Type ---- */
   --font-display: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings */
   --w-head: 600;          /* heading weight */
-  --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* helper: small headings, 400 */
+  --font-accent: 'Instrument Sans Variable', 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; /* helper: supporting text and small headings */
+  --w-accent: 600;        /* small-heading weight */
   --font-sans: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans);
   --wide: 100%;   /* Clean modern geometric proportions matching the hero */
