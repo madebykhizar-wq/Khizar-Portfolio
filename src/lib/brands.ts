@@ -1,8 +1,13 @@
+import { createHash } from 'node:crypto';
+import sharp from 'sharp';
 import { BRANDS_WORKED_ON } from '../data/site';
 
 export interface Brand {
   name: string;
   logo?: string;
+  /** Pixel size of the logo file, so the row never jumps while logos load. */
+  w?: number;
+  h?: number;
 }
 
 /*
@@ -18,6 +23,31 @@ const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFobW1qaHViZndoYXpld3B0cmFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTA2MjAsImV4cCI6MjEwNjI2NjYyMH0.HE07tBLITbk_jSIpejeDolsLEb94_u9SsI6TGijIm0I';
 
 let cache: Promise<Brand[]> | undefined;
+
+/** Logo files made at build time, served by pages/assets/logos/[file].ts. */
+export const logoFiles = new Map<string, Buffer>();
+
+/*
+ * Supabase sends logos as "no-cache", so browsers fetched them again on every
+ * visit. Each one becomes a small WebP on this site that browsers keep. If a
+ * logo cannot be fetched or read, its Supabase URL is used as before.
+ */
+async function localLogo(b: Brand): Promise<Brand> {
+  if (!b.logo) return b;
+  try {
+    const res = await fetch(b.logo, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return b;
+    const { data, info } = await sharp(Buffer.from(await res.arrayBuffer()), { density: 300 })
+      .resize({ height: 96 })
+      .webp({ quality: 88, alphaQuality: 95 })
+      .toBuffer({ resolveWithObject: true });
+    const file = `${createHash('sha256').update(data).digest('hex').slice(0, 12)}.webp`;
+    logoFiles.set(file, data);
+    return { name: b.name, logo: `/assets/logos/${file}`, w: info.width, h: info.height };
+  } catch {
+    return b;
+  }
+}
 
 async function load(): Promise<Brand[]> {
   const fallback = BRANDS_WORKED_ON.map((name) => ({ name }));
@@ -35,7 +65,7 @@ async function load(): Promise<Brand[]> {
       .filter((r) => r.name && r.name.trim())
       .map((r) => ({ name: r.name!.trim(), logo: r.logo_image_url?.trim() || undefined }))
       .filter((b) => !b.logo || /^https:\/\//.test(b.logo));
-    return brands.length ? brands : fallback;
+    return brands.length ? await Promise.all(brands.map(localLogo)) : fallback;
   } catch {
     return fallback;
   }

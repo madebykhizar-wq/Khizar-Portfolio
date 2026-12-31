@@ -47,6 +47,18 @@ export function initSmoothScroll() {
   return lenis;
 }
 
+/** Pictures fade in when they arrive instead of painting line by line on slow connections. */
+export function initImageFade() {
+  if (!motionOn()) return;
+  document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((img) => {
+    if (img.complete) return;
+    const show = () => { img.classList.remove('img-wait'); img.classList.add('img-in'); };
+    img.classList.add('img-wait');
+    img.addEventListener('load', show, { once: true });
+    img.addEventListener('error', show, { once: true });
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Word splitting (keeps inline markup such as <em>)                    */
 /* ------------------------------------------------------------------ */

@@ -7,6 +7,9 @@
  * It previews silently behind a large play button. Play starts it from the
  * top with its own music and holds the site music (scripts/music); pausing,
  * muting, reaching the end or scrolling past gives the site music back.
+ * Wide screens get the sharp 1080p file. A slow connection gets the light 720p
+ * one, and so does a visitor whose sharp file stops to buffer (it carries on
+ * from the same second). On a very slow line nothing downloads until play.
  * Reduced motion or data saver: a still frame until the visitor presses play.
  */
 const D = '/assets/reel';
@@ -15,10 +18,10 @@ const D = '/assets/reel';
   <h2 id="vreel-title" class="visually-hidden">Work reel 2026</h2>
   <div class="vreel__stage" data-state="still">
     <picture>
-      <source media="(max-width: 760px)" srcset={`${D}/reel-tall.webp`} width="720" height="1280" />
-      <img src={`${D}/reel-wide.webp`} width="1280" height="720" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
+      <source media="(max-width: 760px)" srcset={`${D}/reel-tall-v2.webp`} width="1080" height="1920" />
+      <img src={`${D}/reel-wide-v2.webp`} width="1600" height="900" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
     </picture>
-    <video muted loop playsinline preload="none" data-wide={`${D}/reel-wide-v2.mp4`} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
+    <video muted loop playsinline preload="none" data-wide={`${D}/reel-wide-hd.mp4`} data-light={`${D}/reel-wide-v2.mp4`} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
     <button class="vreel__big" type="button" data-play hidden>
       <span class="vreel__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor" /></svg></span>
       <span class="vreel__t">Play the reel</span>
@@ -69,8 +72,10 @@ const D = '/assets/reel';
     const big = root.querySelector<HTMLButtonElement>('[data-play]')!;
     const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
     const sound = root.querySelector<HTMLButtonElement>('[data-sound]')!;
-    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!saver;
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } }).connection;
+    const speed = net?.downlink ?? 10; // Mbit/s; browsers that do not say start sharp and fall back if it stalls
+    const crawl = !!net?.saveData || /2g|3g/.test(net?.effectiveType ?? '');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || crawl;
     let state: State = calm ? 'still' : 'preview';
     let resume = false; // paused part-way, so play carries on instead of restarting
     let near = false;
@@ -82,7 +87,7 @@ const D = '/assets/reel';
       v.muted = state !== 'play' || !wantSound;
       holdMusic(state === 'play' && wantSound);
       if (run) {
-        if (!v.src) v.src = (matchMedia('(max-width: 760px)').matches ? v.dataset.tall : v.dataset.wide)!;
+        if (!v.src) v.src = (matchMedia('(max-width: 760px)').matches ? v.dataset.tall : crawl || speed < 5 ? v.dataset.light : v.dataset.wide)!;
         // A refused autoplay (low power mode) leaves the poster and the play button.
         v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') go('still'); });
       } else v.pause();
@@ -109,7 +114,19 @@ const D = '/assets/reel';
       big.focus({ preventScroll: true });
     });
     sound.addEventListener('click', () => { wantSound = !wantSound; sync(); });
-    v.addEventListener('playing', () => v.classList.add('is-ready'));
+    v.addEventListener('playing', () => { clearTimeout(stall); v.classList.add('is-ready'); });
+    let stall = 0;
+    v.addEventListener('waiting', () => {
+      clearTimeout(stall);
+      if (v.getAttribute('src') !== v.dataset.wide) return;
+      stall = window.setTimeout(() => {
+        if (v.readyState > 2 || v.paused) return;
+        const at = v.currentTime;
+        v.src = v.dataset.light!;
+        v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+        v.play().catch(() => {});
+      }, 1800);
+    });
     v.addEventListener('ended', () => { resume = false; go(calm ? 'still' : 'preview'); });
     // The visitor turned the site music on while the reel had sound.
     document.addEventListener('mbk:music-on', () => { if (state === 'play') { wantSound = false; sync(); } });

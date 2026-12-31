@@ -73,16 +73,21 @@ export function track(name: string, params: Record<string, unknown> = {}) {
 export function initAnalytics() {
   window.trackAnalyticsEvent = track;
   const banner = document.querySelector<HTMLElement>('[data-consent]');
-  const show = () => {
+  const show = (focus = false) => {
     if (!banner) return;
     banner.hidden = false;
-    banner.querySelector<HTMLElement>('[data-consent-accept]')?.focus({ preventScroll: true });
+    if (focus) banner.querySelector<HTMLElement>('[data-consent-accept]')?.focus({ preventScroll: true });
   };
   const hide = () => banner && (banner.hidden = true);
 
   const choice = readChoice();
   if (choice === 'accepted') loadAnalytics();
-  else if (choice === null) show();
+  else if (choice === null) {
+    // After the opening animation, so the card never competes with it.
+    const later = () => setTimeout(() => readChoice() === null && show(), 900);
+    if (document.documentElement.classList.contains('pl-on')) addEventListener('mbk:intro-done', later, { once: true });
+    else later();
+  }
 
   banner?.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
     saveChoice('accepted');
@@ -100,7 +105,7 @@ export function initAnalytics() {
     const t = e.target as HTMLElement;
     if (t.closest('[data-cookie-settings]')) {
       e.preventDefault();
-      show();
+      show(true);
       return;
     }
     const a = t.closest<HTMLAnchorElement>('a[href]');

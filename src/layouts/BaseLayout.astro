@@ -5,7 +5,7 @@ import '@fontsource-variable/geist-mono/wght.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/global.css';
 import sansWoff2 from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import monoWoff2 from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+import serifWoff2 from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 
 import Seo from '../components/layout/Seo.astro';
 import Intro from '../components/layout/Intro.astro';
@@ -53,19 +53,23 @@ const fullSchema = [organization(), person(), website(), ...schema];
         h.classList.add('js');
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           h.classList.add('js-motion');
-          // First-visit intro (layout/Intro): once per session, or forced with ?intro.
+          // Opening animation (layout/Intro): once per session, or forced with ?intro.
           var seen = false;
           try { seen = !!sessionStorage.getItem('mbk-intro'); } catch (e) {}
           if (!seen || /[?&]intro\b/.test(location.search)) {
             h.classList.add('pl-on');
-            setTimeout(function () { h.classList.remove('pl-on'); }, 6000);
+            setTimeout(function () {
+              if (!h.classList.contains('pl-on')) return;
+              h.classList.remove('pl-on');
+              window.dispatchEvent(new Event('mbk:intro-done'));
+            }, 6000);
           }
           setTimeout(function () { if (!window.__mbkReady) h.classList.remove('js-motion'); }, 2500);
         }
       })(document);
     </script>
     <link rel="preload" href={sansWoff2} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={monoWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />

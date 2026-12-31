@@ -1,156 +1,144 @@
 ---
 /**
- * First-visit intro. A black screen says hello in a few languages while the
- * site loads behind it, then opens with a layered curtain (black, orange,
- * blue, lime) wiping upward.
- *
- * Pattern taken from studio sites (Locomotive, Immersive Garden, Dogstudio,
- * Resn):
- * - a solid full-screen field with one short line of type;
- * - a counter or progress line tied to real loading;
- * - a fast wipe into the site.
+ * Opening animation: the screen is a closed carton. The tear strip along the
+ * seam peels away as the page becomes ready, then the seal splits, the two
+ * outer flaps fold open, the green inner flaps follow, and the site is inside.
  *
  * Rules
- * - Plays once per browser session (sessionStorage 'mbk-intro'). Add ?intro
- *   to the URL to see it again.
- * - Timing: at least MIN ms so the animation reads; opens at MAX ms even if
- *   the page is still loading, so slow connections are never stuck.
- * - Skipped entirely with prefers-reduced-motion and without JS. The html
- *   class 'pl-on' is set by the inline head script before first paint, so
- *   the site never flashes.
- * - The overlay is aria-hidden; the page behind it stays in the DOM and
- *   readable by assistive tech and crawlers.
- * - A CSS failsafe hides it after 6s even if the script fails.
+ * - The strip follows real readiness: HTML parsed, fonts in, main picture in.
+ *   It never holds the page for long: FIRST/BACK below are [shortest, longest]
+ *   waits in ms, so a slow connection opens anyway and the rest loads in view.
+ * - Once per browser session (sessionStorage 'mbk-intro'). A returning visitor
+ *   (localStorage 'mbk-intro') gets the box opening with almost no wait.
+ *   Add ?intro to the URL to see the full version again.
+ * - Skipped with prefers-reduced-motion and without JS. The html class 'pl-on'
+ *   is set by the inline head script before first paint, so nothing flashes.
+ * - aria-hidden; the page behind stays in the DOM for assistive tech.
+ * - Only transform, opacity and one clip-path move. CSS hides it after 6s even
+ *   if the script fails.
  */
-const WORDS = ['Hello', 'Salaam', 'Namaste', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Hello'];
+const LOGO = 'M65.72,84.32c3.54-1.53,5.09-2.19,5.6-3.34.51-1.15-.38-4.56-1.28-5.48l-24.32-24.94c-.78-.8-1.91-1.55-2.6-1.88s-1.98,2.22-1.98,3.11l.08,21.31c0,.6-.25,1.17-.7,1.57l-12.04,10.74c-.39.34-.89.53-1.4.53l-24.76-.18c-2-.01-2.88-2.6-1.25-3.77,3.35-2.41,5.07-5.05,5.07-10.01l-.04-57.9c.22-4.98-1.76-7.59-5.21-10.06C-.76,2.83.03.23,2.07.22L39.06,0c1.16,0,2.1.93,2.1,2.08l.09,34.32c0,1.75,2.03,2.72,3.39,1.62l19.19-15.35c.77-.62,1-1.69.56-2.57L55.84,3.09c-.7-1.39.31-3.03,1.87-3.02l45.17.06c2.01,0,2.86,2.57,1.24,3.77l-34.39,25.35c-1.04.77-1.14,2.29-.21,3.18l51.88,49.9c1.35,1.3.43,3.59-1.44,3.59l-52.17.09c-1.08,0-1.98-.82-2.08-1.89,0-.03,0,.03.02.2Z';
+// Both flaps carry the same full-screen artwork; each shows its own half.
+const flaps = ['t', 'b'];
 ---
 <div class="pl" data-pl aria-hidden="true">
-  <div class="pl__p pl__p--lime"></div>
-  <div class="pl__p pl__p--blue"></div>
-  <div class="pl__p pl__p--orange"></div>
-  <div class="pl__p pl__p--black">
-    <div class="pl__stage">
-      <span class="pl__shape pl__shape--circle"></span>
-      <span class="pl__shape pl__shape--square"></span>
-      <svg class="pl__shape pl__shape--star" viewBox="0 0 100 100"><path d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z" /></svg>
-      <p class="pl__word"><span data-pl-word>{WORDS[0]}</span><i>.</i></p>
+  <div class="pl__side pl__side--l"></div>
+  <div class="pl__side pl__side--r"></div>
+  {flaps.map((f) => (
+    <div class={`pl__flap pl__flap--${f}`}>
+      <div class="pl__art">
+        <span class="pl__fold"></span>
+        <span class="pl__txt pl__txt--a">Made By Khizar</span>
+        <svg class="pl__marks" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24V6M3 11l5-5 5 5M22 24V6M17 11l5-5 5 5M2 28h26M46 4h14l-1.500 8a5.600 5.600 0 0 1-11 0zM53 17v9M48 27h10" /></svg>
+        <span class="pl__bar"><i></i><i></i><i></i><i></i></span>
+        <span class="pl__txt pl__txt--b">Brand · Packaging · Web</span>
+        <span class="pl__seam"></span>
+        <span class="pl__tape"></span>
+        <span class="pl__curl"><i></i></span>
+        <svg class="pl__seal" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="#4fdc8e" />
+          <circle cx="100" cy="100" r="91" fill="none" stroke="#0a2416" stroke-width="1.500" stroke-dasharray="3 4" />
+          <path id={`pl-ring-${f}`} d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1-146 0" fill="none" />
+          <text fill="#0a2416" font-size="13.500" font-weight="700" letter-spacing="1.200"><textPath href={`#pl-ring-${f}`} textLength="450">BRAND IDENTITY • PACKAGING • WEBSITES • CONTENT •</textPath></text>
+          <path transform="translate(57.300 69.900) scale(.7)" fill="#0a2416" d={LOGO} />
+        </svg>
+      </div>
     </div>
-    <div class="pl__foot">
-      <span class="pl__meta">Made By Khizar<br /><span class="pl__dim">Brand · Packaging · Web · Content</span></span>
-      <span class="pl__count"><span data-pl-count>000</span></span>
-    </div>
-    <span class="pl__bar"><i data-pl-bar></i></span>
-  </div>
+  ))}
 </div>
 
-<script is:inline define:vars={{ WORDS }}>
+<script is:inline>
   (function () {
     var h = document.documentElement;
     var el = document.querySelector('[data-pl]');
-    if (!el || !h.classList.contains('pl-on')) { if (el) el.remove(); return; }
-    var MIN = 1500, MAX = 2300, t0 = performance.now();
-    var word = el.querySelector('[data-pl-word]');
-    var count = el.querySelector('[data-pl-count]');
-    var bar = el.querySelector('[data-pl-bar]');
-    var loaded = document.readyState === 'complete';
-    window.addEventListener('load', function () { loaded = true; }, { once: true });
+    if (!el) return;
+    if (!h.classList.contains('pl-on')) { el.remove(); return; }
+    var FIRST = [700, 1500], BACK = [150, 600];
+    var full = /[?&]intro\b/.test(location.search), back = false;
+    try { back = !full && !!localStorage.getItem('mbk-intro'); } catch (e) {}
+    var t = back ? BACK : FIRST, t0 = performance.now(), last = t0, p = 0;
+    var stop = function (e) { e.preventDefault(); };
+    el.addEventListener('wheel', stop, { passive: false });
+    el.addEventListener('touchmove', stop, { passive: false });
 
-    // Greeting: hold the first word, then cycle quickly and land on "Hello".
-    var wi = 0;
-    setTimeout(function next() {
-      wi++;
-      if (wi >= WORDS.length) return;
-      word.textContent = WORDS[wi];
-      setTimeout(next, 165);
-    }, 400);
-
-    var shown = 0, done = false;
+    function ready() {
+      if (document.readyState === 'loading') return false;
+      var hero = document.querySelector('main img[fetchpriority="high"]');
+      return (!hero || hero.complete) && (!document.fonts || document.fonts.status === 'loaded');
+    }
     function frame(now) {
-      if (done) return;
-      var e = now - t0;
-      // Time drives the count to 90; real loading (or MAX) releases the last 10.
-      var target = Math.min(e / MIN, 1) * 90 + ((loaded || e > MAX) && e >= MIN ? 10 : 0);
-      shown += (target - shown) * 0.16;
-      if (target === 100 && shown > 99.4) shown = 100;
-      var n = Math.round(shown);
-      count.textContent = ('00' + n).slice(-3);
-      bar.style.transform = 'scaleX(' + shown / 100 + ')';
-      if (n >= 100) { done = true; setTimeout(open, 120); return; }
-      requestAnimationFrame(frame);
+      var e = now - t0, go = e > t[1] || (e >= t[0] && ready());
+      var target = go ? 1 : 0.86 * Math.min(1, e / t[1] * 1.4);
+      p += (target - p) * Math.min(1, (now - last) / (go ? 70 : 110));
+      last = now;
+      if (go && p > 0.97) p = 1;
+      el.style.setProperty('--p', p.toFixed(4));
+      if (p === 1) open(); else requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
 
     function open() {
       el.classList.add('is-out');
-      try { sessionStorage.setItem('mbk-intro', '1'); } catch (e) {}
-      // Release the page as the last panel starts to lift, so intro animations play into view.
-      setTimeout(function () { h.classList.remove('pl-on'); window.dispatchEvent(new Event('mbk:intro-done')); }, 520);
-      setTimeout(function () { el.remove(); }, 1300);
+      try { sessionStorage.setItem('mbk-intro', '1'); localStorage.setItem('mbk-intro', '1'); } catch (e) {}
+      // The page's own entrance starts while the flaps are still moving.
+      setTimeout(function () { h.classList.remove('pl-on'); window.dispatchEvent(new Event('mbk:intro-done')); }, 280);
+      setTimeout(function () { el.remove(); }, 1150);
     }
   })();
 </script>
 
 <style is:global>
   .pl { display: none; }
-  html.pl-on { overflow: hidden; }
-  html.pl-on .pl {
-    display: block; position: fixed; inset: 0; z-index: 2000;
+  html.pl-on .pl, .pl.is-out {
+    --p: 0;
+    --in: clamp(1rem, 2.6vw, 2.25rem);
+    display: block; position: fixed; inset: 0; z-index: 2000; overflow: hidden;
+    perspective: 1500px; color: #cfe6d8;
+    font-family: var(--font-sans, sans-serif);
     animation: pl-failsafe 0s 6s forwards;
   }
-  /* The page's own intro waits behind the curtain. */
+  .pl.is-out { pointer-events: none; }
+  /* The page's own entrance waits inside the box. */
   html.pl-on [data-intro] { animation-play-state: paused; }
   @keyframes pl-failsafe { to { visibility: hidden; pointer-events: none; } }
 
-  .pl__p {
-    position: absolute; inset: 0;
-    transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
-    will-change: transform;
-  }
-  .pl__p--black {
-    background: radial-gradient(70% 55% at 88% 0%, rgba(34, 120, 70, 0.55), transparent 70%),
-      radial-gradient(60% 45% at 8% 4%, rgba(18, 82, 48, 0.45), transparent 70%),
-      linear-gradient(180deg, #0a2416 0%, #07170e 45%, #05100a 100%);
-    color: #f4f7f5;
-  }
-  .pl__p--orange { background: #10281b; transition-delay: 0.08s; }
-  .pl__p--blue { background: linear-gradient(155deg, #7be8ac, #3ccf7f); transition-delay: 0.16s; }
-  .pl__p--lime { background: #0c1f15; transition-delay: 0.24s; }
-  .pl.is-out .pl__p { transform: translateY(-100%); }
-  .pl.is-out .pl__stage, .pl.is-out .pl__foot { opacity: 0; transform: translateY(-5vh); transition: opacity 0.3s, transform 0.55s cubic-bezier(0.76, 0, 0.24, 1); }
+  .pl__flap, .pl__side { position: absolute; overflow: hidden; backface-visibility: hidden; will-change: transform; }
+  .pl__flap { left: 0; right: 0; height: calc(50% + 0.5px); transition: transform 0.85s cubic-bezier(0.7, 0, 0.2, 1); }
+  .pl__flap--t { top: 0; transform-origin: 50% 0; }
+  .pl__flap--b { bottom: 0; transform-origin: 50% 100%; }
+  .pl__side { top: 0; bottom: 0; width: calc(50% + 0.5px); transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1) 0.24s; }
+  .pl__side--l { left: 0; transform-origin: 0 50%; background: repeating-linear-gradient(0deg, rgba(10, 36, 22, 0.05) 0 1px, transparent 1px 7px), linear-gradient(90deg, #1f9a5b, #4fdc8e 70%, #7be8ac); }
+  .pl__side--r { right: 0; transform-origin: 100% 50%; background: repeating-linear-gradient(0deg, rgba(10, 36, 22, 0.05) 0 1px, transparent 1px 7px), linear-gradient(270deg, #1f9a5b, #45d385 70%, #6fe3a4); }
+  .pl.is-out .pl__flap--t { transform: rotateX(100deg); }
+  .pl.is-out .pl__flap--b { transform: rotateX(-100deg); }
+  .pl.is-out .pl__side--l { transform: rotateY(-100deg); }
+  .pl.is-out .pl__side--r { transform: rotateY(100deg); }
 
-  .pl__stage { position: absolute; inset: 0; display: grid; place-items: center; }
-  .pl__word {
-    position: relative;
-    font-stretch: 100%; font-weight: 700;
-    font-size: clamp(3rem, 12vw, 9.5rem); letter-spacing: -0.045em; line-height: 1;
-    animation: pl-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* One full-screen artwork; the flap crops it to its half */
+  .pl__art {
+    position: absolute; left: 0; right: 0; height: calc(200% - 1px);
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px),
+      radial-gradient(80% 60% at 50% 50%, #12402a, transparent 75%), #07170e;
   }
-  .pl__word i { font-style: normal; color: #4fdc8e; }
-  @keyframes pl-rise { from { opacity: 0; transform: translateY(0.2em); } }
+  .pl__flap--t .pl__art { top: 0; }
+  .pl__flap--b .pl__art { bottom: 0; }
+  .pl__fold { position: absolute; inset: var(--in); border: 1px dashed rgba(123, 232, 172, 0.34); border-radius: 0.75rem; }
+  .pl__txt { position: absolute; font-size: 0.875rem; font-weight: 600; }
+  .pl__txt--a { left: calc(var(--in) * 2); top: calc(var(--in) * 2); }
+  .pl__txt--b { right: calc(var(--in) * 2); bottom: calc(var(--in) * 2); }
+  .pl__marks { position: absolute; right: calc(var(--in) * 2); top: calc(var(--in) * 2); width: 4.6rem; }
+  .pl__bar { position: absolute; left: calc(var(--in) * 2); bottom: calc(var(--in) * 2); display: flex; }
+  .pl__bar i { width: 1.1rem; height: 1.1rem; background: #4fdc8e; }
+  .pl__bar i:nth-child(2) { background: #00895c; }
+  .pl__bar i:nth-child(3) { background: #f4f7f5; }
+  .pl__bar i:nth-child(4) { background: #000; }
 
-  .pl__shape { position: absolute; display: block; animation: pl-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-  .pl__shape--circle { width: clamp(6rem, 18vw, 18rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(79, 220, 142, 0.35), rgba(79, 220, 142, 0)); filter: blur(18px); left: 8%; top: 16%; animation-delay: 0.15s; }
-  .pl__shape--square { width: clamp(2.5rem, 5vw, 4.5rem); aspect-ratio: 1; border-radius: 26%; border: 3px solid rgba(255, 255, 255, 0.16); background: linear-gradient(155deg, #7be8ac, #3ccf7f); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6); right: 15%; bottom: 24%; animation: pl-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both, pl-turn 3.2s cubic-bezier(0.68, -0.6, 0.32, 1.6) 1s infinite; }
-  .pl__shape--star { width: clamp(2.25rem, 5vw, 4.5rem); fill: #eef6f1; right: 20%; top: 18%; filter: drop-shadow(0 6px 18px rgba(79, 220, 142, 0.2)); animation: pl-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both, pl-spin 8s linear 1s infinite; }
-  @keyframes pl-pop { from { opacity: 0; transform: scale(0) rotate(-35deg); } }
-  @keyframes pl-turn { 50%, 100% { transform: rotate(90deg); } }
-  @keyframes pl-spin { to { transform: rotate(360deg); } }
-
-  .pl__foot {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
-    padding: 0 var(--gutter, 1rem) calc(1.5rem + env(safe-area-inset-bottom));
-    font-family: var(--font-sans, sans-serif); font-size: 0.8125rem; font-weight: 500; line-height: 1.45;
-    color: rgba(226, 236, 230, 0.8);
-  }
-  .pl__dim { opacity: 0.65; }
-  .pl__count { font-family: var(--font-sans, sans-serif); font-weight: 700; font-size: clamp(2.2rem, 6vw, 4.5rem); letter-spacing: -0.04em; line-height: 0.85; font-variant-numeric: tabular-nums; color: #4fdc8e; }
-  .pl__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(79, 220, 142, 0.14); }
-  .pl__bar i { display: block; height: 100%; background: linear-gradient(90deg, #7be8ac, #3ccf7f); transform: scaleX(0); transform-origin: left; }
-
-  @media (max-width: 560px) {
-    .pl__shape--circle { left: 8%; top: 22%; }
-    .pl__shape--star { right: 10%; top: 16%; }
-    .pl__shape--square { right: 12%; bottom: 26%; }
-  }
+  /* Tear strip: what is left of it, the seam under it, and the lifted end */
+  .pl__seam { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, #7be8ac 0 9px, transparent 9px 17px); }
+  .pl__tape { position: absolute; left: 0; right: 0; top: 50%; height: 1.9rem; margin-top: -0.95rem; clip-path: inset(0 0 0 calc(var(--p) * 100%)); background: linear-gradient(180deg, #f7fbf8, #d6e6dc); border-block: 1px dashed rgba(10, 36, 22, 0.35); }
+  .pl__curl { position: absolute; left: 0; right: 0; top: 50%; height: 1.9rem; margin-top: -0.95rem; transform: translateX(calc(var(--p) * 100%)); }
+  .pl__curl i { position: absolute; left: -0.4rem; top: -0.3rem; bottom: -0.3rem; width: 1.5rem; border-radius: 0.8rem; background: linear-gradient(90deg, #9fc4b0, #fff 45%, #c4d9cd); box-shadow: -6px 4px 14px rgba(0, 0, 0, 0.4); }
+  .pl__seal { position: absolute; left: 50%; top: 50%; width: clamp(9.5rem, 15vw, 14rem); aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35)); animation: pl-seal 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+  @keyframes pl-seal { from { transform: scale(1.35) rotate(-14deg); opacity: 0; } }
 </style>

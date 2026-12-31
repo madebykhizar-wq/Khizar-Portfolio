@@ -663,3 +663,8 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
 .work-page .phero .phero__foot { margin-top: var(--s-5); }
 .work-page .phero .phero__rule { display: none; }
 .work-page .phero .phero__extra { grid-column: 1 / -1; }
+
+/* Lazy pictures (scripts/motion initImageFade) */
+.img-wait { opacity: 0 !important; }
+.img-in { animation: img-in 0.5s var(--ease-out); }
+@keyframes img-in { from { opacity: 0; } }

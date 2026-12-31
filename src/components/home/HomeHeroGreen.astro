@@ -149,7 +149,7 @@ const lineup = {
               {brands.map((b) => (
                 <li class="gh-trust__item">
                   {b.logo ? (
-                    <img src={b.logo} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
+                    <img src={b.logo} width={b.w} height={b.h} alt={copy === 0 ? b.name : ''} loading="eager" fetchpriority="low" decoding="async" />
                   ) : (
                     <span class="gh-trust__word">{b.name}</span>
                   )}

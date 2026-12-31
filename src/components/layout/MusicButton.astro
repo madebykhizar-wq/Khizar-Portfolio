@@ -13,14 +13,15 @@
   .mus {
     position: fixed; z-index: 95;
     left: max(clamp(0.75rem, 2vw, 1.5rem), env(safe-area-inset-left));
-    bottom: calc(max(clamp(0.75rem, 2vw, 1.5rem), env(safe-area-inset-bottom)) + var(--dock-l, 0px));
+    bottom: max(clamp(0.75rem, 2vw, 1.5rem), env(safe-area-inset-bottom));
+    translate: 0 calc(-1 * var(--dock-l, 0px));
     display: grid; place-items: center;
     width: 2.75rem; height: 2.75rem;
     border-radius: 50%;
     background: var(--forest); color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow: var(--shadow-md);
-    transition: bottom var(--dur-2) var(--ease-out), background var(--dur-1), color var(--dur-1);
+    transition: translate var(--dur-2) var(--ease-out), background var(--dur-1), color var(--dur-1);
   }
   .mus:hover { background: var(--leaf); color: var(--forest); }
   .mus__bars { position: relative; display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
