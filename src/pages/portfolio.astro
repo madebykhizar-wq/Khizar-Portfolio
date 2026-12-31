@@ -16,7 +16,7 @@ const title = 'Full Portfolio 2026: Branding, Packaging & Fashion | Made By Khiz
 const description = `The complete Made By Khizar portfolio: ${PORTFOLIO.total} slides of logos, brand identity, FMCG packaging, fashion and social media design. View online or download the PDF.`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }];
 ---
-<BaseLayout title={title} description={description} image={PORTFOLIO.ogImage} stickyBar={false} schema={[webPage('/portfolio', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image={PORTFOLIO.ogImage} stickyBar={false} bodyClass="pf-page" schema={[webPage('/portfolio', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
   <PageHero eyebrow={`Portfolio 2026 — ${PORTFOLIO.total} slides`} index="P" title="The full portfolio, <em>in one place.</em>" intro="Logos, brand identity, packaging, fashion and social media work from 2021 to 2026. Browse every slide here, or download the original PDF." crumbs={crumbs}>
     <img slot="art" src={slide(1, 1920)} alt="" width="1920" height="1080" decoding="async" style="display:block;width:100%;height:auto" />
     <div class="btn-row">
@@ -76,6 +76,8 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfo
 </BaseLayout>
 
 <style>
+  /* Smaller than other pages' art, so the 16:9 cover stays clear of the intro. */
+  :global(.pf-page .phero__art) { width: min(34vw, 28rem); }
   .pf-ch { scroll-margin-top: 1.5rem; }
   .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem); }
   .pf-wide { grid-column: 1 / -1; }
