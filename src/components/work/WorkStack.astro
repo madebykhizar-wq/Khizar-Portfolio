@@ -153,7 +153,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__facts { gap: 0.3rem 1rem; color: #c3d3c9; font-size: 0.875rem; }
   .wk__facts li { display: inline-flex; align-items: center; gap: 0.45rem; }
   .wk__facts li::before { content: ''; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--leaf); }
-  .wk__name { font-family: var(--font-display); margin: 0; font-weight: 400; font-size: clamp(2.6rem, 11.9vw, 3.72rem); line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
+  .wk__name { font-family: var(--font-display); margin: 0; font-weight: 700; font-size: clamp(2.29rem, 10.47vw, 3.27rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
   .wk__name a { color: inherit; text-decoration: none; }
   /* The whole panel is the link's hit area */
   .wk__name a::after { content: ''; position: absolute; inset: 0; }
@@ -163,7 +163,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__panel:hover .wk__arr { transform: translate(2px, -2px); }
 
   .wk__intro { position: relative; display: grid; place-items: center; padding: 5.5rem var(--gutter); background: var(--white); color: var(--black); text-align: center; }
-  .wk__title { font-family: var(--font-display); margin: 0; font-weight: 400; font-size: clamp(3.22rem, 6.2vw, 6.7rem); line-height: 1; letter-spacing: -0.015em; text-transform: uppercase; }
+  .wk__title { font-family: var(--font-display); margin: 0; font-weight: 700; font-size: clamp(2.83rem, 5.46vw, 5.9rem); line-height: 1; letter-spacing: -0.035em; text-transform: uppercase; }
   .wk__title span { display: block; margin-top: 0.35em; font-weight: 400; font-family: var(--font-sans); font-size: 0.36em; letter-spacing: -0.01em; text-transform: none; color: var(--grey); }
   .wk__corners { list-style: none; margin: 0; padding: 0; }
   .wk__corners li { position: absolute; }
@@ -176,7 +176,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__corners a:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
 
   .wk__end { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 4rem 1.25rem; text-align: center; background: var(--white); color: var(--black); }
-  .wk__big { font-family: var(--font-display); position: relative; margin: 0; font-weight: 400; font-size: clamp(3.22rem, 16.12vw, 9.92rem); line-height: 0.95; letter-spacing: -0.015em; text-transform: uppercase; }
+  .wk__big { font-family: var(--font-display); position: relative; margin: 0; font-weight: 700; font-size: clamp(2.83rem, 14.19vw, 8.73rem); line-height: 0.95; letter-spacing: -0.035em; text-transform: uppercase; }
   .wk__tagpill { font-family: var(--font-sans); position: absolute; padding: 0.42em 1em; border: 1px solid currentColor; border-radius: 99px; background: var(--white); font-size: clamp(0.72rem, 1.15vw, 1.15rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; white-space: nowrap; }
   .wk__tagpill:nth-of-type(1) { left: 47%; top: -14%; rotate: -11deg; }
   .wk__tagpill:nth-of-type(2) { left: 9%; top: 56%; rotate: 12deg; }
@@ -196,7 +196,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     .wk__view { padding: clamp(2rem, 4vw, 4rem) var(--gutter); }
     .wk__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
     .wk__media { border-radius: var(--radius-md); }
-    .wk__name { font-size: clamp(2.5rem, 4.2vw, 3.9rem); }
+    .wk__name { font-size: clamp(2.1rem, 3.6vw, 3.3rem); }
     .wk__end { grid-column: 1 / -1; border-radius: var(--radius-md); }
   }
   @media (min-width: 1024px) {
@@ -219,9 +219,9 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     :global(html.js-motion) .wk__media { height: var(--h); aspect-ratio: auto; border-radius: 0; transform-origin: 0 0; will-change: transform; }
     :global(html.js-motion) .wk__media img { object-fit: cover; }
     :global(html.js-motion) .wk__cap { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: clamp(0.5rem, 1.6vh, 1.1rem) 1rem; padding: clamp(0.7rem, 1.9vh, 1.2rem) 1rem 0; transform-origin: 0 0; }
-    :global(html.js-motion) .wk__name { grid-column: 1 / -1; font-size: clamp(2.3rem, min(4.2vw, 8vh), 4.5rem); }
+    :global(html.js-motion) .wk__name { grid-column: 1 / -1; font-size: clamp(2rem, min(3.6vw, 6.8vh), 3.8rem); }
     :global(html.js-motion) .wk__end { width: 100vw; }
-    :global(html.js-motion) .wk__big { font-size: min(16vw, 42vh); }
+    :global(html.js-motion) .wk__big { font-size: min(13.8vw, 36vh); }
     /* Until the strip has been placed */
     :global(html.js-motion) .wk:not(.is-set) .wk__panel, :global(html.js-motion) .wk:not(.is-set) .wk__end { visibility: hidden; }
   }

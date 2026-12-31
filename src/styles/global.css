@@ -141,19 +141,24 @@ main:focus { outline: none; }
 /* =====================================================================
    Type
    ===================================================================== */
-h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); font-weight: 400; font-synthesis-weight: none; }
+h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); font-weight: 700; font-synthesis-weight: none; }
 .mega, .h1, .h2, .display {
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: var(--lh-tight);
 }
-.mega { font-size: var(--fs-mega); letter-spacing: -0.025em; line-height: 0.96; }
+.mega { font-size: var(--fs-mega); letter-spacing: -0.045em; line-height: 0.96; }
 .h1, .display { font-size: var(--fs-h1); }
 .h2 { font-size: var(--fs-h2); }
-.h3 { font-size: var(--fs-h3); letter-spacing: -0.012em; line-height: 1.12; }
+.h3 { font-family: var(--font-accent); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.012em; line-height: 1.12; }
 .h4 { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 :is(.mega, .h1, .h2, .display, .h3) em {
-  /* The accent words: the italic, in brand green */
+  /* Highlighted words: the helper serif in italic, brand green */
+  font-family: var(--font-accent);
+  font-weight: 400;
+  font-size: 1.1em;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
   font-style: italic;
   color: var(--blue);
 }
@@ -207,7 +212,7 @@ h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); f
 
 .prose { max-width: 68ch; }
 .prose > * + * { margin-top: 1.1em; }
-.prose h2 { font-size: var(--fs-h3); letter-spacing: -0.012em; line-height: 1.15; margin-top: 2.2em; }
+.prose h2 { font-family: var(--font-accent); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.012em; line-height: 1.15; margin-top: 2.2em; }
 .prose h3 { font-family: var(--font-sans); font-size: var(--fs-h4); font-weight: 650; margin-top: 1.8em; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 0.4em; }
@@ -538,7 +543,7 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
   background: var(--sky-tint);
   border: 1px solid var(--rule);
 }
-.steps__t { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.1; }
+.steps__t { font-family: var(--font-accent); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.1; }
 
 .deliv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--col-gap); }
 .deliv li {

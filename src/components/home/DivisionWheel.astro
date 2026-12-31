@@ -107,7 +107,7 @@ const pt = (deg: number, r: number) => {
   .dw__wheel { --rot: 0deg; position: relative; width: min(80vw, 26rem); aspect-ratio: 1; container-type: inline-size; }
   .dw__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: var(--rot); }
   .dw__arc { fill: none; stroke: #ffffff; stroke-width: 128; transition: stroke var(--dur-3) var(--ease-out); }
-  .dw__name { fill: #7d9486; font-family: var(--font-display); font-weight: 400; font-size: 46px; letter-spacing: 0; text-anchor: middle; transition: fill var(--dur-3) var(--ease-out); }
+  .dw__name { fill: #7d9486; font-family: var(--font-display); font-weight: 700; font-size: 40.48px; letter-spacing: 0; text-anchor: middle; transition: fill var(--dur-3) var(--ease-out); }
   .is-on > .dw__arc { stroke: var(--leaf); }
   .is-on > .dw__name { fill: var(--black); }
   .dw__node {
@@ -132,7 +132,7 @@ const pt = (deg: number, r: number) => {
   .dw__side { width: 100%; max-width: 34rem; }
   .dw__tabs { display: none; }
   .dw__panels { display: grid; gap: 1.75rem; }
-  .dw__h { font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.5rem); letter-spacing: -0.015em; line-height: 1.1; }
+  .dw__h { font-family: var(--font-accent); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.5rem); letter-spacing: -0.015em; line-height: 1.1; }
   .dw__promise { margin-top: 0.5rem; font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.2rem); line-height: 1.4; color: var(--grey); }
   .dw__svc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
   .dw__svc a {
@@ -189,7 +189,7 @@ const pt = (deg: number, r: number) => {
     :global(html.js-motion) .dw__stage { padding-bottom: 5rem; } /* clear of the round buttons */
     :global(html.js-motion) .dw__wheel { width: min(78vw, 37svh); }
     .dw__label { display: none; }
-    .dw__title { margin-top: 0; font-size: clamp(1.7rem, 8.2vw, 3.1rem); }
+    .dw__title { margin-top: 0; font-size: clamp(1.5rem, 7.2vw, 2.7rem); }
     .dw__svc { gap: 0.4rem; }
     .dw__svc a { gap: 0.4rem; padding: 0 0.75rem 0 0.65rem; font-size: 0.8125rem; white-space: nowrap; }
   }

@@ -47,7 +47,8 @@
   --shadow-blue: 0 10px 26px rgba(17, 139, 78, 0.26);
 
   /* ---- Type ---- */
-  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* one weight only: 400, plus italic */
+  --font-display: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings, 700 */
+  --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* helper: highlighted words and small headings, 400 + italic */
   --font-sans: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans);
   --wide: 100%;   /* Clean modern geometric proportions matching the hero */
@@ -59,8 +60,8 @@
   --fs-lead: clamp(1.0625rem, 1rem + 0.27vw, 1.25rem);         /* 17 → 20 (Dec 30 smaller) */
   --fs-h4: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);       /* 18 → 22 */
   --fs-h3: clamp(1.55rem, 1.36rem + 0.7vw, 2rem);             /* 25 → 32 */
-  --fs-h2: clamp(2.1rem, 1.5rem + 2.3vw, 3.6rem);              /* 34 → 58 */
-  --fs-h1: clamp(2.75rem, 1.7rem + 3.9vw, 5.1rem);             /* 44 → 82 */
+  --fs-h2: clamp(1.85rem, 1.35rem + 1.95vw, 3.15rem);          /* 30 → 50 */
+  --fs-h1: clamp(2.4rem, 1.5rem + 3.3vw, 4.4rem);              /* 38 → 70 */
   --fs-mega: clamp(3rem, 1.3rem + 7.2vw, 8.5rem);              /* 48 → 136 */
 
   --lh-tight: 1.04;
