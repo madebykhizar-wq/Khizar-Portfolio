@@ -14,6 +14,7 @@ import StartRouter from '../components/home/StartRouter.astro';
 import ProofStats from '../components/home/ProofStats.astro';
 import PhotoStrip from '../components/home/PhotoStrip.astro';
 import PackagingShelf from '../components/home/PackagingShelf.astro';
+import PortfolioBand from '../components/work/PortfolioBand.astro';
 import { getProjects } from '../lib/projects';
 import { webPage } from '../lib/schema';
 
@@ -39,6 +40,8 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
   </section>
 
   <PackagingShelf />
+
+  <PortfolioBand cta="home_portfolio" />
 
   <section class="section" aria-labelledby="divisions-title">
     <div class="container">

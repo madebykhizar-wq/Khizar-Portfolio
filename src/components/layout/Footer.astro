@@ -18,7 +18,7 @@ type FLink = { href: string; label: string; ext?: boolean };
 const GROUPS: { title: string; links: FLink[] }[] = [
   { title: 'Services', links: SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.navName })) },
   { title: 'Studio', links: [
-    { href: '/work', label: 'Work' }, { href: '/industries', label: 'Industries' }, { href: '/about', label: 'About Khizar' },
+    { href: '/work', label: 'Work' }, { href: '/portfolio', label: 'Full portfolio' }, { href: '/industries', label: 'Industries' }, { href: '/about', label: 'About Khizar' },
     { href: '/insights', label: 'Insights' }, { href: '/tools/packaging-brief', label: 'Packaging brief tool' }, { href: '/contact', label: 'Contact' },
   ] },
   { title: 'Follow', links: [

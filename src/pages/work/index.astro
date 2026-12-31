@@ -4,6 +4,7 @@ import PageHero from '../../components/ui/PageHero.astro';
 import WorkIndex from '../../components/work/WorkIndex.astro';
 import WorkShowcase from '../../components/work/WorkShowcase.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
+import PortfolioBand from '../../components/work/PortfolioBand.astro';
 import { getProjects } from '../../lib/projects';
 import { SITE } from '../../data/site';
 import { breadcrumbs, webPage } from '../../lib/schema';
@@ -33,6 +34,8 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
       </div>
     </div>
   </section>
+
+  <PortfolioBand cta="work_portfolio" />
 
   <CtaBand />
 </BaseLayout>

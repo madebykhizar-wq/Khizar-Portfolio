@@ -4,7 +4,7 @@ import { SITE } from '../data/site';
 import { SERVICES } from '../data/services';
 import { INDUSTRIES } from '../data/industries';
 
-const STATIC = ['/', '/services', '/industries', '/work', '/about', '/insights', '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy'];
+const STATIC = ['/', '/services', '/industries', '/work', '/portfolio', '/about', '/insights', '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy'];
 
 export const GET: APIRoute = async () => {
   const work = (await getCollection('work')).filter((w) => w.data.caseStudy);

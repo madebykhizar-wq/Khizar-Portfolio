@@ -45,7 +45,7 @@ test('sitemap.xml is valid and lists the canonical pages and case studies', dist
 
 const pagesToTest = [
   '/', '/services', '/services/brand-identity', '/services/packaging-design', '/industries', '/industries/manufacturing',
-  '/work', '/work/synvora', '/work/bioxy', '/about', '/insights', '/insights/packaging-systems-not-single-packs',
+  '/work', '/portfolio', '/work/synvora', '/work/bioxy', '/about', '/insights', '/insights/packaging-systems-not-single-packs',
   '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy',
 ];
 const fileFor = (p) => path.join(distDir, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`);
@@ -98,6 +98,14 @@ test('GA4 event names are preserved', () => {
   for (const e of ['generate_lead', 'contact_whatsapp_click', 'contact_email_click', 'copy_email', 'portfolio_behance_click']) {
     assert.ok(src.includes(e), `GA4 event ${e} must still be tracked`);
   }
+});
+
+test('/portfolio shows every slide and offers the PDF download', distOpts, () => {
+  const html = fs.readFileSync(fileFor('/portfolio'), 'utf8');
+  const nums = [...html.matchAll(/data-pf-slide="(\d+)"/g)].map((m) => Number(m[1]));
+  const files = fs.readdirSync(path.join(distDir, 'assets/portfolio/2026')).filter((f) => f.endsWith('-1920.webp'));
+  assert.deepEqual(nums, Array.from({ length: files.length }, (_, i) => i + 1), 'slides must be complete and in order');
+  assert.match(html, /<a[^>]+href="\/assets\/portfolio\/[^"]+\.pdf"[^>]+download=/);
 });
 
 function walk(dir) {

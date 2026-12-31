@@ -1,0 +1,203 @@
+---
+/**
+ * /portfolio — the complete portfolio document, slide by slide, with the
+ * original PDF as a download. Every slide links to its large image, so the
+ * page works without JavaScript; with it, slides open in a full-screen viewer
+ * (arrow keys, swipe, Esc). /portfolio#fashion etc. links straight to a chapter.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import { CHAPTERS, PORTFOLIO, slide, slidesOf } from '../data/portfolio';
+import { breadcrumbs, webPage } from '../lib/schema';
+
+const title = 'Full Portfolio 2026: Branding, Packaging & Fashion | Made By Khizar';
+const description = `The complete Made By Khizar portfolio: ${PORTFOLIO.total} slides of logos, brand identity, FMCG packaging, fashion and social media design. View online or download the PDF.`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }];
+---
+<BaseLayout title={title} description={description} image={PORTFOLIO.ogImage} stickyBar={false} schema={[webPage('/portfolio', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+  <PageHero eyebrow={`Portfolio 2026 — ${PORTFOLIO.total} slides`} index="P" title="The full portfolio, <em>in one place.</em>" intro="Logos, brand identity, packaging, fashion and social media work from 2021 to 2026. Browse every slide here, or download the original PDF." crumbs={crumbs}>
+    <div class="btn-row">
+      <a class="btn" href={PORTFOLIO.pdf} download={PORTFOLIO.fileName} data-cta="portfolio_download_hero">Download PDF ({PORTFOLIO.size}) <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--ghost" href={slide(1, 1920)} data-pf-open="1" data-cta="portfolio_view_hero">View full screen</a>
+    </div>
+  </PageHero>
+
+  <div data-pf>
+    {CHAPTERS.map((c, ci) => {
+      const slides = slidesOf(c);
+      return (
+        <section class="section section--flush-top pf-ch" id={c.id} aria-labelledby={`${c.id}-title`}>
+          <div class="container">
+            <SectionHead index={String(ci + 1).padStart(2, '0')} slug={c.name} note={`Slides ${c.from}–${c.to}`} title={c.title} id={`${c.id}-title`} intro={c.intro} />
+            <ol role="list" class="pf-grid">
+              {slides.map((s, i) => (
+                <li class:list={[i === 0 && 'pf-wide']}>
+                  <a class="pf-s" href={slide(s.n, 1920)} data-pf-slide={s.n} data-name={s.name}>
+                    <img
+                      src={slide(s.n, 960)}
+                      srcset={`${slide(s.n, 960)} 960w, ${slide(s.n, 1920)} 1920w`}
+                      sizes={i === 0 ? '(min-width: 1440px) 1344px, 94vw' : '(min-width: 1440px) 660px, (min-width: 761px) 47vw, 94vw'}
+                      alt={s.parts > 1 ? `${s.name}, ${s.part} of ${s.parts}` : s.name}
+                      width="1920" height="1080" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <nav class="pf-bar" aria-label="Portfolio chapters" data-pf-bar>
+    <ul role="list">
+      {CHAPTERS.map((c) => <li><a href={`#${c.id}`} data-pf-link={c.id}>{c.name}</a></li>)}
+    </ul>
+    <a class="pf-bar__dl" href={PORTFOLIO.pdf} download={PORTFOLIO.fileName} data-cta="portfolio_download_bar" aria-label={`Download PDF (${PORTFOLIO.size})`}><span>PDF</span> <span aria-hidden="true">↓</span></a>
+  </nav>
+
+  <dialog class="pf-dlg" aria-label="Portfolio slides" data-pf-dlg data-total={PORTFOLIO.total} data-lenis-prevent>
+    <div class="pf-dlg__top">
+      <p class="label" aria-live="polite"><span data-pf-n>1</span> / {PORTFOLIO.total} <span class="pf-dlg__name" data-pf-name></span></p>
+      <button type="button" class="pf-btn" data-pf-close aria-label="Close">✕</button>
+    </div>
+    <div class="pf-dlg__stage" data-pf-stage><img alt="" width="1920" height="1080" data-pf-img /></div>
+    <div class="pf-dlg__nav">
+      <button type="button" class="pf-btn" data-pf-prev aria-label="Previous slide">←</button>
+      <button type="button" class="pf-btn" data-pf-next aria-label="Next slide">→</button>
+    </div>
+  </dialog>
+
+  <CtaBand title="Like what you see? <em>Let’s talk.</em>" cta="portfolio_cta" />
+</BaseLayout>
+
+<style>
+  .pf-ch { scroll-margin-top: 1.5rem; }
+  .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem); }
+  .pf-wide { grid-column: 1 / -1; }
+  .pf-s { display: block; border-radius: 0.6rem; overflow: hidden; background: var(--grey-light); box-shadow: 0 0 0 1px var(--rule), var(--shadow-sm); transition: box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
+  .pf-s img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .pf-s:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--rule-strong), var(--shadow-lg); }
+  .pf-s:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+  .pf-bar { position: fixed; z-index: 90; left: 50%; bottom: max(0.85rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.35rem; max-width: calc(100vw - 1.5rem); padding: 0.35rem; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.95); border: 1px solid var(--rule); box-shadow: var(--shadow-lg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transform: translate(-50%, 180%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); }
+  .pf-bar.is-on { transform: translate(-50%, 0); visibility: visible; }
+  .pf-bar ul { display: flex; overflow-x: auto; scrollbar-width: none; min-width: 0; border-radius: var(--radius-pill); }
+  .pf-bar ul::-webkit-scrollbar { display: none; }
+  .pf-bar li { flex: none; }
+  .pf-bar li a { display: flex; align-items: center; min-height: 44px; padding: 0 0.95rem; border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 550; color: var(--grey); white-space: nowrap; }
+  .pf-bar li a:hover { color: var(--blue); }
+  .pf-bar li a[aria-current] { background: var(--blue-soft); color: var(--blue-deep); }
+  .pf-bar__dl { flex: none; display: flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1.1rem; border-radius: var(--radius-pill); background: var(--black); color: var(--white); font-size: 0.875rem; font-weight: 600; }
+  .pf-bar__dl:hover { background: var(--blue); }
+
+  .pf-dlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--forest); color: var(--white); overflow: hidden; }
+  .pf-dlg[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .pf-dlg::backdrop { background: var(--forest); }
+  .pf-dlg__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem clamp(0.75rem, 2vw, 1.5rem); }
+  .pf-dlg__name { margin-left: 0.75rem; color: #9db5a7; }
+  .pf-dlg__stage { display: grid; place-items: center; min-height: 0; min-width: 0; padding-inline: clamp(0px, 1.5vw, 1.5rem); touch-action: pan-y pinch-zoom; }
+  .pf-dlg__stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  .pf-dlg__nav { display: flex; justify-content: center; gap: 0.6rem; padding: 0.6rem 0 max(0.8rem, env(safe-area-inset-bottom)); }
+  .pf-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.08); color: var(--white); font-size: 1.05rem; cursor: pointer; }
+  .pf-btn:hover { background: var(--leaf); color: var(--on-accent); }
+  .pf-btn:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  .pf-btn:disabled { opacity: 0.35; pointer-events: none; }
+
+  @media (max-width: 760px) { .pf-grid { grid-template-columns: 1fr; } }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .pf-dlg__nav { position: absolute; inset: auto 0 0; justify-content: space-between; padding-inline: 0.6rem; }
+    .pf-dlg__top { position: absolute; inset: 0 0 auto; z-index: 1; }
+    .pf-dlg__top .label { visibility: hidden; }
+    .pf-dlg[open] { grid-template-rows: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pf-bar, .pf-s { transition: none; } .pf-s:hover { transform: none; } }
+</style>
+
+<script>
+  type LenisWin = Window & { __lenis?: { stop: () => void; start: () => void } };
+  const lenis = () => (window as LenisWin).__lenis;
+  const dlg = document.querySelector<HTMLDialogElement>('[data-pf-dlg]')!;
+  const img = dlg.querySelector<HTMLImageElement>('[data-pf-img]')!;
+  const stage = dlg.querySelector<HTMLElement>('[data-pf-stage]')!;
+  const num = dlg.querySelector<HTMLElement>('[data-pf-n]')!;
+  const name = dlg.querySelector<HTMLElement>('[data-pf-name]')!;
+  const prev = dlg.querySelector<HTMLButtonElement>('[data-pf-prev]')!;
+  const next = dlg.querySelector<HTMLButtonElement>('[data-pf-next]')!;
+  const slides = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-pf-slide]'));
+  let at = 0;
+
+  const show = (i: number) => {
+    if (i < 0 || i >= slides.length) return;
+    at = i;
+    const s = slides[i];
+    img.src = s.href;
+    img.alt = s.querySelector('img')!.alt;
+    num.textContent = String(i + 1);
+    name.textContent = s.dataset.name || '';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    // Have the neighbours ready so moving on feels instant.
+    [i + 1, i - 1].forEach((k) => { if (slides[k]) new Image().src = slides[k].href; });
+  };
+  const open = (i: number) => { show(i); lenis()?.stop(); if (!dlg.open) dlg.showModal(); };
+
+  document.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = (e.target as HTMLElement).closest<HTMLElement>('[data-pf-slide], [data-pf-open]');
+    if (!a) return;
+    e.preventDefault();
+    open(Number(a.dataset.pfSlide || a.dataset.pfOpen) - 1);
+  });
+  prev.addEventListener('click', () => show(at - 1));
+  next.addEventListener('click', () => show(at + 1));
+  dlg.querySelector('[data-pf-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(at + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(at - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+  });
+  dlg.addEventListener('close', () => {
+    lenis()?.start();
+    // Return to the slide the visitor stopped on.
+    slides[at].focus({ preventScroll: true });
+    slides[at].scrollIntoView({ block: 'center' });
+  });
+  let x0 = 0, y0 = 0, fingers = 0;
+  stage.addEventListener('touchstart', (e) => { fingers = Math.max(fingers, e.touches.length); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.05;
+    if (fingers === 1 && !zoomed && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) show(at + (dx < 0 ? 1 : -1));
+    fingers = 0;
+  });
+
+  // Chapter bar: visible while the slides are on screen, marks the current chapter.
+  const bar = document.querySelector<HTMLElement>('[data-pf-bar]')!;
+  const wrap = document.querySelector<HTMLElement>('[data-pf]')!;
+  const chapters = Array.from(wrap.querySelectorAll<HTMLElement>('section[id]'));
+  const links = new Map(Array.from(bar.querySelectorAll<HTMLElement>('[data-pf-link]')).map((l) => [l.dataset.pfLink!, l]));
+  const consent = document.querySelector<HTMLElement>('[data-consent]');
+  let current = '';
+  const update = () => {
+    const r = wrap.getBoundingClientRect();
+    const consentOpen = !!consent && !consent.hidden && consent.getClientRects().length > 0;
+    const on = r.top < innerHeight * 0.45 && r.bottom > innerHeight * 0.6 && !consentOpen;
+    bar.classList.toggle('is-on', on);
+    const c = [...chapters].reverse().find((s) => s.getBoundingClientRect().top < innerHeight * 0.45) ?? chapters[0];
+    if (c.id === current) return;
+    current = c.id;
+    links.forEach((l, id) => (id === current ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    const l = links.get(current)!, ul = bar.querySelector('ul')!;
+    ul.scrollTo({ left: l.offsetLeft - ul.offsetLeft - (ul.clientWidth - l.offsetWidth) / 2 });
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  consent?.addEventListener('click', () => setTimeout(update));
+  update();
+</script>
