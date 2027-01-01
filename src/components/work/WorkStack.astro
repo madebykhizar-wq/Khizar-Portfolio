@@ -139,7 +139,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk { background: var(--forest); color: var(--white); }
   .wk__track { list-style: none; margin: 0; padding: 0; }
   .wk__panel { position: relative; background: var(--forest); }
-  .wk__media { position: relative; aspect-ratio: 1; overflow: hidden; background: #0b1f17; }
+  .wk__media { position: relative; aspect-ratio: 1; overflow: hidden; background: #111110; }
   .wk__media picture { display: contents; }
   .wk__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .wk__media .wk__whole { object-fit: contain; }
@@ -158,7 +158,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__tags, .wk__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
   .wk__tags { gap: 0.4rem; }
   .wk__tags li { padding: 0.32rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.42); border-radius: var(--radius-pill); font-size: 0.8125rem; line-height: 1.3; }
-  .wk__facts { gap: 0.3rem 1rem; color: #c3d3c9; font-size: 0.875rem; }
+  .wk__facts { gap: 0.3rem 1rem; color: #cfcfcb; font-size: 0.875rem; }
   .wk__facts li { display: inline-flex; align-items: center; gap: 0.45rem; }
   .wk__facts li::before { content: ''; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--leaf); }
   .wk__name { font-family: var(--font-display); margin: 0; font-weight: var(--w-head); font-size: clamp(2.29rem, 10.47vw, 3.27rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
@@ -170,7 +170,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__panel:hover .wk__pill, .wk__panel:focus-within .wk__pill { background: var(--leaf); color: var(--on-accent); }
   .wk__panel:hover .wk__arr { transform: translate(2px, -2px); }
 
-  .wk__intro { position: relative; display: grid; place-items: center; padding: 5.5rem var(--gutter); background: var(--white); color: var(--black); text-align: center; }
+  .wk__intro { position: relative; display: grid; place-items: center; padding: 5.5rem var(--gutter); background: var(--chuna); color: var(--black); text-align: center; }
   .wk__title { font-family: var(--font-display); margin: 0; font-weight: var(--w-head); font-size: clamp(2.83rem, 5.46vw, 5.9rem); line-height: 1; letter-spacing: -0.035em; text-transform: uppercase; }
   .wk__title span { display: block; margin-top: 0.35em; font-weight: 400; font-family: var(--font-sans); font-size: 0.36em; letter-spacing: -0.01em; text-transform: none; color: var(--grey); }
   .wk__corners { list-style: none; margin: 0; padding: 0; }
@@ -183,7 +183,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk__corners a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   .wk__corners a:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
 
-  .wk__end { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 4rem 1.25rem; text-align: center; background: var(--white); color: var(--black); }
+  .wk__end { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; padding: 4rem 1.25rem; text-align: center; background: var(--chuna); color: var(--black); }
   .wk__big { font-family: var(--font-display); position: relative; margin: 0; font-weight: var(--w-head); font-size: clamp(2.83rem, 14.19vw, 8.73rem); line-height: 0.95; letter-spacing: -0.035em; text-transform: uppercase; }
   .wk__tagpill { font-family: var(--font-sans); position: absolute; padding: 0.42em 1em; border: 1px solid currentColor; border-radius: var(--radius-pill); background: var(--white); font-size: clamp(0.72rem, 1.15vw, 1.15rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; white-space: nowrap; }
   .wk__tagpill:nth-of-type(1) { left: 47%; top: -14%; rotate: -11deg; }
@@ -237,7 +237,7 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
     /* The name sits in a notch at the corner of the picture */
     :global(html.js-motion) .wk__cap { position: absolute; left: 0; bottom: 0; max-width: 76%; flex-flow: row wrap; justify-content: flex-start; gap: 0.4rem 1.1rem; padding: 0.8rem 1.4rem 0 0; background: var(--forest); text-align: left; }
     :global(html.js-motion) .wk__name { order: -1; font-size: clamp(1.7rem, min(2.4vw, 5vh), 2.6rem); }
-    :global(html.js-motion) .wk__panel--side { background: #0b1f17; }
+    :global(html.js-motion) .wk__panel--side { background: #111110; }
     :global(html.js-motion) .wk__panel--side .wk__media { width: var(--h); margin-left: auto; }
     :global(html.js-motion) .wk__panel--side .wk__cap { width: calc(100% - var(--h)); max-width: none; padding: 0 1.5rem 1.6rem; background: none; }
     :global(html.js-motion) .wk__panel--side .wk__name { flex: 0 0 100%; }

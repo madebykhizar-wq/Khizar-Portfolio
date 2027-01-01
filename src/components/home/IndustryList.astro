@@ -45,7 +45,7 @@ const rows = await Promise.all(
   }
   .il > li::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(135deg, #149f59 0%, #118b4e 100%);
+    background: var(--siyahi);
     opacity: 0;
     transition: opacity var(--dur-2) var(--ease-out);
   }
@@ -58,9 +58,9 @@ const rows = await Promise.all(
     padding: clamp(1.1rem, 0.8rem + 1vw, 1.55rem) clamp(1.15rem, 1rem + 1vw, 1.85rem);
   }
   .il__tile { --t: 3.25rem; }
-  .il > li:hover .il__tile { background: #ffffff; color: var(--blue); transform: rotate(-5deg) scale(1.05); }
+  .il > li:hover .il__tile { background: var(--sarson); color: var(--siyahi); transform: rotate(-5deg) scale(1.05); }
   .il__nm { display: grid; gap: 0.2rem; }
-  .il__name { font-family: var(--font-accent); font-weight: 400; font-size: clamp(1.49rem, 1.18rem + 1.24vw, 2.23rem); letter-spacing: -0.015em; line-height: 1.1; transition: transform var(--dur-3) var(--ease-out); }
+  .il__name { font-family: var(--font-accent); font-weight: var(--w-head); font-size: clamp(1.192rem, 0.944rem + 0.992vw, 1.784rem); letter-spacing: -0.028em; line-height: 1.1; transition: transform var(--dur-3) var(--ease-out); }
   .il__tp { font-size: var(--fs-small); transition: color var(--dur-2); }
   .il__go { justify-self: end; font-size: var(--fs-h4); }
   .il__ph {
@@ -69,11 +69,11 @@ const rows = await Promise.all(
     border-radius: var(--radius-sm, 0.75rem);
     overflow: hidden;
     background: var(--sky-tint);
-    box-shadow: 0 8px 20px rgba(15, 72, 44, 0.12);
+    box-shadow: 0 8px 20px rgba(58, 58, 54, 0.12);
   }
   .il__ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease-out); }
   .il > li:hover .il__ph img { transform: scale(1.08); }
-  .il > li:hover .il__ph { box-shadow: 0 10px 26px rgba(8, 66, 37, 0.35); }
+  .il > li:hover .il__ph { box-shadow: 0 10px 26px rgba(52, 52, 48, 0.35); }
   @media (hover: hover) {
     .il .il__row:hover .il__name { transform: translateX(0.35rem); }
   }

@@ -1,10 +1,11 @@
 ---
 /**
  * Home hero: the headline and actions beside the packaging line-up.
- * - Moving background: drifting grid, slow green glows and a cursor light.
+ * - Moving background: the shoal from the brand pattern swims to the right on
+ *   Sarson yellow while the logo in the header faces left; a cursor light.
  * - The last word of the headline changes every few seconds: its letters
  *   dissolve upwards one after another as the next word's come in, with a
- *   touch of the brand green while they move. The page source and screen
+ *   touch of white while they move. The page source and screen
  *   readers keep the first word.
  * Everything holds still under prefers-reduced-motion, and pauses when the
  * hero is scrolled out of view.
@@ -86,15 +87,16 @@ const lineup = {
 
 <style>
   .gh {
-    --g: #0f8a4c;
-    --g-soft: rgba(15, 138, 76, 0.25);
-    --ink: #0a1f14;
-    --muted: #46584d;
+    --g: var(--siyahi);
+    --g-soft: rgba(17, 17, 16, 0.25);
+    --ink: var(--siyahi);
+    --muted: #3a3218;
+    --kw: #7a5f05; /* the changing word at rest: ink, a step lighter */
     position: relative;
     isolation: isolate;
     overflow: hidden;
     color: var(--ink);
-    background: #f3f8f4;
+    background: var(--sarson);
     --px: 0;
     --py: 0;
     /* The whole hero fits one screen */
@@ -112,23 +114,16 @@ const lineup = {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(70% 55% at 88% 0%, rgba(139, 214, 170, 0.5), transparent 70%),
-      radial-gradient(60% 45% at 8% 4%, rgba(196, 234, 210, 0.6), transparent 70%),
-      linear-gradient(180deg, #fbfdfb 0%, #f3f9f5 45%, #e6f1ea 100%);
+    background: var(--sarson);
   }
   .gh__grid {
     position: absolute;
-    inset: -60px;
-    background-image:
-      linear-gradient(rgba(10, 60, 34, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(10, 60, 34, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(75% 60% at 50% 35%, #000 35%, transparent 100%);
-    -webkit-mask-image: radial-gradient(75% 60% at 50% 35%, #000 35%, transparent 100%);
+    inset: 0 0 0 -170px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='300'%3E%3Cg fill='%23f4b900' fill-rule='evenodd'%3E%3Cpath transform='translate(142 19) scale(-1 1)' d='M56 0A56 56 0 0 0 56 112ZM18.67 37.33L28 46.66L37.33 37.33L28 28ZM60 0H114A54 54 0 0 1 60 54ZM60 112H114A54 54 0 0 0 60 58Z'/%3E%3Cpath transform='translate(57 169) scale(-1 1)' d='M56 0A56 56 0 0 0 56 112ZM18.67 37.33L28 46.66L37.33 37.33L28 28ZM60 0H114A54 54 0 0 1 60 54ZM60 112H114A54 54 0 0 0 60 58Z'/%3E%3Cpath transform='translate(227 169) scale(-1 1)' d='M56 0A56 56 0 0 0 56 112ZM18.67 37.33L28 46.66L37.33 37.33L28 28ZM60 0H114A54 54 0 0 1 60 54ZM60 112H114A54 54 0 0 0 60 58Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 170px 300px;
     animation: ghGrid 22s linear infinite;
   }
-  @keyframes ghGrid { to { translate: 56px 56px; } }
+  @keyframes ghGrid { to { translate: 170px 0; } }
   .gh__glow {
     position: absolute;
     border-radius: 50%;
@@ -136,9 +131,9 @@ const lineup = {
     opacity: 0.55;
     will-change: translate;
   }
-  .gh__glow--1 { width: 46vw; height: 46vw; max-width: 720px; max-height: 720px; top: -18%; right: -12%; background: radial-gradient(circle, rgba(120, 214, 160, 0.45), transparent 65%); animation: ghDrift1 26s ease-in-out infinite alternate; }
-  .gh__glow--2 { width: 38vw; height: 38vw; max-width: 600px; max-height: 600px; top: 30%; left: -14%; background: radial-gradient(circle, rgba(168, 226, 191, 0.5), transparent 65%); animation: ghDrift2 31s ease-in-out infinite alternate; }
-  .gh__glow--3 { width: 30vw; height: 30vw; max-width: 480px; max-height: 480px; bottom: 6%; right: 18%; background: radial-gradient(circle, rgba(120, 214, 160, 0.28), transparent 65%); animation: ghDrift3 36s ease-in-out infinite alternate; }
+  .gh__glow--1 { width: 46vw; height: 46vw; max-width: 720px; max-height: 720px; top: -18%; right: -12%; background: radial-gradient(circle, rgba(255, 220, 110, 0.55), transparent 65%); animation: ghDrift1 26s ease-in-out infinite alternate; }
+  .gh__glow--2 { width: 38vw; height: 38vw; max-width: 600px; max-height: 600px; top: 30%; left: -14%; background: radial-gradient(circle, rgba(255, 220, 110, 0.5), transparent 65%); animation: ghDrift2 31s ease-in-out infinite alternate; }
+  .gh__glow--3 { width: 30vw; height: 30vw; max-width: 480px; max-height: 480px; bottom: 6%; right: 18%; background: radial-gradient(circle, rgba(255, 220, 110, 0.4), transparent 65%); animation: ghDrift3 36s ease-in-out infinite alternate; }
   @keyframes ghDrift1 { to { translate: -9vw 7vh; } }
   @keyframes ghDrift2 { to { translate: 10vw -6vh; } }
   @keyframes ghDrift3 { to { translate: -12vw -8vh; } }
@@ -150,7 +145,7 @@ const lineup = {
     height: 520px;
     margin: -260px 0 0 -260px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(60, 190, 120, 0.14), transparent 60%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.35), transparent 60%);
     opacity: 0;
     transition: opacity 0.6s ease;
     will-change: transform;
@@ -190,13 +185,13 @@ const lineup = {
     gap: 0.6rem;
     padding: 0.45rem 1.05rem 0.45rem 0.85rem;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(10, 60, 34, 0.12);
+    background: var(--chuna);
+    border: 1px solid transparent;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     font-size: 0.875rem;
     font-weight: 500;
-    color: #1c3527;
+    color: var(--ink);
     white-space: nowrap;
   }
   .gh-badge__dot {
@@ -263,15 +258,15 @@ const lineup = {
     min-height: 3.35rem;
     padding: 0 1.9rem;
     border-radius: var(--radius-pill);
-    background: #0b2a1a;
+    background: var(--siyahi);
     color: #fff;
     font-size: 1.02rem;
     font-weight: 650;
     letter-spacing: -0.01em;
-    box-shadow: 0 12px 30px -8px rgba(11, 42, 26, 0.45);
+    box-shadow: none;
     transition: translate var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
   }
-  .gh-btn:hover { translate: 0 -2px; box-shadow: 0 18px 38px -8px rgba(11, 42, 26, 0.55); }
+  .gh-btn:hover { translate: 0 -2px; box-shadow: 0 14px 28px -10px rgba(17, 17, 16, 0.5); }
   .gh-btn:focus-visible, .gh-link:focus-visible { outline: 2px solid var(--g); outline-offset: 4px; }
   .gh-link {
     display: inline-flex;
@@ -279,10 +274,10 @@ const lineup = {
     gap: 0.4rem;
     min-height: 2.25rem;
     padding-bottom: 0.15rem;
-    border-bottom: 1px solid rgba(10, 60, 34, 0.35);
+    border-bottom: 1px solid rgba(17, 17, 16, 0.45);
     font-size: 0.95rem;
     font-weight: 500;
-    color: #1c3527;
+    color: var(--ink);
     transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
   }
   .gh-link:hover { color: var(--g); border-color: var(--g); }
@@ -318,7 +313,7 @@ const lineup = {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 1.6cqw 1.8cqw rgba(9, 40, 24, 0.3));
+    filter: drop-shadow(0 1.6cqw 1.8cqw rgba(60, 42, 0, 0.35));
   }
   /* ---- One column: headline centred in the free space, buttons and
      line-up at the bottom ---- */
@@ -429,7 +424,7 @@ const lineup = {
       const em = (el: HTMLElement) => `${(el.getBoundingClientRect().width / parseFloat(getComputedStyle(word).fontSize)).toFixed(3)}em`;
       const away = (y: string) => ({ opacity: 0, filter: 'blur(0.14em)', transform: `translateY(${y})` });
       const rest = { opacity: 1, filter: 'blur(0)', transform: 'none' };
-      const green = '#0f9a54';
+      const spark = '#ffffff';
       const grey = getComputedStyle(word).color;
       const letters = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions, wait = 0) =>
         [...el.children].map((c, i) => c.animate(frames, { ...opts, delay: wait + i * step, fill: 'both' }));
@@ -447,10 +442,10 @@ const lineup = {
         word.style.transitionDelay = parseFloat(to) < parseFloat(word.style.width) ? '580ms' : '0ms';
         void word.offsetWidth;
         word.style.width = to; // in em, so it follows the headline size
-        letters(old, [{ ...rest, color: grey }, { color: green, offset: 0.4 }, { ...away('-0.42em'), color: green }], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
+        letters(old, [{ ...rest, color: grey }, { color: spark, offset: 0.4 }, { ...away('-0.42em'), color: spark }], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.75, 0.4)' });
         letters(next, [away('0.42em'), rest], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }, 320);
-        // Green only while the word changes; it rests in grey.
-        const last = letters(next, [{ color: green }, { color: green, offset: 0.35 }, { color: grey }], { duration: 950, easing: 'ease-out' }, 320).pop()!;
+        // White only while the word changes; it rests in grey.
+        const last = letters(next, [{ color: spark }, { color: spark, offset: 0.35 }, { color: grey }], { duration: 950, easing: 'ease-out' }, 320).pop()!;
         last.finished.catch(() => {}).then(() => {
           old.remove();
           next.classList.remove('is-in');

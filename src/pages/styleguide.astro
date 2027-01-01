@@ -1,19 +1,19 @@
 ---
 /**
- * MBK "Mono" design system reference. Not linked from the nav, not in the
+ * MBK design system reference. Not linked from the nav, not in the
  * sitemap, and marked noindex. See docs/MONO_DESIGN.md.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 
 const colours = [
-  { name: '--black', hex: '#000000', role: 'Text, dark sections, buttons' },
-  { name: '--white', hex: '#ffffff', role: 'Page, text on dark' },
-  { name: '--grey', hex: '#767676', role: 'Secondary text; AA on white and on black' },
-  { name: '--grey-light', hex: '#ebebeb', role: 'Image placeholders, hover fills' },
+  { name: 'Sarson', hex: '#ffc400', role: 'The loud colour: heroes, buttons, chips. Ink on top, never as text on light' },
+  { name: 'Siyahi', hex: '#111110', role: 'Text, the mark, dark sections' },
+  { name: 'Chuna', hex: '#f4f4f0', role: 'Reading background, text on dark' },
+  { name: '--grey', hex: '#55554f', role: 'Secondary text on Chuna and white' },
 ];
 const type = [
-  { cls: 'mega', px: '56 → 200', use: 'Footer “Let’s talk”, case study titles', sample: 'Mono.' },
+  { cls: 'mega', px: '56 → 200', use: 'Footer “Let’s talk”, case study titles', sample: 'Khizar.' },
   { cls: 'h1', px: '44 → 120', use: 'Page titles (one h1 per page)', sample: 'Building <em>brands.</em>' },
   { cls: 'h2', px: '34 → 72', use: 'Section titles', sample: 'Selected <em>work.</em>' },
   { cls: 'h3', px: '22 → 32', use: 'Card and list titles', sample: 'Packaging that wins the shelf' },
@@ -23,18 +23,18 @@ const type = [
   { cls: 'label', px: '12', use: 'Mono labels, indexes, meta (Geist)', sample: '(01) Selected work' },
 ];
 ---
-<BaseLayout title="Design system — Made By Khizar" description="The Made By Khizar Mono design system: colour, type, grid, components and motion used across the website." noindex>
+<BaseLayout title="Design system — Made By Khizar" description="The Made By Khizar design system: colour, type, grid, components and motion used across the website." noindex>
   <section class="section sg">
     <div class="container">
       <p class="label"><span class="idx">SG</span> Design system</p>
-      <h1 class="h1 sg__title">Mono.</h1>
-      <p class="lead">Black, white, two greys and type doing the work. Source: <code>src/styles/tokens.css</code>, <code>src/styles/global.css</code>, <code>docs/MONO_DESIGN.md</code>.</p>
+      <h1 class="h1 sg__title">Design system.</h1>
+      <p class="lead">Yellow, ink and lime wash, set in Geist. Source: <code>src/styles/tokens.css</code>, <code>src/styles/global.css</code>, <code>docs/MONO_DESIGN.md</code>.</p>
     </div>
   </section>
 
   <section class="section section--flush-top">
     <div class="container">
-      <SectionHead index="01" slug="Colour" title="Four values. <em>No accents.</em>" />
+      <SectionHead index="01" slug="Colour" title="Sarson, Siyahi, <em>Chuna.</em>" />
       <ul role="list" class="sg-col">
         {colours.map((c) => <li><span class="sg-sw" style={`background:${c.hex}`}></span><span class="label">{c.name} · {c.hex}</span><span class="muted small">{c.role}</span></li>)}
       </ul>

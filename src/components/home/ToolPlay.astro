@@ -47,7 +47,7 @@ const tools = [
   .tp { position: relative; }
   .tp__tiles { list-style: none; margin: 1.5rem auto 0; padding: 0 var(--gutter); max-width: 34rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.9rem 0.6rem; }
   .tp__tile { display: grid; place-items: center; }
-  .tp__tile img { display: block; width: 100%; max-width: 4rem; height: auto; rotate: var(--r); animation: tpFloat var(--dur) ease-in-out var(--ph) infinite; filter: drop-shadow(0 8px 10px rgba(9, 40, 24, 0.22)); }
+  .tp__tile img { display: block; width: 100%; max-width: 4rem; height: auto; rotate: var(--r); animation: tpFloat var(--dur) ease-in-out var(--ph) infinite; filter: drop-shadow(0 8px 10px rgba(32, 32, 31, 0.22)); }
   @keyframes tpFloat {
     0%, 100% { translate: 0 0; rotate: var(--r); }
     25% { translate: 6% -7%; rotate: calc(var(--r) + 5deg); }
@@ -60,7 +60,7 @@ const tools = [
     border-radius: var(--radius-pill); background: var(--forest); color: #fff; font-size: 0.95rem; font-weight: 600; white-space: nowrap;
     transition: background var(--dur-2) var(--ease-out);
   }
-  .tp__btn:hover, .tp.is-play .tp__btn { background: var(--blue); }
+  .tp__btn:hover, .tp.is-play .tp__btn { background: var(--sarson); color: var(--siyahi); }
   .tp__btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
   .tp__btn svg { animation: tpDice 5s var(--ease-out) 3s infinite; }
   @keyframes tpDice { 0%, 82%, 100% { rotate: 0deg; } 87% { rotate: -16deg; } 92% { rotate: 13deg; } 96% { rotate: -5deg; } }

@@ -39,7 +39,7 @@ async function ink(art: Sharp) {
   const out = Buffer.alloc(info.width * info.height * 4);
   for (let i = 0; i < out.length / 4; i++) {
     const p = i * info.channels;
-    out[i * 4] = 10; out[i * 4 + 1] = 31; out[i * 4 + 2] = 20;
+    out[i * 4] = 17; out[i * 4 + 1] = 17; out[i * 4 + 2] = 16;
     out[i * 4 + 3] = Math.max(0, Math.min(255, ((237 - Math.min(data[p], data[p + 1], data[p + 2])) * 255) / 110));
   }
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).trim({ threshold: 10 }).png().toBuffer({ resolveWithObject: true });

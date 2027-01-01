@@ -2,7 +2,7 @@
 /**
  * Opening animation: the screen is a closed carton. The tear strip along the
  * seam peels away as the page becomes ready, then the seal splits, the two
- * outer flaps fold open, the green inner flaps follow, and the site is inside.
+ * outer flaps fold open, the yellow inner flaps follow, and the site is inside.
  *
  * Rules
  * - The strip follows real readiness: HTML parsed, fonts in, main picture in.
@@ -17,7 +17,7 @@
  * - Only transform, opacity and one clip-path move. CSS hides it after 6s even
  *   if the script fails.
  */
-const LOGO = 'M65.72,84.32c3.54-1.53,5.09-2.19,5.6-3.34.51-1.15-.38-4.56-1.28-5.48l-24.32-24.94c-.78-.8-1.91-1.55-2.6-1.88s-1.98,2.22-1.98,3.11l.08,21.31c0,.6-.25,1.17-.7,1.57l-12.04,10.74c-.39.34-.89.53-1.4.53l-24.76-.18c-2-.01-2.88-2.6-1.25-3.77,3.35-2.41,5.07-5.05,5.07-10.01l-.04-57.9c.22-4.98-1.76-7.59-5.21-10.06C-.76,2.83.03.23,2.07.22L39.06,0c1.16,0,2.1.93,2.1,2.08l.09,34.32c0,1.75,2.03,2.72,3.39,1.62l19.19-15.35c.77-.62,1-1.69.56-2.57L55.84,3.09c-.7-1.39.31-3.03,1.87-3.02l45.17.06c2.01,0,2.86,2.57,1.24,3.77l-34.39,25.35c-1.04.77-1.14,2.29-.21,3.18l51.88,49.9c1.35,1.3.43,3.59-1.44,3.59l-52.17.09c-1.08,0-1.98-.82-2.08-1.89,0-.03,0,.03.02.2Z';
+const LOGO = 'M56 0A56 56 0 0 0 56 112ZM18.67 37.33L28 46.66L37.33 37.33L28 28ZM60 0H114A54 54 0 0 1 60 54ZM60 112H114A54 54 0 0 0 60 58Z';
 // Both flaps carry the same full-screen artwork; each shows its own half.
 const flaps = ['t', 'b'];
 ---
@@ -36,11 +36,11 @@ const flaps = ['t', 'b'];
         <span class="pl__tape"></span>
         <span class="pl__curl"><i></i></span>
         <svg class="pl__seal" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="98" fill="#4fdc8e" />
-          <circle cx="100" cy="100" r="91" fill="none" stroke="#0a2416" stroke-width="1.500" stroke-dasharray="3 4" />
+          <circle cx="100" cy="100" r="98" fill="#ffc400" />
+          <circle cx="100" cy="100" r="91" fill="none" stroke="#111110" stroke-width="1.500" stroke-dasharray="3 4" />
           <path id={`pl-ring-${f}`} d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1-146 0" fill="none" />
-          <text fill="#0a2416" font-size="13.500" font-weight="700" letter-spacing="1.200"><textPath href={`#pl-ring-${f}`} textLength="450">BRAND IDENTITY • PACKAGING • WEBSITES • CONTENT •</textPath></text>
-          <path transform="translate(57.300 69.900) scale(.7)" fill="#0a2416" d={LOGO} />
+          <text fill="#111110" font-size="13.500" font-weight="700" letter-spacing="1.200"><textPath href={`#pl-ring-${f}`} textLength="450">BRAND IDENTITY • PACKAGING • WEBSITES • CONTENT •</textPath></text>
+          <path transform="translate(61.500 61) scale(.7)" fill="#111110" fill-rule="evenodd" d={LOGO} />
         </svg>
       </div>
     </div>
@@ -93,7 +93,7 @@ const flaps = ['t', 'b'];
     --p: 0;
     --in: clamp(1rem, 2.6vw, 2.25rem);
     display: block; position: fixed; inset: 0; z-index: 2000; overflow: hidden;
-    perspective: 1500px; color: #cfe6d8;
+    perspective: 1500px; color: #f4f4f0;
     font-family: var(--font-sans, sans-serif);
     animation: pl-failsafe 0s 6s forwards;
   }
@@ -107,8 +107,8 @@ const flaps = ['t', 'b'];
   .pl__flap--t { top: 0; transform-origin: 50% 0; }
   .pl__flap--b { bottom: 0; transform-origin: 50% 100%; }
   .pl__side { top: 0; bottom: 0; width: calc(50% + 0.5px); transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1) 0.24s; }
-  .pl__side--l { left: 0; transform-origin: 0 50%; background: repeating-linear-gradient(0deg, rgba(10, 36, 22, 0.05) 0 1px, transparent 1px 7px), linear-gradient(90deg, #1f9a5b, #4fdc8e 70%, #7be8ac); }
-  .pl__side--r { right: 0; transform-origin: 100% 50%; background: repeating-linear-gradient(0deg, rgba(10, 36, 22, 0.05) 0 1px, transparent 1px 7px), linear-gradient(270deg, #1f9a5b, #45d385 70%, #6fe3a4); }
+  .pl__side--l { left: 0; transform-origin: 0 50%; background: repeating-linear-gradient(0deg, rgba(17, 17, 16, 0.05) 0 1px, transparent 1px 7px), linear-gradient(90deg, #d9a600, #ffc400 60%); }
+  .pl__side--r { right: 0; transform-origin: 100% 50%; background: repeating-linear-gradient(0deg, rgba(17, 17, 16, 0.05) 0 1px, transparent 1px 7px), linear-gradient(270deg, #d9a600, #ffc400 60%); }
   .pl.is-out .pl__flap--t { transform: rotateX(100deg); }
   .pl.is-out .pl__flap--b { transform: rotateX(-100deg); }
   .pl.is-out .pl__side--l { transform: rotateY(-100deg); }
@@ -118,27 +118,26 @@ const flaps = ['t', 'b'];
   .pl__art {
     position: absolute; left: 0; right: 0; height: calc(200% - 1px);
     background:
-      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px),
-      radial-gradient(80% 60% at 50% 50%, #12402a, transparent 75%), #07170e;
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px), #111110;
   }
   .pl__flap--t .pl__art { top: 0; }
   .pl__flap--b .pl__art { bottom: 0; }
-  .pl__fold { position: absolute; inset: var(--in); border: 1px dashed rgba(123, 232, 172, 0.34); border-radius: 0.75rem; }
+  .pl__fold { position: absolute; inset: var(--in); border: 1px dashed rgba(255, 196, 0, 0.4); border-radius: 0.75rem; }
   .pl__txt { position: absolute; font-size: 0.875rem; font-weight: 600; }
   .pl__txt--a { left: calc(var(--in) * 2); top: calc(var(--in) * 2); }
   .pl__txt--b { right: calc(var(--in) * 2); bottom: calc(var(--in) * 2); }
   .pl__marks { position: absolute; right: calc(var(--in) * 2); top: calc(var(--in) * 2); width: 4.6rem; }
   .pl__bar { position: absolute; left: calc(var(--in) * 2); bottom: calc(var(--in) * 2); display: flex; }
-  .pl__bar i { width: 1.1rem; height: 1.1rem; background: #4fdc8e; }
-  .pl__bar i:nth-child(2) { background: #00895c; }
-  .pl__bar i:nth-child(3) { background: #f4f7f5; }
-  .pl__bar i:nth-child(4) { background: #000; }
+  .pl__bar i { width: 1.1rem; height: 1.1rem; background: #ffc400; }
+  .pl__bar i:nth-child(2) { background: #f4f4f0; }
+  .pl__bar i:nth-child(3) { background: #8b8b83; }
+  .pl__bar i:nth-child(4) { background: #2c2c2a; }
 
   /* Tear strip: what is left of it, the seam under it, and the lifted end */
-  .pl__seam { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, #7be8ac 0 9px, transparent 9px 17px); }
-  .pl__tape { position: absolute; left: 0; right: 0; top: 50%; height: 1.9rem; margin-top: -0.95rem; clip-path: inset(0 0 0 calc(var(--p) * 100%)); background: linear-gradient(180deg, #f7fbf8, #d6e6dc); border-block: 1px dashed rgba(10, 36, 22, 0.35); }
+  .pl__seam { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, #ffc400 0 9px, transparent 9px 17px); }
+  .pl__tape { position: absolute; left: 0; right: 0; top: 50%; height: 1.9rem; margin-top: -0.95rem; clip-path: inset(0 0 0 calc(var(--p) * 100%)); background: linear-gradient(180deg, #fbfbf8, #dcdcd5); border-block: 1px dashed rgba(17, 17, 16, 0.35); }
   .pl__curl { position: absolute; left: 0; right: 0; top: 50%; height: 1.9rem; margin-top: -0.95rem; transform: translateX(calc(var(--p) * 100%)); }
-  .pl__curl i { position: absolute; left: -0.4rem; top: -0.3rem; bottom: -0.3rem; width: 1.5rem; border-radius: 0.8rem; background: linear-gradient(90deg, #9fc4b0, #fff 45%, #c4d9cd); box-shadow: -6px 4px 14px rgba(0, 0, 0, 0.4); }
+  .pl__curl i { position: absolute; left: -0.4rem; top: -0.3rem; bottom: -0.3rem; width: 1.5rem; border-radius: 0.8rem; background: linear-gradient(90deg, #b4b4ac, #fff 45%, #d0d0c8); box-shadow: -6px 4px 14px rgba(0, 0, 0, 0.4); }
   .pl__seal { position: absolute; left: 50%; top: 50%; width: clamp(9.5rem, 15vw, 14rem); aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35)); animation: pl-seal 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
   @keyframes pl-seal { from { transform: scale(1.35) rotate(-14deg); opacity: 0; } }
 </style>

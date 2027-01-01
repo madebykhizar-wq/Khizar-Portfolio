@@ -181,7 +181,7 @@ const skyNav = [
     letter-spacing: 0.04em; text-transform: uppercase;
     transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
   }
-  .hbar__cta:hover { background: #4fdc8e; color: #04120a; }
+  .hbar__cta:hover { background: var(--sarson); color: var(--siyahi); }
   .hbar__dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
@@ -216,7 +216,7 @@ const skyNav = [
     pointer-events: auto;
     position: fixed; inset: 0; z-index: -1;
     padding: calc(var(--header-h) + 0.25rem) var(--gutter) 1rem;
-    background: rgba(7, 21, 13, 0.38);
+    background: rgba(17, 17, 16, 0.38);
   }
   .mmenu.is-open { animation: menu-dim 0.25s ease both; }
   .mmenu__card {
@@ -232,7 +232,7 @@ const skyNav = [
   .mmenu__list li { border-bottom: 1px solid var(--rule); }
   .mmenu__list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .mmenu__list a { display: flex; align-items: center; min-height: 3rem; font-size: 1.15rem; font-weight: var(--w-head); letter-spacing: -0.02em; }
-  .mmenu__list a[aria-current='page'], .mmenu__list a:hover { color: var(--leaf); }
+  .mmenu__list a[aria-current='page'], .mmenu__list a:hover { text-decoration: underline; text-decoration-color: var(--sarson); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
   .mmenu__more { border-bottom: 1px solid var(--rule); }
   .mmenu__more summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; font-size: 0.9375rem; cursor: pointer; list-style: none; }
   .mmenu__more summary::-webkit-details-marker { display: none; }
@@ -261,18 +261,18 @@ const skyNav = [
      Once the page scrolls, a light frosted bar comes in behind them. ---- */
   .site-header--sky { mix-blend-mode: normal; }
   .site-header--sky .hbar {
-    color: #0a1f14;
+    color: #111110;
     border-bottom: 1px solid transparent;
     transition: transform var(--dur-3) var(--ease-out), background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
   }
   .site-header--sky.is-scrolled .hbar {
-    background-color: rgba(248, 252, 249, 0.96);
-    border-color: rgba(10, 60, 34, 0.1);
+    background-color: rgba(244, 244, 240, 0.96);
+    border-color: rgba(47, 47, 43, 0.1);
     backdrop-filter: blur(16px) saturate(150%);
     -webkit-backdrop-filter: blur(16px) saturate(150%);
   }
   @media (scripting: none) {
-    .site-header--sky .hbar { background-color: #f8fcf9; }
+    .site-header--sky .hbar { background-color: var(--chuna); }
   }
   .sky-bar {
     display: grid;
@@ -284,11 +284,11 @@ const skyNav = [
   }
   .is-scrolled .sky-bar { height: 4rem; }
   .sky-brand { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; }
-  .sky-brand :global(.logo__mark) { color: #0f8a4c; width: 1.7rem; }
+  .sky-brand :global(.logo__mark) { width: 1.7rem; }
   .sky-brand :global(.logo__name) {
     font-stretch: 100%;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
   }
   .sky-links ul { display: flex; align-items: center; gap: clamp(1.5rem, 2.8vw, 2.75rem); }
@@ -300,7 +300,7 @@ const skyNav = [
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: -0.01em;
-    color: #46584d;
+    color: #53534f;
     transition: color var(--dur-1) var(--ease-out);
   }
   .sky-links a::after {
@@ -308,12 +308,12 @@ const skyNav = [
     position: absolute;
     inset: auto 0 0.55rem;
     height: 1.5px;
-    background: #0f8a4c;
+    background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-2) var(--ease-out);
   }
-  .sky-links a:hover, .sky-links a[aria-current='page'] { color: #0a1f14; }
+  .sky-links a:hover, .sky-links a[aria-current='page'] { color: #111110; }
   .sky-links a:hover::after, .sky-links a[aria-current='page']::after { transform: scaleX(1); }
   .sky-actions { display: flex; align-items: center; justify-self: end; gap: 1rem; }
   .sky-cta {
@@ -322,19 +322,19 @@ const skyNav = [
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0 1.2rem;
-    border: 1px solid rgba(10, 31, 20, 0.28);
+    border: 1px solid rgba(17, 17, 16, 0.28);
     border-radius: var(--radius-pill);
     font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
   }
-  .sky-cta:hover, .is-scrolled .sky-cta { background-color: #0b2a1a; border-color: #0b2a1a; color: #fff; }
-  .is-scrolled .sky-cta:hover { background-color: #0f8a4c; border-color: #0f8a4c; }
+  .sky-cta:hover, .is-scrolled .sky-cta { background-color: var(--siyahi); border-color: var(--siyahi); color: #fff; }
+  .is-scrolled .sky-cta:hover { background-color: var(--sarson); border-color: var(--sarson); color: var(--siyahi); }
   .sky-cta__icon { flex: none; }
   .sky-menu-toggle { display: none; font-family: inherit; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
   /* Menu open: the bar turns solid above the card */
-  .site-header--sky.is-menu-open .hbar { background-color: #f8fcf9; border-color: rgba(10, 60, 34, 0.1); }
+  .site-header--sky.is-menu-open .hbar { background-color: var(--chuna); border-color: rgba(47, 47, 43, 0.1); }
 
   @media (max-width: 900px) {
     .sky-bar { grid-template-columns: 1fr auto; }

@@ -1,39 +1,44 @@
 /* =====================================================================
-   MBK "GREEN STUDIO" DESIGN TOKENS
-   Clean whites and soft mint surfaces, deep forest ink, a deep green for
-   text accents and a bright leaf green for fills. Dark forest sections
-   (hero, shelf, stats, footer) give the page rhythm.
+   MADE BY KHIZAR DESIGN TOKENS (Brand Guidelines 2027)
+   Sarson  #FFC400  the loud colour: fills only, always with Siyahi on top
+   Siyahi  #111110  ink: text, the mark, dark sections
+   Chuna   #F4F4F0  lime wash: calm space for reading
+   Yellow is never used for text or the mark on a light surface. Flat colour,
+   no gradients. Geist for English, Noto Nastaliq Urdu for Urdu.
    ===================================================================== */
 
 :root {
   /* ---- Colour ---- */
-  --black: #0a1711;       /* Deep forest ink */
-  --white: #ffffff;
-  --grey: #4a5a51;        /* Slate secondary text (>7:1 on white) */
-  --grey-muted: #66766d;  /* Subtle captions / meta (>4.6:1 on white) */
-  --grey-light: #f3f8f5;  /* Mint-tinted surface */
+  --sarson: #ffc400;
+  --siyahi: #111110;
+  --chuna: #f4f4f0;
 
-  /* Green accents (legacy token names kept so every component follows) */
-  --blue: #12854a;        /* Deep green: links, icons, text accents (>4.8:1 on white) */
-  --blue-light: #2fbf72;
-  --blue-deep: #0b6b3a;
-  --blue-soft: #e7f6ee;
-  --sky-mist: #eff7f2;
-  --sky-tint: #f6fbf8;
-  --sky-wash: #dcefe3;
+  --black: var(--siyahi);
+  --white: #ffffff;       /* Cards on Chuna, text on dark */
+  --grey: #55554f;        /* Secondary text (>6.5:1 on Chuna) */
+  --grey-muted: #66665f;  /* Captions / meta (>5:1 on Chuna) */
+  --grey-light: #e9e9e4;  /* Picture placeholders, quiet panels */
 
-  /* Legacy accent names, mapped to soft mint panels */
-  --orange: #eef6f1;      /* Soft mint panel surface */
-  --lime: #e3f3ea;         /* Soft mint panel surface */
-  --leaf: #4fdc8e;         /* Bright leaf green for fills, with dark ink on top */
-  --forest: #07150d;       /* Dark forest section surface */
-  --on-accent: #04120a;    /* Ink on bright green fills */
+  /* Accents (legacy token names kept so every component follows) */
+  --blue: var(--siyahi);       /* Text accents, icons, links and solid fills on light */
+  --blue-light: var(--sarson); /* The same on dark */
+  --blue-deep: #2c2c2a;
+  --blue-soft: #e6e6e0;        /* Quiet chips and hover fills */
+  --sky-mist: #edede8;
+  --sky-tint: #efefea;
+  --sky-wash: #e6e6e0;
 
-  --bg: var(--white);
+  --orange: var(--sarson);
+  --lime: var(--sarson);
+  --leaf: var(--sarson);       /* Bright fills, with ink on top */
+  --forest: var(--siyahi);     /* Dark section surface */
+  --on-accent: var(--siyahi);  /* Ink on yellow */
+
+  --bg: var(--chuna);
   --fg: var(--black);
   --muted: var(--grey);
-  --rule: rgba(15, 72, 44, 0.1);
-  --rule-strong: rgba(15, 72, 44, 0.2);
+  --rule: rgba(17, 17, 16, 0.12);
+  --rule-strong: rgba(17, 17, 16, 0.24);
 
   /* ---- Elevation & Radii ---- */
   /* Square corners for pictures, cards and panels; a hair of radius on small
@@ -43,20 +48,21 @@
   --radius-lg: 0;
   --radius-pill: 0.25rem;
 
-  --shadow-sm: 0 4px 14px rgba(15, 72, 44, 0.05), 0 1px 2px rgba(15, 42, 29, 0.03);
-  --shadow-md: 0 12px 34px rgba(18, 108, 63, 0.08), 0 2px 8px rgba(15, 42, 29, 0.04);
-  --shadow-lg: 0 24px 60px rgba(15, 72, 44, 0.13), 0 6px 18px rgba(15, 42, 29, 0.06);
-  --shadow-blue: 0 10px 26px rgba(17, 139, 78, 0.26);
+  --shadow-sm: 0 4px 14px rgba(58, 58, 54, 0.05), 0 1px 2px rgba(35, 35, 34, 0.03);
+  --shadow-md: 0 12px 34px rgba(17, 17, 16, 0.08), 0 2px 8px rgba(35, 35, 34, 0.04);
+  --shadow-lg: 0 24px 60px rgba(58, 58, 54, 0.13), 0 6px 18px rgba(35, 35, 34, 0.06);
+  --shadow-blue: 0 10px 26px rgba(17, 17, 16, 0.26);
 
   /* Highlighted words in headings: a step lighter than the heading, never a brand colour */
-  --kw: #75827b;
-  --kw-dark: #9cada3;
-  --kw-green: #cfe6d8;
+  --kw: #7a7a73;
+  --kw-dark: #a3a39b;
+  --kw-green: #6b5200;
 
   /* ---- Type ---- */
   --font-display: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings */
   --w-head: 600;          /* heading weight */
-  --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif; /* helper: small headings, 400 */
+  --font-accent: var(--font-sans); /* small headings, SemiBold */
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Geeza Pro', Tahoma, sans-serif; /* double line height */
   --font-sans: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-mono: var(--font-sans);
   --wide: 100%;   /* Clean modern geometric proportions matching the hero */
@@ -67,7 +73,7 @@
   --fs-body: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);        /* 16 → 18 */
   --fs-lead: clamp(1.0625rem, 1rem + 0.27vw, 1.25rem);         /* 17 → 20 (Dec 30 smaller) */
   --fs-h4: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);       /* 18 → 22 */
-  --fs-h3: clamp(1.55rem, 1.36rem + 0.7vw, 2rem);             /* 25 → 32 */
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.55rem);          /* 20 → 25 */
   --fs-h2: clamp(1.85rem, 1.35rem + 1.95vw, 3.15rem);          /* 30 → 50 */
   --fs-h1: clamp(2.4rem, 1.5rem + 3.3vw, 4.4rem);              /* 38 → 70 */
   --fs-mega: clamp(3rem, 1.3rem + 7.2vw, 8.5rem);              /* 48 → 136 */

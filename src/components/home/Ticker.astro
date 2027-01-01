@@ -6,7 +6,7 @@
  * CSS loop (transform only), paused under prefers-reduced-motion.
  */
 const words = ['Brand identity', 'Packaging', 'Websites', 'E-commerce', 'SEO', 'Video & photo', 'Content'];
-const fills = ['#04120a', '#ffffff', '#0b6b3a'];
+const fills = ['#111110', '#ffffff', '#111110'];
 ---
 <div class="tick" aria-hidden="true">
   <div class="mq tick__mq" style="--mq-dur:38s">
@@ -25,13 +25,13 @@ const fills = ['#04120a', '#ffffff', '#0b6b3a'];
 <style>
   .tick {
     border-block: 0;
-    background: linear-gradient(90deg, #4fdc8e 0%, #7be8ac 50%, #4fdc8e 100%);
+    background: var(--sarson);
     padding-block: clamp(1rem, 0.7rem + 1vw, 1.75rem);
     overflow: hidden;
   }
   .tick__item { display: inline-flex; align-items: center; gap: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); padding-right: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
   .tick__word { font-family: var(--font-display); font-weight: var(--w-head); font-size: clamp(1.53rem, 1.04rem + 2.08vw, 2.83rem); letter-spacing: -0.035em; line-height: 1; white-space: nowrap; color: var(--on-accent); }
-  .tick__word--outline { color: rgba(4, 18, 10, 0.62); }
+  .tick__word--outline { color: #6b5200; }
   .tick__star { width: clamp(1.35rem, 1rem + 1.4vw, 2.25rem); height: auto; animation: glyph-spin 9s linear infinite; }
   .tick__item:nth-child(even) .tick__star { animation-direction: reverse; animation-duration: 12s; }
 </style>
