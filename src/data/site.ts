@@ -104,14 +104,14 @@ export const BRANDS_WORKED_ON = [
  * One dark ink on transparent, saved at 3x. w/h: display size in px.
  */
 export const MORE_CLIENTS: { name: string; file: string; w: number; h: number }[] = [
-  { name: 'Table Nest', file: 'table-nest-ink', w: 44, h: 44 },
-  { name: 'Move Energy', file: 'move-energy-ink', w: 62, h: 41 },
-  { name: 'Sequoia Outdoor', file: 'sequoia-outdoor-ink', w: 81, h: 31 },
-  { name: 'Stacktonic', file: 'stacktonic-ink', w: 108, h: 20 },
-  { name: 'Bernini’s Bistro', file: 'berninis-bistro-ink', w: 44, h: 44 },
-  { name: 'Staks', file: 'staks-ink', w: 79, h: 31 },
-  { name: 'AR Cookware', file: 'ar-cookware-ink', w: 64, h: 39 },
-  { name: 'IK Marketing Solutions', file: 'ik-marketing-ink', w: 58, h: 43 },
+  { name: 'Table Nest', file: 'table-nest-siyahi', w: 44, h: 44 },
+  { name: 'Move Energy', file: 'move-energy-siyahi', w: 62, h: 41 },
+  { name: 'Sequoia Outdoor', file: 'sequoia-outdoor-siyahi', w: 81, h: 31 },
+  { name: 'Stacktonic', file: 'stacktonic-siyahi', w: 108, h: 20 },
+  { name: 'Bernini’s Bistro', file: 'berninis-bistro-siyahi', w: 44, h: 44 },
+  { name: 'Staks', file: 'staks-siyahi', w: 79, h: 31 },
+  { name: 'AR Cookware', file: 'ar-cookware-siyahi', w: 64, h: 39 },
+  { name: 'IK Marketing Solutions', file: 'ik-marketing-siyahi', w: 58, h: 43 },
 ];
 
 export const CAREER = [
