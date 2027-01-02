@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Made By Khizar · 2 January 2027 · **Status, 2 January 2027: the code work of stages 1 and 2 is done on the branch and not live yet.** Still open in stage 2, because they need the owner: testimonials (U3), "starts from" prices (U4), and a check of the JOJO case study with the former employer (U2). Motion graphics and Meta ads were not added, because no work shows them yet.
+Made By Khizar · 2 January 2027 · **Status, 2 January 2027: the code work of stages 1 to 3 is done.** Still open in stage 2, because they need the owner: testimonials (U3), "starts from" prices (U4), and a check of the JOJO case study with the former employer (U2). Motion graphics and Meta ads were not added, because no work shows them yet.
 
 IDs refer to reports 01 to 03. Order follows business impact. Effort: S = one small change, M = several files, L = needs your material first.
 
@@ -30,6 +30,10 @@ IDs refer to reports 01 to 03. Order follows business impact. Effort: S = one sm
 | 15 | U8, T4 | Studio profile instead of résumé, lighter portfolio PDF | Claude | M |
 
 ## Stage 3: growth
+
+**Done:** T3 (small policy enforced; the full policy only reports for now, and its messages appear in the browser console), T8 (five unused components removed, pictures kept because Studio data may point to them), S4 (own share image for every service and industry page), L4 (texts ready in report 06). U13: the serif stays.
+**Checked, no change:** T6 (services page now measures 97 in the lab). T9 (still no fix without downgrading Astro). U12 (the unused components held much of the blur; what is left is on the header, bars and video).
+**Open:** T5 needs a backup and a date. Items 17 and 18 need your photos and material.
 
 | Order | ID | Work | Who | Effort |
 | --- | --- | --- | --- | --- |

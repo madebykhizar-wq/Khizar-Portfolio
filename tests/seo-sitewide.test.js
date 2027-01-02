@@ -186,3 +186,12 @@ test('work done as an employee is not shown as a studio client project', opts, (
   const work = graphOf(html).find((n) => typesOf(n).includes('CreativeWork'));
   assert.ok(work.creator && !work.publisher);
 });
+
+test('security policy: enforced part stays small, full policy only reports', () => {
+  const all = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers.find((h) => h.source === '/(.*)').headers;
+  const get = (k) => all.find((h) => h.key === k)?.value ?? '';
+  assert.match(get('Content-Security-Policy'), /object-src 'none'/);
+  assert.match(get('Content-Security-Policy'), /form-action 'self' https:\/\/formsubmit\.co/);
+  assert.doesNotMatch(get('Content-Security-Policy'), /script-src|default-src/);
+  assert.match(get('Content-Security-Policy-Report-Only'), /script-src/);
+});

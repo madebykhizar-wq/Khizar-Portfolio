@@ -15,7 +15,7 @@ const list = itemList('/industries', 'Industries', INDUSTRIES.map((i) => ({ name
 const cols = ['brand-identity', 'packaging-design', 'website-design-development', 'ecommerce-development', 'seo', 'video-production', 'content-social-media'];
 const level = (ind: (typeof INDUSTRIES)[number], s: string) => ind.howWeHelp.findIndex((h) => h.service === s);
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/industries', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
+<BaseLayout image="/og/work/jojo.jpg" title={title} description={description} schema={[webPage('/industries', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <PageHero
     eyebrow="Industries"
     index="I"

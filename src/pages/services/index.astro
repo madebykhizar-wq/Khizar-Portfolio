@@ -14,7 +14,7 @@ const description = 'Brand & Creative, Website & Digital, Content & Growth: iden
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
 const list = itemList('/services', 'Services', SERVICES.map((s) => ({ name: s.name, path: `/services/${s.slug}` })));
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/services', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
+<BaseLayout image="/og/work/bioxy.jpg" title={title} description={description} schema={[webPage('/services', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <PageHero
     eyebrow="Services"
     index="S"

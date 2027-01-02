@@ -30,8 +30,8 @@ const projects = (await getProjects()).filter((p) => service.relatedWork.include
   .sort((a, b) => service.relatedWork.indexOf(a.slug) - service.relatedWork.indexOf(b.slug)).slice(0, 2);
 const related = service.related.map((s) => SERVICES.find((x) => x.slug === s)!).filter(Boolean);
 const industries = INDUSTRIES.filter((i) => i.howWeHelp.some((h) => h.service === service.slug));
-// Our own packaging range is the share image where it is the subject; the studio image elsewhere.
-const SHARE: Record<string, string> = { 'packaging-design': '/og/work/aura-pantry.jpg', 'brand-identity': '/og/work/bioxy.jpg', 'content-social-media': '/og/work/hyundai-gujranwala.jpg' };
+// Share image: our own work where it shows the subject, the page's photo elsewhere.
+const SHARE: Record<string, string> = { 'packaging-design': '/og/work/jojo.jpg', 'website-design-development': '/og/work/mbk-website.jpg', seo: '/og/work/mbk-website.jpg', 'ecommerce-development': '/og/pages/ecommerce-development.jpg', 'video-production': '/og/pages/video-production.jpg', 'brand-identity': '/og/work/bioxy.jpg', 'content-social-media': '/og/work/hyundai-gujranwala.jpg' };
 const share = SHARE[service.slug];
 const n = (i: number) => String(i + 1).padStart(2, '0');
 let sec = 0;
