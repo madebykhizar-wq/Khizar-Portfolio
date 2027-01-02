@@ -45,7 +45,7 @@ const creativeWork = {
   headline: `${project.title} — ${d.sector}`,
   description: d.summary,
   url: abs(path),
-  image: { '@type': 'ImageObject', url: abs(share), width: 1200, height: 630 },
+  image: { '@type': 'ImageObject', url: abs(share) },
   dateCreated: project.year,
   genre: d.sector,
   creator: { '@id': PERSON_ID },

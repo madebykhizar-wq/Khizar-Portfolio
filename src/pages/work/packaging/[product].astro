@@ -36,14 +36,14 @@ const work = {
   url: abs(path),
   genre: 'Packaging design',
   artform: 'Packaging design',
-  image: shots.slice(0, 3).map((n) => ({ '@type': 'ImageObject', url: abs(productImage(product.slug, n, 1344)), width: 1344, height: 756 })),
+  image: shots.slice(0, 3).map((n) => ({ '@type': 'ImageObject', url: abs(productImage(product.slug, n, 1344)) })),
   creator: { '@id': PERSON_ID },
   // In-house work belongs to the employer, so the studio is named as publisher of the page only.
   publisher: { '@id': ORG_ID },
   creditText: brand.credit,
 };
 ---
-<BaseLayout title={title} description={description} image={`/og/packaging/${product.slug}.jpg`} imageAlt={alt(0)} schema={[webPage(path, title, description, 'WebPage', { mainEntity: work['@id'], primaryImageOfPage: abs(productImage(product.slug, product.lead, 1344)) }), work, breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image={`/og/packaging/${product.slug}.jpg`} imageAlt={alt(0)} schema={[webPage(path, title, description, 'WebPage', { mainEntity: work['@id'], primaryImageOfPage: { '@type': 'ImageObject', url: abs(productImage(product.slug, product.lead, 1344)) } }), work, breadcrumbs(crumbs)]}>
   <article class="pp">
     <header class="container pp__head">
       <Breadcrumbs items={crumbs} />

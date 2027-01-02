@@ -32,7 +32,7 @@ export const organization = () => ({
   name: SITE.name,
   alternateName: [SITE.shortName, `${SITE.name} (${SITE.shortName})`],
   url: `${SITE.url}/`,
-  logo: { '@type': 'ImageObject', url: abs('/assets/favicon-512.png'), width: 512, height: 512 },
+  logo: { '@type': 'ImageObject', url: abs('/assets/favicon-512.png') },
   image: abs(SITE.ogImage),
   description: SITE.description,
   slogan: SITE.tagline,
