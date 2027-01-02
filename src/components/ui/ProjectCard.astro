@@ -15,7 +15,7 @@ const d = project.entry.data;
     <div class="pcard__meta">
       <span class="label label--muted">{String(index + 1).padStart(2, '0')}</span>
       <H class="pcard__title">{project.title}</H>
-      <span class="label label--muted pcard__sec">{d.sector} · {project.year}</span>
+      <span class="label label--muted pcard__sec">{d.sector}{d.engagement?.startsWith('Concept') && ' · Concept'} · {project.year}</span>
     </div>
   </a>
 </article>

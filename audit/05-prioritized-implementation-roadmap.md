@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Made By Khizar · 2 January 2027 · **Nothing below has been started. It waits for your approval.**
+Made By Khizar · 2 January 2027 · **Status: the code work of stage 1 (T1, U1, U9, U6, U11, T7) is done on the branch and not live yet. Everything else waits for your approval.**
 
 IDs refer to reports 01 to 03. Order follows business impact. Effort: S = one small change, M = several files, L = needs your material first.
 

@@ -64,7 +64,7 @@ export const INDUSTRIES: Industry[] = [
       { service: 'content-social-media', body: 'Launch campaigns and monthly content for consumer channels.' },
     ],
     touchpoints: ['Flexible packaging', 'Cartons & labels', 'Display units', 'Trade promotions', 'Product photography', 'Social campaigns', 'E-commerce listings'],
-    relatedWork: ['aura-pantry', 'solviva-essentials'],
+    relatedWork: ['bioxy', 'aura-pantry'],
     experienceNote: 'In-house FMCG packaging experience (2023–2026) and FMCG retail experience at Carrefour and Al-Fatah.',
   },
   {
@@ -115,7 +115,7 @@ export const INDUSTRIES: Industry[] = [
       { service: 'content-social-media', body: 'Monthly creative and short-form video for growth channels.' },
     ],
     touchpoints: ['Online store', 'Product pages', 'Mailer boxes', 'Inserts', 'Marketplace listings', 'Reels & ads', 'Email templates'],
-    relatedWork: ['solviva-essentials', 'bioxy'],
+    relatedWork: ['bioxy', 'solviva-essentials'],
   },
   {
     slug: 'professional-services',

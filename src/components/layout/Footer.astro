@@ -3,7 +3,7 @@
  * Footer: one calm, dark panel in three bands.
  *  1. Invitation: a rolling headline, availability and Gujranwala local time,
  *     and three ways to start (call, WhatsApp, email).
- *  2. Index: three short link columns plus the latest projects.
+ *  2. Index: three short link columns plus selected projects.
  *  3. Signature: a giant "Made By Khizar" wordmark whose letters rise in as it
  *     scrolls into view and catch a soft light under the cursor; legal links
  *     and a back-to-top button.
@@ -27,7 +27,14 @@ const GROUPS: { title: string; links: FLink[] }[] = [
     { href: SITE.social.threads, label: 'Threads', ext: true },
   ] },
 ];
-const latest = (await getProjects()).filter((p) => p.entry.data.caseStudy).slice(0, 3);
+// Real work only: concept projects are shown on /work, with their label.
+const selected = [
+  { href: '/work/packaging#jojo', title: 'JOJO', sector: 'Confectionery & snacks' },
+  ...(await getProjects())
+    .filter((p) => p.entry.data.caseStudy && !p.entry.data.engagement?.startsWith('Concept'))
+    .slice(0, 2)
+    .map((p) => ({ href: `/work/${p.slug}`, title: p.title, sector: p.entry.data.sector })),
+];
 const words = ['remember.', 'trust.', 'pick up.'];
 const mark = 'Made By Khizar';
 ---
@@ -85,14 +92,14 @@ const mark = 'Made By Khizar';
         ))}
       </nav>
       <div class="sf__latest">
-        <h2 class="label">Latest work</h2>
+        <h2 class="label">Selected work</h2>
         <ul role="list">
-          {latest.map((p, i) => (
+          {selected.map((p, i) => (
             <li>
-              <a href={`/work/${p.slug}`} class="sf__proj">
+              <a href={p.href} class="sf__proj">
                 <span class="sf__proj-n label">{String(i + 1).padStart(2, '0')}</span>
                 <span class="sf__proj-t">{p.title}</span>
-                <span class="sf__proj-s">{p.entry.data.sector}</span>
+                <span class="sf__proj-s">{p.sector}</span>
                 <span class="sf__proj-a" aria-hidden="true">→</span>
               </a>
             </li>

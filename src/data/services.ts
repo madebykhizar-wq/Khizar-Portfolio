@@ -90,7 +90,7 @@ export interface Service {
   approach: { step: string; body: string }[];
   deliverables: string[];
   outcomes: string[]; // what it helps with, never guarantees
-  relatedWork: string[]; // work slugs
+  relatedWork: string[]; // work slugs, shown in this order (the first two)
   related: string[]; // service slugs
   faqs: FaqItem[];
 }
@@ -155,7 +155,7 @@ export const SERVICES: Service[] = [
       'Faster, cheaper production because suppliers have clear rules',
       'A brand that supports premium positioning in conversations with buyers',
     ],
-    relatedWork: ['aura-pantry', 'bioxy', 'logofolio-vol-1', 'minimal-mark'],
+    relatedWork: ['bioxy', 'minimal-mark', 'logofolio-vol-1', 'aura-pantry'],
     related: ['packaging-design', 'website-design-development', 'content-social-media'],
     faqs: [
       { q: 'What is the difference between a logo and a brand identity?', a: 'A logo is one mark. A brand identity is the full system around it: colours, typography, graphic style, templates and the rules for using them, so every pack, page and post looks like the same company.' },
@@ -218,7 +218,7 @@ export const SERVICES: Service[] = [
       'Fewer print-stage errors and reprints',
       'Packaging imagery ready for catalogues, websites and marketplaces',
     ],
-    relatedWork: ['aura-pantry', 'solviva-essentials'],
+    relatedWork: ['bioxy', 'aura-pantry'],
     related: ['brand-identity', 'video-production', 'ecommerce-development'],
     faqs: [
       { q: 'How much does packaging design cost?', a: 'The main drivers are the number of SKUs, the number of pack formats, whether the brand identity already exists, and whether 3D mock-ups and print support are included. You get a fixed quote after a short brief.', link: { href: '/insights/packaging-design-cost-pakistan', label: 'What packaging design costs, and why' } },

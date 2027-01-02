@@ -17,7 +17,8 @@ export function getStaticPaths() {
 const { industry } = Astro.props as { industry: Industry };
 const path = `/industries/${industry.slug}`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }, { name: industry.name, path }];
-const projects = (await getProjects()).filter((p) => industry.relatedWork.includes(p.slug) && p.entry.data.caseStudy).slice(0, 2);
+const projects = (await getProjects()).filter((p) => industry.relatedWork.includes(p.slug) && p.entry.data.caseStudy)
+  .sort((a, b) => industry.relatedWork.indexOf(a.slug) - industry.relatedWork.indexOf(b.slug)).slice(0, 2);
 const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
 const pos = INDUSTRIES.findIndex((i) => i.slug === industry.slug);
 const n = (i: number) => String(i + 1).padStart(2, '0');

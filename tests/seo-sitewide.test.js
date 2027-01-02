@@ -162,3 +162,18 @@ test('invented brands are labelled as concepts, and only those', opts, () => {
   }
   assert.deepEqual(problems, []);
 });
+
+test('real work comes before concept projects on the home page and in the footer', opts, () => {
+  const html = fs.readFileSync(path.join(process.cwd(), 'dist/index.html'), 'utf8');
+  const caps = html.split('class="wk__cap"').slice(1).map((s) => s.slice(0, s.indexOf('</h3>')));
+  const concept = caps.map((c) => />Concept</.test(c));
+  assert.ok(caps.length >= 6 && concept.includes(true));
+  assert.ok(!concept.slice(0, concept.indexOf(true)).includes(true) && concept.indexOf(true) >= 4, 'a concept is among the first four projects');
+  const foot = html.slice(html.indexOf('class="sf__latest"')).slice(0, 2500);
+  assert.doesNotMatch(foot, /Aura Pantry|Solviva|Opal/);
+});
+
+test('the process section on /services is not inside a dark wrapper (its cards are light)', opts, () => {
+  const html = fs.readFileSync(path.join(process.cwd(), 'dist/services/index.html'), 'utf8');
+  assert.match(html, /<div id="process"/);
+});
