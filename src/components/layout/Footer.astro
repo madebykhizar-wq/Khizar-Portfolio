@@ -28,13 +28,10 @@ const GROUPS: { title: string; links: FLink[] }[] = [
   ] },
 ];
 // Real work only: concept projects are shown on /work, with their label.
-const selected = [
-  { href: '/work/packaging#jojo', title: 'JOJO', sector: 'Confectionery & snacks' },
-  ...(await getProjects())
-    .filter((p) => p.entry.data.caseStudy && !p.entry.data.engagement?.startsWith('Concept'))
-    .slice(0, 2)
-    .map((p) => ({ href: `/work/${p.slug}`, title: p.title, sector: p.entry.data.sector })),
-];
+const selected = (await getProjects())
+  .filter((p) => p.entry.data.caseStudy && !p.entry.data.engagement?.startsWith('Concept'))
+  .slice(0, 3)
+  .map((p) => ({ href: `/work/${p.slug}`, title: p.title, sector: p.entry.data.sector }));
 const words = ['remember.', 'trust.', 'pick up.'];
 const mark = 'Made By Khizar';
 ---

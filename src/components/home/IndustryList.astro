@@ -1,8 +1,7 @@
 ---
 /**
  * Industries as a list of rows, each led by its sector icon tile and closed by
- * a photo of that sector (src/data/stock.ts). On
- * phones the photo sits on top of the row.
+ * a photo of that sector (src/data/stock.ts). Phones leave the photo out.
  */
 import { getImage } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
@@ -85,6 +84,6 @@ const rows = await Promise.all(
     .il__tile { grid-row: 2; }
     .il__nm { grid-row: 2; }
     .il__tp { grid-row: 3; }
-    .il__ph { grid-row: 1; grid-column: 1 / -1; aspect-ratio: 16 / 7; margin-bottom: var(--s-2); }
+    .il__ph { display: none; }
   }
 </style>

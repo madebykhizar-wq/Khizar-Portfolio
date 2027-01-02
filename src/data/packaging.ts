@@ -75,7 +75,7 @@ export const PACKAGING: Brand[] = [
   },
   {
     id: 'jojo', name: 'JOJO', line: 'Confectionery, snacks and drinks for Gujranwala Food Industries.',
-    credit: 'Designed in-house by Khizar Hayat at Gujranwala Food Industries.',
+    credit: 'Designed in-house by Khizar Hayat at Gujranwala Food Industries.', caseStudy: '/work/jojo',
     products: [
       p('jojo-smash', 'Smash Instant Drink', 'Jar range, four flavours', 8,
         'One bold, tilted wordmark and a splash pattern run across the range; only the jar colour and the fruit change. Shoppers can pick watermelon, apple, orange or blueberry by colour alone.'),

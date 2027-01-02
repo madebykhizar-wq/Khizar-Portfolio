@@ -38,7 +38,7 @@ export const INDUSTRIES: Industry[] = [
       { service: 'seo', body: 'International search foundations for the markets you sell into.' },
     ],
     touchpoints: ['Company profile', 'Product catalogue', 'Corporate website', 'Factory film', 'Trade-show graphics', 'Sales presentation', 'Vehicle & signage'],
-    relatedWork: ['synvora'],
+    relatedWork: ['jojo', 'synvora'],
     experienceNote: 'Khizar has worked in-house for a furniture manufacturer and an FMCG manufacturer in Gujranwala, producing catalogues, product visuals and packaging at production scale.',
   },
   {
@@ -64,7 +64,7 @@ export const INDUSTRIES: Industry[] = [
       { service: 'content-social-media', body: 'Launch campaigns and monthly content for consumer channels.' },
     ],
     touchpoints: ['Flexible packaging', 'Cartons & labels', 'Display units', 'Trade promotions', 'Product photography', 'Social campaigns', 'E-commerce listings'],
-    relatedWork: ['bioxy', 'aura-pantry'],
+    relatedWork: ['jojo', 'bioxy'],
     experienceNote: 'In-house FMCG packaging experience (2023–2026) and FMCG retail experience at Carrefour and Al-Fatah.',
   },
   {

@@ -177,3 +177,12 @@ test('the process section on /services is not inside a dark wrapper (its cards a
   const html = fs.readFileSync(path.join(process.cwd(), 'dist/services/index.html'), 'utf8');
   assert.match(html, /<div id="process"/);
 });
+
+test('work done as an employee is not shown as a studio client project', opts, () => {
+  const html = fs.readFileSync(fileFor('/work/jojo'), 'utf8');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.match(main, />Employer<[\s\S]{0,80}Gujranwala Food Industries/);
+  assert.match(main, /in-house designer/);
+  const work = graphOf(html).find((n) => typesOf(n).includes('CreativeWork'));
+  assert.ok(work.creator && !work.publisher);
+});

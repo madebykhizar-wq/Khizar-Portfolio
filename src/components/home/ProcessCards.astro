@@ -8,12 +8,12 @@
  */
 import { PROCESS } from '../../data/services';
 import Icon from '../ui/Icon.astro';
-interface Props { title?: string; index?: string }
-const { title = 'Five stages, <em>no guesswork.</em>', index = '05' } = Astro.props;
+interface Props { title?: string; index?: string; /** Phones: leave out the "You get" lists (the services page shows them). */ compact?: boolean }
+const { title = 'Five stages, <em>no guesswork.</em>', index = '05', compact = false } = Astro.props;
 const ICON = ['Search', 'Target', 'PenTool', 'Rocket', 'TrendingUp'];
 const TILE = ['itile--soft', '', 'itile--ink', '', 'itile--soft'];
 ---
-<section class="pc" data-hscroll aria-labelledby="pc-title">
+<section class:list={['pc', compact && 'pc--compact']} data-hscroll aria-labelledby="pc-title">
   <div class="container pc__head">
     <div class="rowhead label" data-reveal><span><span class="idx">{index}</span><span>How we work</span></span><span class="label--muted">Discover → Optimize</span></div>
     <h2 id="pc-title" class="h2" set:html={title} />
@@ -105,4 +105,5 @@ const TILE = ['itile--soft', '', 'itile--ink', '', 'itile--soft'];
     .pc__line::after { right: auto; left: 50%; top: auto; bottom: -6px; translate: -50% 0; }
     .pc__card:last-child .pc__line { margin-bottom: 0; background: linear-gradient(180deg, #a3f4cc, transparent); }
   }
+  @media (max-width: 760px) { .pc--compact .pc__out { display: none; } .pc--compact .pc__card { padding-block: var(--s-4); row-gap: var(--s-2); } }
 </style>

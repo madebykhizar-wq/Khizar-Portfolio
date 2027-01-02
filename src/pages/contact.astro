@@ -246,6 +246,7 @@ const steps = [
 </style>
 
 <script>
+    import { SITE } from '../data/site';
   import { track } from '../scripts/analytics';
 
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
@@ -361,7 +362,7 @@ const steps = [
       clearBrief();
       if (started) started.value = String(Date.now());
       openedAt = performance.now();
-      show('success', `<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply ${p.phone ? 'by email or WhatsApp' : 'to your email'}, usually within one working day.`);
+      show('success', `<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply ${p.phone ? 'by email or WhatsApp' : 'to your email'}, usually within one working day.<br>Want to move faster? <a href="${SITE.calendly}" target="_blank" rel="noopener">Book a 30-minute call</a> or <a href="https://wa.me/923420255825?text=${encodeURIComponent('Hi Khizar, I have just sent an enquiry through your website.')}" target="_blank" rel="noopener">continue on WhatsApp</a>.`);
       submitLabel.textContent = 'Sent';
     };
 
