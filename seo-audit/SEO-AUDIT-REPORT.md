@@ -31,7 +31,7 @@ All safe code fixes are done on the branch `claude/practical-pascal-qjhphv`. **N
 ## Findings
 
 Priority: **P1** affects indexing, trust or enquiries now · **P2** clear gain · **P3** small or later.
-Status: **Done** = on the branch and tested · **Owner** = needs you · **Waiting** = ready, needs approval · **Later** = recommended.
+Status: **Done** = on the branch and tested · **Owner** = needs you · **Later** = recommended.
 
 ### Technical
 
@@ -43,7 +43,7 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Waitin
 | T4 | Sitemap listed no images | Packaging images are a real search asset | 43 images added to the sitemap | P2 | Done |
 | T5 | Search Console reported "redirect error", 403 and "alternate canonical" in October 2026 | Could mean blocked pages | Not reproducible on the current site, which was rebuilt since. Check the Pages report again | P2 | Owner |
 | T6 | Builds download 15 stock photos from Unsplash | If Unsplash is down, the site cannot be published | Store the photos in the repository, or better, use your own | P2 | Later |
-| T7 | Bingbot was named in two robots.txt groups | Harmless, but unclear | Simplified file ready | P3 | Waiting |
+| T7 | Bingbot was named in two robots.txt groups | Harmless, but unclear | Simplified, with the same rules for every crawler | P3 | Done |
 | T8 | No Content Security Policy header | Security, not ranking | Add in report-only mode first, because Analytics, Supabase and Calendly must keep working | P3 | Later |
 
 ### On-page and content
@@ -66,7 +66,7 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Waitin
 | --- | --- | --- | --- | --- | --- |
 | A1 | Image descriptions said packs were "designed by Made By Khizar", including JOJO | JOJO was made during employment | Changed to Khizar Hayat. JOJO pages say "in-house at Gujranwala Food Industries" | P1 | Done |
 | A2 | Site said 6+ years, assistant and proof list said 5+ | Conflicting facts reduce trust | Code says 6+. **The résumé PDF still says 5+**, and its first dated role is February 2021, which is under 6 years. Please confirm the start date | P1 | Done, then Owner |
-| A3 | `llms.txt` lists Carrefour and Al-Fatah as "retail and brand work", and still says 5+ | They were shop-floor roles. AI tools may repeat it | Corrected file ready | P1 | Waiting |
+| A3 | `llms.txt` lists Carrefour and Al-Fatah as "retail and brand work", and still says 5+ | They were shop-floor roles. AI tools may repeat it | Corrected | P1 | Done |
 | A4 | The Synvora page labelled a concept project as "Client" | Misleading | Now shows "Concept project" | P2 | Done |
 | A5 | Aura Pantry, Solviva, Habibi, AR Cookware, Opal & Ember: client or concept is not stated | Buyers will ask | Tell me the status of each. One line per project is enough | P1 | Owner |
 | A6 | "25+ identity systems" has no source | Unverified claim | Confirm or remove | P2 | Owner |

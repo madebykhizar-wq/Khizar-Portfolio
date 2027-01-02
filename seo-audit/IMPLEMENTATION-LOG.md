@@ -33,6 +33,8 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | File | Change |
 | --- | --- |
 | `vercel.json` | 17 redirects. Longer browser caching for more image folders |
+| `public/robots.txt` | Same rules, without the repeated Bingbot line |
+| `public/llms.txt` | Corrected facts (see `GEO-AEO-STRATEGY.md`) and links to the new pages |
 | `src/pages/sitemap.xml.ts` | New pages and 43 images. Dates only where a real date exists |
 
 ### Bugs found on the way
@@ -60,13 +62,6 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 New permanent tests in `tests/seo-sitewide.test.js` read every page: unique titles and lengths, valid schema references, FAQ text equal to the visible text, share images, alt text, and a sitemap equal to the indexable pages. They also fail if someone adds ratings, reviews or a street address to the schema without thinking.
 
 **Not tested:** the other 15 new redirects on Vercel itself (the rules are covered by tests), the real contact form, and real phones.
-
-## Waiting for approval
-
-| Item | What it does |
-| --- | --- |
-| New `public/llms.txt` | Corrects "5+ years" and the Carrefour and Al-Fatah wording, adds the new pages. A safety rule in this environment stopped the change because the file contains the contact email |
-| New `public/robots.txt` | Same rules, without the repeated Bingbot line |
 
 ## After approval: launch steps
 
