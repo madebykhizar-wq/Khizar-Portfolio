@@ -1,38 +1,56 @@
 /**
- * Free-licence stock photography (Unsplash License: free for commercial use,
- * no attribution required). Served through Astro's image service, so the
- * build downloads each photo once and ships resized WebP from our own domain.
- * Keep these to real, documentary-style photos that match the work and the
- * clients (factories, shelves, studios). Never mockups or AI renders.
+ * Photos for service, industry and home sections, keyed by page.
+ *
+ * Own work comes first: where Khizar has a finished piece that shows the
+ * subject, that is the picture (src/assets/own, src/assets/work-wide). The rest
+ * are free-licence photos (Unsplash License: commercial use, no attribution),
+ * stored in src/assets/stock so a build never depends on another website.
+ * Replace a stock photo by pointing its key at a picture of real work.
  */
-export interface StockPhoto {
-  src: string;
-  alt: string;
-}
+import type { ImageMetadata } from 'astro';
+import manufacturing from '../assets/stock/manufacturing.webp';
+import fashion from '../assets/stock/fashion-textile.webp';
+import retail from '../assets/stock/ecommerce-retail.webp';
+import professional from '../assets/stock/professional-services.webp';
+import website from '../assets/stock/website-design-development.webp';
+import ecommerce from '../assets/stock/ecommerce-development.webp';
+import seo from '../assets/stock/seo.webp';
+import video from '../assets/stock/video-production.webp';
+import crew from '../assets/stock/crew.webp';
+import auraCrate from '../assets/work-wide/aura-pantry.jpg';
+import bioxyDesk from '../assets/work-wide/bioxy.jpg';
+import auraShelf from '../assets/own/aura-flour-shelf.webp';
+import solvivaShelf from '../assets/own/solviva-sugar-shelf.webp';
+import socialPosts from '../assets/own/social-posts.jpg';
 
-const u = (id: string) => `https://images.unsplash.com/${id}?w=2000&q=80&fm=jpg&fit=max`;
+export interface StockPhoto {
+  src: ImageMetadata;
+  alt: string;
+  /** CSS object-position, when the subject is not in the middle. */
+  position?: string;
+}
 
 export const STOCK = {
   // Industries
-  manufacturing: { src: u('photo-1496247749665-49cf5b1022e9'), alt: 'Inside a large industrial factory hall with machinery' },
-  'fmcg-food': { src: u('photo-1757581560480-382a4922c4fc'), alt: 'Colourful packaged goods lined up on shop shelves' },
-  'fashion-textile': { src: u('photo-1636986056375-184676d8ca14'), alt: 'Rows of textile machines and thread spools in a mill' },
-  'ecommerce-retail': { src: u('photo-1766040923580-16ad32fae8b4'), alt: 'A large pile of shipping boxes sealed with blue tape' },
-  'professional-services': { src: u('photo-1497366811353-6870744d04b2'), alt: 'A bright, modern office meeting room' },
+  manufacturing: { src: manufacturing, alt: 'Inside a large industrial factory hall with machinery' },
+  'fmcg-food': { src: solvivaShelf, alt: 'Solviva cane sugar pouches in a row on a grocery shelf, packaging designed by Khizar Hayat', position: '50% 62%' },
+  'fashion-textile': { src: fashion, alt: 'Rows of textile machines and thread spools in a mill' },
+  'ecommerce-retail': { src: retail, alt: 'A large pile of shipping boxes sealed with blue tape' },
+  'professional-services': { src: professional, alt: 'A bright, modern office meeting room' },
 
   // Services
-  'brand-identity': { src: u('photo-1561070791-2526d30994b5'), alt: 'A colour swatch book fanned open on a desk' },
-  'packaging-design': { src: u('photo-1617825295690-28ae56c56135'), alt: 'Printed product boxes in green and pink packaging' },
-  'website-design-development': { src: u('photo-1558655146-d09347e92766'), alt: 'A monitor showing a website design system on a studio desk' },
-  'ecommerce-development': { src: u('photo-1700165644892-3dd6b67b25bc'), alt: 'Open cardboard boxes ready for packing online orders' },
-  seo: { src: u('photo-1551288049-bebda4e38f71'), alt: 'Performance analytics charts on a laptop screen' },
-  'video-production': { src: u('photo-1471341971476-ae15ff5dd4ea'), alt: 'A camera on set in a lit production studio' },
-  'content-social-media': { src: u('photo-1764664035133-0d2ca12016dd'), alt: 'Camera, monitor and microphone set up for recording content' },
+  'brand-identity': { src: bioxyDesk, alt: 'BIOXY notebook, lanyard and ID card, brand identity designed by Khizar Hayat', position: '50% 64%' },
+  'packaging-design': { src: auraCrate, alt: 'Aura Pantry spaghetti packs in a wooden crate, packaging designed by Khizar Hayat', position: '50% 30%' },
+  'website-design-development': { src: website, alt: 'A monitor showing a website design system on a studio desk' },
+  'ecommerce-development': { src: ecommerce, alt: 'Open cardboard boxes ready for packing online orders' },
+  seo: { src: seo, alt: 'Performance analytics charts on a laptop screen' },
+  'video-production': { src: video, alt: 'A camera on set in a lit production studio' },
+  'content-social-media': { src: socialPosts, alt: 'Four social media posts designed by Khizar Hayat, for Hyundai Gujranwala, Burger Station, Move Energy and Alpha Trading' },
 
   // Home photo strip
-  shelf: { src: u('photo-1772479918263-6a140e376026'), alt: 'Two printed paper bags with brand lettering' },
-  studio: { src: u('photo-1572044162444-ad60f128bdea'), alt: 'A designer working with a drawing tablet, laptop and colour swatches' },
-  crew: { src: u('photo-1781127445209-f02336fa36a0'), alt: 'Video cameras and crew working on a studio set' },
+  shelf: { src: auraShelf, alt: 'Aura Pantry flour bags in a row on a grocery shelf, packaging designed by Khizar Hayat' },
+  desk: { src: bioxyDesk, alt: 'BIOXY notebook and ID card, brand identity designed by Khizar Hayat', position: '42% 50%' },
+  crew: { src: crew, alt: 'Video cameras and crew working on a studio set' },
 } satisfies Record<string, StockPhoto>;
 
 export type StockKey = keyof typeof STOCK;

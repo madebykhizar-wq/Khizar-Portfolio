@@ -22,7 +22,7 @@ Please read them once as the author. They speak in your name.
 | Week | Piece | Search intent | What you add | Links to | Reuse |
 | --- | --- | --- | --- | --- | --- |
 | 1 (4–10 Jan) | Launch: approve the 4 articles, request indexing, share each one | – | One personal line per post | – | 4 LinkedIn posts, 2 Google posts |
-| 2 (11–17 Jan) | **Case study: Aura Pantry, one panel across five formats** (extend the current page) | FMCG packaging case study | Early sketches, rejected route, why the panel won | Packaging service | Carousel, Behance |
+| 2 (11–17 Jan) | **Case study: Aura Pantry, one panel across five formats** (the page is written, now make it personal) | FMCG packaging case study | Early sketches, rejected route, why the panel won | Packaging service | Carousel, Behance |
 | 3 (18–24 Jan) | **Article: How to read a die-line before you approve a pack** | packaging die-line guide | A real die-line with your notes | Brief tool | 30-second reel |
 | 4 (25–31 Jan) | **Case study: JOJO variants**, in-house credit stated, with the company's permission | snack packaging design | What changes and what stays between flavours | FMCG industry page | Carousel |
 
@@ -31,7 +31,7 @@ Please read them once as the author. They speak in your name.
 | Week | Piece | Search intent | What you add | Links to | Reuse |
 | --- | --- | --- | --- | --- | --- |
 | 5 (1–7 Feb) | **Article: Food packaging design in Pakistan, what to prepare before you call a designer** | food packaging design Pakistan | Your own intake checklist | Packaging service, brief tool | WhatsApp PDF checklist |
-| 6 (8–14 Feb) | **Case study: Solviva**, private label staples | private label packaging | Range logic, colour rules | `/work/packaging` | Behance |
+| 6 (8–14 Feb) | **Case study: Solviva**, private label staples (the page is written) | private label packaging | One story from the project, client quote if there is one | `/work/packaging` | Behance |
 | 7 (15–21 Feb) | **Article: Your product is good, why does the carton look cheap?** For Gujranwala cookware and appliance makers | cookware box design | Shop photos you take yourself | `/gujranwala`, manufacturing | Reel in Urdu, Google post |
 | 8 (22–28 Feb) | Refresh: add real numbers or quotes to one older article, set its updated date | – | – | – | Post |
 

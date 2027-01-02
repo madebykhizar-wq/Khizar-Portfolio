@@ -27,8 +27,11 @@ export const EXTRA_PROJECTS: RawProject[] = [
       '/assets/projects/aura-pantry/sauce.jpg',
       '/assets/projects/aura-pantry/oil.jpg',
       '/assets/projects/aura-pantry/cleaner.jpg',
-      '/assets/projects/aura-pantry/applications-1.jpg',
-      '/assets/projects/aura-pantry/applications-2.jpg',
+      // Cut from the two Behance application boards; the boards have a caption printed over another.
+      '/assets/projects/aura-pantry/app-storefront.jpg',
+      '/assets/projects/aura-pantry/app-tablet.jpg',
+      '/assets/projects/aura-pantry/app-reception.jpg',
+      '/assets/projects/aura-pantry/app-tote.jpg',
     ],
     behanceLink: 'https://www.behance.net/gallery/257450687/Aura-Pantry-Brand-Identity-Packaging-Design',
     featured: true,

@@ -29,6 +29,22 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | `src/data/services.ts` | Short answer, facts and 11 more questions across the 7 services |
 | `src/data/packaging.ts` | 29 descriptions and a credit line per brand |
 
+### Case studies and photos (second round)
+| File | Change |
+| --- | --- |
+| `src/content/work/aura-pantry.md`, `solviva-essentials.md` | The design decisions, step by step, each with the pictures that show it. Aura Pantry 477 → 840 words and 11 → 26 images, Solviva 408 → 688 words and 4 → 20 images. The text describes only what can be seen in the work or was already in your project notes. No results are claimed |
+| `src/content.config.ts`, `src/pages/work/[slug].astro` | New optional `chapters` and `galleryNote` fields. Case studies without them look the same as before. A new row links each case study to every pack in its range |
+| `src/lib/projects.ts`, `src/components/ui/Media.astro` | Packaging library photos can be used in case studies, with a smaller file for phones |
+| `src/data/extra-projects.ts` | The two Aura Pantry application boards are no longer shown, because one has a caption printed over another. Four clean crops replace them. The original files are kept |
+| `src/assets/own/`, `src/assets/stock/`, `src/data/stock.ts` | Your own work replaces stock photos on the packaging, brand, social media and FMCG pages and twice on the home page. The remaining stock photos are saved in the project, so a build no longer needs Unsplash |
+| `src/data/packaging.ts` | Solviva rice colour named the same way as on your design board |
+
+### Contact form (second round)
+| File | Change |
+| --- | --- |
+| `src/pages/contact.astro` | The backup service is tried after any server failure, not only when the email key is missing. If both fail, the WhatsApp and email links open with the enquiry already written |
+| `src/pages/privacy.astro` | Names FormSubmit as the backup form service. It was in use but not mentioned |
+
 ### Technical
 | File | Change |
 | --- | --- |
@@ -49,23 +65,24 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 
 | Check | Result |
 | --- | --- |
-| `npm run build` | Passes, 72 pages. In this environment the 15 Unsplash photos were served from saved copies, because Unsplash is blocked here. Vercel downloads them normally |
-| `npm test` | 110 of 110 pass (96 before) |
+| `npm run build` | Passes, 72 pages, with no photo downloads |
+| `npm test` | 112 of 112 pass (96 before) |
 | `npm run check` | 0 errors, 0 warnings |
 | Secret scan | Passes. It lists the public Supabase key, which is meant to be public |
 | Crawl of the build | 70 of 70 sitemap URLs return 200, no broken internal links |
 | Structured data | No type errors against the schema.org type library. Google's own test could not be used here |
 | Layout | 43 pages at 390 px and 1440 px: no sideways scrolling, no script errors |
+| Contact form | 5 cases in a real browser with simulated answers: normal, no email key, email service fails, server unreachable, everything fails. Nothing was sent to your inbox |
 | API, admin, database files | No change |
 | Vercel preview | Branch builds on Vercel. `/faqs` and `/projects/aura-pantry.html` lead to the right pages there |
 
 New permanent tests in `tests/seo-sitewide.test.js` read every page: unique titles and lengths, valid schema references, FAQ text equal to the visible text, share images, alt text, and a sitemap equal to the indexable pages. They also fail if someone adds ratings, reviews or a street address to the schema without thinking.
 
-**Not tested:** the other 15 new redirects on Vercel itself (the rules are covered by tests), the real contact form, and real phones.
+**Not tested:** the other 15 new redirects on Vercel itself (the rules are covered by tests), delivery from the real contact form to your inbox, and real phones.
 
 ## After approval: launch steps
 
-1. Read the 4 articles and the Gujranwala page. They speak in your name.
+1. Read the 4 articles, the Gujranwala page and the Aura Pantry and Solviva case studies. They speak in your name.
 2. Open the Vercel preview of the branch. Check the home page, a service page and the contact form on your phone.
 3. Approve the merge to `main`.
 4. In Search Console: submit `sitemap.xml` again, press "Validate fix" on the ProfilePage issue, and request indexing for `/gujranwala`, `/faq`, `/services/packaging-design` and the 4 articles.

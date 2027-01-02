@@ -1,7 +1,7 @@
 ---
 /**
- * A stock photo in a soft rounded frame. Astro downloads and resizes it at
- * build time (WebP, responsive srcset), and it loads lazily below the fold.
+ * A section photo (own work or free-licence stock, see src/data/stock.ts) in a
+ * soft rounded frame. Resized at build time, loads lazily below the fold.
  */
 import { Image } from 'astro:assets';
 import { stock } from '../../data/stock';
@@ -22,11 +22,11 @@ const photo = stock(k);
     <Image
       src={photo.src}
       alt={photo.alt}
-      inferSize
-      widths={[480, 800, 1200, 1600]}
+      widths={[480, 800, 1200, 1600, 2000].filter((w) => w < photo.src.width).concat(photo.src.width > 2000 ? [] : [photo.src.width])}
       sizes={sizes}
       format="webp"
-      quality={72}
+      quality={74}
+      style={photo.position ? `object-position:${photo.position}` : undefined}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
     />

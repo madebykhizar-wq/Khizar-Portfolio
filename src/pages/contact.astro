@@ -285,11 +285,23 @@ const steps = [
       status.dataset.kind = kind;
       status.innerHTML = html;
     };
-    const fallback = `Please email <a href="mailto:madebykhizar@gmail.com">madebykhizar@gmail.com</a> or <a href="https://wa.me/923420255825" target="_blank" rel="noopener">message us on WhatsApp</a>. Your details are still in the form, so you can copy them.`;
+    // If sending fails, the visitor does not type it again: both links open with the enquiry filled in.
+    const fallback = (p: Record<string, unknown>) => {
+      const v = (k: string) => String(p[k] || '').trim();
+      const lines = [
+        `Hello Khizar, I am ${v('name')} from ${v('company')}.`,
+        ...['service', 'budget', 'timeline', 'website', 'email'].filter(v).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${k === 'service' ? v(k).replace(/-/g, ' ') : v(k)}`),
+        '',
+        v('message').slice(0, 1200),
+      ];
+      const text = encodeURIComponent(lines.join('\n')).replace(/'/g, '%27');
+      const subject = encodeURIComponent(`New project enquiry from ${v('company')}`).replace(/'/g, '%27');
+      return `<a href="https://wa.me/923420255825?text=${text}" target="_blank" rel="noopener">Send it on WhatsApp</a> or <a href="mailto:madebykhizar@gmail.com?subject=${subject}&amp;body=${text}">send it by email</a>. Your details are already filled in, you only press send.`;
+    };
 
-    // Backup route: while the Resend key is not set on the server, send the
-    // enquiry through FormSubmit to the studio inbox (the route the old site
-    // used), so enquiries never stop arriving. Spam traps are checked first.
+    // Backup route: when the server cannot send the email (the Resend key is not
+    // set, or the server or Resend fails), send the enquiry through FormSubmit to
+    // the studio inbox, the route the old site used. Spam traps are checked first.
     const sendViaFormSubmit = async (p: Record<string, unknown>): Promise<boolean | 'spam'> => {
       if (String(p.fax || '').trim() || Date.now() - Number(p.started_at || 0) < 3000) return 'spam';
       const fd = new FormData();
@@ -348,17 +360,19 @@ const steps = [
         if (res.status === 422 && json.fields) {
           Object.entries(json.fields as Record<string, string>).forEach(([k, m]) => setError(k, m));
           show('error', 'Please check the highlighted fields.');
-        } else if (json.error === 'not_configured') {
+        } else if (json.error === 'not_configured' || res.status >= 500) {
           const r = await sendViaFormSubmit(payload).catch(() => false);
           if (r) { sent(payload, r === 'spam'); return; }
-          show('error', `<strong>We couldn’t send your enquiry.</strong> ${fallback}`);
+          show('error', `<strong>We couldn’t send your enquiry from here.</strong> ${fallback(payload)}`);
         } else if (res.status === 429) {
-          show('error', `<strong>Too many attempts.</strong> ${fallback}`);
+          show('error', `<strong>Too many attempts.</strong> ${fallback(payload)}`);
         } else {
-          show('error', `<strong>${json.message || 'Something went wrong.'}</strong> ${fallback}`);
+          show('error', `<strong>${json.message || 'Something went wrong.'}</strong> ${fallback(payload)}`);
         }
       } catch {
-        show('error', `<strong>We couldn’t reach the server.</strong> ${fallback}`);
+        const r = await sendViaFormSubmit(payload).catch(() => false);
+        if (r) { sent(payload, r === 'spam'); return; }
+        show('error', `<strong>We couldn’t reach the server.</strong> ${fallback(payload)}`);
       }
       submit.disabled = false;
       submitLabel.textContent = 'Send enquiry';

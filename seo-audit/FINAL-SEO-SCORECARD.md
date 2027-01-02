@@ -21,7 +21,9 @@
 | Words per packaging page (median) | 99 | 175 |
 | Articles | 3 | 7 |
 | Contextual links per article (lowest) | 1 | 3 |
-| Automated tests passing | 96 | 110 |
+| Automated tests passing | 96 | 112 |
+| Words in the Aura Pantry case study | 477 | 840 |
+| Words in the Solviva case study | 408 | 688 |
 
 ### Lighthouse, mobile, lab
 
@@ -39,9 +41,10 @@ Old and new build on the same local server, one run each. Differences of a few p
 | Gujranwala (new) | 100 | 100 | 100 | 0.8 s | 40 ms | 0 |
 | FAQ (new) | 100 | 100 | 100 | 0.8 s | 60 ms | 0 |
 | Packaging cost article (new) | 99 | 100 | 100 | 2.2 s | 30 ms | 0 |
+| Aura Pantry case study (new version) | 100 | 97 * | 100 | 0.8 s | 80 ms | 0 |
 | Home, desktop | 100 | 100 | 100 | 0.6 s | 10 ms | 0 |
 
-\* The tool measured a menu button while its background was still fading in. The finished button is white on near-black.
+\* The tool measured a menu button while its background was still fading in. The finished button is white on near-black. The same happens with four small labels on the case study, which finish as dark green on white.
 \** Articles now open with a real image, so the largest element loads later. It stays under Google's 2.5 s limit.
 
 The live site before this work scored 96–99 for performance and 96–100 for accessibility in the same tool.
@@ -63,14 +66,14 @@ These are my assessments, not measurements. 10 means nothing important is missin
 
 | Area | Before | After | Reason |
 | --- | --- | --- | --- |
-| Technical SEO | 8 | 9.5 | Was solid. Schema error, 404s and sitemap images fixed. Unsplash dependency remains |
+| Technical SEO | 8 | 9.5 | Was solid. Schema error, 404s, sitemap images and the Unsplash dependency fixed |
 | On-page SEO | 6 | 9 | Titles, alt text, internal links and thin pages fixed |
 | Local readiness | 3 | 6 | Website ready. Category, reviews and citations are open |
 | GEO readiness | 6 | 8 | Identity is clear and linked. Outside proof is missing |
 | AEO readiness | 4 | 8.5 | All seven requested questions have a short and a full answer |
 | Performance | 9.5 | 9.5 | Kept |
-| Content quality | 5.5 | 7.5 | Useful and specific. Needs your own stories, client quotes and results |
-| Conversion | 5 | 6.5 | Hidden section fixed. Form delivery is unconfirmed |
+| Content quality | 5.5 | 8 | Useful and specific. Two case studies now explain the design decisions. Needs your own stories, client quotes and results |
+| Conversion | 5 | 6.5 | Hidden section fixed and a stronger form backup. Form delivery is unconfirmed |
 
 ## Critical issues still open
 

@@ -28,6 +28,8 @@ const { media, alt, widths = [480, 800, 1200, 1600], sizes = '(min-width: 1100px
 ) : (
   <img
     src={media.src}
+    srcset={media.srcset}
+    sizes={media.srcset ? sizes : undefined}
     alt={alt}
     width={media.w}
     height={media.h}

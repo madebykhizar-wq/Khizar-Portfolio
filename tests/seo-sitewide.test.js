@@ -121,3 +121,24 @@ test('llms.txt links only to pages that exist', opts, () => {
     assert.ok(fs.existsSync(fileFor(m[1].slice(ORIGIN.length))), `llms.txt links to a missing page: ${m[1]}`);
   }
 });
+
+test('the build does not depend on a stock photo website', opts, () => {
+  const problems = publicPages().filter(({ html }) => /images\.unsplash\.com/.test(html)).map((p) => p.file);
+  for (const f of walk(path.join(root, 'src')).filter((x) => /\.(ts|js|astro|md)$/.test(x))) {
+    if (/images\.unsplash\.com/.test(fs.readFileSync(f, 'utf8'))) problems.push(path.relative(root, f));
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('case studies with packs link to every pack, and their pictures exist', opts, () => {
+  const problems = [];
+  for (const [slug, packs] of [['aura-pantry', 5], ['solviva-essentials', 4]]) {
+    const html = fs.readFileSync(fileFor(`/work/${slug}`), 'utf8');
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const links = new Set([...main.matchAll(/href="(\/work\/packaging\/[^"#]+)"/g)].map((m) => m[1]));
+    if (links.size !== packs) problems.push(`${slug}: links to ${links.size} packs, expected ${packs}`);
+    for (const l of links) if (!fs.existsSync(fileFor(l))) problems.push(`${slug}: ${l} does not exist`);
+    for (const [, src] of main.matchAll(/<img[^>]+src="(\/[^"]+)"/g)) if (!fs.existsSync(path.join(dist, src))) problems.push(`${slug}: ${src} is missing`);
+  }
+  assert.deepEqual(problems, []);
+});

@@ -32,6 +32,8 @@ export interface Media {
   local?: ImageMetadata;
   /** Fallback/remote URL. */
   src: string;
+  /** Ready-made smaller file, for images that do not go through Astro's image service. */
+  srcset?: string;
   /** Pixel size of the file (local metadata, or measured by scripts/image-sizes.mjs). */
   w?: number;
   h?: number;
@@ -68,6 +70,10 @@ export function resolveMedia(src: string): Media {
   const clean = (src || '').trim();
   const match = clean.startsWith('/assets/projects/') ? localImages[`/src${clean}`] : undefined;
   if (match) return { local: match.default, src: clean, w: match.default.width, h: match.default.height };
+  // Packaging shots are already exported as 1344 and 720 px WebP, all 16:9
+  if (/^\/assets\/packaging\/.+-1344\.webp$/.test(clean)) {
+    return { src: clean, w: 1344, h: 756, srcset: `${clean.replace('-1344.webp', '-720.webp')} 720w, ${clean} 1344w` };
+  }
   const size = (remoteSizes as Record<string, { w: number; h: number }>)[clean];
   return size ? { src: clean, w: size.w, h: size.h } : { src: clean };
 }

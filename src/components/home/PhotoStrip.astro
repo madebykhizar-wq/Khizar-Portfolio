@@ -1,12 +1,12 @@
 ---
 /**
- * Three real-world photos in a staggered row: the shelf, the studio and the
- * set, the places Made By Khizar's work ends up. Free-licence stock.
+ * Three photos in a staggered row: the shelf, the desk and the set, the places
+ * Made By Khizar's work ends up. The first two are Khizar's own projects.
  */
 import StockPhoto from '../ui/StockPhoto.astro';
 const items = [
   { k: 'shelf', cap: 'On the shelf', sub: 'Packaging that wins the three-second look' },
-  { k: 'studio', cap: 'In the studio', sub: 'Identity systems built to last' },
+  { k: 'desk', cap: 'In daily use', sub: 'Identity systems built to last' },
   { k: 'crew', cap: 'On set', sub: 'Video and content that show the real business' },
 ];
 ---
@@ -15,7 +15,7 @@ const items = [
     <ul role="list" class="pstrip__grid">
       {items.map((it, i) => (
         <li class:list={['pstrip__item', `pstrip__item--${i + 1}`]} data-reveal>
-          <StockPhoto k={it.k} ratio={i === 1 ? '4 / 5' : '4 / 4.4'} sizes="(max-width: 760px) 100vw, 33vw" />
+          <StockPhoto k={it.k} ratio={i === 1 ? '4 / 5' : '4 / 4.4'} sizes="(max-width: 760px) 130vw, 66vw" />
           <p class="pstrip__cap"><span class="pstrip__t">{it.cap}</span><span class="pstrip__s">{it.sub}</span></p>
         </li>
       ))}

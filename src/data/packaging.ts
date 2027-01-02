@@ -62,7 +62,7 @@ export const PACKAGING: Brand[] = [
     credit: 'Designed by Khizar Hayat.', caseStudy: '/work/solviva-essentials',
     products: [
       p('solviva-rice', 'Jaya Rice', '10 kg woven carrier bag', 1,
-        'The yellow sun arch holds the wordmark, a green leaf names the rice, and a warm red base carries the weight. Strong carrier handles and large type suit a 10 kg bag that stands on the floor of the shop.'),
+        'The yellow sun arch holds the wordmark, a green leaf names the rice, and a magenta-coral base carries the weight. Strong carrier handles and large type suit a 10 kg bag that stands on the floor of the shop.'),
       p('solviva-sugar', 'Pure Cane Sugar', '5 kg stand-up pouch', 1,
         'The same yellow arch as the rice, this time over a coral base with sugar cane and a bowl of sugar. The stand-up pouch has a handle cut-out and a flat front panel for clear reading.'),
       p('solviva-black-beans', 'Premium Black Beans', '400 g tin', 1,

@@ -42,7 +42,7 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Later*
 | T3 | Organization, person, page and breadcrumb data were only partly linked | Search and AI systems have to guess relationships | One linked graph per page. A test fails if a reference is broken | P2 | Done |
 | T4 | Sitemap listed no images | Packaging images are a real search asset | 43 images added to the sitemap | P2 | Done |
 | T5 | Search Console reported "redirect error", 403 and "alternate canonical" in October 2026 | Could mean blocked pages | Not reproducible on the current site, which was rebuilt since. Check the Pages report again | P2 | Owner |
-| T6 | Builds download 15 stock photos from Unsplash | If Unsplash is down, the site cannot be published | Store the photos in the repository, or better, use your own | P2 | Later |
+| T6 | Builds download 15 stock photos from Unsplash | If Unsplash is down, the site cannot be published | The photos are now stored in the repository, and your own work replaces them where it fits | P2 | Done |
 | T7 | Bingbot was named in two robots.txt groups | Harmless, but unclear | Simplified, with the same rules for every crawler | P3 | Done |
 | T8 | No Content Security Policy header | Security, not ranking | Add in report-only mode first, because Analytics, Supabase and Calendly must keep working | P3 | Later |
 
@@ -70,13 +70,13 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Later*
 | A4 | The Synvora page labelled a concept project as "Client" | Misleading | Now shows "Concept project" | P2 | Done |
 | A5 | Aura Pantry, Solviva, Habibi, AR Cookware, Opal & Ember: client or concept is not stated | Buyers will ask | Tell me the status of each. One line per project is enough | P1 | Owner |
 | A6 | "25+ identity systems" has no source | Unverified claim | Confirm or remove | P2 | Owner |
-| A7 | The packaging service page opens with a stock photo of another company's soap | A packaging designer showing someone else's pack | Use one of your own pack photos | P2 | Later |
+| A7 | The packaging service page opens with a stock photo of another company's soap | A packaging designer showing someone else's pack | Now shows the Aura Pantry crate. Brand, social media, FMCG and home page photos also show your own work | P2 | Done |
 
 ### Conversion
 
 | # | Current issue | Why it matters | Solution | Priority | Status |
 | --- | --- | --- | --- | --- | --- |
-| V1 | **The contact form's email service is not configured.** No email key was found in the production settings, so the form falls back to a third-party form service and then to a "please email or WhatsApp" message | Enquiries may be delayed or lost | Send one real test enquiry today. Then add `RESEND_API_KEY` and the contact address in Vercel | **P1** | Owner |
+| V1 | **The contact form's email service is not configured.** No email key was found in the production settings, so the form falls back to a third-party form service and then to a "please email or WhatsApp" message | Enquiries may be delayed or lost | The branch now tries the backup service after any server failure, and the WhatsApp and email links open with the enquiry already written. Still needed: send one real test enquiry today. Then add `RESEND_API_KEY` and the contact address in Vercel | **P1** | Owner |
 | V2 | **White text on white cards** in the "What usually goes wrong" section of all 7 service pages | Visitors could not read the section | Fixed | **P1** | Done |
 | V3 | Budget options are only in USD and start at "Under $1,500" | Local clients may leave | Confirm real ranges and add PKR | P2 | Owner |
 | V4 | No spam protection key is configured | Spam risk | Add Cloudflare Turnstile keys (free) | P3 | Owner |

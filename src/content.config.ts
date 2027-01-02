@@ -30,6 +30,14 @@ const work = defineCollection({
     execution: z.string().optional(),
     deliverables: z.array(z.string()).default([]),
     palette: z.array(z.object({ name: z.string(), hex: z.string() })).default([]),
+    /** The design decisions, in order, each with the pictures that show it. Replaces the Studio export's sections. */
+    chapters: z.array(z.object({
+      heading: z.string(),
+      body: z.string(),
+      images: z.array(z.object({ src: z.string(), alt: z.string() })).min(1),
+    })).default([]),
+    /** One line under the chapters, e.g. to say which pictures are visualisations. */
+    galleryNote: z.string().optional(),
     /** Verified, client-approved outcomes only. Never invented. */
     outcomes: z.array(z.string()).default([]),
     // Phase 2 case-study fields. All optional: anything missing renders as a
