@@ -65,14 +65,14 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Later*
 | # | Current issue | Why it matters | Solution | Priority | Status |
 | --- | --- | --- | --- | --- | --- |
 | A1 | Image descriptions said packs were "designed by Made By Khizar", including JOJO | JOJO was made during employment | Changed to Khizar Hayat. JOJO pages say "in-house at Gujranwala Food Industries" | P1 | Done |
-| A2 | Site said 6+ years, assistant and proof list said 5+ | Conflicting facts reduce trust | Code says 6+. **The résumé PDF still says 5+**, and its first dated role is February 2021, which is under 6 years. Please confirm the start date | P1 | Done, then Owner |
+| A2 | Site said 6+ years, assistant, proof list and résumé said 5+ | Conflicting facts reduce trust | You confirmed 6 years. Everything says 6+, the résumé PDF included | P1 | Done |
 | A3 | `llms.txt` lists Carrefour and Al-Fatah as "retail and brand work", and still says 5+ | They were shop-floor roles. AI tools may repeat it | Corrected | P1 | Done |
-| A4 | The Synvora page labelled a concept project as "Client" | Misleading | Now shows "Concept project" | P2 | Done |
-| A5 | Aura Pantry, Solviva, Habibi, AR Cookware, Opal & Ember: client or concept is not stated | Buyers will ask | Tell me the status of each. One line per project is enough | P1 | Owner |
+| A4 | The Synvora page mixed "Client" and "Concept project" | Misleading | You confirmed it is real work. It says "Client" again | P2 | Done |
+| A5 | Client or concept was not stated for five brands | Buyers will ask | You confirmed: Aura Pantry, Solviva and Opal & Ember are concepts, the rest is real. The three are labelled on every page that presents them, and a test keeps it that way | P1 | Done |
 | A6 | "25+ identity systems" had no source | Unverified claim | It was stored in the code but not shown on any page. Removed. Send me the list of identities if you want the figure on the site | P2 | Done |
 | A7 | The packaging service page opens with a stock photo of another company's soap | A packaging designer showing someone else's pack | Now shows the Aura Pantry crate. Brand, social media, FMCG and home page photos also show your own work | P2 | Done |
 | A8 | One Aura Pantry canola oil close-up showed a different logo | A detail a packaging buyer notices | No longer shown | P2 | Done |
-| A9 | The Ghouliez Hut display looks different in photos 1, 4, 6 and 9 | Buyers cannot tell which design was made | Tell me which one is the real design. The others can then be hidden | P2 | Owner |
+| A9 | The Ghouliez Hut display had four different headers in photos 1, 4, 6 and 9 | Buyers cannot tell which design was made | Only the castle display (photo 1) is shown, because its lettering matches the candy box. The other three are hidden, not deleted | P2 | Done |
 
 ### Conversion
 
@@ -80,7 +80,7 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Later*
 | --- | --- | --- | --- | --- | --- |
 | V1 | **The contact form's email service is not configured.** No email key was found in the production settings, so the form falls back to a third-party form service and then to a "please email or WhatsApp" message | Enquiries may be delayed or lost | The branch now tries the backup service after any server failure, and the WhatsApp and email links open with the enquiry already written. Still needed: send one real test enquiry today. Then add `RESEND_API_KEY` and the contact address in Vercel | **P1** | Owner |
 | V2 | **White text on white cards** in the "What usually goes wrong" section of all 7 service pages | Visitors could not read the section | Fixed | **P1** | Done |
-| V3 | Budget options are only in USD and start at "Under $1,500" | Local clients may leave | Confirm real ranges and add PKR | P2 | Owner |
+| V3 | Budget options were only in USD and started at "Under $1,500" | Local clients may leave | Two scales now: PKR (under 50k to 400k+) and USD (under 500 to 5,000+). Based on published prices, see `INTERNATIONAL-SEO-STRATEGY.md` | P2 | Done |
 | V4 | No spam protection key is configured | Spam risk | Add Cloudflare Turnstile keys (free) | P3 | Owner |
 | V5 | Gmail address on a business site | Less trust for foreign buyers | Email on your own domain | P2 | Owner |
 | V6 | **A visitor whose device clock runs fast was treated as a spam robot.** They saw "Thank you", but nothing was sent | Lost enquiries that nobody notices | The form now measures how long it was open, without using the clock | **P1** | Done |

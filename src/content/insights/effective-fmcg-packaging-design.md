@@ -23,7 +23,7 @@ I designed packaging for more than 450 SKUs inside a confectionery manufacturer,
 
 Shoppers look for a colour, a shape or a logo they already know. Reading comes second. A strong pack owns one or two visual signals and repeats them without changing: the same colour block, the same logo position, the same shape.
 
-In the [Aura Pantry range](/work/aura-pantry), that signal is a red panel with a shield. It appears on a pasta bag, a flour bag, a glass jar, an oil bottle and a spray bottle. The formats have little in common. The panel makes them one family.
+In [Aura Pantry](/work/aura-pantry), a concept range I designed, that signal is a red panel with a shield. It appears on a pasta bag, a flour bag, a glass jar, an oil bottle and a spray bottle. The formats have little in common. The panel makes them one family.
 
 ## 2. Is the reading order correct?
 

@@ -27,7 +27,24 @@ export const SERVICE_OPTIONS = [
   'content-social-media',
   'not-sure',
 ];
-export const BUDGET_OPTIONS = ['', 'under-1500', '1500-5000', '5000-15000', '15000-plus', 'not-sure'];
+/** Budget values from the form, with the words used in the email. */
+const BUDGETS = {
+  'pkr-under-50k': 'Under PKR 50,000',
+  'pkr-50k-150k': 'PKR 50,000 to 150,000',
+  'pkr-150k-400k': 'PKR 150,000 to 400,000',
+  'pkr-400k-plus': 'PKR 400,000 or more',
+  'usd-under-500': 'Under USD 500',
+  'usd-500-1500': 'USD 500 to 1,500',
+  'usd-1500-5000': 'USD 1,500 to 5,000',
+  'usd-5000-plus': 'USD 5,000 or more',
+  'not-sure': 'Not sure yet',
+  // Earlier options, still accepted from pages that were open before the change.
+  'under-1500': 'Under USD 1,500',
+  '1500-5000': 'USD 1,500 to 5,000',
+  '5000-15000': 'USD 5,000 to 15,000',
+  '15000-plus': 'USD 15,000 or more',
+};
+export const BUDGET_OPTIONS = ['', ...Object.keys(BUDGETS)];
 export const TIMELINE_OPTIONS = ['', 'asap', '1-3-months', '3-6-months', 'flexible'];
 
 const RATE_WINDOW_MS = 15 * 60 * 1000;
@@ -108,7 +125,7 @@ function buildEmail(d, meta) {
     ['Company / brand', d.company],
     ['Website', d.website || '—'],
     ['Service', d.service],
-    ['Budget', d.budget || '—'],
+    ['Budget', BUDGETS[d.budget] || '—'],
     ['Timeline', d.timeline || '—'],
     ['Page', meta.page || '—'],
   ];

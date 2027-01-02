@@ -57,6 +57,14 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | `src/data/site.ts` | Unverified "25+" figure removed |
 | `src/pages/services/[slug].astro` | Brand and social media pages share their own project images |
 
+### Owner's answers (fourth round)
+| File | Change |
+| --- | --- |
+| `src/content/work/*.md`, `src/data/packaging.ts`, `WorkStack.astro`, `faq.ts`, `portfolio.ts`, `llms.txt` and 2 articles | Aura Pantry, Solviva and Opal & Ember are labelled as concept projects. Synvora is a client project |
+| `src/pages/contact.astro`, `api/_handlers/contact.js` | Budgets in PKR and USD, written out in words in the email, the backup email and the WhatsApp link |
+| `src/data/packaging.ts` | One Ghouliez Hut display design. Three photos hidden |
+| `public/assets/khizar-hayat-resume.pdf` | "5+" is now "6+". Nothing else on the two pages changed. The old file is in the git history |
+
 ### Technical
 | File | Change |
 | --- | --- |
@@ -78,7 +86,7 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | Check | Result |
 | --- | --- |
 | `npm run build` | Passes, 72 pages, with no photo downloads |
-| `npm test` | 116 of 116 pass (96 before) |
+| `npm test` | 118 of 118 pass (96 before) |
 | `npm run check` | 0 errors, 0 warnings |
 | Secret scan | Passes. It lists the public Supabase key, which is meant to be public |
 | Crawl of the build | 70 of 70 sitemap URLs return 200, no broken internal links |
@@ -98,7 +106,7 @@ New permanent tests in `tests/seo-sitewide.test.js` read every page: unique titl
 
 1. Read the 4 articles, the Gujranwala page and the Aura Pantry and Solviva case studies. They speak in your name.
 2. Open the Vercel preview of the branch. Check the home page, a service page and the contact form on your phone.
-3. Approve the merge to `main`.
+3. Approve the merge to `main`. Rounds 1 to 3 were approved and went live on 2 January 2027 (`26a3855`). Round 4 waits for approval.
 4. In Search Console: submit `sitemap.xml` again, press "Validate fix" on the ProfilePage issue, and request indexing for `/gujranwala`, `/faq`, `/services/packaging-design` and the 4 articles.
 5. In Bing Webmaster Tools: import the site from Search Console and submit the sitemap. ChatGPT Search also uses Bing data.
 6. Run the home page, `/about` and one article through Google's Rich Results Test.

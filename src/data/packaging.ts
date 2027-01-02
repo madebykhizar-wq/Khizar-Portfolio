@@ -30,6 +30,8 @@ export interface Brand {
    * it is Khizar's design experience, not a Made By Khizar client project.
    */
   credit: string;
+  /** Invented brand: shown as a concept wherever the pack is shown. */
+  concept?: boolean;
   /** Case study page, when there is one. */
   caseStudy?: string;
   products: Product[];
@@ -43,7 +45,7 @@ const p = (slug: string, name: string, format: string, lead: number, about: stri
 export const PACKAGING: Brand[] = [
   {
     id: 'aura-pantry', name: 'Aura Pantry', line: 'One red shield across five everyday formats.',
-    credit: 'Designed by Khizar Hayat.', caseStudy: '/work/aura-pantry',
+    credit: 'Concept project by Khizar Hayat, not a client brand.', concept: true, caseStudy: '/work/aura-pantry',
     products: [
       p('aura-spaghetti', 'Enriched Spaghetti', '500 g pack', 1,
         'A red header card carries the shield and product name while the clear film below lets the pasta sell itself. Brand first, product second, and the food always in view.'),
@@ -58,8 +60,8 @@ export const PACKAGING: Brand[] = [
     ],
   },
   {
-    id: 'solviva', name: 'Solviva Essentials', line: 'A sunny private label for Caribbean grocery shelves.',
-    credit: 'Designed by Khizar Hayat.', caseStudy: '/work/solviva-essentials',
+    id: 'solviva', name: 'Solviva Essentials', line: 'A sunny private label imagined for Caribbean grocery shelves.',
+    credit: 'Concept project by Khizar Hayat, not a client brand.', concept: true, caseStudy: '/work/solviva-essentials',
     products: [
       p('solviva-rice', 'Jaya Rice', '10 kg woven carrier bag', 1,
         'The yellow sun arch holds the wordmark, a green leaf names the rice, and a magenta-coral base carries the weight. Strong carrier handles and large type suit a 10 kg bag that stands on the floor of the shop.'),
@@ -127,7 +129,7 @@ export const PACKAGING: Brand[] = [
   },
   {
     id: 'opal-ember', name: 'Opal & Ember', line: 'Quiet, editorial skincare packaging.',
-    credit: 'Designed by Khizar Hayat.',
+    credit: 'Concept project by Khizar Hayat, not a client brand.', concept: true,
     products: [p('opal-ember-serum', 'Radiance Serum', 'Bottle and carton', 14,
         'Cream stock, fine gold rules and a small monogram. Bottle and carton share one centred layout with plenty of empty space, which is what makes it look like skincare and not a supplement.')],
   },
@@ -136,7 +138,10 @@ export const PACKAGING: Brand[] = [
 export const PRODUCTS = PACKAGING.flatMap((brand) => brand.products.map((product) => ({ brand, product })));
 export const productPath = (slug: string) => `/work/packaging/${slug}`;
 export const productImage = (slug: string, n: number, w: 720 | 1344) => `${DIR}/${slug}/${String(n).padStart(2, '0')}-${w}.webp`;
-/** Photos kept in the folder but not shown, because the label in them is not the final design. */
-const HIDDEN: Record<string, number[]> = { 'aura-canola-oil': [2] };
+/**
+ * Photos kept in the folder but not shown, because the design in them differs from the rest:
+ * another logo on the canola oil close-up, three other headers on the Ghouliez Hut display.
+ */
+const HIDDEN: Record<string, number[]> = { 'aura-canola-oil': [2], 'jojo-ghouliez-hut': [4, 6, 9] };
 export const productImages = (x: Product) =>
   [x.lead, ...Array.from({ length: x.count }, (_, i) => i + 1).filter((n) => n !== x.lead && !HIDDEN[x.slug]?.includes(n))];

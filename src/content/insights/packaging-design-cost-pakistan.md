@@ -16,7 +16,7 @@ further:
 
 Two designers can quote for the same pack and one price can be ten times the other. Both may be fair. They are usually quoting for different work, and the brief did not say which one you needed.
 
-We looked for a dependable public benchmark for packaging design fees in Pakistan and did not find one. Marketplace listings exist, but they mix a one-hour label with a full range. So this guide gives no Pakistani average. It gives you the things that move the price, the published international ranges, and a way to compare quotes properly.
+We looked for a dependable public benchmark for packaging design fees in Pakistan and did not find one. Some agencies and print shops publish their own figures, but they are far apart, and marketplace listings mix a one-hour label with a full range. So this guide gives no Pakistani average. It gives you the things that move the price, the published international ranges, and a way to compare quotes properly.
 
 ## What you are paying for
 

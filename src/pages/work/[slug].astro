@@ -230,7 +230,7 @@ const nx = () => n(sec++);
           )}
           {d.outcomes.length > 0 && <ul role="list" class="cs-list">{d.outcomes.map((x) => <li>{x}</li>)}</ul>}
           {d.results.length === 0 && d.outcomes.length === 0 && (
-            <p class="cs-pending">Results for this project are not published. We only show numbers a client has confirmed.</p>
+            <p class="cs-pending">{isConcept ? 'This is a concept project, so there are no sales results to report.' : 'Results for this project are not published. We only show numbers a client has confirmed.'}</p>
           )}
         </div>
         <div class="cs-fact">

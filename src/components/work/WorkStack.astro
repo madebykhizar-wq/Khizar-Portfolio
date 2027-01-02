@@ -61,7 +61,7 @@ const range = (slug: string, title: string, href: string, facts: string[]): Item
 const jojo = PACKAGING.find((b) => b.id === 'jojo')!;
 items.push(
   range('jojo', 'JOJO', '/work/packaging#jojo', ['Confectionery & snacks', `${jojo.products.length} packs`]),
-  range('opal-ember', 'Opal & Ember', productPath('opal-ember-serum'), ['Skincare']),
+  range('opal-ember', 'Opal & Ember', productPath('opal-ember-serum'), ['Skincare', 'Concept']),
   range('habibi', 'Habibi', '/work/packaging#habibi', ['Snacks', `${PACKAGING.find((b) => b.id === 'habibi')!.products.length} packs`]),
 );
 // Editorial order: packaging and identity take turns. Anything new goes last.

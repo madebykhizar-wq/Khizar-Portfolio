@@ -144,6 +144,21 @@ test('case studies with packs link to every pack, and their pictures exist', opt
 });
 
 test('packaging photos with a wrong label are not shown anywhere', opts, () => {
-  const problems = publicPages().filter(({ html }) => html.includes('aura-canola-oil/02-')).map((p) => p.file);
+  const hidden = ['aura-canola-oil/02-', 'jojo-ghouliez-hut/04-', 'jojo-ghouliez-hut/06-', 'jojo-ghouliez-hut/09-'];
+  const problems = publicPages().filter(({ html }) => hidden.some((x) => html.includes(x))).map((p) => p.file);
+  assert.deepEqual(problems, []);
+});
+
+test('invented brands are labelled as concepts, and only those', opts, () => {
+  const concept = /^(aura|solviva|opal)/;
+  const problems = [];
+  for (const { file, html } of publicPages()) {
+    const slug = file.replace(/\\/g, '/').match(/work\/(?:packaging\/)?([a-z0-9-]+)(?:\/index)?\.html$/)?.[1];
+    if (!slug || ['packaging', 'work', 'index'].includes(slug)) continue;
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const head = main.slice(0, main.indexOf('<img'));
+    const says = /concept project/i.test(head);
+    if (says !== concept.test(slug)) problems.push(`${slug}: ${says ? 'wrongly called a concept' : 'not labelled as a concept'}`);
+  }
   assert.deepEqual(problems, []);
 });

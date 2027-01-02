@@ -31,7 +31,7 @@ Please read them once as the author. They speak in your name.
 | Week | Piece | Search intent | What you add | Links to | Reuse |
 | --- | --- | --- | --- | --- | --- |
 | 5 (1–7 Feb) | **Article: Food packaging design in Pakistan, what to prepare before you call a designer** | food packaging design Pakistan | Your own intake checklist | Packaging service, brief tool | WhatsApp PDF checklist |
-| 6 (8–14 Feb) | **Case study: Solviva**, private label staples (the page is written) | private label packaging | One story from the project, client quote if there is one | `/work/packaging` | Behance |
+| 6 (8–14 Feb) | **Case study: Solviva**, private label staples (the page is written) | private label packaging | Say that it is a concept. Show one decision you changed and why | `/work/packaging` | Behance |
 | 7 (15–21 Feb) | **Article: Your product is good, why does the carton look cheap?** For Gujranwala cookware and appliance makers | cookware box design | Shop photos you take yourself | `/gujranwala`, manufacturing | Reel in Urdu, Google post |
 | 8 (22–28 Feb) | Refresh: add real numbers or quotes to one older article, set its updated date | – | – | – | Post |
 

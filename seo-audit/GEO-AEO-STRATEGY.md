@@ -20,7 +20,7 @@ How Made By Khizar becomes easy to understand, verify and quote in Google AI Ove
 | Languages | English, Urdu, Punjabi | `/about`, `/gujranwala`, schema |
 | Profiles | Behance, LinkedIn, Instagram, Threads, Facebook | Footer, schema `sameAs` |
 
-Fixed in this work: the assistant and `llms.txt` said 5+ years while the site said 6+. `llms.txt` also described Carrefour and Al-Fatah as brand work, which was not accurate. It now says they were shop-floor roles, marks the GFI work as employment, labels Synvora as a concept, and lists the new pages.
+Fixed in this work: the assistant and `llms.txt` said 5+ years while the site said 6+. `llms.txt` also described Carrefour and Al-Fatah as brand work, which was not accurate. It now says they were shop-floor roles, marks the GFI work as employment, labels the three concept brands (Aura Pantry, Solviva, Opal & Ember), and lists the new pages.
 
 ## Structured data now in place
 

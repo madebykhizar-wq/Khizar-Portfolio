@@ -9,12 +9,21 @@ const title = 'Contact: Start a Branding or Packaging Project | MBK';
 const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp. You will hear back from Khizar directly.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+// Two scales, because a fair budget in Pakistan and abroad are not the same number.
+// Values must also be in BUDGETS in api/_handlers/contact.js.
 const budgets = [
-  { v: 'under-1500', l: 'Under $1,500' },
-  { v: '1500-5000', l: '$1,500 – $5,000' },
-  { v: '5000-15000', l: '$5,000 – $15,000' },
-  { v: '15000-plus', l: '$15,000+' },
-  { v: 'not-sure', l: 'Not sure yet' },
+  { label: 'Pakistan (PKR)', list: [
+    { v: 'pkr-under-50k', l: 'Under Rs 50k' },
+    { v: 'pkr-50k-150k', l: 'Rs 50k–150k' },
+    { v: 'pkr-150k-400k', l: 'Rs 150k–400k' },
+    { v: 'pkr-400k-plus', l: 'Rs 400k+' },
+  ] },
+  { label: 'International (USD)', list: [
+    { v: 'usd-under-500', l: 'Under $500' },
+    { v: 'usd-500-1500', l: '$500–1,500' },
+    { v: 'usd-1500-5000', l: '$1,500–5,000' },
+    { v: 'usd-5000-plus', l: '$5,000+' },
+  ] },
 ];
 const timelines = [
   { v: 'asap', l: 'As soon as possible' },
@@ -101,10 +110,11 @@ const steps = [
               <p class="field__error" id="e-service" data-error-for="service"></p>
             </div>
             <div class="field">
-              <label for="f-budget">Budget, USD <span class="muted">(optional)</span></label>
+              <label for="f-budget">Budget <span class="muted">(optional)</span></label>
               <select class="select" id="f-budget" name="budget" aria-describedby="e-budget">
                 <option value="">Choose…</option>
-                {budgets.map((b) => <option value={b.v}>{b.l}</option>)}
+                {budgets.map((g) => <optgroup label={g.label}>{g.list.map((b) => <option value={b.v}>{b.l}</option>)}</optgroup>)}
+                <option value="not-sure">Not sure yet</option>
               </select>
               <p class="field__error" id="e-budget" data-error-for="budget"></p>
             </div>
@@ -199,6 +209,12 @@ const steps = [
     .ct__form > .field:nth-of-type(3), .ct__form > .field:nth-of-type(4), .ct__form > .field:nth-of-type(5) { grid-column: span 4; }
     .ct__form > .field:nth-of-type(7), .ct__form > .field:nth-of-type(8) { grid-column: span 3; }
     .ct__form > .field:nth-of-type(9) { grid-column: 1 / -1; }
+  }
+  /* Small laptops: three equal selects, so a budget can be read after it is chosen */
+  @media (min-width: 961px) and (max-width: 1279px) {
+    .ct__form > .field:nth-of-type(6), .ct__form > .field:nth-of-type(7), .ct__form > .field:nth-of-type(8) { grid-column: span 4; }
+    .ct__form .field > label { white-space: nowrap; }
+    .ct__form .select { padding-left: 0.75rem; padding-right: 1.75rem; background-position: right 0.6rem center; }
   }
   @media (max-width: 960px) {
     /* The WhatsApp number takes this place, so the form still fits one phone screen */
@@ -302,12 +318,18 @@ const steps = [
       status.dataset.kind = kind;
       status.innerHTML = html;
     };
+    // The words the visitor saw, not the option's code.
+    const budgetText = () => {
+      const o = form.querySelector<HTMLSelectElement>('#f-budget')?.selectedOptions[0];
+      const group = o?.parentElement instanceof HTMLOptGroupElement ? `, ${o.parentElement.label}` : '';
+      return o?.value ? `${o.text}${group}` : '';
+    };
     // If sending fails, the visitor does not type it again: both links open with the enquiry filled in.
     const fallback = (p: Record<string, unknown>) => {
       const v = (k: string) => String(p[k] || '').trim();
       const lines = [
         `Hello Khizar, I am ${v('name')} from ${v('company')}.`,
-        ...['service', 'budget', 'timeline', 'website', 'email', 'phone'].filter(v).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${k === 'service' ? v(k).replace(/-/g, ' ') : v(k)}`),
+        ...['service', 'budget', 'timeline', 'website', 'email', 'phone'].filter(v).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${k === 'service' ? v(k).replace(/-/g, ' ') : k === 'budget' ? budgetText() : v(k)}`),
         '',
         v('message').slice(0, 1200),
       ];
@@ -323,7 +345,7 @@ const steps = [
       if (String(p.fax || '').trim() || Number(p.elapsed_ms || 0) < 3000) return 'spam';
       const fd = new FormData();
       for (const k of ['name', 'email', 'phone', 'company', 'website', 'service', 'budget', 'timeline', 'message', 'page']) {
-        if (p[k]) fd.append(k, String(p[k]));
+        if (p[k]) fd.append(k, k === 'budget' ? budgetText() : String(p[k]));
       }
       fd.append('_subject', `New project enquiry from ${String(p.name || 'website visitor')}`);
       fd.append('_replyto', String(p.email || ''));

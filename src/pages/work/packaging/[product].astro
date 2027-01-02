@@ -48,7 +48,7 @@ const work = {
     <header class="container pp__head">
       <Breadcrumbs items={crumbs} />
       <h1 class="h1">{product.name}</h1>
-      <p class="lead"><a class="link" href={`/work/packaging#${brand.id}`}>{brand.name}</a> · {product.format}</p>
+      <p class="lead"><a class="link" href={`/work/packaging#${brand.id}`}>{brand.name}</a> · {product.format}{brand.concept && ' · Concept project'}</p>
     </header>
     <div class="pp__shots">
       {shots.map((n, i) => (

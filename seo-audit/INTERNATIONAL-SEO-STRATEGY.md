@@ -31,10 +31,21 @@ Still missing, in order of value:
 
 ## Currency and prices
 
-The contact form shows USD budget ranges only ("Under $1,500" to "$15,000+"). Notes in the earlier project documents mark them as starting values that were never confirmed.
+The contact form now offers two scales. They only sort enquiries. They are not your prices.
 
-- Please confirm or replace the ranges.
-- For Pakistani visitors, add PKR ranges. The lowest USD option may be too high for a good local client and stop the enquiry.
+| Pakistan (PKR) | International (USD) | Typical job in that range |
+| --- | --- | --- |
+| Under 50k | Under 500 | One label, one logo, small edits |
+| 50k to 150k | 500 to 1,500 | One finished pack, a starter identity, a small website |
+| 150k to 400k | 1,500 to 5,000 | Identity with packaging, a small range, a full website |
+| 400k+ | 5,000+ | A full range or a brand from start to finish |
+
+What the ranges rest on (searched on 2 January 2027; figures come from sellers' own pages, so treat them as rough):
+
+- Freelance packaging designers abroad: about $500 to $4,000 per SKU ([ManyPixels](https://www.manypixels.co/blog/print-design/packaging-design-cost)).
+- Identity packages by Pakistani freelancers on Contra start at about $400 to $600.
+- Pakistani agencies: packaging about PKR 30,000 to 150,000 per project, business websites about PKR 50,000 to 180,000, social media about PKR 15,000 to 100,000 a month. Read in search summaries only, the pages could not be opened from here.
+
 - Do not publish a price list yet. Publish one "starts from" figure per service when you have decided your minimum.
 
 ## Who to target, in order
