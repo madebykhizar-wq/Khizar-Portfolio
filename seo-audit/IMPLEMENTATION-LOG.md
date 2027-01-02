@@ -53,12 +53,13 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | Secret scan | Passes. It lists the public Supabase key, which is meant to be public |
 | Crawl of the build | 70 of 70 sitemap URLs return 200, no broken internal links |
 | Structured data | No type errors against the schema.org type library. Google's own test could not be used here |
-| Layout | 43 page types at 390 px and 1440 px: no sideways scrolling, no script errors |
+| Layout | 43 pages at 390 px and 1440 px: no sideways scrolling, no script errors |
 | API, admin, database files | No change |
+| Vercel preview | Branch builds on Vercel. `/faqs` and `/projects/aura-pantry.html` lead to the right pages there |
 
 New permanent tests in `tests/seo-sitewide.test.js` read every page: unique titles and lengths, valid schema references, FAQ text equal to the visible text, share images, alt text, and a sitemap equal to the indexable pages. They also fail if someone adds ratings, reviews or a street address to the schema without thinking.
 
-**Not tested:** the redirects on Vercel itself (rules are tested, the server is not), the real contact form, and real phones.
+**Not tested:** the other 15 new redirects on Vercel itself (the rules are covered by tests), the real contact form, and real phones.
 
 ## Waiting for approval
 
