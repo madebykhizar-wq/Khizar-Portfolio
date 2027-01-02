@@ -1,0 +1,42 @@
+---
+/**
+ * Article rows. With `for`, it lists the articles that name that page in
+ * their `further` links, so the links always run both ways and there is no
+ * second list to maintain. Without it, it lists the latest articles.
+ */
+import { getCollection } from 'astro:content';
+interface Props { for?: string; limit?: number; label?: string; note?: string; heading?: string; }
+const { for: target, limit = 4, label = 'Related reading', note = 'Insights', heading } = Astro.props;
+const posts = (await getCollection('insights'))
+  .filter((p) => !target || p.data.further.some((f) => f.href === target))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.data.title.localeCompare(b.data.title))
+  .slice(0, limit);
+const id = `read-${(target ?? 'all').replace(/\W+/g, '-')}`;
+---
+{posts.length > 0 && (
+  <section class="section section--flush-top rr" aria-labelledby={id}>
+    <div class="container">
+      <div class="rowhead label"><h2 id={id} class="label">{label}</h2><a class="link" href="/insights">{note} <span class="arr" aria-hidden="true">→</span></a></div>
+      {heading && <p class="h2 rr__h" set:html={heading} />}
+      <ul role="list" class="rr__list">
+        {posts.map((p) => (
+          <li>
+            <a href={`/insights/${p.id}`}>
+              <span class="rr__t">{p.data.title}</span>
+              <span class="rr__d muted">{p.data.description}</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .rr__h { margin-bottom: var(--s-6); max-width: 18ch; }
+  .rr__list li { border-bottom: 1px solid var(--rule); }
+  .rr__list a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: var(--s-2) var(--col-gap); align-items: baseline; padding-block: var(--s-5); }
+  .rr__t { font-size: var(--fs-lead); font-weight: 550; letter-spacing: -0.02em; line-height: 1.25; }
+  .rr__list a:hover .rr__t { color: var(--blue); }
+  @media (max-width: 860px) { .rr__list a { grid-template-columns: 1fr auto; } .rr__d { grid-column: 1; grid-row: 2; } }
+</style>

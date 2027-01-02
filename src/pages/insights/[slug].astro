@@ -4,8 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import { DIVISIONS, SERVICES } from '../../data/services';
-import { SITE } from '../../data/site';
-import { breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+import { abs, breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+import Photo from '../../components/ui/Photo.astro';
+import portrait from '../../assets/khizar-portrait.jpg';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights', ({ data }) => !data.draft);
@@ -15,37 +16,44 @@ const { post } = Astro.props as { post: CollectionEntry<'insights'> };
 const { Content } = await render(post);
 const d = post.data;
 const path = `/insights/${post.id}`;
-const title = `${d.title} | Made By Khizar`;
+const title = d.title.length <= 44 ? `${d.title} | Made By Khizar` : d.title;
+const share = `/og/insights/${post.id}.jpg`;
+const small = d.image.replace('-1344.', '-720.');
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name: d.title, path }];
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const division = DIVISIONS.find((x) => x.key === d.division)!;
 const services = division.services.map((s) => SERVICES.find((x) => x.slug === s)!);
 const article = {
   '@type': 'Article',
-  '@id': `${SITE.url}${path}#article`,
+  '@id': `${abs(path)}#article`,
   headline: d.title,
   description: d.description,
   datePublished: d.published.toISOString(),
   dateModified: (d.updated ?? d.published).toISOString(),
   author: { '@id': PERSON_ID },
   publisher: { '@id': ORG_ID },
-  mainEntityOfPage: `${SITE.url}${path}`,
+  mainEntityOfPage: { '@id': `${abs(path)}#webpage` },
+  image: [abs(share), abs(d.image)],
+  ...(d.summary ? { abstract: d.summary } : {}),
   articleSection: d.topic,
   inLanguage: 'en',
 };
 ---
 
-<BaseLayout title={title} description={d.description} type="article" published={d.published} schema={[webPage(path, d.title, d.description), article, breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={d.description} type="article" published={d.published} updated={d.updated} image={share} imageAlt={d.imageAlt} schema={[webPage(path, d.title, d.description, 'WebPage', { mainEntity: article['@id'] }), article, breadcrumbs(crumbs)]}>
   <article class="art">
     <header class="container art__head">
       <Breadcrumbs items={crumbs} />
       <p class="label art__eyebrow"><span class="idx">{d.topic}</span> {d.readingTime}</p>
       <h1 class="h1 art__title">{d.title}</h1>
       <div class="art__sub">
-        <p class="label label--muted art__meta">By Khizar Hayat<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time></p>
+        <p class="label label--muted art__meta">By <a href="/about" rel="author">Khizar Hayat</a><br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time>{d.updated && <><br />Updated <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time></>}</p>
         <p class="lead art__lead" data-intro="lift" style="--i:3">{d.description}</p>
       </div>
     </header>
+    <div class="container">
+      <img class="art__img" src={d.image} srcset={`${small} 720w, ${d.image} 1344w`} sizes="(max-width: 1400px) 100vw, 1344px" width="1344" height="756" alt={d.imageAlt} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
     <div class="container art__body">
       <aside class="art__aside">
         <p class="label label--muted">Related services</p>
@@ -54,7 +62,25 @@ const article = {
         </ul>
         <a class="btn btn--sm" href="/contact" data-cta="article_discuss">Discuss a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
       </aside>
-      <div class="prose art__prose"><Content /></div>
+      <div class="art__main">
+        {d.summary && (
+          <div class="art__sum">
+            <p class="label">In short</p>
+            <p>{d.summary}</p>
+          </div>
+        )}
+        <div class:list={['prose', 'art__prose', d.summary && 'art__prose--plain']}><Content /></div>
+        {d.further.length > 0 && (
+          <nav class="art__further" aria-labelledby="further-h">
+            <h2 class="label label--muted" id="further-h">Related on this site</h2>
+            <ul role="list">{d.further.map((f) => <li><a href={f.href}>{f.label} <span class="arr" aria-hidden="true">→</span></a></li>)}</ul>
+          </nav>
+        )}
+        <aside class="art__by" aria-label="About the author">
+          <div class="art__face"><Photo media={{ local: portrait, src: portrait.src }} alt="Khizar Hayat" widths={[120, 240]} sizes="72px" /></div>
+          <p><strong>Khizar Hayat</strong> is a brand identity and packaging designer in Gujranwala, Pakistan, and the founder of Made By Khizar. He has designed packaging for 450+ product SKUs as an in-house designer at a confectionery manufacturer. <a href="/about">More about Khizar</a></p>
+        </aside>
+      </div>
     </div>
   </article>
   <CtaBand />
@@ -70,10 +96,29 @@ const article = {
   .art__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); padding-block: var(--section); }
   .art__aside { grid-column: 1 / span 3; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; font-size: var(--fs-small); }
   .art__aside .btn { justify-self: start; margin-top: var(--s-3); }
-  .art__prose { grid-column: 4 / span 7; font-size: var(--fs-body); }
-  .art__prose :global(p:first-child) { font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.01em; }
+  .art__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 78svh; object-fit: cover; border-radius: var(--radius-lg); background: var(--grey-light); margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
+  .art__meta a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .art__main { grid-column: 4 / span 7; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .art__sum { max-width: 68ch; padding: var(--s-5); border-radius: var(--radius-md); background: var(--sky-tint); border: 1px solid var(--rule); display: grid; gap: var(--s-2); }
+  .art__sum p:last-child { font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.01em; }
+  .art__further { max-width: 68ch; }
+  .art__further ul { margin-top: var(--s-3); border-top: 1px solid var(--rule-strong); }
+  .art__further li { border-bottom: 1px solid var(--rule); }
+  .art__further a { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); min-height: 3.25rem; font-weight: 550; }
+  .art__further a:hover { color: var(--blue); }
+  .art__by { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--s-4); align-items: start; max-width: 68ch; }
+  .art__by a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .art__face { width: 4.5rem; height: 4.5rem; border-radius: 50%; overflow: hidden; background: var(--sky-tint); }
+  .art__face :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .art__prose { font-size: var(--fs-body); }
+  .art__prose :global(table) { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--fs-small); }
+  .art__prose :global(th), .art__prose :global(td) { padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; min-width: 8.5rem; }
+  .art__prose :global(thead th) { border-bottom-color: var(--rule-strong); font-weight: 650; }
+  .art__prose :global(ol li::marker) { font-weight: 650; }
+  .art__prose:not(.art__prose--plain) :global(> p:first-child) { font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.01em; }
+  @media (max-width: 760px) { .art__prose :global(th), .art__prose :global(td) { min-width: 0; padding-right: 0.6rem; font-size: 0.875rem; overflow-wrap: break-word; } .art__prose :global(table) { display: table; } }
   @media (max-width: 960px) {
-    .art__meta, .art__lead, .art__prose, .art__aside { grid-column: 1 / -1; position: static; }
+    .art__meta, .art__lead, .art__main, .art__aside { grid-column: 1 / -1; position: static; }
     .art__aside { order: 2; border-top: 1px solid var(--rule-strong); padding-top: var(--s-4); }
   }
 </style>

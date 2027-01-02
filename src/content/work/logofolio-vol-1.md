@@ -1,5 +1,6 @@
 ---
 title: Logofolio Vol. 1
+seoTitle: "Logofolio Vol. 1: Logo & Symbol Design | Made By Khizar"
 order: 5
 summary: A curated collection of logo marks, symbols and logotypes for independent businesses and consumer brands.
 sector: Selected marks

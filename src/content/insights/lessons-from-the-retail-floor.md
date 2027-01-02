@@ -5,6 +5,12 @@ published: 2026-09-30
 topic: Brand strategy
 division: growth
 readingTime: 5 min read
+image: /assets/packaging/aura-cleaner/06-1344.webp
+imageAlt: Aura Pantry cleaner bottles on a supermarket shelf
+further:
+  - { label: Packaging design service, href: /services/packaging-design }
+  - { label: What makes FMCG packaging effective, href: /insights/effective-fmcg-packaging-design }
+  - { label: FMCG and food brands, href: /industries/fmcg-food }
 ---
 
 Before most of my packaging work, I spent time on the shop floor, as a sales associate in FMCG retail and later as a merchandiser responsible for keeping more than a hundred SKUs stocked and visible in a hypermarket. It was not design work. It turned out to be some of the most useful design training I have had.

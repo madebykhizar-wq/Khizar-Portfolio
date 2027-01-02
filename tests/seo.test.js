@@ -34,7 +34,7 @@ test('sitemap.xml is valid and lists the canonical pages and case studies', dist
   const content = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.ok(content.startsWith('<?xml'), 'Must start with XML declaration');
   assert.ok(content.includes('<urlset'), 'Must contain urlset root tag');
-  for (const p of ['/', '/services', '/services/packaging-design', '/industries', '/work', '/work/synvora', '/work/bioxy', '/about', '/insights', '/contact', '/tools/packaging-brief']) {
+  for (const p of ['/', '/services', '/services/packaging-design', '/industries', '/work', '/work/synvora', '/work/bioxy', '/about', '/insights', '/contact', '/tools/packaging-brief', '/gujranwala', '/faq', '/insights/packaging-design-cost-pakistan']) {
     assert.ok(content.includes(`<loc>${ORIGIN}${p}</loc>`), `Sitemap must contain ${p}`);
   }
   assert.ok(!content.includes('.html'), 'Sitemap must not list legacy .html URLs');
@@ -46,6 +46,7 @@ test('sitemap.xml is valid and lists the canonical pages and case studies', dist
 const pagesToTest = [
   '/', '/services', '/services/brand-identity', '/services/packaging-design', '/industries', '/industries/manufacturing',
   '/work', '/portfolio', '/work/synvora', '/work/bioxy', '/about', '/insights', '/insights/packaging-systems-not-single-packs',
+  '/gujranwala', '/faq', '/insights/packaging-design-cost-pakistan', '/work/aura-pantry', '/work/packaging', '/work/packaging/jojo-pingos',
   '/contact', '/tools/packaging-brief', '/privacy', '/terms', '/refund-policy',
 ];
 const fileFor = (p) => path.join(distDir, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`);

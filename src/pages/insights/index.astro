@@ -3,16 +3,17 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { breadcrumbs, webPage } from '../../lib/schema';
+import { breadcrumbs, itemList, webPage } from '../../lib/schema';
 
-const title = 'Insights — Brand, Packaging, Websites & Growth | Made By Khizar';
+const title = 'Insights on Brand, Packaging & Websites | Made By Khizar';
 const description = 'Practical, experience-based articles on brand strategy, FMCG packaging, B2B and manufacturer websites, SEO, video and content from Made By Khizar.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }];
 const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const list = itemList('/insights', 'Articles', posts.map((p) => ({ name: p.data.title, path: `/insights/${p.id}` })));
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<BaseLayout title={title} description={description} schema={[webPage('/insights', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} schema={[webPage('/insights', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <PageHero eyebrow="Insights" index="N" title="Notes from <em>the studio floor.</em>" intro="Written from real projects and roles: packaging lines, agency briefs, retail shelves and websites. No filler, no keyword stuffing." crumbs={crumbs} />
   <section class="section section--flush-top" aria-labelledby="ins-title">
     <div class="container">

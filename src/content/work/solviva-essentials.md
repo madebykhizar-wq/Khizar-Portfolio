@@ -1,5 +1,6 @@
 ---
 title: Solviva Essentials
+seoTitle: "Solviva: Private Label Packaging Design Case Study | MBK"
 order: 2
 featured: true
 summary: "A private-label identity and cross-format packaging system for retail staples: one sunny brand canopy, instantly different SKUs."

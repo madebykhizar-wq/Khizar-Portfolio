@@ -1,5 +1,6 @@
 ---
 title: Aura Pantry
+seoTitle: "Aura Pantry: FMCG Brand & Packaging Design Case Study | MBK"
 order: 1
 featured: true
 summary: "A bold red identity and a five-SKU packaging system that gives everyday pantry staples a premium, consistent shelf presence."

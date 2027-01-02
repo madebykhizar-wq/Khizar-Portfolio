@@ -138,6 +138,91 @@
       "source": "/contact.html",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/projects/aura-pantry.html",
+      "destination": "/work/aura-pantry",
+      "permanent": true
+    },
+    {
+      "source": "/projects/aura-pantry",
+      "destination": "/work/aura-pantry",
+      "permanent": true
+    },
+    {
+      "source": "/projects/solviva-essentials.html",
+      "destination": "/work/solviva-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/projects/solviva-essentials",
+      "destination": "/work/solviva-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/projects/index.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/40-social-media-posts",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/personal-portfolio",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio.html",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/insights.html",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/industries.html",
+      "destination": "/industries",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
     }
   ],
   "headers": [
@@ -169,11 +254,20 @@
       ]
     },
     {
-      "source": "/assets/(packaging|reel|clients)/(.*)",
+      "source": "/assets/(packaging|reel|clients|hero|tools|skus|showcase|projects)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/og/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     },

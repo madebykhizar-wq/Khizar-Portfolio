@@ -6,17 +6,18 @@ import WorkNav from '../../components/work/WorkNav.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import PortfolioBand from '../../components/work/PortfolioBand.astro';
 import { getProjects } from '../../lib/projects';
-import { breadcrumbs, webPage } from '../../lib/schema';
+import { breadcrumbs, itemList, webPage } from '../../lib/schema';
 
-const title = 'Work — Brand Identity, Packaging & Campaign Case Studies | Made By Khizar';
-const description = 'Selected case studies and archive: brand identities, brand guidelines, logo design and campaign creative by Khizar Hayat and Made By Khizar.';
+const title = 'Brand & Packaging Design Case Studies | Made By Khizar';
+const description = 'Case studies in brand identity, FMCG packaging, logo design and campaigns by Khizar Hayat: Aura Pantry, Solviva, BIOXY, Synvora, JOJO and more.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }];
 
 // Case studies first, then the archive, each in editorial order.
 const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
+const list = itemList('/work', 'Case studies', all.filter((p) => p.entry.data.caseStudy).map((p) => ({ name: p.title, path: `/work/${p.slug}` })));
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/work', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image="/og/work/aura-pantry.jpg" imageAlt="Aura Pantry brand identity and packaging by Khizar Hayat" schema={[webPage('/work', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <div class="work-page">
     <PageHero eyebrow="Selected work" index="W" title="Work that had to hold up <em>off the screen.</em>" crumbs={crumbs}>
       <WorkNav />

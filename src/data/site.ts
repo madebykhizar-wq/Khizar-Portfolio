@@ -28,6 +28,7 @@ export const SITE = {
   logo: '/assets/logo.svg',
   ogImage: '/og/mbk-default.png',
   gaId: 'G-Z4F0DLWNJM',
+  languages: ['English', 'Urdu', 'Punjabi'],
   markets: ['Pakistan', 'UAE', 'Saudi Arabia', 'United Kingdom', 'United States', 'Europe'],
   social: {
     behance: 'https://www.behance.net/gdkhizarhayat',
@@ -59,10 +60,10 @@ export const PROOF = [
     source: 'Résumé — Gujranwala Food Industries, 2023–2026',
   },
   {
-    value: '5+',
+    value: '6+',
     short: 'Years in design',
     label: 'Years across brand identity, packaging and marketing design',
-    source: 'Résumé summary',
+    source: 'Owner statement, 2026; the résumé PDF still says 5+ and needs a refresh',
   },
   {
     value: '3',

@@ -5,7 +5,7 @@ import { SERVICES } from '../data/services';
 import { SITE } from '../data/site';
 import { breadcrumbs, webPage } from '../lib/schema';
 
-const title = 'Contact — Start a Project with Made By Khizar';
+const title = 'Contact: Start a Branding or Packaging Project | MBK';
 const description = 'Tell us about your brand, packaging, website or content project. Short enquiry form, email or WhatsApp. You will hear back from Khizar directly.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
@@ -46,7 +46,7 @@ const steps = [
       <div class="ct__grid">
         <div class="ct__intro">
           <h1 class="h1 ct__title">Tell us what <em>you’re building.</em></h1>
-          <p class="lead ct__lead" data-intro="lift" style="--i:3">Share a few details and you will hear back from Khizar directly, not a sales team.</p>
+          <p class="lead ct__lead" data-intro="lift" style="--i:3">Share a few details and you will hear back from Khizar directly, not a sales team. The studio is in <a class="ct__in" href="/gujranwala">Gujranwala, Pakistan</a>. Common questions are answered in the <a class="ct__in" href="/faq">FAQ</a>.</p>
           <div class="ct__alt">
             <a class="ct__alt-link link" href={SITE.whatsappMessage} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a>
             <a class="ct__alt-link link" href={`tel:${SITE.phone}`}>Call {SITE.phoneDisplay}</a>
@@ -148,6 +148,8 @@ const steps = [
 </BaseLayout>
 
 <style>
+  .ct__in { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .ct__in:hover { color: var(--blue); }
   /* The whole form fits one screen, on a laptop and on a phone */
   .ct { padding-top: calc(var(--header-h) + clamp(0.75rem, 2.6svh, 2.5rem)); padding-bottom: var(--section); }
   .ct__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: calc(100svh - var(--header-h) - 2 * clamp(0.75rem, 2.6svh, 2.5rem)); }

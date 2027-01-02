@@ -87,6 +87,7 @@ main:focus { outline: none; }
 .section { padding-block: var(--section); position: relative; }
 .section--tight { padding-block: calc(var(--section) * 0.5); }
 .section--flush-top { padding-top: 0; }
+.section--flush-bottom { padding-bottom: 0; }
 .section--dark, .on-dark {
   --bg: var(--forest);
   --fg: var(--white);
@@ -182,7 +183,7 @@ h1, h2, h3, .mega, .h1, .h2, .h3, .display { font-family: var(--font-display); f
   padding: 0.1rem 0.45rem;
   border-radius: var(--radius-pill);
   background: var(--blue-soft);
-  color: var(--blue);
+  color: #0f7040;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -515,6 +516,8 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
 .cols3__nm { font-family: var(--font-mono); font-weight: 600; color: var(--grey-muted); font-size: 0.8125rem; letter-spacing: 0.06em; }
 .cols3__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-2); }
 .section--dark .cols3__nm { color: #94b8a6; }
+/* The card is white by default; on a dark section the text is white too. */
+.section--dark .cols3 li { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); box-shadow: none; }
 
 /* Approach steps: numbered dots on a dashed rail running to the next step */
 .steps li { position: relative; }

@@ -17,7 +17,7 @@ const WA = 'https://wa.me/923420255825';
 /** Facts for the live-AI prompt. */
 export const FACTS = `
 STUDIO: Made By Khizar (MBK), a founder-led creative studio in Gujranwala, Punjab, Pakistan. Khizar Hayat, founder and creative director, leads every project himself. Works with clients in Pakistan, UAE, Saudi Arabia, UK, US and Europe, remotely.
-EXPERIENCE: 450+ product SKUs designed as in-house designer at a food manufacturer in Gujranwala; 5+ years in design.
+EXPERIENCE: 450+ product SKUs designed as in-house designer at a food manufacturer in Gujranwala; 6+ years in design.
 SERVICES: packaging design and FMCG ranges; brand strategy, logo and identity; websites; e-commerce stores; SEO; product, factory and corporate video, photography and reels; content and social media management.
 WAYS TO WORK: Project (fixed quote for an agreed scope, typically 3-12 weeks). Monthly partnership (fixed monthly retainer, minimum 3 months). Full transformation (brand, website and growth, typically 3-6 months, phased proposal).
 TIMING: a focused brand identity typically runs 3-6 weeks. Exact schedule is in the proposal.

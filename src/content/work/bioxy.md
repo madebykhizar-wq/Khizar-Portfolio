@@ -1,5 +1,6 @@
 ---
 title: BIOXY
+seoTitle: "BIOXY: Wellness Brand Identity Case Study | Made By Khizar"
 order: 3
 summary: "A health and wellness identity built around vitality and connection: one mark, carried from app icon to foil-stamped stationery and product labels."
 sector: Health & wellness

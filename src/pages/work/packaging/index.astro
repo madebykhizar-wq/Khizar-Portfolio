@@ -3,14 +3,16 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/ui/PageHero.astro';
 import WorkNav from '../../../components/work/WorkNav.astro';
 import CtaBand from '../../../components/ui/CtaBand.astro';
+import RelatedReading from '../../../components/ui/RelatedReading.astro';
 import { PACKAGING, PRODUCTS, productImage, productPath } from '../../../data/packaging';
-import { breadcrumbs, webPage } from '../../../lib/schema';
+import { breadcrumbs, itemList, webPage } from '../../../lib/schema';
 
-const title = 'Packaging Design Portfolio: Food, Snacks & Retail | Made By Khizar';
+const title = 'FMCG Packaging Design Portfolio | Made By Khizar';
 const description = `${PRODUCTS.length} packs designed by Khizar Hayat for ${PACKAGING.length} brands: pouches, bags, jars, bottles, tins, cartons and retail display boxes.`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: 'Packaging', path: '/work/packaging' }];
+const list = itemList('/work/packaging', 'Packaging design portfolio', PRODUCTS.map(({ brand, product }) => ({ name: `${brand.name} ${product.name}`, path: productPath(product.slug) })));
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/work/packaging', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image="/og/work/aura-pantry.jpg" imageAlt="Aura Pantry packaging range designed by Khizar Hayat" schema={[webPage('/work/packaging', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <div class="work-page">
     <PageHero eyebrow={`Packaging — ${PRODUCTS.length} packs`} index="P" title="Packs that earn <em>their shelf space.</em>" crumbs={crumbs}>
       <WorkNav current="/work/packaging" />
@@ -25,13 +27,13 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { 
       <section class="pk__brand" id={b.id} aria-labelledby={`${b.id}-t`}>
         <header class="pk__head">
           <h2 class="h2" id={`${b.id}-t`}>{b.name}</h2>
-          <p>{b.line}{b.caseStudy && <> <a class="link" href={b.caseStudy}>Read the case study</a></>}</p>
+          <p>{b.line} {b.credit}{b.caseStudy && <> <a class="link" href={b.caseStudy}>Read the case study</a></>}</p>
         </header>
         <ul role="list" class="pk__grid">
           {b.products.map((x, i) => (
             <li class="pk__card">
               <a href={productPath(x.slug)}>
-                <img src={productImage(x.slug, x.lead, 720)} srcset={`${productImage(x.slug, x.lead, 720)} 720w, ${productImage(x.slug, x.lead, 1344)} 1344w`} sizes="(max-width: 760px) 62vw, 32vw" width="720" height="405" alt="" loading={bi === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <img src={productImage(x.slug, x.lead, 720)} srcset={`${productImage(x.slug, x.lead, 720)} 720w, ${productImage(x.slug, x.lead, 1344)} 1344w`} sizes="(max-width: 760px) 62vw, 32vw" width="720" height="405" alt={`${b.name} ${x.name} packaging, ${x.format}`} loading={bi === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
                 <span class="pk__name">{x.name}</span>
                 <span class="pk__fmt">{x.format}</span>
               </a>
@@ -42,6 +44,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { 
     ))}
   </div>
 
+  <RelatedReading for="/work/packaging" />
   <CtaBand />
 </BaseLayout>
 

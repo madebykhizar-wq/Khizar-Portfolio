@@ -80,6 +80,8 @@ const panels = await Promise.all(items.filter((x) => x.img || x.cover).slice(0, 
     side: !wide, // square art: picture on the right, name beside it
   };
 }));
+/** Says what the picture shows, e.g. "Aura Pantry: brand identity and packaging design". */
+const altFor = (x: Item) => (x.tags.length ? `${x.title}: ${x.tags.join(' and ').toLowerCase()}` : x.title);
 const corners = [['Instagram', SITE.social.instagram], ['Behance', SITE.social.behance], ['Facebook', SITE.social.facebook], ['LinkedIn', SITE.social.linkedin]];
 const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
 ---
@@ -102,10 +104,10 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
                 <picture>
                   {x.wide && <source media="(min-width: 1024px)" type="image/webp" srcset={x.wide.srcSet.attribute} sizes="84vw" width="2048" height="1152" />}
                   {x.tall && <source media="(max-width: 760px)" type="image/webp" srcset={x.tall.srcSet.attribute} sizes="100vw" width="1200" height="1500" />}
-                  <img src={x.square.src} srcset={x.square.srcSet.attribute} sizes="(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 70vh" alt="" width="1200" height="1200" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'low' : undefined} decoding="async" />
+                  <img src={x.square.src} srcset={x.square.srcSet.attribute} sizes="(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 70vh" alt={altFor(x)} width="1200" height="1200" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'low' : undefined} decoding="async" />
                 </picture>
               )
-              : <img class="wk__whole" src={x.cover!.local?.src ?? x.cover!.src} alt="" width={x.cover!.w} height={x.cover!.h} loading="lazy" decoding="async" />}
+              : <img class="wk__whole" src={x.cover!.local?.src ?? x.cover!.src} alt={altFor(x)} width={x.cover!.w} height={x.cover!.h} loading="lazy" decoding="async" />}
           </div>
           <div class="wk__cap" data-g-cap>
             <ul role="list" class="wk__tags">{x.tags.map((t) => <li>{t}</li>)}</ul>

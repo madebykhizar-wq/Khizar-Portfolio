@@ -1,0 +1,146 @@
+---
+/**
+ * The one local landing page. It stays useful only while it is specific:
+ * real local work with the role stated, local industries, one way to start.
+ * Do not copy it for other cities.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Faq from '../components/ui/Faq.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import RelatedReading from '../components/ui/RelatedReading.astro';
+import { LOCAL_FAQS } from '../data/faq';
+import { SITE } from '../data/site';
+import { breadcrumbs, faqPage, webPage, ORG_ID } from '../lib/schema';
+
+const title = 'Branding & Packaging Design in Gujranwala | Made By Khizar';
+const description = 'Founder-led branding studio in Gujranwala: logo and brand identity, packaging design, websites, SEO and social media for local manufacturers, food brands and shops.';
+const path = '/gujranwala';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Gujranwala', path }];
+const wa = `https://wa.me/${SITE.phone.replace('+', '')}?text=${encodeURIComponent('Hi Khizar, I have a business in Gujranwala and would like to discuss a project.')}`;
+
+const services = [
+  { name: 'Packaging design', body: 'Cartons, pouches, labels and wrappers for food, cookware and home products, on your printer’s die-lines.', href: '/services/packaging-design' },
+  { name: 'Logo and brand identity', body: 'A logo, colours, type and rules that work on the factory gate, the carton and the export catalogue.', href: '/services/brand-identity' },
+  { name: 'Website design', body: 'A fast company website that shows buyers what you make and how to order, instead of a heavy PDF catalogue.', href: '/services/website-design-development' },
+  { name: 'SEO', body: 'Google Business Profile, local search and product pages, so buyers find you before they find a directory.', href: '/services/seo' },
+  { name: 'Social media and content', body: 'A monthly plan with posts, reels and campaign creative that look like one company.', href: '/services/content-social-media' },
+  { name: 'Video and product photography', body: 'Factory films, product shots and short reels for dealers, buyers and social media.', href: '/services/video-production' },
+];
+const sectors = [
+  { t: 'Cookware and utensils', b: 'Many makers, similar products, similar cartons. A clear range system and honest product images help a dealer remember yours.', href: '/work/packaging/ar-gold-pressure-cooker', l: 'See a cookware carton' },
+  { t: 'Food and confectionery', b: 'Low prices and crowded racks. The pack has to be recognised by a child, a shopkeeper and a distributor.', href: '/industries/fmcg-food', l: 'FMCG and food brands' },
+  { t: 'Fans, fittings and appliances', b: 'Buyers compare specifications. The brand, the box and the website should give the same facts in the same order.', href: '/industries/manufacturing', l: 'Manufacturers and exporters' },
+  { t: 'Showrooms and retail', b: 'Local offers change every week. A simple template system keeps them on brand without a new design each time.', href: '/industries/ecommerce-retail', l: 'Retail and consumer brands' },
+];
+const work = [
+  { t: 'JOJO confectionery packaging', role: 'In-house designer, Gujranwala Food Industries, 2023–2026', b: 'Wrappers, jars, pouches and display boxes across sweets, snacks and drinks. Part of 450+ SKUs designed during the role.', href: '/work/packaging#jojo', l: 'See the JOJO packs' },
+  { t: 'Hyundai Gujranwala', role: 'Campaign creative, designed by Khizar Hayat', b: 'Social media advertising that keeps local offers inside the manufacturer’s brand standards.', href: '/work/hyundai-gujranwala', l: 'Read the case study' },
+  { t: 'Boss Furniture', role: 'In-house designer, Pakson International, 2022–2023', b: 'Catalogues, product visuals and promotional material for a home and office furniture manufacturer.', href: '/about', l: 'See the full career history' },
+];
+---
+<BaseLayout title={title} description={description} image="/og/packaging/jojo-smash.jpg" imageAlt="JOJO Smash jars designed by Khizar Hayat at Gujranwala Food Industries" schema={[webPage(path, title, description, 'WebPage', { mainEntity: ORG_ID }), faqPage(path, LOCAL_FAQS), breadcrumbs(crumbs)]}>
+  <PageHero eyebrow="Gujranwala, Punjab" title="Branding and packaging design <em>in Gujranwala.</em>" intro="Made By Khizar is a founder-led studio in Gujranwala. It designs brand identities, packaging, websites and content for manufacturers, food brands and retailers in the city, and for companies abroad." crumbs={crumbs}>
+    <div class="btn-row" data-reveal>
+      <a class="btn" href="/contact" data-cta="gujranwala_enquire">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener" data-cta="gujranwala_whatsapp">WhatsApp {SITE.phoneDisplay}<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </PageHero>
+
+  <figure class="container gj-fig">
+    <img src="/assets/packaging/jojo-smash/01-1344.webp" srcset="/assets/packaging/jojo-smash/01-720.webp 720w, /assets/packaging/jojo-smash/01-1344.webp 1344w" sizes="(max-width: 1400px) 100vw, 1344px" width="1344" height="756" alt="JOJO Smash jars in watermelon, apple, orange and blueberry, packaging designed in Gujranwala" loading="eager" fetchpriority="high" decoding="async" />
+    <figcaption class="label label--muted">JOJO Smash. Designed in-house by Khizar Hayat at Gujranwala Food Industries.</figcaption>
+  </figure>
+
+  <section class="section" aria-labelledby="gj-svc">
+    <div class="container">
+      <SectionHead index="01" slug="Services" title="What the studio does <em>for local businesses.</em>" id="gj-svc" />
+      <ul role="list" class="gj-rows">
+        {services.map((s) => (
+          <li><a href={s.href}><span class="gj-rows__t">{s.name}</span><span class="muted">{s.body}</span><span class="arr" aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="gj-sec">
+    <div class="container">
+      <SectionHead index="02" slug="Local industries" title="Built for what <em>this city makes.</em>" id="gj-sec" intro="Gujranwala is known for cookware, fans, sanitary fittings, appliances and food. A good product still needs a brand, a carton and a website that buyers take seriously." />
+      <ul role="list" class="gj-sec">
+        {sectors.map((s) => (
+          <li>
+            <h3 class="h4">{s.t}</h3>
+            <p class="muted">{s.b}</p>
+            <a class="link" href={s.href}>{s.l} <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gj-work">
+    <div class="container">
+      <SectionHead index="03" slug="Local work" title="Work from this city, <em>with the role stated.</em>" id="gj-work" />
+      <ul role="list" class="gj-work">
+        {work.map((w) => (
+          <li>
+            <h3 class="h4">{w.t}</h3>
+            <p class="label label--muted">{w.role}</p>
+            <p>{w.b}</p>
+            <a class="link" href={w.href}>{w.l} <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-labelledby="gj-faq">
+    <div class="container">
+      <SectionHead index="04" slug="Questions" title="Before you <em>send a message.</em>" id="gj-faq" />
+      <div class="faqwrap"><Faq items={LOCAL_FAQS} /></div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-labelledby="gj-con">
+    <div class="container">
+      <div class="rowhead label"><h2 id="gj-con" class="label">Contact details</h2></div>
+      <address class="gj-nap">
+        <div><span class="label label--muted">Studio</span><p>{SITE.name} (MBK)<br />{SITE.location.city}, {SITE.location.region}, {SITE.location.country}</p></div>
+        <div><span class="label label--muted">Phone and WhatsApp</span><p><a class="link" href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br /><a class="link" href={wa} target="_blank" rel="noopener">Message on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p></div>
+        <div><span class="label label--muted">Email</span><p><a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
+        <div><span class="label label--muted">Also working with</span><p>Lahore, the rest of Pakistan, the Gulf, the UK and the USA</p></div>
+      </address>
+    </div>
+  </section>
+
+  <RelatedReading limit={3} />
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .gj-fig img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; background: var(--grey-light); }
+  .gj-fig figcaption { margin-top: var(--s-3); }
+  .gj-rows { border-top: 1px solid var(--rule-strong); }
+  .gj-rows li { border-bottom: 1px solid var(--rule); }
+  .gj-rows a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: var(--s-2) var(--col-gap); align-items: baseline; padding-block: var(--s-5); }
+  .gj-rows__t { font-size: var(--fs-h3); font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; }
+  .gj-rows a:hover .gj-rows__t { color: var(--blue); }
+  .gj-sec, .gj-work { display: grid; gap: var(--s-6) var(--col-gap); }
+  .gj-sec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gj-work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gj-sec li, .gj-work li { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-4); border-top: 1px solid var(--rule-strong); }
+  .section--dark .gj-sec li { border-top-color: rgba(255, 255, 255, 0.24); }
+  .gj-sec p, .gj-work p { max-width: 46ch; }
+  .gj-sec .link, .gj-work .link { justify-self: start; }
+  .gj-nap { font-style: normal; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); }
+  .gj-nap > div { display: grid; gap: var(--s-2); align-content: start; }
+  .gj-nap .link { overflow-wrap: anywhere; }
+  @media (max-width: 960px) { .gj-work { grid-template-columns: 1fr; } .gj-nap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .gj-fig img { aspect-ratio: 16 / 10; }
+    .gj-rows a { grid-template-columns: 1fr auto; }
+    .gj-rows .muted { grid-column: 1; grid-row: 2; }
+    .gj-sec, .gj-nap { grid-template-columns: 1fr; }
+  }
+</style>

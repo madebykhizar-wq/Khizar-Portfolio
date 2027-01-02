@@ -7,8 +7,8 @@ import CtaBand from '../../components/ui/CtaBand.astro';
 import { caseStudies, resolveMedia, leadImage, ratioStyle, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
-import { SITE } from '../../data/site';
-import { breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+import { abs, breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+import { metaText } from '../../lib/text';
 
 export async function getStaticPaths() {
   const all = await caseStudies();
@@ -17,8 +17,9 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props as { project: Project; next: Project };
 const d = project.entry.data;
 const path = `/work/${project.slug}`;
-const title = `${project.title} — ${d.sector} Case Study | Made By Khizar`;
-const description = d.summary.slice(0, 158);
+const title = d.seoTitle ?? `${project.title}: ${d.sector} Case Study | MBK`;
+const description = metaText(d.summary);
+const isConcept = d.engagement.startsWith('Concept');
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.title, path }];
 
 // Gallery: use the editorial sections exported by Portfolio Studio when present
@@ -35,16 +36,16 @@ const leftovers = project.gallery.filter((m) => !used.has(m.src));
 
 const services = d.services.map((s) => SERVICES.find((x) => x.slug === s)).filter(Boolean) as typeof SERVICES;
 const industries = d.industries.map((s) => INDUSTRIES.find((x) => x.slug === s)).filter(Boolean) as typeof INDUSTRIES;
-const coverAbs = project.cover.local ? undefined : project.cover.src;
+const share = `/og/work/${project.slug}.jpg`;
 
 const creativeWork = {
   '@type': 'CreativeWork',
-  '@id': `${SITE.url}${path}#work`,
+  '@id': `${abs(path)}#work`,
   name: project.title,
   headline: `${project.title} — ${d.sector}`,
   description: d.summary,
-  url: `${SITE.url}${path}`,
-  ...(coverAbs ? { image: coverAbs } : {}),
+  url: abs(path),
+  image: { '@type': 'ImageObject', url: abs(share), width: 1200, height: 630 },
   dateCreated: project.year,
   genre: d.sector,
   creator: { '@id': PERSON_ID },
@@ -71,7 +72,7 @@ let sec = 0;
 const nx = () => n(sec++);
 ---
 
-<BaseLayout title={title} description={description} image={coverAbs} schema={[webPage(path, title, description), creativeWork, breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image={share} imageAlt={`${project.title}: ${d.sector} project by Khizar Hayat`} schema={[webPage(path, title, description, 'WebPage', { mainEntity: creativeWork['@id'] }), creativeWork, breadcrumbs(crumbs)]}>
   <article>
     <header class="cs-hero">
       <div class="container">
@@ -83,7 +84,7 @@ const nx = () => n(sec++);
         <div class="cs-hero__foot">
           <p class="lead cs-hero__sum" data-intro="lift" style="--i:3">{d.summary}</p>
           <dl class="cs-meta" data-intro style="--i:4">
-            <div><dt class="label label--muted">Client</dt><dd>{project.client}</dd></div>
+            <div><dt class="label label--muted">{isConcept ? 'Project type' : 'Client'}</dt><dd>{isConcept ? 'Concept project' : project.client}</dd></div>
             <div><dt class="label label--muted">Industry</dt><dd>{industryNames.length ? industryNames.join(', ') : d.sector}</dd></div>
             {d.city && <div><dt class="label label--muted">City</dt><dd>{d.city}</dd></div>}
             <div><dt class="label label--muted">Year</dt><dd>{project.year}</dd></div>
@@ -200,7 +201,7 @@ const nx = () => n(sec++);
           )}
           {d.outcomes.length > 0 && <ul role="list" class="cs-list">{d.outcomes.map((x) => <li>{x}</li>)}</ul>}
           {d.results.length === 0 && d.outcomes.length === 0 && (
-            <p class="cs-pending"><span class="demo-badge">Demo</span> Results for this project are not published yet. We only show numbers the client has confirmed, so this space stays empty until then.</p>
+            <p class="cs-pending">Results for this project are not published. We only show numbers a client has confirmed.</p>
           )}
         </div>
         <div class="cs-fact">
@@ -289,7 +290,6 @@ const nx = () => n(sec++);
   .cs-results { display: grid; gap: var(--s-4); }
   .cs-result__v { font-family: var(--font-display); font-weight: var(--w-head); font-size: var(--fs-h2); letter-spacing: -0.035em; line-height: 1; }
   .cs-pending { color: var(--muted); max-width: 40ch; }
-  .cs-pending .demo-badge { margin: 0 0.4em 0 0; color: var(--fg); }
 
   .cs-next { position: relative; overflow: hidden; }
   .cs-next__link { position: relative; display: block; padding-block: var(--section); }

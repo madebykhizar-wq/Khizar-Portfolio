@@ -64,7 +64,7 @@ const pt = (deg: number, r: number) => {
       <div class="dw__side">
         <div class="dw__tabs">
           {divs.map((d, i) => (
-            <button type="button" class="dw__tab" data-tab={i} aria-label={`Show ${d.name}`}><span>{d.index}</span> {d.short}</button>
+            <button type="button" class="dw__tab" data-tab={i} aria-label={`${d.index} ${d.short}: show ${d.name}`}><span>{d.index}</span> {d.short}</button>
           ))}
         </div>
         <div class="dw__panels">

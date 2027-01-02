@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import CtaBand from '../../../components/ui/CtaBand.astro';
 import { PRODUCTS, productImage, productImages, productPath, type Brand, type Product } from '../../../data/packaging';
-import { breadcrumbs, webPage } from '../../../lib/schema';
+import { abs, breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../../lib/schema';
 
 type Item = { brand: Brand; product: Product };
 export function getStaticPaths() {
@@ -13,14 +13,37 @@ export function getStaticPaths() {
   }));
 }
 const { brand, product, prev, next } = Astro.props as Item & { prev: Item; next: Item };
-const full = product.name.startsWith(brand.name.split(' ')[0]) ? product.name : `${brand.name} ${product.name}`;
+const full = product.name.startsWith(brand.name.split(' ')[0]) ? product.name : `${brand.name.replace(' Essentials', '')} ${product.name}`;
 const path = productPath(product.slug);
-const title = `${full} Packaging Design | Made By Khizar`;
-const description = `Packaging design for ${full} (${product.format.toLowerCase()}), shown on pack, on shelf and in use. Designed by Khizar Hayat, Made By Khizar.`;
+// Keep the brand suffix only while the whole title still fits a search result.
+const base = `${full} Packaging Design`;
+const title = base.length <= 44 ? `${base} | Made By Khizar` : `${base} | MBK`;
+const first = product.about.split(/(?<=\.) /)[0];
+const lead = `${full} packaging (${product.format}).`;
+const description = [lead, first, brand.credit].reduce((out, part) => (out && `${out} ${part}`.length > 158 ? out : `${out} ${part}`.trim()), '');
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: 'Packaging', path: '/work/packaging' }, { name: product.name, path }];
 const shots = productImages(product);
+// The next six in the range, wrapping round, so every pack gets links and not only the first ones.
+const at = brand.products.findIndex((x) => x.slug === product.slug);
+const siblings = [...brand.products.slice(at + 1), ...brand.products.slice(0, at)].slice(0, 6);
+const alt = (i: number) => (i === 0 ? `${full} packaging design, ${product.format}` : `${full} packaging, view ${i + 1} of ${shots.length}`);
+
+const work = {
+  '@type': ['CreativeWork', 'VisualArtwork'],
+  '@id': `${abs(path)}#work`,
+  name: `${full} packaging design`,
+  description: product.about,
+  url: abs(path),
+  genre: 'Packaging design',
+  artform: 'Packaging design',
+  image: shots.slice(0, 3).map((n) => ({ '@type': 'ImageObject', url: abs(productImage(product.slug, n, 1344)), width: 1344, height: 756 })),
+  creator: { '@id': PERSON_ID },
+  // In-house work belongs to the employer, so the studio is named as publisher of the page only.
+  publisher: { '@id': ORG_ID },
+  creditText: brand.credit,
+};
 ---
-<BaseLayout title={title} description={description} image={productImage(product.slug, product.lead, 1344)} schema={[webPage(path, title, description), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image={`/og/packaging/${product.slug}.jpg`} imageAlt={alt(0)} schema={[webPage(path, title, description, 'WebPage', { mainEntity: work['@id'], primaryImageOfPage: abs(productImage(product.slug, product.lead, 1344)) }), work, breadcrumbs(crumbs)]}>
   <article class="pp">
     <header class="container pp__head">
       <Breadcrumbs items={crumbs} />
@@ -29,16 +52,30 @@ const shots = productImages(product);
     </header>
     <div class="pp__shots">
       {shots.map((n, i) => (
-        <img src={productImage(product.slug, n, 720)} srcset={`${productImage(product.slug, n, 720)} 720w, ${productImage(product.slug, n, 1344)} 1344w`} sizes={i === 0 ? '(max-width: 760px) 100vw, 1344px' : '(max-width: 760px) 100vw, 672px'} width="1344" height="756" alt={`${full} packaging, view ${i + 1} of ${shots.length}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <img src={productImage(product.slug, n, 720)} srcset={`${productImage(product.slug, n, 720)} 720w, ${productImage(product.slug, n, 1344)} 1344w`} sizes={i === 0 ? '(max-width: 760px) 100vw, 1344px' : '(max-width: 760px) 100vw, 672px'} width="1344" height="756" alt={alt(i)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
       ))}
     </div>
+    <section class="container pp__about" aria-labelledby="pp-about">
+      <h2 class="h3" id="pp-about">About this pack</h2>
+      <div class="pp__text">
+        <p class="pp__main">{product.about}</p>
+        <p class="muted">{brand.credit} {brand.caseStudy && <a class="pp__in" href={brand.caseStudy}>Read the {brand.name} case study</a>}</p>
+        <p class="muted">Planning a pack like this? See <a class="pp__in" href="/services/packaging-design">packaging design services</a> or <a class="pp__in" href="/insights/packaging-design-cost-pakistan">what packaging design costs</a>.</p>
+        {siblings.length > 0 && (
+          <div class="pp__sib">
+            <h3 class="label label--muted">More from {brand.name}</h3>
+            <ul role="list">{siblings.map((x) => <li><a class="link" href={productPath(x.slug)}>{x.name}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+    </section>
     <nav class="container pp__nav" aria-label="More packaging" data-sab-hide>
       <a href={productPath(prev.product.slug)} rel="prev"><span>← Previous</span><strong>{prev.product.name}</strong></a>
       <a class="pp__all" href={`/work/packaging#${brand.id}`}>All packaging</a>
       <a href={productPath(next.product.slug)} rel="next"><span>Next →</span><strong>{next.product.name}</strong></a>
     </nav>
   </article>
-  <CtaBand />
+  <CtaBand service="packaging-design" />
 </BaseLayout>
 
 <style>
@@ -47,7 +84,14 @@ const shots = productImages(product);
   .pp__head .h1 { margin-top: var(--s-4); }
   .pp__shots { display: grid; gap: 0.5rem; }
   .pp__shots img { display: block; width: 100%; height: auto; background: var(--grey-light); }
-  .pp__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding-block: var(--s-6) var(--section); }
+  .pp__about { display: grid; gap: var(--s-4) var(--col-gap); padding-top: var(--s-8); }
+  .pp__text { display: grid; gap: var(--s-3); max-width: 62ch; }
+  .pp__main { font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.01em; }
+  .pp__in { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .pp__in:hover { color: var(--blue); }
+  .pp__sib { margin-top: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .pp__sib ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+  .pp__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding-block: var(--s-7) var(--section); }
   .pp__nav a { display: grid; gap: 0.2rem; align-content: center; min-height: 5rem; padding: 0.9rem 1.1rem; border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
   .pp__nav a:hover { border-color: var(--blue); color: var(--blue); }
   .pp__nav span { color: var(--muted); font-size: var(--fs-small); }
@@ -59,6 +103,9 @@ const shots = productImages(product);
     .pp__shots img:first-child { grid-column: 1 / -1; }
     /* An even set leaves one image over: let the last one fill its row. */
     .pp__shots img:last-child:nth-child(even) { grid-column: 1 / -1; }
+    .pp__about { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .pp__about .h3 { grid-column: 1 / span 4; }
+    .pp__text { grid-column: 6 / -1; }
     .pp__nav { grid-template-columns: 1fr auto 1fr; }
     .pp__nav .pp__all { grid-column: auto; order: 0; min-width: 12rem; }
   }

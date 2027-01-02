@@ -5,6 +5,12 @@ published: 2026-11-18
 topic: Packaging
 division: brand
 readingTime: 6 min read
+image: /assets/packaging/jojo-smash/01-1344.webp
+imageAlt: JOJO Smash jars in red, green, orange and blue, one layout for four flavours
+further:
+  - { label: Packaging design service, href: /services/packaging-design }
+  - { label: Packaging portfolio, href: /work/packaging }
+  - { label: What packaging design costs, href: /insights/packaging-design-cost-pakistan }
 ---
 
 Most product ranges are not designed. They accumulate. A company launches one product, it sells, and a second flavour follows. Then a family pack, a promotional pack, an export version, a festive edition. Each one is briefed and designed on its own, usually under deadline pressure. Five years later the shelf shows thirty packs that belong to the same company but not obviously to the same brand.
