@@ -16,16 +16,16 @@
  * On a very slow line nothing downloads until play.
  * Reduced motion or data saver: a still frame until the visitor presses play.
  */
-const D = '/assets/reel';
+const D = '/assets/reel/v3';
 ---
 <section class="vreel" aria-labelledby="vreel-title" data-vreel data-sab-hide>
   <h2 id="vreel-title" class="visually-hidden">Work reel 2026</h2>
   <div class="vreel__stage" data-state="still">
     <picture>
-      <source media="(max-width: 760px)" srcset={`${D}/reel-tall-v3.webp`} width="1080" height="1920" />
-      <img src={`${D}/reel-wide-v3.webp`} width="1600" height="900" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
+      <source media="(max-width: 760px)" srcset={`${D}/reel-tall.webp`} width="1080" height="1920" />
+      <img src={`${D}/reel-wide.webp`} width="1600" height="900" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
     </picture>
-    <video muted loop playsinline preload="none" data-dir={D} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
+    <video muted loop playsinline preload="none" data-dir={D} data-tall={`${D}/reel-tall.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
     <button class="vreel__big" type="button" data-play hidden>
       <span class="vreel__disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor" /></svg></span>
       <span class="vreel__t">Play the reel</span>

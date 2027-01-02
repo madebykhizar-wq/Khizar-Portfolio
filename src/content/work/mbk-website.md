@@ -16,7 +16,7 @@ objectives:
   - Make enquiring possible in the way each visitor prefers
   - Stay fast and readable on a normal phone
 strategy: "Every page answers one question a buyer really asks: what do you make, have you done this before, how do you work, what happens next. Services, industries, projects and articles link to each other, so a visitor can start anywhere."
-direction: "Dark forest green and mint around plain white space, large tight headlines and generous pictures of the work. Movement is used to guide, and it switches off for visitors who ask their device for less motion."
+direction: "Off-white pages, black words, a grey bar behind the words that matter and yellow kept for buttons, with large tight headlines and generous pictures of the work. Movement is used to guide, and it switches off for visitors who ask their device for less motion."
 execution: "The site is built with Astro as ready-made pages, so text and pictures arrive without waiting for scripts. Studio tools for editing projects sit behind a private login."
 deliverables:
   - Sitemap, page structure and copy

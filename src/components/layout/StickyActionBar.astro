@@ -6,11 +6,12 @@
  * banner is open, and on pages that opt out (contact).
  * Analytics: the WhatsApp link is tracked by href; Start sends cta_click.
  */
+import WhatsAppIcon from '../ui/WhatsAppIcon.astro';
 import { SITE } from '../../data/site';
 ---
 <div class="sab" data-sab hidden>
   <a class="btn sab__start" href="/contact" data-cta="sticky_bar_start">Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
-  <a class="btn btn--ghost sab__wa" href={SITE.whatsappMessage} target="_blank" rel="noopener" aria-label="WhatsApp Khizar (opens in a new tab)">WhatsApp</a>
+  <a class="btn btn--ghost sab__wa" href={SITE.whatsappMessage} target="_blank" rel="noopener" aria-label="WhatsApp Khizar (opens in a new tab)"><WhatsAppIcon />WhatsApp</a>
 </div>
 
 <style>

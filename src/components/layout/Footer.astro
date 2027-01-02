@@ -4,9 +4,9 @@
  *  1. Invitation: a rolling headline, availability and Gujranwala local time,
  *     and three ways to start (call, WhatsApp, email).
  *  2. Index: three short link columns plus selected projects.
- *  3. Signature: a giant "Made By Khizar" wordmark whose letters rise in as it
- *     scrolls into view and catch a soft light under the cursor; legal links
- *     and a back-to-top button.
+ *  3. Signature: the brand line "Design with confidence", drawn lettering whose
+ *     letters rise in as it scrolls into view, then a yellow light runs across
+ *     it once and follows the cursor; legal links and a back-to-top button.
  * Reduced motion: no rolling, no rise, no light.
  */
 import { SITE } from '../../data/site';
@@ -33,7 +33,9 @@ const selected = (await getProjects())
   .slice(0, 3)
   .map((p) => ({ href: `/work/${p.slug}`, title: p.title, sector: p.entry.data.sector }));
 const words = ['remember.', 'trust.', 'pick up.'];
-const mark = 'Made By Khizar';
+// 20 letters, l0 to l19, in public/assets/design-with-confidence.svg: 10 per line.
+const LINE = '/assets/design-with-confidence.svg';
+const letters = Array.from({ length: 20 }, (_, i) => i);
 ---
 <footer class="site-footer on-dark" id="site-footer">
   <div class="container">
@@ -106,8 +108,15 @@ const mark = 'Made By Khizar';
     </div>
   </div>
 
-  <div class="sf__sig" data-sf-sig aria-hidden="true">
-    <p class="sf__mark">{[...mark].map((c, i) => <span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span>)}</p>
+  <div class="sf__sig" data-sf-sig>
+    <svg class="sf__dwc" viewBox="0 0 1232 325" role="img" aria-label="Design with confidence">
+      {[0, 1].map((line) => (
+        <svg x="0" y={line ? 178 : 0} width="1232" height={line ? 147 : 173} viewBox={line ? '0 178 1232 147' : '0 0 1232 173'}>
+          {letters.slice(line * 10, line * 10 + 10).map((n, i) => <use href={`${LINE}#l${n}`} style={`--i:${i + line * 4}`} />)}
+        </svg>
+      ))}
+    </svg>
+    <svg class="sf__dwc sf__dwc--light" viewBox="0 0 1232 325" aria-hidden="true">{letters.map((n) => <use href={`${LINE}#l${n}`} />)}</svg>
   </div>
 
   <div class="container sf__base">
@@ -187,20 +196,20 @@ const mark = 'Made By Khizar';
   .sf__proj:hover .sf__proj-a { transform: translateX(4px); }
 
   /* 3 · Signature */
-  .sf__sig { position: relative; overflow: hidden; padding: 0.25rem var(--gutter) 0; margin-top: var(--s-4); user-select: none; --lx: 50%; --ly: 50%; }
-  .sf__mark {
-    display: flex; justify-content: center; white-space: nowrap;
-    font-family: var(--font-display); font-weight: var(--w-head); font-size: clamp(2.2rem, 12.6vw, 15.4rem); letter-spacing: -0.035em; line-height: 0.95;
-    padding-bottom: 0.06em;
+  @property --lx { syntax: '<percentage>'; inherits: true; initial-value: 130%; }
+  .sf__sig { position: relative; width: min(100% - 2 * var(--gutter), 62rem, 110svh); margin: var(--s-5) auto var(--s-6); user-select: none; --lx: 130%; --ly: 50%; }
+  .sf__dwc { display: block; width: 100%; height: auto; fill: var(--paper); }
+  .sf__dwc use { transform: translateY(var(--rise, 0)); transition: transform 0.95s var(--ease-out); transition-delay: calc(var(--i) * 45ms); }
+  .sf__sig.is-wait use { --rise: 180px; }
+  /* The same letters in yellow, seen only inside a soft circle of light */
+  .sf__dwc--light {
+    position: absolute; inset: 0; fill: var(--action); pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle 11rem at var(--lx) var(--ly), #000 35%, transparent 100%);
+    mask-image: radial-gradient(circle 11rem at var(--lx) var(--ly), #000 35%, transparent 100%);
   }
-  .sf__mark span {
-    display: inline-block;
-    background: radial-gradient(circle 18vw at var(--lx) var(--ly), #111110 0%, rgba(166, 166, 159, 0.28) 40%, rgba(166, 166, 159, 0.07) 75%) fixed;
-    -webkit-background-clip: text; background-clip: text; color: rgba(166, 166, 159, 0.14);
-    -webkit-text-fill-color: transparent;
-    transform: translateY(var(--rise, 0)); transition: transform 1s var(--ease-out); transition-delay: calc(var(--i) * 35ms);
-  }
-  .sf__sig.is-wait .sf__mark span { --rise: 105%; }
+  .sf__sig.is-wait .sf__dwc--light { visibility: hidden; }
+  .sf__sig.is-sweep { animation: sf-sweep 2.1s var(--ease-out) 1.25s backwards; }
+  @keyframes sf-sweep { from { --lx: -30%; } to { --lx: 130%; } }
 
   .sf__base { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s-4) var(--s-6); padding-block: var(--s-5) var(--s-6); border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: var(--fs-small); }
   .sf__about { color: #969692; max-width: 52ch; }
@@ -227,8 +236,7 @@ const mark = 'Made By Khizar';
     .sf__proj-n, .sf__proj-a { grid-row: 1; padding-top: 0; }
     .sf__proj-s { grid-column: 3; }
     .sf__proj-a { grid-column: 4; }
-    .sf__sig { margin-top: 0; }
-    .sf__mark { font-size: clamp(4rem, 7.4vw, 8.5rem); line-height: 1.05; }
+    .sf__sig { width: min(100% - 2 * var(--gutter), 46rem, 95svh); margin-block: 1.25rem 2rem; }
     .sf__base { padding-block: 0.6rem 0.8rem; }
     .sf__top { width: 44px; height: 44px; }
   }
@@ -255,13 +263,12 @@ const mark = 'Made By Khizar';
     .sf__col:last-child { grid-column: 1 / -1; }
     .sf__col:last-child ul { display: flex; flex-wrap: wrap; column-gap: 1.35rem; }
     .sf__latest { display: none; } /* the same projects are one tap away under Work */
-    .sf__sig { margin-top: 0; }
+    .sf__sig { margin-block: 1.25rem 2rem; }
     .sf__base { row-gap: 0.5rem; padding-block: 1rem 4.75rem; } /* clear of the round buttons */
   }
   @media (prefers-reduced-motion: reduce) {
     .sf__pulse { animation: none; }
-    .sf__w, .sf__mark span { transition: none; }
-    .sf__sig.is-wait .sf__mark span { --rise: 0; }
+    .sf__w, .sf__dwc use { transition: none; }
   }
 </style>
 
@@ -294,15 +301,22 @@ const mark = 'Made By Khizar';
     }).observe(roll);
   }
 
-  // Signature: letters rise in, light follows the cursor
+  // Signature: letters rise in, a yellow light crosses once, then follows the cursor
   const sig = document.querySelector<HTMLElement>('[data-sf-sig]');
   if (sig && !reduce) {
     sig.classList.add('is-wait');
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sig.classList.remove('is-wait'); o.disconnect(); } }, { threshold: 0.3 }).observe(sig);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      sig.classList.remove('is-wait');
+      sig.classList.add('is-sweep');
+      o.disconnect();
+    }, { threshold: 0.3 }).observe(sig);
+    sig.addEventListener('animationend', () => sig.classList.remove('is-sweep'));
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       sig.closest('footer')!.addEventListener('pointermove', (e) => {
-        sig.style.setProperty('--lx', `${e.clientX}px`);
-        sig.style.setProperty('--ly', `${e.clientY}px`);
+        const r = sig.getBoundingClientRect();
+        sig.style.setProperty('--lx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        sig.style.setProperty('--ly', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
       });
     }
   }

@@ -24,7 +24,8 @@ export const PORTFOLIO = {
   ogImage: '/og/portfolio-2026.jpg',
 } as const;
 
-export const slide = (n: number, w: 960 | 1920) => `${PORTFOLIO.dir}/${String(n).padStart(3, '0')}-${w}.webp`;
+// ?v changes when slides are re-exported in place, so browsers drop the old copies.
+export const slide = (n: number, w: 960 | 1920) => `${PORTFOLIO.dir}/${String(n).padStart(3, '0')}-${w}.webp?v=2`;
 
 type Chapter = {
   id: string;

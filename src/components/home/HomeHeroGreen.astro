@@ -9,6 +9,7 @@
  * hero is scrolled out of view.
  */
 
+import WhatsAppIcon from '../ui/WhatsAppIcon.astro';
 import { SITE } from '../../data/site';
 
 // "Built to ...": keep each word no wider than "Command.", so the headline
@@ -56,7 +57,7 @@ const lineup = {
           </svg>
           <span>Book a 30-Min Call</span>
         </a>
-        <a href={SITE.whatsappMessage} class="gh-btn gh-btn--line" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href={SITE.whatsappMessage} class="gh-btn gh-btn--line" target="_blank" rel="noopener"><WhatsAppIcon />WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a href="#work" class="gh-link" data-cta="hero_explore_work">
           <span>Explore Selected Work</span>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
