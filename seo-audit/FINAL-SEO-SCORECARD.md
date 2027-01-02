@@ -21,7 +21,7 @@
 | Words per packaging page (median) | 99 | 175 |
 | Articles | 3 | 7 |
 | Contextual links per article (lowest) | 1 | 3 |
-| Automated tests passing | 96 | 112 |
+| Automated tests passing | 96 | 116 |
 | Words in the Aura Pantry case study | 477 | 840 |
 | Words in the Solviva case study | 408 | 688 |
 
@@ -73,7 +73,7 @@ These are my assessments, not measurements. 10 means nothing important is missin
 | AEO readiness | 4 | 8.5 | All seven requested questions have a short and a full answer |
 | Performance | 9.5 | 9.5 | Kept |
 | Content quality | 5.5 | 8 | Useful and specific. Two case studies now explain the design decisions. Needs your own stories, client quotes and results |
-| Conversion | 5 | 6.5 | Hidden section fixed and a stronger form backup. Form delivery is unconfirmed |
+| Conversion | 5 | 7.5 | Hidden section fixed, WhatsApp field, brief tool leads into the form, and no enquiries lost to a wrong clock. Form delivery is unconfirmed |
 
 ## Critical issues still open
 

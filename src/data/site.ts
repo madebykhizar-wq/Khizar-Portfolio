@@ -71,12 +71,6 @@ export const PROOF = [
     label: 'Sides of the shelf: in-house brand team, agency and retail floor',
     source: 'Résumé — GFI, Pistowl Digital, Carrefour & Al-Fatah retail roles',
   },
-  {
-    value: '25+',
-    short: 'Identity systems',
-    label: 'Brand identity systems delivered', // VERIFY, carried over from the previous site
-    source: 'Previous website statistic, owner to confirm',
-  },
 ] as const;
 
 /**

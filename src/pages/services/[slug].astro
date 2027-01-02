@@ -30,7 +30,8 @@ const projects = (await getProjects()).filter((p) => service.relatedWork.include
 const related = service.related.map((s) => SERVICES.find((x) => x.slug === s)!).filter(Boolean);
 const industries = INDUSTRIES.filter((i) => i.howWeHelp.some((h) => h.service === service.slug));
 // Our own packaging range is the share image where it is the subject; the studio image elsewhere.
-const share = service.slug === 'packaging-design' || service.slug === 'brand-identity' ? '/og/work/aura-pantry.jpg' : undefined;
+const SHARE: Record<string, string> = { 'packaging-design': '/og/work/aura-pantry.jpg', 'brand-identity': '/og/work/bioxy.jpg', 'content-social-media': '/og/work/hyundai-gujranwala.jpg' };
+const share = SHARE[service.slug];
 const n = (i: number) => String(i + 1).padStart(2, '0');
 let sec = 0;
 const next = () => n(sec++);

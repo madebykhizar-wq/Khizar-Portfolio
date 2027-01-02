@@ -29,7 +29,7 @@ That sentence will save more money than any negotiation.
 
 ## Freelancer, studio or agency?
 
-| | Good for | Watch for |
+| Option | Good for | Watch for |
 | --- | --- | --- |
 | Freelancer | One clear job, small budget, you can direct the work yourself | Availability, and what happens if they are ill or busy |
 | Small studio | Identity, packaging or website that must fit together, with one senior person responsible | Capacity, if you need a large campaign team |

@@ -45,6 +45,18 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | `src/pages/contact.astro` | The backup service is tried after any server failure, not only when the email key is missing. If both fail, the WhatsApp and email links open with the enquiry already written |
 | `src/pages/privacy.astro` | Names FormSubmit as the backup form service. It was in use but not mentioned |
 
+### Enquiries and accessibility (third round)
+| File | Change |
+| --- | --- |
+| `api/_handlers/contact.js`, `src/pages/contact.astro` | Optional WhatsApp number, checked and included in the email. Spam check uses the time the form was open, so a wrong device clock no longer loses an enquiry |
+| `src/pages/tools/packaging-brief.astro` | "Turn this into packaging" carries the answers into the contact form. New "Send on WhatsApp" button. Nothing is stored on a server: the answers stay in the visitor's browser tab |
+| `src/pages/privacy.astro` | Mentions the optional WhatsApp number |
+| `StartRouter.astro`, `WorkIndex.astro`, `DivisionGrid.astro`, `global.css` | Darker green for small text on pale green |
+| `PackagingShelf.astro`, `BrandMarquee.astro` | Moving rows can be reached and stopped with the keyboard |
+| `src/data/packaging.ts` | One canola oil photo with a wrong logo is hidden. The file is kept |
+| `src/data/site.ts` | Unverified "25+" figure removed |
+| `src/pages/services/[slug].astro` | Brand and social media pages share their own project images |
+
 ### Technical
 | File | Change |
 | --- | --- |
@@ -66,14 +78,16 @@ Branch: `claude/practical-pascal-qjhphv` · 2 January 2027 · **not merged, not 
 | Check | Result |
 | --- | --- |
 | `npm run build` | Passes, 72 pages, with no photo downloads |
-| `npm test` | 112 of 112 pass (96 before) |
+| `npm test` | 116 of 116 pass (96 before) |
 | `npm run check` | 0 errors, 0 warnings |
 | Secret scan | Passes. It lists the public Supabase key, which is meant to be public |
 | Crawl of the build | 70 of 70 sitemap URLs return 200, no broken internal links |
 | Structured data | No type errors against the schema.org type library. Google's own test could not be used here |
-| Layout | 43 pages at 390 px and 1440 px: no sideways scrolling, no script errors |
+| Layout | All pages at 320, 390, 768, 1024 and 1440 px: no sideways scrolling, no script errors |
 | Contact form | 5 cases in a real browser with simulated answers: normal, no email key, email service fails, server unreachable, everything fails. Nothing was sent to your inbox |
-| API, admin, database files | No change |
+| Accessibility | All pages in the sitemap tested with axe (WCAG 2.2 AA rules): no open problems |
+| Packaging brief tool | Walked through on a phone size, from brief to sent enquiry, with simulated network answers |
+| Admin, Studio and database files | No change. In `api`, only the contact handler changed |
 | Vercel preview | Branch builds on Vercel. `/faqs` and `/projects/aura-pantry.html` lead to the right pages there |
 
 New permanent tests in `tests/seo-sitewide.test.js` read every page: unique titles and lengths, valid schema references, FAQ text equal to the visible text, share images, alt text, and a sitemap equal to the indexable pages. They also fail if someone adds ratings, reviews or a street address to the schema without thinking.

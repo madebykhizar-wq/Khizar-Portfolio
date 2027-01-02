@@ -136,4 +136,7 @@ export const PACKAGING: Brand[] = [
 export const PRODUCTS = PACKAGING.flatMap((brand) => brand.products.map((product) => ({ brand, product })));
 export const productPath = (slug: string) => `/work/packaging/${slug}`;
 export const productImage = (slug: string, n: number, w: 720 | 1344) => `${DIR}/${slug}/${String(n).padStart(2, '0')}-${w}.webp`;
-export const productImages = (x: Product) => [x.lead, ...Array.from({ length: x.count }, (_, i) => i + 1).filter((n) => n !== x.lead)];
+/** Photos kept in the folder but not shown, because the label in them is not the final design. */
+const HIDDEN: Record<string, number[]> = { 'aura-canola-oil': [2] };
+export const productImages = (x: Product) =>
+  [x.lead, ...Array.from({ length: x.count }, (_, i) => i + 1).filter((n) => n !== x.lead && !HIDDEN[x.slug]?.includes(n))];

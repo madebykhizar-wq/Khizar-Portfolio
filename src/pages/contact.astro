@@ -77,11 +77,16 @@ const steps = [
               <p class="field__error" id="e-email" data-error-for="email"></p>
             </div>
             <div class="field">
+              <label for="f-phone">WhatsApp <span class="muted">(optional)</span></label>
+              <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="e-phone" />
+              <p class="field__error" id="e-phone" data-error-for="phone"></p>
+            </div>
+            <div class="field">
               <label for="f-company">Company / brand <span class="req" aria-hidden="true">*</span></label>
               <input class="input" id="f-company" name="company" autocomplete="organization" required minlength="2" maxlength="160" aria-describedby="e-company" />
               <p class="field__error" id="e-company" data-error-for="company"></p>
             </div>
-            <div class="field">
+            <div class="field ct__site">
               <label for="f-website">Website <span class="muted">(optional)</span></label>
               <input class="input" id="f-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com" aria-describedby="e-website" />
               <p class="field__error" id="e-website" data-error-for="website"></p>
@@ -187,15 +192,17 @@ const steps = [
   .ct__noscript { padding: var(--s-4); border: 1px solid var(--fg); }
   .ct__noscript a { text-decoration: underline; }
 
-  /* Laptops: service, budget and timeline share one row */
+  /* Laptops: WhatsApp, company and website share one row; so do service, budget and timeline */
   @media (min-width: 961px) {
     .ct__form { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .ct__form > .field { grid-column: span 6; }
-    .ct__form > .field:nth-of-type(5) { grid-column: span 6; }
-    .ct__form > .field:nth-of-type(6), .ct__form > .field:nth-of-type(7) { grid-column: span 3; }
-    .ct__form > .field:nth-of-type(8) { grid-column: 1 / -1; }
+    .ct__form > .field:nth-of-type(3), .ct__form > .field:nth-of-type(4), .ct__form > .field:nth-of-type(5) { grid-column: span 4; }
+    .ct__form > .field:nth-of-type(7), .ct__form > .field:nth-of-type(8) { grid-column: span 3; }
+    .ct__form > .field:nth-of-type(9) { grid-column: 1 / -1; }
   }
   @media (max-width: 960px) {
+    /* The WhatsApp number takes this place, so the form still fits one phone screen */
+    .ct__site { display: none; }
     .ct { padding-top: calc(var(--header-h) + 0.5rem); }
     .ct__grid { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; min-height: 0; }
     .ct__intro { display: contents; }
@@ -229,6 +236,7 @@ const steps = [
   if (form) {
     const started = form.querySelector<HTMLInputElement>('[data-started]');
     if (started) started.value = String(Date.now());
+    let openedAt = performance.now();
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
@@ -264,6 +272,14 @@ const steps = [
       if (hit) choose(hit);
     }
 
+    // Arriving from the packaging brief tool: its answers are already written in
+    const message = form.querySelector<HTMLTextAreaElement>('#f-message')!;
+    const clearBrief = () => { try { sessionStorage.removeItem('mbk-brief'); } catch { /* storage blocked */ } };
+    try {
+      const brief = pre === 'packaging-design' && sessionStorage.getItem('mbk-brief');
+      if (brief && !message.value) message.value = brief;
+    } catch { /* storage blocked: the form starts empty */ }
+
     const setError = (name: string, msg: string) => {
       const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
       const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
@@ -276,6 +292,7 @@ const steps = [
       const v = (k: string) => String(fd.get(k) || '').trim();
       if (v('name').length < 2) errs.name = 'Enter your name.';
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) errs.email = 'Enter an email address like name@company.com.';
+      if (v('phone') && !/^\+?[\d\s().-]{7,25}$/.test(v('phone'))) errs.phone = 'Check this number, or leave it empty.';
       if (v('company').length < 2) errs.company = 'Enter your company or brand name.';
       if (!v('service')) errs.service = 'Choose the service you need.';
       if (v('message').length < 20) errs.message = 'Add a little more detail (at least 20 characters).';
@@ -290,7 +307,7 @@ const steps = [
       const v = (k: string) => String(p[k] || '').trim();
       const lines = [
         `Hello Khizar, I am ${v('name')} from ${v('company')}.`,
-        ...['service', 'budget', 'timeline', 'website', 'email'].filter(v).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${k === 'service' ? v(k).replace(/-/g, ' ') : v(k)}`),
+        ...['service', 'budget', 'timeline', 'website', 'email', 'phone'].filter(v).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${k === 'service' ? v(k).replace(/-/g, ' ') : v(k)}`),
         '',
         v('message').slice(0, 1200),
       ];
@@ -303,9 +320,9 @@ const steps = [
     // set, or the server or Resend fails), send the enquiry through FormSubmit to
     // the studio inbox, the route the old site used. Spam traps are checked first.
     const sendViaFormSubmit = async (p: Record<string, unknown>): Promise<boolean | 'spam'> => {
-      if (String(p.fax || '').trim() || Date.now() - Number(p.started_at || 0) < 3000) return 'spam';
+      if (String(p.fax || '').trim() || Number(p.elapsed_ms || 0) < 3000) return 'spam';
       const fd = new FormData();
-      for (const k of ['name', 'email', 'company', 'website', 'service', 'budget', 'timeline', 'message', 'page']) {
+      for (const k of ['name', 'email', 'phone', 'company', 'website', 'service', 'budget', 'timeline', 'message', 'page']) {
         if (p[k]) fd.append(k, String(p[k]));
       }
       fd.append('_subject', `New project enquiry from ${String(p.name || 'website visitor')}`);
@@ -319,14 +336,16 @@ const steps = [
     const sent = (p: Record<string, unknown>, spam = false) => {
       if (!spam) track('generate_lead', { event_category: 'Inquiry', event_label: String(p.service || 'General Inquiry'), value: 1 });
       form.reset();
+      clearBrief();
       if (started) started.value = String(Date.now());
-      show('success', '<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply to your email, usually within one working day.');
+      openedAt = performance.now();
+      show('success', `<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply ${p.phone ? 'by email or WhatsApp' : 'to your email'}, usually within one working day.`);
       submitLabel.textContent = 'Sent';
     };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      ['name', 'email', 'company', 'website', 'service', 'message'].forEach((k) => setError(k, ''));
+      ['name', 'email', 'phone', 'company', 'website', 'service', 'message'].forEach((k) => setError(k, ''));
       const errs = clientValidate();
       if (Object.keys(errs).length) {
         Object.entries(errs).forEach(([k, m]) => setError(k, m));
@@ -340,6 +359,7 @@ const steps = [
       show('info', 'Sending your enquiry…');
       const payload: Record<string, unknown> = Object.fromEntries(new FormData(form).entries());
       payload.page = location.pathname;
+      payload.elapsed_ms = Math.round(performance.now() - openedAt);
       try {
         const res = await fetch('/api/contact', {
           method: 'POST',
@@ -348,13 +368,7 @@ const steps = [
         });
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.ok) {
-          if (!json.spam) {
-            track('generate_lead', { event_category: 'Inquiry', event_label: String(payload.service || 'General Inquiry'), value: 1 });
-          }
-          form.reset();
-          if (started) started.value = String(Date.now());
-          show('success', '<strong>Thank you. Your enquiry has been sent.</strong> Khizar will reply to your email, usually within one working day.');
-          submitLabel.textContent = 'Sent';
+          sent(payload, Boolean(json.spam));
           return;
         }
         if (res.status === 422 && json.fields) {

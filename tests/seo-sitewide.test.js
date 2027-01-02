@@ -142,3 +142,8 @@ test('case studies with packs link to every pack, and their pictures exist', opt
   }
   assert.deepEqual(problems, []);
 });
+
+test('packaging photos with a wrong label are not shown anywhere', opts, () => {
+  const problems = publicPages().filter(({ html }) => html.includes('aura-canola-oil/02-')).map((p) => p.file);
+  assert.deepEqual(problems, []);
+});

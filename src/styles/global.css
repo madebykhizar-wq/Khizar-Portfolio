@@ -332,7 +332,7 @@ a:hover > .arr--ne, a:hover .arr--ne { transform: translate(0.2em, -0.2em); }
   line-height: 1.2;
 }
 a.chip { min-height: 40px; transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1); }
-a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: rgba(18, 144, 81, 0.3); }
+a.chip:hover { background: var(--blue-soft); color: var(--blue-deep); border-color: rgba(18, 144, 81, 0.3); }
 .chips--lg .chip { min-height: 2.5rem; font-size: var(--fs-body); padding-inline: 1.1rem; }
 
 .demo-badge {
@@ -341,7 +341,7 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
   padding: 0.15em 0.55em;
   border-radius: var(--radius-pill);
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-deep);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -430,7 +430,7 @@ a.chip:hover { background: var(--blue-soft); color: var(--blue); border-color: r
    ===================================================================== */
 .mq { overflow: hidden; display: flex; user-select: none; }
 .mq__track { display: flex; flex: none; gap: 0; min-width: 100%; animation: mq var(--mq-dur, 40s) linear infinite; }
-.mq:hover .mq__track { animation-play-state: paused; }
+.mq:hover .mq__track, .mq:focus-within .mq__track { animation-play-state: paused; }
 .mq__track > * { flex: none; }
 @keyframes mq { to { transform: translateX(-100%); } }
 

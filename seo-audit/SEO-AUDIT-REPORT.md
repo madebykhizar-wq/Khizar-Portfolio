@@ -69,8 +69,10 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Later*
 | A3 | `llms.txt` lists Carrefour and Al-Fatah as "retail and brand work", and still says 5+ | They were shop-floor roles. AI tools may repeat it | Corrected | P1 | Done |
 | A4 | The Synvora page labelled a concept project as "Client" | Misleading | Now shows "Concept project" | P2 | Done |
 | A5 | Aura Pantry, Solviva, Habibi, AR Cookware, Opal & Ember: client or concept is not stated | Buyers will ask | Tell me the status of each. One line per project is enough | P1 | Owner |
-| A6 | "25+ identity systems" has no source | Unverified claim | Confirm or remove | P2 | Owner |
+| A6 | "25+ identity systems" had no source | Unverified claim | It was stored in the code but not shown on any page. Removed. Send me the list of identities if you want the figure on the site | P2 | Done |
 | A7 | The packaging service page opens with a stock photo of another company's soap | A packaging designer showing someone else's pack | Now shows the Aura Pantry crate. Brand, social media, FMCG and home page photos also show your own work | P2 | Done |
+| A8 | One Aura Pantry canola oil close-up showed a different logo | A detail a packaging buyer notices | No longer shown | P2 | Done |
+| A9 | The Ghouliez Hut display looks different in photos 1, 4, 6 and 9 | Buyers cannot tell which design was made | Tell me which one is the real design. The others can then be hidden | P2 | Owner |
 
 ### Conversion
 
@@ -81,6 +83,12 @@ Status: **Done** = on the branch and tested · **Owner** = needs you · **Later*
 | V3 | Budget options are only in USD and start at "Under $1,500" | Local clients may leave | Confirm real ranges and add PKR | P2 | Owner |
 | V4 | No spam protection key is configured | Spam risk | Add Cloudflare Turnstile keys (free) | P3 | Owner |
 | V5 | Gmail address on a business site | Less trust for foreign buyers | Email on your own domain | P2 | Owner |
+| V6 | **A visitor whose device clock runs fast was treated as a spam robot.** They saw "Thank you", but nothing was sent | Lost enquiries that nobody notices | The form now measures how long it was open, without using the clock | **P1** | Done |
+| V7 | The form had no place for a WhatsApp number | Most local clients reply there, not by email | Optional WhatsApp field. On phones it takes the place of the website field, so the form still fits one screen | P1 | Done |
+| V8 | After using the packaging brief tool, a visitor had to type everything again to contact you | The warmest visitors drop out | The answers are now written into the contact form, and a "Send on WhatsApp" button does the same there | P1 | Done |
+| V9 | The brief tool was described as "human-reviewed" in search results | Not true: the brief appears at once | Wording corrected | P2 | Done |
+| V10 | "Start a project" and similar small green labels were below the contrast limit on 65 pages | Hard to read in daylight | Darker green from your own palette | P2 | Done |
+| V11 | Moving rows on the home page could not be stopped with a keyboard | Accessibility rule | They stop when focused | P3 | Done |
 
 ### Local and off-page
 
