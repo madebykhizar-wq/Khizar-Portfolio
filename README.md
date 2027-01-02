@@ -4,7 +4,7 @@ The public website for **Made By Khizar (MBK)**, a founder-led creative and
 digital growth studio. *Building brands. Creating digital growth.*
 
 - **Framework:** [Astro](https://astro.build) (static output) with GSAP + ScrollTrigger + Lenis for motion
-- **Design:** "Mono", a black-and-white studio system (Archivo + Geist Mono). See `docs/MONO_DESIGN.md` and `docs/MONO_REPORT.md`
+- **Design:** the January 2027 brand identity: off-white page, black words, grey highlighter, yellow for actions only (Geist + Instrument Serif). Colours live in `src/styles/tokens.css`. Older studies: `docs/MONO_DESIGN.md` and `docs/MONO_REPORT.md`
 - **Hosting:** Vercel (`dist/` plus the serverless functions in `api/`). DNS stays on Cloudflare.
 - **Studio OS / admin:** `public/admin/` and `api/studio/*`, `api/admin/*` are unchanged by the revamp
 

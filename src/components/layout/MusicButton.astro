@@ -21,18 +21,18 @@
     display: grid; place-items: center;
     width: 2.25rem; height: 2.25rem;
     border-radius: 50%;
-    background: #f4faf6; color: #12854a;
-    border: 1px solid rgba(10, 60, 34, 0.16);
-    box-shadow: 0 4px 14px -4px rgba(7, 21, 13, 0.35);
+    background: #f7f7f3; color: #111110;
+    border: 1px solid rgba(17, 17, 16, 0.16);
+    box-shadow: 0 4px 14px -4px rgba(17, 17, 16, 0.35);
     transition: translate var(--dur-2) var(--ease-out), background var(--dur-1), color var(--dur-1);
   }
   .mus::after { content: ''; position: absolute; inset: -0.3rem; border-radius: 50%; } /* easier to tap than it looks */
   .mus:hover { background: #fff; }
   /* Off: grey note with a line through it */
   .mus__cut, .mus__off { display: none; }
-  .mus[data-state='off'] { color: #56665d; }
+  .mus[data-state='off'] { color: #5e5e5a; }
   .mus[data-state='off'] .mus__cut, .mus[data-state='off'] .mus__off { display: inline; }
-  .mus__cut { stroke: #f4faf6; stroke-width: 6; }
+  .mus__cut { stroke: #f7f7f3; stroke-width: 6; }
   @media (prefers-reduced-motion: reduce) { .mus { transition: none; } }
   @media print { .mus { display: none; } }
 </style>

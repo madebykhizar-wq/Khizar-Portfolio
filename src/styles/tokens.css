@@ -1,39 +1,45 @@
 /* =====================================================================
-   MBK "GREEN STUDIO" DESIGN TOKENS
-   Clean whites and soft mint surfaces, deep forest ink, a deep green for
-   text accents and a bright leaf green for fills. Dark forest sections
-   (hero, shelf, stats, footer) give the page rhythm.
+   MBK DESIGN TOKENS (brand identity, January 2027)
+   Off-white is the page. Black is for words and strong sections. Grey is the
+   highlighter behind key words, and never the colour of small text.
+   Yellow is for actions only: buttons, play, active states. Yellow always
+   carries black text. The token names are older than the palette and are kept
+   so that every component follows.
    ===================================================================== */
 
 :root {
+  /* ---- Brand ---- */
+  --paper: #f4f4f0;       /* Off-white: the page */
+  --ink: #111110;         /* Black: words, strong sections */
+  --mark: #a6a69f;        /* Grey: highlighter behind words (7.7:1 under black) */
+  --action: #ffc400;      /* Yellow: actions (11.8:1 under black) */
+
   /* ---- Colour ---- */
-  --black: #0a1711;       /* Deep forest ink */
-  --white: #ffffff;
-  --grey: #4a5a51;        /* Slate secondary text (>7:1 on white) */
-  --grey-muted: #66766d;  /* Subtle captions / meta (>4.6:1 on white) */
-  --grey-light: #f3f8f5;  /* Mint-tinted surface */
+  --black: var(--ink);
+  --white: #ffffff;       /* Cards and panels on the page */
+  --grey: #55554f;        /* Secondary text (6.8:1 on off-white) */
+  --grey-muted: #66665f;  /* Captions (5.2:1 on off-white) */
+  --grey-light: #eaeae4;  /* Quiet surface on off-white */
 
-  /* Green accents (legacy token names kept so every component follows) */
-  --blue: #12854a;        /* Deep green: links, icons, text accents (>4.8:1 on white) */
-  --blue-light: #2fbf72;
-  --blue-deep: #0b6b3a;
-  --blue-soft: #e7f6ee;
-  --sky-mist: #eff7f2;
-  --sky-tint: #f6fbf8;
-  --sky-wash: #dcefe3;
+  /* Older accent names: links, icons and text accents are black now */
+  --blue: var(--ink);
+  --blue-light: var(--action);
+  --blue-deep: #2b2b28;
+  --blue-soft: #e7e7e0;
+  --sky-mist: #efefea;
+  --sky-tint: var(--paper);
+  --sky-wash: #deded7;
+  --orange: #efefea;
+  --lime: #e7e7e0;
+  --leaf: var(--action);
+  --forest: var(--ink);
+  --on-accent: var(--ink);
 
-  /* Legacy accent names, mapped to soft mint panels */
-  --orange: #eef6f1;      /* Soft mint panel surface */
-  --lime: #e3f3ea;         /* Soft mint panel surface */
-  --leaf: #4fdc8e;         /* Bright leaf green for fills, with dark ink on top */
-  --forest: #07150d;       /* Dark forest section surface */
-  --on-accent: #04120a;    /* Ink on bright green fills */
-
-  --bg: var(--white);
+  --bg: var(--paper);
   --fg: var(--black);
   --muted: var(--grey);
-  --rule: rgba(15, 72, 44, 0.1);
-  --rule-strong: rgba(15, 72, 44, 0.2);
+  --rule: rgba(17, 17, 16, 0.1);
+  --rule-strong: rgba(17, 17, 16, 0.2);
 
   /* ---- Elevation & Radii ---- */
   /* Square corners for pictures, cards and panels; a hair of radius on small
@@ -43,15 +49,15 @@
   --radius-lg: 0;
   --radius-pill: 0.25rem;
 
-  --shadow-sm: 0 4px 14px rgba(15, 72, 44, 0.05), 0 1px 2px rgba(15, 42, 29, 0.03);
-  --shadow-md: 0 12px 34px rgba(18, 108, 63, 0.08), 0 2px 8px rgba(15, 42, 29, 0.04);
-  --shadow-lg: 0 24px 60px rgba(15, 72, 44, 0.13), 0 6px 18px rgba(15, 42, 29, 0.06);
-  --shadow-blue: 0 10px 26px rgba(17, 139, 78, 0.26);
+  --shadow-sm: 0 4px 14px rgba(17, 17, 16, 0.05), 0 1px 2px rgba(17, 17, 16, 0.03);
+  --shadow-md: 0 12px 34px rgba(17, 17, 16, 0.08), 0 2px 8px rgba(17, 17, 16, 0.04);
+  --shadow-lg: 0 24px 60px rgba(17, 17, 16, 0.13), 0 6px 18px rgba(17, 17, 16, 0.06);
+  --shadow-blue: 0 10px 26px rgba(17, 17, 16, 0.26);
 
-  /* Highlighted words in headings: a step lighter than the heading, never a brand colour */
-  --kw: #75827b;
-  --kw-dark: #9cada3;
-  --kw-green: #cfe6d8;
+  /* Highlighted words in headings: black on a grey bar (see .hl rules in global.css) */
+  --kw: var(--ink);
+  --kw-dark: var(--ink);
+  --kw-green: var(--action);
 
   /* ---- Type ---- */
   --font-display: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif; /* headings */
@@ -102,7 +108,7 @@
   --dur-3: 600ms;
   --dur-4: 900ms;
 
-  --focus-ring: 2px solid var(--blue);
+  --focus-ring: 2px solid var(--ink);
 }
 
 @media (max-width: 760px) {

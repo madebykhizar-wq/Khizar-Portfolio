@@ -22,8 +22,8 @@ const D = '/assets/reel';
   <h2 id="vreel-title" class="visually-hidden">Work reel 2026</h2>
   <div class="vreel__stage" data-state="still">
     <picture>
-      <source media="(max-width: 760px)" srcset={`${D}/reel-tall-v2.webp`} width="1080" height="1920" />
-      <img src={`${D}/reel-wide-v2.webp`} width="1600" height="900" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
+      <source media="(max-width: 760px)" srcset={`${D}/reel-tall-v3.webp`} width="1080" height="1920" />
+      <img src={`${D}/reel-wide-v3.webp`} width="1600" height="900" alt="Made By Khizar, selected work 2026" loading="lazy" decoding="async" />
     </picture>
     <video muted loop playsinline preload="none" data-dir={D} data-tall={`${D}/reel-tall-v2.mp4`} aria-label="A 30-second reel of packaging, brand identity and social media work"></video>
     <button class="vreel__big" type="button" data-play hidden>
@@ -57,30 +57,30 @@ const D = '/assets/reel';
   .vreel__big { position: absolute; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: 0.85rem; color: #fff; }
   .vreel__disc { display: grid; place-items: center; width: clamp(4.5rem, 3.8rem + 2.4vw, 6.25rem); aspect-ratio: 1; border-radius: 50%; background: var(--leaf); color: var(--forest); transition: transform var(--dur-2) var(--ease-out); }
   .vreel__disc svg { transform: translateX(1px); }
-  .vreel__t { padding: 0.4rem 0.95rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); font-size: 0.9375rem; font-weight: 600; }
+  .vreel__t { padding: 0.4rem 0.95rem; border-radius: var(--radius-pill); background: rgba(17, 17, 16, 0.82); font-size: 0.9375rem; font-weight: 600; }
   .vreel__big:hover .vreel__disc { transform: scale(1.07); }
   .vreel__big:focus-visible { outline: 3px solid var(--leaf); outline-offset: -8px; border-radius: var(--radius-lg); }
   /* Centred: the corners belong to the music button and the assistant */
   .vreel__ctl { position: absolute; left: 50%; bottom: 0.75rem; translate: -50% 0; display: flex; gap: 0.4rem; }
-  .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.82); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+  .vreel__ctl button { min-height: 44px; min-width: 4.5rem; padding: 0 1rem; border-radius: var(--radius-pill); background: rgba(17, 17, 16, 0.82); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
   .vreel__ctl button:hover { background: var(--leaf); color: var(--forest); }
   .vreel__ctl button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
   .vreel__q { position: relative; }
-  .vreel__menu { position: absolute; right: 0; bottom: calc(100% + 0.5rem); display: grid; min-width: 9rem; padding: 0.35rem; border-radius: var(--radius-pill); background: rgba(7, 21, 13, 0.94); }
+  .vreel__menu { position: absolute; right: 0; bottom: calc(100% + 0.5rem); display: grid; min-width: 9rem; padding: 0.35rem; border-radius: var(--radius-pill); background: rgba(17, 17, 16, 0.94); }
   .vreel__menu button[hidden] { display: none; }
   .vreel__menu button { justify-content: flex-start; padding: 0 0.9rem; border-radius: 0; background: none; text-align: left; }
   .vreel__menu button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.14); }
   /* Full screen: the whole frame, never cropped */
-  .vreel__stage.is-full { position: fixed; inset: 0; z-index: 3000; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; aspect-ratio: auto; background: #030a06; }
+  .vreel__stage.is-full { position: fixed; inset: 0; z-index: 3000; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; aspect-ratio: auto; background: #0b0b0a; }
   .vreel__stage.is-full img, .vreel__stage.is-full video { object-fit: contain; }
   .vreel__stage.is-full:has(video.is-ready) img { visibility: hidden; }
   .vreel__stage.is-full .vreel__ctl { bottom: max(1.25rem, env(safe-area-inset-bottom)); transition: opacity var(--dur-2); }
   .vreel__stage.is-full.is-idle { cursor: none; }
   .vreel__stage.is-full.is-idle .vreel__ctl:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
   /* Small and quiet: a 32px disc in the corner, with a 44px touch area */
-  .vreel__close { position: absolute; z-index: 1; top: max(0.9rem, env(safe-area-inset-top)); right: max(0.9rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: rgba(7, 21, 13, 0.45); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background var(--dur-2), color var(--dur-2); }
+  .vreel__close { position: absolute; z-index: 1; top: max(0.9rem, env(safe-area-inset-top)); right: max(0.9rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: rgba(17, 17, 16, 0.45); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background var(--dur-2), color var(--dur-2); }
   .vreel__close::before { content: ''; position: absolute; inset: -6px; }
-  .vreel__close:hover { background: #fff; color: #0a1f14; }
+  .vreel__close:hover { background: #fff; color: #111110; }
   .vreel__close:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
   @media (max-width: 760px) { .vreel__stage { width: calc(100% - 2 * var(--gutter)); aspect-ratio: 9 / 16; } }
   @media (prefers-reduced-motion: reduce) { .vreel__disc { transition: none; } }

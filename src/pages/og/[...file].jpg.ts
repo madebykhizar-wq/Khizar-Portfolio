@@ -34,8 +34,8 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
   const img = sharp(props.src as string);
   const { width = 1, height = 1 } = await img.metadata();
-  // Square artwork keeps its whole shape on the site's dark green; wide artwork fills the frame.
+  // Square artwork keeps its whole shape on the site's black; wide artwork fills the frame.
   const fit = width / height < 1.5 ? 'contain' : 'cover';
-  const jpg = await img.resize({ width: 1200, height: 630, fit, background: '#06140d' }).flatten({ background: '#06140d' }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  const jpg = await img.resize({ width: 1200, height: 630, fit, background: '#111110' }).flatten({ background: '#111110' }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
   return new Response(new Uint8Array(jpg), { headers: { 'Content-Type': 'image/jpeg' } });
 };

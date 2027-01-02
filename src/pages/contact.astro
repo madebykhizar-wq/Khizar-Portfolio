@@ -180,9 +180,9 @@ const steps = [
   .ct__formwrap { display: grid; gap: clamp(0.7rem, 2svh, 1.4rem); align-content: center; }
   .ct__intent-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
   .ct__intent-opt { padding: 0 0.5rem; min-height: 44px; border-radius: var(--radius-pill); background: #ffffff; border: 1px solid var(--rule-strong); font-weight: 600; font-size: 0.95rem; line-height: 1.15; text-align: center; transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1); }
-  .ct__intent-opt:hover { background: var(--sky-mist); border-color: rgba(18, 133, 74, 0.45); }
-  .ct__intent-opt[aria-checked='true'] { background: linear-gradient(180deg, #62e39c, #3ccf7f); color: var(--on-accent); border-color: transparent; }
-  .ct__intent-opt[aria-checked='true']:hover { background: linear-gradient(180deg, #7be8ac, #4fdc8e); color: var(--on-accent); }
+  .ct__intent-opt:hover { background: var(--sky-mist); border-color: rgba(17, 17, 16, 0.45); }
+  .ct__intent-opt[aria-checked='true'] { background: #ffc400; color: var(--on-accent); border-color: transparent; }
+  .ct__intent-opt[aria-checked='true']:hover { background: #ffc400; color: var(--on-accent); }
 
   .ct__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.8svh, 1.25rem) 1rem; }
   .ct__form > :global(.cf-turnstile), .ct__submit, .ct__status, .ct__wide { grid-column: 1 / -1; }
