@@ -10,12 +10,17 @@ interface Props { index?: string; title?: string; intro?: string; id?: string; f
 const {
   index,
   title = 'Packaging on the shelf. <em>SKU by SKU.</em>',
-  intro = 'Food, staples, household and confectionery packs for Aura Pantry, Solviva and JOJO: each SKU designed to read in three seconds and print right first time.',
+  intro = 'JOJO confectionery from Gujranwala Food Industries beside the Aura Pantry and Solviva concept ranges: each SKU designed to read in three seconds and print right first time.',
   id = 'shelf-title',
   foot = true,
 } = Astro.props;
 
 const skus = [
+  ['10-jojo-crunch', 'JOJO Crunch chocolate biscuit pack'],
+  ['11-jojo-fudge', 'JOJO Caramel Fudge window pouch'],
+  ['12-jojo-qatar-box', 'JOJO Qatar gift box, gable carry box'],
+  ['13-jojo-pistachio-pop', 'JOJO Choco Pistachio Pop lollipop'],
+  ['14-jojo-smash', 'JOJO Smash instant drink sachets in five flavours'],
   ['01-aura-spaghetti', 'Aura Pantry Enriched Spaghetti Pasta, 500 g pack'],
   ['02-aura-flour', 'Aura Pantry All-Purpose Wheat Flour, 2 kg bag'],
   ['03-aura-sauce', 'Aura Pantry Zesty Tomato Pasta Sauce, 700 g jar'],
@@ -25,11 +30,6 @@ const skus = [
   ['07-solviva-sugar', 'Solviva Pure Cane Sugar, 5 kg stand-up pouch'],
   ['08-solviva-beans', 'Solviva Premium Black Beans, 400 g tin'],
   ['09-solviva-oil', 'Solviva Vegetable Cooking Oil, 1 L bottle'],
-  ['10-jojo-crunch', 'JOJO Crunch chocolate biscuit pack'],
-  ['11-jojo-fudge', 'JOJO Caramel Fudge window pouch'],
-  ['12-jojo-qatar-box', 'JOJO Qatar gift box, gable carry box'],
-  ['13-jojo-pistachio-pop', 'JOJO Choco Pistachio Pop lollipop'],
-  ['14-jojo-smash', 'JOJO Smash instant drink sachets in five flavours'],
   ['15-yes-chocolate', 'YES premium chocolate bars in three flavours'],
 ] as const;
 const rowA = skus.slice(0, 8);

@@ -8,7 +8,7 @@ import { PACKAGING, PRODUCTS, productImage, productPath } from '../../../data/pa
 import { breadcrumbs, itemList, webPage } from '../../../lib/schema';
 
 const title = 'FMCG Packaging Design Portfolio | Made By Khizar';
-const description = `${PRODUCTS.length} packs designed by Khizar Hayat for ${PACKAGING.length} brands: pouches, bags, jars, bottles, tins, cartons and retail display boxes.`;
+const description = `${PRODUCTS.length} packs designed by Khizar Hayat, for FMCG brands and as concept projects: pouches, bags, jars, bottles, tins, cartons and display boxes.`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: 'Packaging', path: '/work/packaging' }];
 const list = itemList('/work/packaging', 'Packaging design portfolio', PRODUCTS.map(({ brand, product }) => ({ name: `${brand.name} ${product.name}`, path: productPath(product.slug) })));
 ---

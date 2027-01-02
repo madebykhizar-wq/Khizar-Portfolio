@@ -17,14 +17,16 @@ export function getStaticPaths() {
 const { industry } = Astro.props as { industry: Industry };
 const path = `/industries/${industry.slug}`;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }, { name: industry.name, path }];
-const projects = (await getProjects()).filter((p) => industry.relatedWork.includes(p.slug) && p.entry.data.caseStudy).slice(0, 2);
+const projects = (await getProjects()).filter((p) => industry.relatedWork.includes(p.slug) && p.entry.data.caseStudy)
+  .sort((a, b) => industry.relatedWork.indexOf(a.slug) - industry.relatedWork.indexOf(b.slug)).slice(0, 2);
 const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
 const pos = INDUSTRIES.findIndex((i) => i.slug === industry.slug);
 const n = (i: number) => String(i + 1).padStart(2, '0');
+const SHARE: Record<string, string> = { 'fmcg-food': '/og/work/jojo.jpg', 'professional-services': '/og/work/bioxy.jpg', manufacturing: '/og/pages/manufacturing.jpg', 'fashion-textile': '/og/pages/fashion-textile.jpg', 'ecommerce-retail': '/og/pages/ecommerce-retail.jpg' };
 let sec = 0;
 const next = () => n(sec++);
 ---
-<BaseLayout image={industry.slug === 'fmcg-food' ? '/og/work/solviva-essentials.jpg' : undefined} title={industry.title} description={industry.metaDescription} schema={[webPage(path, industry.title, industry.metaDescription), breadcrumbs(crumbs)]}>
+<BaseLayout image={SHARE[industry.slug]} title={industry.title} description={industry.metaDescription} schema={[webPage(path, industry.title, industry.metaDescription), breadcrumbs(crumbs)]}>
   <PageHero eyebrow={industry.name} index={`I.${n(pos)}`} title={industry.headline} intro={industry.intro} crumbs={crumbs}>
     <div class="btn-row" data-reveal>
       <a class="btn" href="/contact" data-cta={`industry_${industry.slug}_enquire`}>Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>

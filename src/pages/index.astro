@@ -8,13 +8,10 @@ import Statement from '../components/home/Statement.astro';
 import BrandMarquee from '../components/home/BrandMarquee.astro';
 import VideoReel from '../components/home/VideoReel.astro';
 import ToolPlay from '../components/home/ToolPlay.astro';
-import Ticker from '../components/home/Ticker.astro';
 import DivisionWheel from '../components/home/DivisionWheel.astro';
 import ProcessCards from '../components/home/ProcessCards.astro';
 import IndustryList from '../components/home/IndustryList.astro';
 import StartRouter from '../components/home/StartRouter.astro';
-import ProofStats from '../components/home/ProofStats.astro';
-import PhotoStrip from '../components/home/PhotoStrip.astro';
 import PackagingShelf from '../components/home/PackagingShelf.astro';
 import PortfolioBand from '../components/work/PortfolioBand.astro';
 import { getProjects } from '../lib/projects';
@@ -43,15 +40,9 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
 
   <PortfolioBand cta="home_portfolio" />
 
-  <Ticker />
-
   <Statement />
 
-  <ProofStats />
-
-  <PhotoStrip />
-
-  <ProcessCards index="04" />
+  <ProcessCards index="04" compact />
 
   <section class="section" aria-labelledby="industries-title">
     <div class="container">
@@ -60,7 +51,7 @@ const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p)
     </div>
   </section>
 
-  <RelatedReading limit={4} label="06 · Useful before you start" note="All insights" />
+  <RelatedReading limit={3} label="06 · Useful before you start" note="All insights" />
 
   <StartRouter label="07 · Start" ctaPrefix="home_router" />
 </BaseLayout>

@@ -9,7 +9,7 @@ import { getProjects } from '../../lib/projects';
 import { breadcrumbs, itemList, webPage } from '../../lib/schema';
 
 const title = 'Brand & Packaging Design Case Studies | Made By Khizar';
-const description = 'Case studies in brand identity, FMCG packaging, logo design and campaigns by Khizar Hayat: Aura Pantry, Solviva, BIOXY, Synvora, JOJO and more.';
+const description = 'Case studies in brand identity, FMCG packaging, logo design and campaigns by Khizar Hayat: JOJO, BIOXY, Synvora, Aura Pantry, Solviva and more.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }];
 
 // Case studies first, then the archive, each in editorial order.
@@ -17,7 +17,7 @@ const all = await getProjects();
 const ordered = [...all.filter((p) => p.entry.data.caseStudy), ...all.filter((p) => !p.entry.data.caseStudy)];
 const list = itemList('/work', 'Case studies', all.filter((p) => p.entry.data.caseStudy).map((p) => ({ name: p.title, path: `/work/${p.slug}` })));
 ---
-<BaseLayout title={title} description={description} image="/og/work/aura-pantry.jpg" imageAlt="Aura Pantry brand identity and packaging by Khizar Hayat" schema={[webPage('/work', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image="/og/work/jojo.jpg" imageAlt="JOJO packaging designed in-house by Khizar Hayat" schema={[webPage('/work', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <div class="work-page">
     <PageHero eyebrow="Selected work" index="W" title="Work that had to hold up <em>off the screen.</em>" crumbs={crumbs}>
       <WorkNav />

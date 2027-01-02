@@ -88,9 +88,11 @@ export interface Service {
   whoFor: string[];
   problems: { title: string; body: string }[];
   approach: { step: string; body: string }[];
+  /** Parts of the service people also ask for by name. Each gets an anchor (#id). */
+  focus?: { id: string; title: string; body: string; points: string[] }[];
   deliverables: string[];
   outcomes: string[]; // what it helps with, never guarantees
-  relatedWork: string[]; // work slugs
+  relatedWork: string[]; // work slugs, shown in this order (the first two)
   related: string[]; // service slugs
   faqs: FaqItem[];
 }
@@ -140,6 +142,10 @@ export const SERVICES: Service[] = [
       { step: 'System build', body: 'Lock-ups, colour specifications for print and screen, templates and the key touchpoints you use every week.' },
       { step: 'Guidelines & handover', body: 'Practical guidelines and organised master files so suppliers and teams apply the brand correctly.' },
     ],
+    focus: [
+      { id: 'logo-design', title: 'Logo design', body: 'A logo is the part of the identity people see most, so it has to survive a carton print, a shop sign and a phone icon. It can be a project on its own or the first step of a full identity.', points: ['A new mark, or a careful refresh of the one you have', 'Horizontal, stacked and single-colour versions', 'Tested small, reversed and in one colour', 'AI, SVG, PDF and PNG files'] },
+      { id: 'print-design', title: 'Print design', body: 'Sales teams still hand things over. Catalogues, company profiles and stationery are designed from the same rules as the identity and prepared for the printer.', points: ['Company profiles and product catalogues', 'Business cards, letterheads and folders', 'Flyers, banners and exhibition graphics', 'CMYK artwork with bleed and crop marks'] },
+    ],
     deliverables: [
       'Brand positioning summary',
       'Primary logo, secondary marks and lock-ups',
@@ -155,7 +161,7 @@ export const SERVICES: Service[] = [
       'Faster, cheaper production because suppliers have clear rules',
       'A brand that supports premium positioning in conversations with buyers',
     ],
-    relatedWork: ['aura-pantry', 'bioxy', 'logofolio-vol-1', 'minimal-mark'],
+    relatedWork: ['bioxy', 'minimal-mark', 'logofolio-vol-1', 'aura-pantry'],
     related: ['packaging-design', 'website-design-development', 'content-social-media'],
     faqs: [
       { q: 'What is the difference between a logo and a brand identity?', a: 'A logo is one mark. A brand identity is the full system around it: colours, typography, graphic style, templates and the rules for using them, so every pack, page and post looks like the same company.' },
@@ -218,7 +224,7 @@ export const SERVICES: Service[] = [
       'Fewer print-stage errors and reprints',
       'Packaging imagery ready for catalogues, websites and marketplaces',
     ],
-    relatedWork: ['aura-pantry', 'solviva-essentials'],
+    relatedWork: ['jojo', 'bioxy'],
     related: ['brand-identity', 'video-production', 'ecommerce-development'],
     faqs: [
       { q: 'How much does packaging design cost?', a: 'The main drivers are the number of SKUs, the number of pack formats, whether the brand identity already exists, and whether 3D mock-ups and print support are included. You get a fixed quote after a short brief.', link: { href: '/insights/packaging-design-cost-pakistan', label: 'What packaging design costs, and why' } },
@@ -266,6 +272,10 @@ export const SERVICES: Service[] = [
       { step: 'Design & build', body: 'Responsive design and a modern, fast build with SEO foundations, analytics and accessible forms.' },
       { step: 'Launch & care', body: 'Redirects, tracking, search console setup, training and optional maintenance.' },
     ],
+    focus: [
+      { id: 'landing-pages', title: 'Landing pages', body: 'One page for one product, campaign or trade show. It answers the main questions and leads to one action, such as a form or a WhatsApp message.', points: ['One offer, one audience, one action', 'Copy structure agreed before design', 'Form, WhatsApp and call tracking', 'Works alone or beside your current website'] },
+      { id: 'ui-ux-design', title: 'UI/UX design', body: 'For teams that already have a developer: page flows, wireframes and a finished interface design, ready to build.', points: ['User flows and wireframes', 'Responsive screens for phone and desktop', 'Reusable components, colours and type styles', 'Organised design files and notes for the developer'] },
+    ],
     deliverables: [
       'Sitemap and content structure',
       'Wireframes and responsive UI design',
@@ -281,7 +291,7 @@ export const SERVICES: Service[] = [
       'Strong technical foundations for search visibility',
       'Clear routes from interest to enquiry',
     ],
-    relatedWork: ['synvora'],
+    relatedWork: ['mbk-website', 'synvora'],
     related: ['seo', 'ecommerce-development', 'brand-identity'],
     faqs: [
       { q: 'How much does a business website cost?', a: 'Cost follows the number of page types, how much content has to be written or photographed, the platform and any integrations. You get a fixed quote for an agreed scope before work starts.' },
@@ -400,7 +410,7 @@ export const SERVICES: Service[] = [
       'Pages aligned with real buyer search language',
       'Clear reporting on what changed and why',
     ],
-    relatedWork: [],
+    relatedWork: ['mbk-website'],
     related: ['website-design-development', 'content-social-media', 'ecommerce-development'],
     faqs: [
       { q: 'Does SEO also help with ChatGPT and Google AI answers?', a: 'Partly. AI search tools rely on pages they can crawl, understand and trust, so clear structure, factual answers and consistent business details help in both. No one can guarantee a mention in an AI answer.' },

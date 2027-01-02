@@ -7,6 +7,15 @@
 import Photo from '../ui/Photo.astro';
 import portrait from '../../assets/khizar-portrait.jpg';
 import { SITE } from '../../data/site';
+import { getBrands } from '../../lib/brands';
+// Every figure is real: SKUs and years from Khizar, brands from the client
+// list, reply time from the promise on the contact page. Keep them true.
+const stats = [
+  ['450+', 'packaging SKUs designed in-house'],
+  ['6+', 'years in design'],
+  [String((await getBrands()).length), 'brands designed for'],
+  ['1', 'working day to reply, usually'],
+];
 ---
 <section class="section section--dark stm" aria-labelledby="stm-title">
   <div class="container">
@@ -26,6 +35,9 @@ import { SITE } from '../../data/site';
         </footer>
       </blockquote>
     </div>
+    <dl class="stm__nums">
+      {stats.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}
+    </dl>
   </div>
 </section>
 <style>
@@ -53,6 +65,11 @@ import { SITE } from '../../data/site';
   }
   .stm__foot .link::after { display: none; }
   .stm__foot .link:hover { background: var(--blue); border-color: var(--blue); }
+  .stm__nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); padding-top: var(--s-5); border-top: 1px solid var(--rule-strong); }
+  .stm__nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; }
+  .stm__nums dd { margin: 0; font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: var(--w-head); letter-spacing: -0.035em; line-height: 1; }
+  .stm__nums dt { color: var(--muted); font-size: var(--fs-small); max-width: 22ch; }
+  @media (max-width: 760px) { .stm__nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
     .stm__photo { grid-column: 1 / span 7; }
     .stm__quote { grid-column: 1 / -1; }

@@ -83,8 +83,14 @@ export function initAnalytics() {
   const choice = readChoice();
   if (choice === 'accepted') loadAnalytics();
   else if (choice === null) {
-    // After the opening animation, so the card never competes with it.
-    const later = () => setTimeout(() => readChoice() === null && show(), 900);
+    // After the opening animation and the first scroll, so the card never covers
+    // the first screen. Nothing is measured before a choice is made.
+    const ask = () => {
+      if (scrollY < innerHeight * 0.35 && document.documentElement.scrollHeight > innerHeight * 1.4) return;
+      removeEventListener('scroll', ask);
+      if (readChoice() === null) show();
+    };
+    const later = () => setTimeout(() => { addEventListener('scroll', ask, { passive: true }); ask(); }, 900);
     if (document.documentElement.classList.contains('pl-on')) addEventListener('mbk:intro-done', later, { once: true });
     else later();
   }

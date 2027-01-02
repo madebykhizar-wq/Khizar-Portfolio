@@ -1,14 +1,14 @@
 ---
 title: Synvora®
-seoTitle: "Synvora: AI Brand Guidelines Concept | Made By Khizar"
+seoTitle: "Synvora: AI Brand Guidelines Case Study | MBK"
 order: 4
 summary: "A brand guidelines system for an AI company: precise mark architecture, digital-first typography and the rules a technical team needs to stay consistent."
 sector: Technology / AI
-engagement: Concept project · brand guidelines
+engagement: Client project · brand guidelines
 divisions: [brand, digital]
 services: [brand-identity, website-design-development]
 industries: [professional-services]
-context: Synvora® is an artificial intelligence venture whose brand would mostly live on screens (product interfaces, documentation, decks and events) and be applied by engineers and marketers rather than designers.
+context: Synvora® is an artificial intelligence venture whose brand lives mostly on screens (product interfaces, documentation, decks and events) and is applied by engineers and marketers rather than designers.
 challenge: Technical teams apply brands inconsistently when rules are vague. Synvora needed an identity precise enough to survive a 16px favicon and a stage backdrop, documented clearly enough that non-designers could use it correctly.
 objectives:
   - Build the mark on a systematic geometric grid for small and large sizes

@@ -46,7 +46,7 @@ Everything else can wait.
 
 Choose the two or three things your first hundred customers will see. For a food brand this is the pack, the Instagram page and the WhatsApp catalogue. For a service firm it is the website, the proposal and LinkedIn. Design these completely before you start on business cards and mugs.
 
-If you sell a product, the pack is the most important. It is the only piece of marketing that every customer holds. Plan the first pack so that the second product can use the same layout. [Aura Pantry](/work/aura-pantry) is an example: one red panel and shield, carried across five very different formats.
+If you sell a product, the pack is the most important. It is the only piece of marketing that every customer holds. Plan the first pack so that the second product can use the same layout. [Aura Pantry](/work/aura-pantry), one of our concept projects, is an example: one red panel and shield, carried across five very different formats.
 
 ## Stage 4: Use it the same way for a year
 

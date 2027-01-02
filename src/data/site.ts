@@ -24,6 +24,9 @@ export const SITE = {
     'https://wa.me/923420255825?text=' +
     encodeURIComponent('Hi Khizar, I would like to discuss a project with Made By Khizar.'),
   calendly: 'https://calendly.com/khizarhayat/30min',
+  /** One-page studio profile for clients. */
+  profile: '/assets/mbk-studio-profile.pdf',
+  /** For job applications; not linked from the site. */
   resume: '/assets/khizar-hayat-resume.pdf',
   logo: '/assets/logo.svg',
   ogImage: '/og/mbk-default.png',
@@ -63,7 +66,7 @@ export const PROOF = [
     value: '6+',
     short: 'Years in design',
     label: 'Years across brand identity, packaging and marketing design',
-    source: 'Owner statement, 2026; the résumé PDF still says 5+ and needs a refresh',
+    source: 'Owner statement, 2026',
   },
   {
     value: '3',

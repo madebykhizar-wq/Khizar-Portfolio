@@ -52,7 +52,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'packaging', name: 'Packaging', title: 'Packaging <em>design.</em>', intro: 'Ten FMCG and consumer product lines: pouches, cartons, jars, bottles and displays.', from: 49, to: 77,
-    projects: [[49, 'Packaging Design, section opener'], [50, 'AR Cookware'], [53, 'Aura Pantry'], [56, 'Solviva'], [59, 'Opal & Ember'], [62, 'Smash'], [66, 'Pingos'], [69, 'Qatar Box & Ghouliez'], [72, 'JOJO Confectionery'], [74, 'Yes'], [76, 'Habibi']],
+    projects: [[49, 'Packaging Design, section opener'], [50, 'AR Cookware'], [53, 'Aura Pantry (concept)'], [56, 'Solviva (concept)'], [59, 'Opal & Ember (concept)'], [62, 'Smash'], [66, 'Pingos'], [69, 'Qatar Box & Ghouliez'], [72, 'JOJO Confectionery'], [74, 'Yes'], [76, 'Habibi']],
   },
   {
     id: 'fashion', name: 'Fashion', title: 'Fashion <em>campaigns.</em>', intro: 'Campaign, catalogue and social visuals for a groom and bridal wear house.', from: 78, to: 90,

@@ -53,19 +53,18 @@ const items: Item[] = projects.map((p) => {
     href: isCase ? `/work/${p.slug}` : p.behance,
     external: !isCase,
     tags: d.services.map((s) => SERVICES.find((x) => x.slug === s)?.navName).filter(Boolean).slice(0, 2) as string[],
-    facts: [d.sector, d.engagement?.startsWith('Concept') ? 'Concept' : '', p.year].filter(Boolean),
+    facts: [d.sector, d.engagement?.startsWith('Concept') ? 'Concept' : d.engagement?.startsWith('In-house') ? 'In-house work' : '', p.year].filter(Boolean),
   };
 });
 // Packaging ranges without a case study link into the packaging library.
 const range = (slug: string, title: string, href: string, facts: string[]): Item => ({ slug, title, img: panelArt(slug), href, external: false, tags: ['Packaging design'], facts });
-const jojo = PACKAGING.find((b) => b.id === 'jojo')!;
 items.push(
-  range('jojo', 'JOJO', '/work/packaging#jojo', ['Confectionery & snacks', `${jojo.products.length} packs`]),
-  range('opal-ember', 'Opal & Ember', productPath('opal-ember-serum'), ['Skincare']),
+  range('opal-ember', 'Opal & Ember', productPath('opal-ember-serum'), ['Skincare', 'Concept']),
   range('habibi', 'Habibi', '/work/packaging#habibi', ['Snacks', `${PACKAGING.find((b) => b.id === 'habibi')!.products.length} packs`]),
 );
-// Editorial order: packaging and identity take turns. Anything new goes last.
-const ORDER = ['aura-pantry', 'opal-ember', 'bioxy', 'solviva-essentials', 'habibi', 'synvora', 'jojo', 'minimal-mark', 'logofolio-vol-1', 'hyundai-gujranwala', '40-social-media-posts'];
+// Editorial order: real work first (packaging and identity take turns), then
+// the concept projects, then collections. Anything new goes last.
+const ORDER = ['jojo', 'bioxy', 'habibi', 'synvora', 'mbk-website', 'minimal-mark', 'aura-pantry', 'opal-ember', 'solviva-essentials', 'logofolio-vol-1', 'hyundai-gujranwala', '40-social-media-posts'];
 const rank = (x: Item) => (ORDER.includes(x.slug) ? ORDER.indexOf(x.slug) : ORDER.length);
 items.sort((a, b) => rank(a) - rank(b));
 const panels = await Promise.all(items.filter((x) => x.img || x.cover).slice(0, limit).map(async (x) => {
@@ -85,14 +84,14 @@ const altFor = (x: Item) => (x.tags.length ? `${x.title}: ${x.tags.join(' and ')
 const corners = [['Instagram', SITE.social.instagram], ['Behance', SITE.social.behance], ['Facebook', SITE.social.facebook], ['LinkedIn', SITE.social.linkedin]];
 const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
 ---
-<div class="wk on-dark" data-gallery data-sab-hide>
+<div class:list={['wk on-dark', limit && 'wk--home']} data-gallery data-sab-hide>
   <div class="wk__view">
     {intro && (
       <div class="wk__intro" data-g-intro>
         <ul role="list" class="wk__corners">
           {corners.map(([t, href]) => <li><a href={href} target="_blank" rel="noopener">{t}<span class="visually-hidden"> (opens in a new tab)</span></a></li>)}
         </ul>
-        <h2 class="wk__title" id="work-title">The work<span>made for real shelves</span></h2>
+        <h2 class="wk__title" id="work-title">The work<span>packaging and brand identity</span></h2>
       </div>
     )}
     <ul role="list" class="wk__track" aria-label={label}>
@@ -141,6 +140,8 @@ const small = limit ? [] : items.filter((x) => !x.img && !x.cover && x.href);
   .wk { background: var(--forest); color: var(--white); }
   .wk__track { list-style: none; margin: 0; padding: 0; }
   .wk__panel { position: relative; background: var(--forest); }
+  /* Home page on phones: five real projects, then the link to the rest */
+  @media (max-width: 760px) { .wk--home .wk__panel:nth-child(n + 6) { display: none; } }
   .wk__media { position: relative; aspect-ratio: 1; overflow: hidden; background: #0b1f17; }
   .wk__media picture { display: contents; }
   .wk__media img { display: block; width: 100%; height: 100%; object-fit: cover; }

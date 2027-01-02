@@ -21,7 +21,7 @@
 | Words per packaging page (median) | 99 | 175 |
 | Articles | 3 | 7 |
 | Contextual links per article (lowest) | 1 | 3 |
-| Automated tests passing | 96 | 116 |
+| Automated tests passing | 96 | 118 |
 | Words in the Aura Pantry case study | 477 | 840 |
 | Words in the Solviva case study | 408 | 688 |
 
@@ -79,9 +79,7 @@ These are my assessments, not measurements. 10 means nothing important is missin
 
 1. **Contact form delivery is not confirmed.** Send a test enquiry, then configure the email service.
 2. **No Google reviews**, and the profile category does not fit.
-3. **Client or concept status** of Aura Pantry, Solviva, Habibi, AR Cookware and Opal & Ember is not stated.
-4. **Years of experience:** site 6+, résumé PDF 5+. Use one.
-5. **Nothing is live yet.** The gains start after the merge.
+3. **Nothing has been measured on the live site yet.** The first three rounds went live on 2 January 2027. Google needs some weeks.
 
 ## Check again on 1 April 2027
 

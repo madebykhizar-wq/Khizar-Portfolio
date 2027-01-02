@@ -144,6 +144,54 @@ test('case studies with packs link to every pack, and their pictures exist', opt
 });
 
 test('packaging photos with a wrong label are not shown anywhere', opts, () => {
-  const problems = publicPages().filter(({ html }) => html.includes('aura-canola-oil/02-')).map((p) => p.file);
+  const hidden = ['aura-canola-oil/02-', 'jojo-ghouliez-hut/04-', 'jojo-ghouliez-hut/06-', 'jojo-ghouliez-hut/09-'];
+  const problems = publicPages().filter(({ html }) => hidden.some((x) => html.includes(x))).map((p) => p.file);
   assert.deepEqual(problems, []);
+});
+
+test('invented brands are labelled as concepts, and only those', opts, () => {
+  const concept = /^(aura|solviva|opal)/;
+  const problems = [];
+  for (const { file, html } of publicPages()) {
+    const slug = file.replace(/\\/g, '/').match(/work\/(?:packaging\/)?([a-z0-9-]+)(?:\/index)?\.html$/)?.[1];
+    if (!slug || ['packaging', 'work', 'index'].includes(slug)) continue;
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const head = main.slice(0, main.indexOf('<img'));
+    const says = /concept project/i.test(head);
+    if (says !== concept.test(slug)) problems.push(`${slug}: ${says ? 'wrongly called a concept' : 'not labelled as a concept'}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('real work comes before concept projects on the home page and in the footer', opts, () => {
+  const html = fs.readFileSync(path.join(process.cwd(), 'dist/index.html'), 'utf8');
+  const caps = html.split('class="wk__cap"').slice(1).map((s) => s.slice(0, s.indexOf('</h3>')));
+  const concept = caps.map((c) => />Concept</.test(c));
+  assert.ok(caps.length >= 6 && concept.includes(true));
+  assert.ok(!concept.slice(0, concept.indexOf(true)).includes(true) && concept.indexOf(true) >= 4, 'a concept is among the first four projects');
+  const foot = html.slice(html.indexOf('class="sf__latest"')).slice(0, 2500);
+  assert.doesNotMatch(foot, /Aura Pantry|Solviva|Opal/);
+});
+
+test('the process section on /services is not inside a dark wrapper (its cards are light)', opts, () => {
+  const html = fs.readFileSync(path.join(process.cwd(), 'dist/services/index.html'), 'utf8');
+  assert.match(html, /<div id="process"/);
+});
+
+test('work done as an employee is not shown as a studio client project', opts, () => {
+  const html = fs.readFileSync(fileFor('/work/jojo'), 'utf8');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.match(main, />Employer<[\s\S]{0,80}Gujranwala Food Industries/);
+  assert.match(main, /in-house designer/);
+  const work = graphOf(html).find((n) => typesOf(n).includes('CreativeWork'));
+  assert.ok(work.creator && !work.publisher);
+});
+
+test('security policy: enforced part stays small, full policy only reports', () => {
+  const all = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers.find((h) => h.source === '/(.*)').headers;
+  const get = (k) => all.find((h) => h.key === k)?.value ?? '';
+  assert.match(get('Content-Security-Policy'), /object-src 'none'/);
+  assert.match(get('Content-Security-Policy'), /form-action 'self' https:\/\/formsubmit\.co/);
+  assert.doesNotMatch(get('Content-Security-Policy'), /script-src|default-src/);
+  assert.match(get('Content-Security-Policy-Report-Only'), /script-src/);
 });

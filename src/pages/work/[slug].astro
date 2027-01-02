@@ -21,6 +21,9 @@ const path = `/work/${project.slug}`;
 const title = d.seoTitle ?? `${project.title}: ${d.sector} Case Study | MBK`;
 const description = metaText(d.summary);
 const isConcept = d.engagement.startsWith('Concept');
+/** Work done as an employee: never shown as a studio client or published by MBK. */
+const inHouse = d.engagement.startsWith('In-house');
+const own = d.engagement.startsWith('Own');
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.title, path }];
 
 // In detail: the entry's own chapters first, else the sections exported by Portfolio Studio
@@ -55,10 +58,10 @@ const creativeWork = {
   description: d.summary,
   url: abs(path),
   image: { '@type': 'ImageObject', url: abs(share) },
-  dateCreated: project.year,
+  ...(/^\d{4}$/.test(project.year) && { dateCreated: project.year }),
   genre: d.sector,
   creator: { '@id': PERSON_ID },
-  publisher: { '@id': ORG_ID },
+  ...(!inHouse && { publisher: { '@id': ORG_ID } }),
   keywords: services.map((s) => s.name).join(', '),
 };
 const brief = d.brief ?? d.challenge;
@@ -93,7 +96,7 @@ const nx = () => n(sec++);
         <div class="cs-hero__foot">
           <p class="lead cs-hero__sum" data-intro="lift" style="--i:3">{d.summary}</p>
           <dl class="cs-meta" data-intro style="--i:4">
-            <div><dt class="label label--muted">{isConcept ? 'Project type' : 'Client'}</dt><dd>{isConcept ? 'Concept project' : project.client}</dd></div>
+            <div><dt class="label label--muted">{isConcept || own ? 'Project type' : inHouse ? 'Employer' : 'Client'}</dt><dd>{isConcept ? 'Concept project' : own ? 'Studio’s own website' : project.client}</dd></div>
             <div><dt class="label label--muted">Industry</dt><dd>{industryNames.length ? industryNames.join(', ') : d.sector}</dd></div>
             {d.city && <div><dt class="label label--muted">City</dt><dd>{d.city}</dd></div>}
             <div><dt class="label label--muted">Year</dt><dd>{project.year}</dd></div>
@@ -230,7 +233,7 @@ const nx = () => n(sec++);
           )}
           {d.outcomes.length > 0 && <ul role="list" class="cs-list">{d.outcomes.map((x) => <li>{x}</li>)}</ul>}
           {d.results.length === 0 && d.outcomes.length === 0 && (
-            <p class="cs-pending">Results for this project are not published. We only show numbers a client has confirmed.</p>
+            <p class="cs-pending">{isConcept ? 'This is a concept project, so there are no sales results to report.' : inHouse ? 'No sales figures are shown, because the employer has not confirmed any for publication.' : 'Results for this project are not published. We only show numbers a client has confirmed.'}</p>
           )}
         </div>
         <div class="cs-fact">

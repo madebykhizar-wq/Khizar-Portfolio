@@ -3,7 +3,8 @@ import type { RawProject } from '../lib/projects';
 /**
  * Projects published on Behance that are not yet in the Portfolio Studio
  * export (public/content/projects.json). Images are Khizar's own Behance
- * presentation frames, saved in src/assets/projects/<slug>/.
+ * presentation frames, saved in src/assets/projects/<slug>/. JOJO uses the
+ * packaging library's pictures.
  *
  * If the same slug is later added in the Studio admin, the Studio entry wins
  * and this one is ignored, so nothing is lost when the export is refreshed.
@@ -52,5 +53,28 @@ export const EXTRA_PROJECTS: RawProject[] = [
     ],
     behanceLink: 'https://www.behance.net/gallery/257400441/Solviva-Essentials-Retail-Staple-Packaging-System',
     featured: true,
+  },
+  {
+    slug: 'jojo',
+    title: 'JOJO',
+    category: 'FMCG Packaging',
+    year: '2023–2026',
+    client: 'Gujranwala Food Industries',
+    description: 'Confectionery, snack and drink packaging designed in-house at Gujranwala Food Industries.',
+    cover: '/assets/packaging/jojo-smash/01-1344.webp',
+    thumbnail: '/assets/packaging/jojo-smash/01-1344.webp',
+    images: ['/assets/packaging/jojo-smash/01-1344.webp'],
+  },
+  {
+    slug: 'mbk-website',
+    title: 'Made By Khizar website',
+    category: 'Website Design & Development',
+    year: '2026',
+    client: 'Made By Khizar',
+    description: 'Design and build of the studio’s own website.',
+    cover: '/assets/projects/mbk-website/cover.jpg',
+    thumbnail: '/assets/projects/mbk-website/cover.jpg',
+    images: ['/assets/projects/mbk-website/cover.jpg'],
+    websiteLink: 'https://www.madebykhizar.com',
   },
 ];

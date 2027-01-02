@@ -1,4 +1,5 @@
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHandler, validateEnquiry, __resetRateLimit } from '../api/_handlers/contact.js';
 
@@ -19,7 +20,7 @@ const valid = (over = {}) => ({
   website: 'example.com',
   service: 'packaging-design',
   message: 'We need packaging for a new range of 12 spice SKUs launching next quarter.',
-  budget: '1500-5000',
+  budget: 'pkr-50k-150k',
   timeline: '1-3-months',
   started_at: NOW - 10_000,
   fax: '',
@@ -55,6 +56,16 @@ test('contact: validateEnquiry strips control chars, trims and lowercases email'
   assert.equal(data.name, 'Ali Raza');
   assert.equal(data.email, 'ali@example.com');
   assert.deepEqual(errors, {});
+});
+
+test('contact: every budget on the page is accepted and reaches the email in words', async () => {
+  const page = fs.readFileSync(new URL('../src/pages/contact.astro', import.meta.url), 'utf8');
+  const values = [...page.matchAll(/v: '((?:pkr|usd)-[^']+)'/g)].map((m) => m[1]);
+  assert.equal(values.length, 8);
+  for (const budget of [...values, 'not-sure', '', '1500-5000']) assert.deepEqual(validateEnquiry(valid({ budget })).errors, {}, budget);
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test' });
+  await handler(req(valid({ budget: 'pkr-150k-400k' })), mockRes());
+  assert.match(JSON.parse(calls.at(-1).opts.body).text, /Budget: PKR 150,000 to 400,000/);
 });
 
 test('contact: rejects budget and timeline outside the allowed lists', () => {
