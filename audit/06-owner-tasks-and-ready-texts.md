@@ -10,7 +10,7 @@ Made By Khizar · 2 January 2027 · Everything here needs your account, your cli
 | 2 | Create a free Resend account, add its key as `RESEND_API_KEY`, then redeploy. Never paste the key in a chat or in the code | Vercel, project settings, Environment Variables | 15 min |
 | 3 | Read the JOJO case study. Make sure your former employer has no objection | /work/jojo | 15 min |
 | 4 | Make the code repository private, then check that the next Vercel build still runs | GitHub, repository settings | 5 min |
-| 5 | Submit `sitemap-index.xml`. Request indexing for the home page, /work/jojo, /services/packaging-design and /gujranwala | Google Search Console | 15 min |
+| 5 | Submit `sitemap.xml`. Request indexing for the home page, /work/jojo, /services/packaging-design and /gujranwala | Google Search Console | 15 min |
 | 6 | Set the main category to a design category and complete the profile | Google Business Profile | 20 min |
 
 ## This month
