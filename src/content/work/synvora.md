@@ -1,5 +1,6 @@
 ---
 title: Synvora®
+seoTitle: "Synvora: AI Brand Guidelines Concept | Made By Khizar"
 order: 4
 summary: "A brand guidelines system for an AI company: precise mark architecture, digital-first typography and the rules a technical team needs to stay consistent."
 sector: Technology / AI

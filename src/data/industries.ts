@@ -19,7 +19,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'manufacturing',
     name: 'Manufacturing & Exporters',
     short: 'Manufacturing',
-    title: 'Branding & Websites for Manufacturers and Exporters | Made By Khizar',
+    title: 'Branding for Manufacturers & Exporters | Made By Khizar',
     metaDescription:
       'Brand identity, corporate websites, catalogues and factory video for manufacturers and exporters in Pakistan selling to local and international buyers.',
     headline: 'For manufacturers whose capability is bigger than <em>their presentation.</em>',
@@ -45,7 +45,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'fmcg-food',
     name: 'FMCG & Food Brands',
     short: 'FMCG & food',
-    title: 'FMCG & Food Packaging Design and Branding, Pakistan | Made By Khizar',
+    title: 'Food Packaging Design & FMCG Branding | Made By Khizar',
     metaDescription:
       'Packaging systems, identity, product photography and social content for FMCG, food and confectionery brands, from a designer with 450+ FMCG SKUs.',
     headline: 'For FMCG and food brands that need to win <em>three metres from the shelf.</em>',
@@ -64,14 +64,14 @@ export const INDUSTRIES: Industry[] = [
       { service: 'content-social-media', body: 'Launch campaigns and monthly content for consumer channels.' },
     ],
     touchpoints: ['Flexible packaging', 'Cartons & labels', 'Display units', 'Trade promotions', 'Product photography', 'Social campaigns', 'E-commerce listings'],
-    relatedWork: ['bioxy'],
+    relatedWork: ['aura-pantry', 'solviva-essentials'],
     experienceNote: 'In-house FMCG packaging experience (2023–2026) and FMCG retail experience at Carrefour and Al-Fatah.',
   },
   {
     slug: 'fashion-textile',
     name: 'Fashion, Textile & Apparel',
     short: 'Textile & apparel',
-    title: 'Branding & E-commerce for Textile and Apparel Companies | Made By Khizar',
+    title: 'Textile & Apparel Branding and Websites | Made By Khizar',
     metaDescription:
       'Brand identity, lookbooks, e-commerce and content for textile mills, apparel exporters and fashion brands in Pakistan and international markets.',
     headline: 'For textile and apparel businesses ready to be <em>known by name.</em>',
@@ -96,7 +96,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'ecommerce-retail',
     name: 'E-commerce & Consumer Brands',
     short: 'E-commerce & retail',
-    title: 'Branding, Packaging & Stores for E-commerce Brands | Made By Khizar',
+    title: 'E-commerce Branding & Packaging Design | Made By Khizar',
     metaDescription:
       'Brand identity, packaging, e-commerce stores and content for direct-to-consumer and retail product brands in Pakistan, the GCC and beyond.',
     headline: 'For consumer brands where the unboxing <em>is the brand.</em>',
@@ -115,13 +115,13 @@ export const INDUSTRIES: Industry[] = [
       { service: 'content-social-media', body: 'Monthly creative and short-form video for growth channels.' },
     ],
     touchpoints: ['Online store', 'Product pages', 'Mailer boxes', 'Inserts', 'Marketplace listings', 'Reels & ads', 'Email templates'],
-    relatedWork: ['bioxy', 'minimal-mark'],
+    relatedWork: ['solviva-essentials', 'bioxy'],
   },
   {
     slug: 'professional-services',
     name: 'Professional Services',
     short: 'Professional services',
-    title: 'Branding & Websites for Professional Service Firms | Made By Khizar',
+    title: 'Branding & Websites for Service Firms | Made By Khizar',
     metaDescription:
       'Brand identity, websites and content for consultancies, clinics, architecture, education and other established professional service businesses.',
     headline: 'For firms whose expertise deserves <em>a sharper first impression.</em>',

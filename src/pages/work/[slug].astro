@@ -7,8 +7,9 @@ import CtaBand from '../../components/ui/CtaBand.astro';
 import { caseStudies, resolveMedia, leadImage, ratioStyle, type Project } from '../../lib/projects';
 import { SERVICES, getDivision } from '../../data/services';
 import { INDUSTRIES } from '../../data/industries';
-import { SITE } from '../../data/site';
-import { breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+import { PACKAGING, productImage, productPath } from '../../data/packaging';
+import { abs, breadcrumbs, webPage, ORG_ID, PERSON_ID } from '../../lib/schema';
+import { metaText } from '../../lib/text';
 
 export async function getStaticPaths() {
   const all = await caseStudies();
@@ -17,34 +18,43 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props as { project: Project; next: Project };
 const d = project.entry.data;
 const path = `/work/${project.slug}`;
-const title = `${project.title} — ${d.sector} Case Study | Made By Khizar`;
-const description = d.summary.slice(0, 158);
+const title = d.seoTitle ?? `${project.title}: ${d.sector} Case Study | MBK`;
+const description = metaText(d.summary);
+const isConcept = d.engagement.startsWith('Concept');
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: project.title, path }];
 
-// Gallery: use the editorial sections exported by Portfolio Studio when present
+// In detail: the entry's own chapters first, else the sections exported by Portfolio Studio
 type RawSection = { heading?: string; body?: string; images?: string[] };
 const rawSections: RawSection[] = ((project.raw as unknown as { caseStudy?: { sections?: RawSection[] } }).caseStudy?.sections ?? [])
   .filter((s) => (s.images?.length ?? 0) > 0);
 const used = new Set<string>([project.cover.src]);
-const chapters = rawSections.map((s) => {
-  const imgs = (s.images ?? []).filter((src) => !used.has(src));
-  imgs.forEach((src) => used.add(src));
-  return { heading: (s.heading ?? '').replace(/^\d+\s*[—-]\s*/, ''), body: s.body ?? '', images: imgs.map(resolveMedia) };
+const sections = d.chapters.length
+  ? d.chapters
+  : rawSections.map((s) => {
+      const heading = (s.heading ?? '').replace(/^\d+\s*[—-]\s*/, '');
+      return { heading, body: s.body ?? '', images: (s.images ?? []).map((src, i) => ({ src, alt: `${project.title} — ${heading} (${i + 1})` })) };
+    });
+const chapters = sections.map((s) => {
+  const images = s.images.filter((im) => !used.has(im.src));
+  images.forEach((im) => used.add(im.src));
+  return { ...s, images: images.map((im) => ({ ...resolveMedia(im.src), alt: im.alt })) };
 }).filter((c) => c.images.length);
+/** Packaging library pages for this brand, so the case study leads to every pack. */
+const range = PACKAGING.find((b) => b.caseStudy === path)?.products ?? [];
 const leftovers = project.gallery.filter((m) => !used.has(m.src));
 
 const services = d.services.map((s) => SERVICES.find((x) => x.slug === s)).filter(Boolean) as typeof SERVICES;
 const industries = d.industries.map((s) => INDUSTRIES.find((x) => x.slug === s)).filter(Boolean) as typeof INDUSTRIES;
-const coverAbs = project.cover.local ? undefined : project.cover.src;
+const share = `/og/work/${project.slug}.jpg`;
 
 const creativeWork = {
   '@type': 'CreativeWork',
-  '@id': `${SITE.url}${path}#work`,
+  '@id': `${abs(path)}#work`,
   name: project.title,
   headline: `${project.title} — ${d.sector}`,
   description: d.summary,
-  url: `${SITE.url}${path}`,
-  ...(coverAbs ? { image: coverAbs } : {}),
+  url: abs(path),
+  image: { '@type': 'ImageObject', url: abs(share) },
   dateCreated: project.year,
   genre: d.sector,
   creator: { '@id': PERSON_ID },
@@ -71,7 +81,7 @@ let sec = 0;
 const nx = () => n(sec++);
 ---
 
-<BaseLayout title={title} description={description} image={coverAbs} schema={[webPage(path, title, description), creativeWork, breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} image={share} imageAlt={`${project.title}: ${d.sector} project by Khizar Hayat`} schema={[webPage(path, title, description, 'WebPage', { mainEntity: creativeWork['@id'] }), creativeWork, breadcrumbs(crumbs)]}>
   <article>
     <header class="cs-hero">
       <div class="container">
@@ -83,7 +93,7 @@ const nx = () => n(sec++);
         <div class="cs-hero__foot">
           <p class="lead cs-hero__sum" data-intro="lift" style="--i:3">{d.summary}</p>
           <dl class="cs-meta" data-intro style="--i:4">
-            <div><dt class="label label--muted">Client</dt><dd>{project.client}</dd></div>
+            <div><dt class="label label--muted">{isConcept ? 'Project type' : 'Client'}</dt><dd>{isConcept ? 'Concept project' : project.client}</dd></div>
             <div><dt class="label label--muted">Industry</dt><dd>{industryNames.length ? industryNames.join(', ') : d.sector}</dd></div>
             {d.city && <div><dt class="label label--muted">City</dt><dd>{d.city}</dd></div>}
             <div><dt class="label label--muted">Year</dt><dd>{project.year}</dd></div>
@@ -152,14 +162,34 @@ const nx = () => n(sec++);
                 <p class="muted">{c.body}</p>
               </div>
               <div class:list={['cs-gal__imgs', `cs-gal__imgs--${Math.min(c.images.length, 4)}`]}>
-                {c.images.map((m, i) => (
+                {c.images.map((m) => (
                   <div class="frame cs-gal__img" data-reveal="image" data-lb style={ratioStyle(m)}>
-                    <Photo media={m} alt={`${project.title} — ${c.heading} (${i + 1})`} sizes="(min-width: 900px) 45vw, 100vw" />
+                    <Photo media={m} alt={m.alt} sizes="(min-width: 900px) 45vw, 100vw" />
                   </div>
                 ))}
               </div>
             </div>
           ))}
+          {d.galleryNote && <p class="muted cs-gal__note">{d.galleryNote}</p>}
+        </div>
+      </section>
+    )}
+
+    {range.length > 0 && (
+      <section class="section cs-range" aria-labelledby="range-h">
+        <div class="container">
+          <div class="rowhead label"><h2 id="range-h" class="label"><span class="idx">{nx()}</span> Every pack in the range</h2><span class="label--muted">{range.length} packs</span></div>
+          <ul role="list" class="cs-range__list" style={`--n:${Math.min(range.length, 5)}`}>
+            {range.map((x) => (
+              <li data-reveal>
+                <a href={productPath(x.slug)}>
+                  <span class="frame"><img src={productImage(x.slug, x.lead, 720)} alt="" width="720" height="405" loading="lazy" decoding="async" /></span>
+                  <strong>{x.name}</strong>
+                  <span class="muted">{x.format}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     )}
@@ -200,7 +230,7 @@ const nx = () => n(sec++);
           )}
           {d.outcomes.length > 0 && <ul role="list" class="cs-list">{d.outcomes.map((x) => <li>{x}</li>)}</ul>}
           {d.results.length === 0 && d.outcomes.length === 0 && (
-            <p class="cs-pending"><span class="demo-badge">Demo</span> Results for this project are not published yet. We only show numbers the client has confirmed, so this space stays empty until then.</p>
+            <p class="cs-pending">Results for this project are not published. We only show numbers a client has confirmed.</p>
           )}
         </div>
         <div class="cs-fact">
@@ -280,6 +310,17 @@ const nx = () => n(sec++);
   .cs-gal__imgs--1 { columns: 1; }
   .cs-gal__img, .cs-more__img { break-inside: avoid; margin-bottom: var(--col-gap); background: transparent; }
 
+  .cs-gal__note { max-width: 62ch; padding-top: var(--s-5); border-top: 1px solid var(--rule); font-size: var(--fs-small); }
+
+  .cs-range__list { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); margin-top: var(--s-5); }
+  .cs-range__list a { display: grid; gap: 0.15rem; }
+  .cs-range__list .frame { display: block; margin-bottom: var(--s-2); aspect-ratio: 16 / 9; }
+  .cs-range__list img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
+  .cs-range__list a:hover img { transform: scale(1.04); }
+  .cs-range__list a:hover strong { color: var(--blue); }
+  .cs-range__list strong { font-weight: 600; }
+  .cs-range__list .muted { font-size: var(--fs-small); }
+
   .cs-more { columns: 2; column-gap: var(--col-gap); }
 
   .cs-facts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--col-gap); }
@@ -289,7 +330,6 @@ const nx = () => n(sec++);
   .cs-results { display: grid; gap: var(--s-4); }
   .cs-result__v { font-family: var(--font-display); font-weight: var(--w-head); font-size: var(--fs-h2); letter-spacing: -0.035em; line-height: 1; }
   .cs-pending { color: var(--muted); max-width: 40ch; }
-  .cs-pending .demo-badge { margin: 0 0.4em 0 0; color: var(--fg); }
 
   .cs-next { position: relative; overflow: hidden; }
   .cs-next__link { position: relative; display: block; padding-block: var(--section); }
@@ -334,7 +374,7 @@ const nx = () => n(sec++);
     .cs-facts__grid { grid-template-columns: 1fr; }
     .cs-gal__imgs, .cs-more { columns: 1; }
   }
-  @media (max-width: 760px) { .cs-sticky { display: none; } }
+  @media (max-width: 760px) { .cs-sticky { display: none; } .cs-range__list { grid-template-columns: 1fr 1fr; } }
 </style>
 
 <script>

@@ -16,9 +16,8 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   image: {
-    // Remote project media is served from Supabase Storage and Behance's CDN;
-    // free-licence stock photos (src/data/stock.ts) come from Unsplash.
-    domains: ['ahmmjhubfwhazewptrad.supabase.co', 'mir-s3-cdn-cf.behance.net', 'images.unsplash.com'],
+    // Remote project media is served from Supabase Storage and Behance's CDN.
+    domains: ['ahmmjhubfwhazewptrad.supabase.co', 'mir-s3-cdn-cf.behance.net'],
   },
   devToolbar: { enabled: false },
 });

@@ -1,5 +1,6 @@
 ---
 title: Minimal Mark
+seoTitle: "Minimal Mark: Leather Goods Logo Design | Made By Khizar"
 order: 6
 summary: A minimal mark for a leather goods brand, drawn to survive hot-foil stamping, debossing and hardware etching.
 sector: Leather goods

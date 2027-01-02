@@ -155,3 +155,31 @@ test('public dispatcher routes by endpoint and 404s unknown names', async () => 
   await dispatch({ method: 'GET', query: { endpoint: 'packaging-brief' }, headers: {} }, brief);
   assert.equal(brief._status, 405);
 });
+
+test('contact: a visitor whose clock runs fast is not treated as spam', async () => {
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test' });
+  const res = mockRes();
+  await handler(req(valid({ started_at: NOW + 600_000, elapsed_ms: 45_000 })), res);
+  assert.equal(res._body.ok, true);
+  assert.equal(res._body.spam, undefined);
+  assert.equal(calls.length, 1);
+});
+
+test('contact: a form filled in under 3 seconds is spam, whatever the clock says', async () => {
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test' });
+  for (const elapsed_ms of [500, null, 'x']) {
+    const res = mockRes();
+    await handler(req(valid({ elapsed_ms, started_at: elapsed_ms === null ? undefined : NOW - 60_000 })), res);
+    assert.equal(res._body.spam, true, String(elapsed_ms));
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('contact: the WhatsApp number is optional, checked and included in the email', async () => {
+  assert.deepEqual(validateEnquiry(valid()).errors, {});
+  assert.deepEqual(validateEnquiry(valid({ phone: '+92 300 123-4567' })).errors, {});
+  assert.ok(validateEnquiry(valid({ phone: 'call me' })).errors.phone);
+  const { handler, calls } = setup({ RESEND_API_KEY: 'test' });
+  await handler(req(valid({ phone: '0300 1234567' })), mockRes());
+  assert.match(JSON.parse(calls[0].opts.body).text, /WhatsApp \/ phone: 0300 1234567/);
+});

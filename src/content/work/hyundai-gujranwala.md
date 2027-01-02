@@ -1,5 +1,6 @@
 ---
 title: Hyundai Gujranwala
+seoTitle: "Hyundai Gujranwala: Social Media Design | Made By Khizar"
 order: 7
 summary: Social media advertising creative for a car dealership, aligning local promotions with the manufacturer's brand standards.
 sector: Automotive retail

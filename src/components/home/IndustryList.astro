@@ -1,7 +1,7 @@
 ---
 /**
  * Industries as a list of rows, each led by its sector icon tile and closed by
- * a real photo of that sector (free-licence stock, src/data/stock.ts). On
+ * a photo of that sector (src/data/stock.ts). On
  * phones the photo sits on top of the row.
  */
 import { getImage } from 'astro:assets';
@@ -15,7 +15,7 @@ const H = headingLevel;
 const rows = await Promise.all(
   INDUSTRIES.map(async (ind) => {
     const photo = stock(ind.slug);
-    const img = photo ? await getImage({ src: photo.src, inferSize: true, width: 640, format: 'webp', quality: 70 }) : undefined;
+    const img = photo ? await getImage({ src: photo.src, width: 640, format: 'webp', quality: 70 }) : undefined;
     return { ind, img: img?.src, alt: photo?.alt ?? '' };
   }),
 );

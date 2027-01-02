@@ -1,5 +1,6 @@
 ---
 title: Solviva Essentials
+seoTitle: "Solviva: Private Label Packaging Design Case Study | MBK"
 order: 2
 featured: true
 summary: "A private-label identity and cross-format packaging system for retail staples: one sunny brand canopy, instantly different SKUs."
@@ -24,4 +25,35 @@ deliverables:
   - Packaging for 4 launch SKUs
   - 4 dieline adaptations
   - 3D renders and pre-press CMYK files
+chapters:
+  - heading: Give the range one canopy
+    body: "Every pack starts with the same yellow arch, the sun-crowned wordmark and the line “Sun-Kissed Staples. Island-Wide Value.” On a full shelf, that arch is what a shopper sees first."
+    images:
+      - { src: /assets/projects/solviva-essentials/lineup.jpg, alt: "Solviva range: 10 kg rice bag, 5 kg sugar pouch, 400 g bean tin and 1 L oil bottle" }
+  - heading: Let colour sort the products
+    body: "Below the arch, each product has its own block: magenta-coral for rice, coral-red for sugar, deep navy for beans and orange-red for oil. A green leaf sits in the same place on all four and leads the eye to the product name."
+    images:
+      - { src: /assets/packaging/solviva-rice/01-1344.webp, alt: "Solviva Jaya rice bag with a magenta-coral lower block" }
+      - { src: /assets/packaging/solviva-sugar/01-1344.webp, alt: "Solviva cane sugar pouch with a coral-red lower block" }
+      - { src: /assets/packaging/solviva-black-beans/01-1344.webp, alt: "Solviva black beans tin with a navy lower block" }
+      - { src: /assets/packaging/solviva-vegetable-oil/01-1344.webp, alt: "Solviva vegetable oil bottle with an orange-red lower block" }
+  - heading: Respect the structure
+    body: "A woven bag, a stand-up pouch, a tin and a shaped bottle do not behave the same way. The rice layout leaves room for stitched handles, the sugar pouch keeps its hand hole clear, the bean label wraps a cylinder, and the oil label follows the waist of the bottle."
+    images:
+      - { src: /assets/packaging/solviva-rice/03-1344.webp, alt: "Stitched yellow handles on the Solviva rice bag" }
+      - { src: /assets/packaging/solviva-sugar/02-1344.webp, alt: "Solviva sugar stand-up pouch with a hand hole above the logo" }
+      - { src: /assets/packaging/solviva-black-beans/03-1344.webp, alt: "Three Solviva bean tins stacked in a pyramid" }
+      - { src: /assets/packaging/solviva-vegetable-oil/02-1344.webp, alt: "Shaped label on the Solviva vegetable oil bottle" }
+  - heading: Finish with a press file
+    body: "Each design ends as two things: a 3D view that is easy to judge, and flat CMYK artwork that a printer can use. The 10 kg rice bag is shown here in both forms."
+    images:
+      - { src: /assets/projects/solviva-essentials/rice.jpg, alt: "Solviva rice bag as a 3D view beside its flat artwork" }
+  - heading: See it where it will be sold
+    body: "The range was checked in context: rice stacked on a pallet, and sugar, beans and oil in shelf rows. The arch joins them, and the lower blocks keep them apart."
+    images:
+      - { src: /assets/packaging/solviva-rice/08-1344.webp, alt: "Solviva rice bags stacked on a pallet in a grocery aisle" }
+      - { src: /assets/packaging/solviva-sugar/08-1344.webp, alt: "Row of Solviva sugar pouches on a shelf" }
+      - { src: /assets/packaging/solviva-black-beans/09-1344.webp, alt: "Row of Solviva bean tins on a shelf" }
+      - { src: /assets/packaging/solviva-vegetable-oil/08-1344.webp, alt: "Row of Solviva oil bottles on a shelf" }
+galleryNote: "Shelf and kitchen scenes are visualisations made to judge the design in use, not photographs taken in shops."
 ---

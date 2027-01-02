@@ -64,6 +64,7 @@ export function validateEnquiry(body) {
     name: clean(body.name, 120),
     email: clean(body.email, 200).toLowerCase(),
     company: clean(body.company, 160),
+    phone: clean(body.phone, 30),
     website: clean(body.website, 200),
     service: clean(body.service, 60),
     message: clean(body.message, 4000),
@@ -73,6 +74,7 @@ export function validateEnquiry(body) {
   const errors = {};
   if (data.name.length < 2) errors.name = 'Please enter your name.';
   if (!EMAIL_RE.test(data.email)) errors.email = 'Please enter a valid email address.';
+  if (data.phone && !/^\+?[\d\s().-]{7,25}$/.test(data.phone)) errors.phone = 'Please enter a valid phone number, or leave it blank.';
   if (data.company.length < 2) errors.company = 'Please enter your company or brand name.';
   if (data.website && !/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(data.website)) errors.website = 'Please enter a valid website address, or leave it blank.';
   if (!SERVICE_OPTIONS.includes(data.service)) errors.service = 'Please choose the service you need.';
@@ -102,6 +104,7 @@ function buildEmail(d, meta) {
   const rows = [
     ['Name', d.name],
     ['Email', d.email],
+    ['WhatsApp / phone', d.phone || '—'],
     ['Company / brand', d.company],
     ['Website', d.website || '—'],
     ['Service', d.service],
@@ -140,8 +143,10 @@ export function createHandler({ env = process.env, fetchImpl = globalThis.fetch,
     if (!body || typeof body !== 'object') return sendJson(res, 400, { ok: false, error: 'invalid_body' });
 
     // Spam traps: hidden honeypot field and a minimum time-to-fill.
-    const started = Number(body.started_at);
-    const tooFast = !Number.isFinite(started) || now() - started < MIN_FILL_MS;
+    // The page sends how long the form was open. `started_at` is only for pages loaded before
+    // that existed: a visitor whose clock runs fast would look like a bot and lose the enquiry.
+    const elapsed = Number(body.elapsed_ms ?? now() - Number(body.started_at));
+    const tooFast = !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS;
     if (clean(body.fax, 100) || tooFast) {
       // Pretend success so bots learn nothing; nothing is sent.
       return sendJson(res, 200, { ok: true, spam: true });

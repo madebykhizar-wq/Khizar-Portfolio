@@ -58,7 +58,7 @@ const tiles = [
 
   <div class="shelf__rails">
     {[rowA, rowB].map((row, r) => (
-      <div class:list={['shelf__rail', r === 1 && 'shelf__rail--rev']}>
+      <div class:list={['shelf__rail', r === 1 && 'shelf__rail--rev']} tabindex="0" role="region" aria-label={`Packaging designs, row ${r + 1} of 2. Movement stops while this row has focus.`}>
         {[0, 1].map((copy) => (
           <ul class="shelf__track" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
             {row.map(([file, alt]) => (
@@ -67,7 +67,7 @@ const tiles = [
                   src={`/assets/skus/${file}-560.webp`}
                   srcset={`/assets/skus/${file}-560.webp 560w, /assets/skus/${file}-960.webp 960w`}
                   sizes="(max-width: 600px) 60vw, 340px"
-                  alt={copy === 1 ? '' : `${alt}, packaging designed by Made By Khizar`}
+                  alt={copy === 1 ? '' : `${alt}, packaging designed by Khizar Hayat`}
                   width="960" height="540" loading="lazy" decoding="async"
                 />
               </li>

@@ -1,23 +1,14 @@
-# Made by Khizar — robots.txt
-# Note: a crawler obeys only the most specific group that names it, so every
-# group repeats the private-path rules.
+# Made By Khizar: robots.txt
+# Every crawler follows the same rules: the public site is open, the admin
+# area and the API are not. The named group repeats those rules because a
+# crawler obeys only the most specific group that names it.
 
-# All crawlers (search engines and AI assistants)
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Allow: /
 
-# Search engines
-User-agent: Googlebot
-User-agent: Bingbot
-User-agent: DuckDuckBot
-User-agent: Applebot
-Disallow: /admin/
-Disallow: /api/
-Allow: /
-
-# AI search & answer engines (AEO / GEO visibility)
+# AI search and assistants, named so the permission is explicit
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: GPTBot
@@ -28,7 +19,6 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
-User-agent: Bingbot
 User-agent: CCBot
 Disallow: /admin/
 Disallow: /api/

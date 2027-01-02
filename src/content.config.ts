@@ -12,6 +12,8 @@ const work = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
   schema: z.object({
     title: z.string(),
+    /** Browser and search title. Falls back to title + sector. */
+    seoTitle: z.string().optional(),
     order: z.number(),
     summary: z.string(),
     sector: z.string(),
@@ -28,6 +30,14 @@ const work = defineCollection({
     execution: z.string().optional(),
     deliverables: z.array(z.string()).default([]),
     palette: z.array(z.object({ name: z.string(), hex: z.string() })).default([]),
+    /** The design decisions, in order, each with the pictures that show it. Replaces the Studio export's sections. */
+    chapters: z.array(z.object({
+      heading: z.string(),
+      body: z.string(),
+      images: z.array(z.object({ src: z.string(), alt: z.string() })).min(1),
+    })).default([]),
+    /** One line under the chapters, e.g. to say which pictures are visualisations. */
+    galleryNote: z.string().optional(),
     /** Verified, client-approved outcomes only. Never invented. */
     outcomes: z.array(z.string()).default([]),
     // Phase 2 case-study fields. All optional: anything missing renders as a
@@ -54,6 +64,13 @@ const insights = defineCollection({
     topic: z.string(),
     division: z.enum(['brand', 'digital', 'growth']),
     readingTime: z.string(),
+    /** Picture at the top of the article and in share previews. A path under public/, 16:9, our own work. */
+    image: z.string(),
+    imageAlt: z.string(),
+    /** Two to four sentences that answer the title directly. Shown as a summary box. */
+    summary: z.string().optional(),
+    /** Links shown under the article: services, industries, other articles or work. */
+    further: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

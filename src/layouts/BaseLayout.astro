@@ -22,10 +22,12 @@ interface Props {
   title: string;
   description: string;
   image?: string;
-  type?: 'website' | 'article';
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
   schema?: Record<string, unknown>[];
   published?: Date;
+  updated?: Date;
   bodyClass?: string;
   /** Mobile sticky 'Start a project' bar. Off on pages that are the destination (contact). */
   stickyBar?: boolean;

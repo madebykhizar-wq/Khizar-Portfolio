@@ -5,11 +5,11 @@ import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
 import { CAREER, SITE } from '../data/site';
-import { breadcrumbs, webPage } from '../lib/schema';
+import { breadcrumbs, webPage, PERSON_ID } from '../lib/schema';
 import portrait from '../assets/khizar-portrait.jpg';
 
-const title = 'About Khizar Hayat, Founder | Made By Khizar';
-const description = 'Khizar Hayat founded Made By Khizar after 450+ FMCG packaging SKUs, agency and retail work. Creative director based in Gujranwala, Pakistan.';
+const title = 'Khizar Hayat, Brand & Packaging Designer | Made By Khizar';
+const description = 'Khizar Hayat is a brand identity and packaging designer in Gujranwala, Pakistan. 450+ FMCG SKUs in-house, agency and retail experience, founder of MBK.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
 const tools = ['Adobe Illustrator', 'Photoshop', 'InDesign', 'Premiere Pro', 'Adobe Firefly', 'CorelDRAW', 'Midjourney', 'ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'Microsoft Office'];
 const principles = [
@@ -20,7 +20,7 @@ const principles = [
 ];
 ---
 
-<BaseLayout title={title} description={description} schema={[webPage('/about', title, description, 'ProfilePage'), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} type="profile" schema={[webPage('/about', title, description, 'ProfilePage', { mainEntity: PERSON_ID }), breadcrumbs(crumbs)]}>
   <section class="ab-hero">
     <div class="container">
       <Breadcrumbs items={crumbs} />
@@ -50,8 +50,8 @@ const principles = [
       <div class="ab-story">
         <div class="prose ab-story__text" data-reveal>
           <p>My path into brand and packaging design was not a straight line, and that turned out to be useful. Early on I designed thumbnails, posters and social content and edited long-form video for a YouTube channel. I then spent time working in FMCG retail at Al-Fatah and as a merchandiser for Carrefour, managing more than 150 SKUs on shelf and watching how people actually choose products.</p>
-          <p>That retail experience shaped everything that followed. As an in-house graphic designer for Pakson International (Boss Furniture), I produced catalogues, product visuals and marketing creative for a manufacturer. At Pistowl Digital, a digital marketing agency, I moved into brand identity: logos, colour systems and guidelines for multiple businesses. Then at Gujranwala Food Industries, one of Pakistan’s large confectionery manufacturers, I led packaging and creative design for more than 450 product SKUs.</p>
-          <p>Made By Khizar brings those experiences together: the discipline of high-volume FMCG packaging, the strategic thinking of brand identity work, and a practical understanding of retail and digital marketing. Today I combine that experience with modern design technology and AI-assisted workflows (always with human judgement in charge) and work with trusted specialists when a project needs skills beyond my own.</p>
+          <p>That retail experience shaped everything that followed. As an in-house graphic designer for Pakson International (Boss Furniture), I produced catalogues, product visuals and marketing creative for a manufacturer. At Pistowl Digital, a digital marketing agency, I moved into brand identity: logos, colour systems and guidelines for multiple businesses. Then at Gujranwala Food Industries, one of Pakistan’s large confectionery manufacturers, I led <a href="/work/packaging">packaging and creative design</a> for more than 450 product SKUs.</p>
+          <p>Made By Khizar, based in <a href="/gujranwala">Gujranwala</a>, brings those experiences together: the discipline of high-volume FMCG packaging, the strategic thinking of brand identity work, and a practical understanding of retail and digital marketing. Today I combine that experience with modern design technology and AI-assisted workflows (always with human judgement in charge) and work with trusted specialists when a project needs skills beyond my own.</p>
         </div>
       </div>
     </div>

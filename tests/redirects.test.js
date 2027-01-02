@@ -10,7 +10,7 @@ const redirects = vercel.redirects || [];
 const pagesDir = path.join(root, 'src/pages');
 
 // Static routes that exist in the Astro source (dynamic routes are matched by prefix).
-const knownRoutes = new Set(['/', '/services', '/industries', '/work', '/about', '/insights', '/contact', '/privacy', '/terms', '/refund-policy', '/tools/packaging-brief']);
+const knownRoutes = new Set(['/', '/services', '/industries', '/work', '/about', '/insights', '/contact', '/portfolio', '/faq', '/gujranwala', '/privacy', '/terms', '/refund-policy', '/tools/packaging-brief']);
 const dynamicPrefixes = ['/services/', '/industries/', '/work/', '/insights/'];
 
 test('vercel.json keeps the Astro build output and API functions', () => {
@@ -26,7 +26,7 @@ test('every legacy URL redirects permanently', () => {
 
 test('legacy production URLs are all covered', () => {
   const sources = new Set(redirects.map((r) => r.source));
-  for (const s of ['/index.html', '/services.html', '/work.html', '/about.html', '/privacy.html', '/terms.html', '/refund-policy.html', '/packaging-intelligence.html', '/projects/bioxy.html', '/projects/synvora.html', '/projects/logofolio-vol-1.html', '/projects/minimal-mark.html', '/projects/hyundai-gujranwala.html']) {
+  for (const s of ['/index.html', '/services.html', '/work.html', '/about.html', '/privacy.html', '/terms.html', '/refund-policy.html', '/packaging-intelligence.html', '/projects/bioxy.html', '/projects/synvora.html', '/projects/logofolio-vol-1.html', '/projects/minimal-mark.html', '/projects/hyundai-gujranwala.html', '/projects/aura-pantry.html', '/projects/solviva-essentials.html', '/portfolio.html', '/insights.html', '/industries.html']) {
     assert.ok(sources.has(s), `missing redirect for ${s}`);
   }
 });

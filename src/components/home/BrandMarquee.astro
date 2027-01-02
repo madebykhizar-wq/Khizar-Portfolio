@@ -17,7 +17,7 @@ const rows = [brands.slice(0, half), brands.slice(half)].map((list) => ({
 <section class="bm" aria-labelledby="bm-title">
   <h2 id="bm-title" class="bm__title">Brands Khizar has designed for</h2>
   {rows.map(({ list, dur }, r) => (
-    <div class:list={['mq', 'bm__mq', r === 1 && 'bm__mq--back']} style={`--mq-dur:${dur}s`}>
+    <div class:list={['mq', 'bm__mq', r === 1 && 'bm__mq--back']} style={`--mq-dur:${dur}s`} tabindex="0" role="region" aria-label={`Brands, row ${r + 1} of 2. Movement stops while this row has focus.`}>
       {[0, 1].map((copy) => (
         <ul role="list" class="mq__track bm__list" aria-hidden={copy === 1 ? 'true' : undefined}>
           {list.map((b) => (

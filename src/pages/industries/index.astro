@@ -6,15 +6,16 @@ import IndustryList from '../../components/home/IndustryList.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import { INDUSTRIES } from '../../data/industries';
 import { SERVICES } from '../../data/services';
-import { breadcrumbs, webPage } from '../../lib/schema';
+import { breadcrumbs, itemList, webPage } from '../../lib/schema';
 
-const title = 'Industries — Manufacturing, FMCG, Textile, E-commerce | Made By Khizar';
+const title = 'Industries: Manufacturing, FMCG, Textile & Retail | MBK';
 const description = 'Brand, packaging and web work for manufacturers, exporters, FMCG, textile, e-commerce and professional service firms in Pakistan and abroad.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }];
+const list = itemList('/industries', 'Industries', INDUSTRIES.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })));
 const cols = ['brand-identity', 'packaging-design', 'website-design-development', 'ecommerce-development', 'seo', 'video-production', 'content-social-media'];
 const level = (ind: (typeof INDUSTRIES)[number], s: string) => ind.howWeHelp.findIndex((h) => h.service === s);
 ---
-<BaseLayout title={title} description={description} schema={[webPage('/industries', title, description, 'CollectionPage'), breadcrumbs(crumbs)]}>
+<BaseLayout title={title} description={description} schema={[webPage('/industries', title, description, 'CollectionPage', { mainEntity: list['@id'] }), list, breadcrumbs(crumbs)]}>
   <PageHero
     eyebrow="Industries"
     index="I"

@@ -80,6 +80,10 @@ export interface Service {
   metaDescription: string;
   headline: string; // can include <em>
   intro: string;
+  /** The service in two plain sentences: what it is, who it is for. Shown as 'At a glance'. */
+  answer: string;
+  /** Short facts next to the answer. Keep in step with ENGAGEMENTS and PROCESS below. */
+  facts: { k: string; v: string }[];
   icon: string; // lucide icon component name
   whoFor: string[];
   problems: { title: string; body: string }[];
@@ -88,7 +92,14 @@ export interface Service {
   outcomes: string[]; // what it helps with, never guarantees
   relatedWork: string[]; // work slugs
   related: string[]; // service slugs
-  faqs: { q: string; a: string }[];
+  faqs: FaqItem[];
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+  /** Optional page with the longer answer. */
+  link?: { href: string; label: string };
 }
 
 export const SERVICES: Service[] = [
@@ -97,12 +108,20 @@ export const SERVICES: Service[] = [
     division: 'brand',
     name: 'Brand Strategy & Identity',
     navName: 'Brand identity',
-    title: 'Brand Identity & Logo Design Studio in Pakistan | Made By Khizar',
+    title: 'Brand Identity Design in Pakistan | Made By Khizar',
     metaDescription:
-      'Brand strategy, logo design, identity systems and guidelines for manufacturers, product brands and established companies in Pakistan and beyond.',
+      'Brand strategy, logo design, identity systems and guidelines for manufacturers, startups and product brands in Pakistan and abroad. Fixed quote, 3–6 weeks.',
     headline: 'Brand identity that makes an established business <em>look established.</em>',
     intro:
       'Many good companies have outgrown their brand. The product is strong, the factory runs well, the client list is real, but the logo, colours and materials were put together years ago and no longer match the business. We build identity systems that close that gap.',
+    answer:
+      'Brand identity design gives a business one recognisable look and a clear set of rules: logo, colours, typography, templates and guidelines. MBK builds it for established companies that have outgrown their old logo and for new brands that want to start properly.',
+    facts: [
+      { k: 'Typical timeline', v: '3–6 weeks' },
+      { k: 'Pricing', v: 'Fixed quote for an agreed scope' },
+      { k: 'Review rounds', v: 'Two structured rounds' },
+      { k: 'You receive', v: 'Logo suite, guidelines and editable master files' },
+    ],
     icon: 'Fingerprint',
     whoFor: [
       'Manufacturers and exporters preparing for new markets or distributors',
@@ -136,9 +155,12 @@ export const SERVICES: Service[] = [
       'Faster, cheaper production because suppliers have clear rules',
       'A brand that supports premium positioning in conversations with buyers',
     ],
-    relatedWork: ['bioxy', 'synvora', 'logofolio-vol-1', 'minimal-mark'],
+    relatedWork: ['aura-pantry', 'bioxy', 'logofolio-vol-1', 'minimal-mark'],
     related: ['packaging-design', 'website-design-development', 'content-social-media'],
     faqs: [
+      { q: 'What is the difference between a logo and a brand identity?', a: 'A logo is one mark. A brand identity is the full system around it: colours, typography, graphic style, templates and the rules for using them, so every pack, page and post looks like the same company.' },
+      { q: 'How much does a brand identity cost?', a: 'It depends on how many applications you need, how many people sign off and whether strategy or naming is included. After a short brief you get a fixed quote for an agreed scope, before any work starts.' },
+      { q: 'Do you work with startups?', a: 'Yes. New brands usually need less at the start: a clear position, a strong logo, a small colour and type system and the two or three things they will use first. The rest can be added as the business grows.', link: { href: '/insights/startup-brand-identity-guide', label: 'Brand identity guide for startups' } },
       { q: 'Can you keep our existing logo?', a: 'Yes. If the logo still carries recognition, we refine it and build the missing system around it (colours, typography, graphic language and rules) instead of starting over.' },
       { q: 'How long does a brand identity project take?', a: 'A focused identity typically runs 3–6 weeks depending on the number of applications and decision-makers. The proposal sets out the schedule before work starts.' },
       { q: 'Do we get editable source files?', a: 'Yes. You receive organised master files in standard formats so your team and suppliers can work with them.' },
@@ -149,12 +171,20 @@ export const SERVICES: Service[] = [
     division: 'brand',
     name: 'Packaging & FMCG Packaging Systems',
     navName: 'Packaging design',
-    title: 'Packaging Design & FMCG Packaging Systems, Pakistan | Made By Khizar',
+    title: 'FMCG Packaging Design Studio in Pakistan | Made By Khizar',
     metaDescription:
-      'FMCG packaging, labels and multi-SKU systems by a designer with 450+ in-house SKUs. Print-ready artwork for Pakistan and export markets.',
+      'FMCG and food packaging design, labels and multi-SKU systems by a designer with 450+ in-house SKUs. Print-ready artwork for Pakistan and export markets.',
     headline: 'Packaging built for the shelf, the printer <em>and the range.</em>',
     intro:
       'Packaging is where most product businesses spend the most and plan the least. Khizar has designed packaging for 450+ product SKUs inside a high-volume food manufacturer and worked the retail floor himself, so MBK designs for how products are actually printed, stocked and chosen.',
+    answer:
+      'MBK designs product packaging from first concept to print-ready artwork: pouches, flow packs, cartons, jars, bottles, labels and display boxes. It suits food, FMCG and consumer brands that need one new pack or a whole range that holds together on the shelf.',
+    facts: [
+      { k: 'Typical timeline', v: '3–12 weeks, depending on the number of SKUs' },
+      { k: 'Pricing', v: 'Fixed quote per pack or per range' },
+      { k: 'Review rounds', v: 'Two structured rounds' },
+      { k: 'You receive', v: 'Print-ready artwork on your supplier’s die-lines' },
+    ],
     icon: 'Package',
     whoFor: [
       'FMCG, food and confectionery manufacturers with growing ranges',
@@ -188,9 +218,12 @@ export const SERVICES: Service[] = [
       'Fewer print-stage errors and reprints',
       'Packaging imagery ready for catalogues, websites and marketplaces',
     ],
-    relatedWork: ['bioxy', 'logofolio-vol-1'],
+    relatedWork: ['aura-pantry', 'solviva-essentials'],
     related: ['brand-identity', 'video-production', 'ecommerce-development'],
     faqs: [
+      { q: 'How much does packaging design cost?', a: 'The main drivers are the number of SKUs, the number of pack formats, whether the brand identity already exists, and whether 3D mock-ups and print support are included. You get a fixed quote after a short brief.', link: { href: '/insights/packaging-design-cost-pakistan', label: 'What packaging design costs, and why' } },
+      { q: 'How long does packaging design take?', a: 'Most projects run 3–12 weeks. A single pack on a known format sits at the short end; a range across several formats takes longer. Waiting for die-lines or legal text is a common cause of delay.' },
+      { q: 'Do you design packaging for export markets?', a: 'Yes. Layouts can be planned for bilingual panels and market-specific label information. Your importer or compliance team supplies and approves the legal text, and we make sure it fits and reads clearly.' },
       { q: 'Can you work with our existing printer and die-lines?', a: 'Yes, that is the preferred route. Share your supplier’s die-lines and specifications early so artwork is prepared to their requirements.' },
       { q: 'Do you handle legal text and regulatory checks?', a: 'We lay out the mandatory information you provide and flag common gaps, but final regulatory approval must come from your compliance team or local authority.' },
       { q: 'Can you design a full range at once?', a: 'Yes. Designing the system first and then rolling it out across SKUs is usually faster and more consistent than designing packs one by one.' },
@@ -201,12 +234,20 @@ export const SERVICES: Service[] = [
     division: 'digital',
     name: 'Website Design & Development',
     navName: 'Websites',
-    title: 'Corporate Website Design & Development, Pakistan | Made By Khizar',
+    title: 'Website Design & Development in Pakistan | Made By Khizar',
     metaDescription:
       'Corporate websites, landing pages and redesigns for manufacturers, exporters and B2B firms. Fast, search-ready and built to bring qualified enquiries.',
     headline: 'Websites that answer a buyer’s questions <em>before they ask.</em>',
     intro:
       'For B2B buyers, distributors and importers, your website is the first factory visit. MBK designs and builds corporate websites that explain what you make, prove you can deliver and make it easy to start a conversation.',
+    answer:
+      'MBK designs and builds corporate websites and landing pages that explain what you make, show that you can deliver and make it easy to enquire. It suits manufacturers, exporters and service firms whose current site is slow, outdated or hard to update.',
+    facts: [
+      { k: 'Typical timeline', v: '3–12 weeks, depending on pages and content' },
+      { k: 'Pricing', v: 'Fixed quote for an agreed scope' },
+      { k: 'Review rounds', v: 'Two structured rounds' },
+      { k: 'You receive', v: 'A live, search-ready site with analytics and training' },
+    ],
     icon: 'MonitorSmartphone',
     whoFor: [
       'Manufacturers and exporters whose site is outdated or hard to update',
@@ -243,6 +284,7 @@ export const SERVICES: Service[] = [
     relatedWork: ['synvora'],
     related: ['seo', 'ecommerce-development', 'brand-identity'],
     faqs: [
+      { q: 'How much does a business website cost?', a: 'Cost follows the number of page types, how much content has to be written or photographed, the platform and any integrations. You get a fixed quote for an agreed scope before work starts.' },
       { q: 'Do you build on WordPress, Shopify or custom code?', a: 'It depends on what your team needs to edit and how the site must perform. We recommend the platform in the proposal and explain the trade-offs.' },
       { q: 'Will we be able to update the site ourselves?', a: 'Yes, where it matters. We set up editing for the content your team changes often and document the rest.' },
       { q: 'Can you redesign without losing our Google rankings?', a: 'We plan redirects, preserve important URLs and carry over SEO foundations. No one can guarantee rankings, but a careful migration protects what you have earned.' },
@@ -259,6 +301,14 @@ export const SERVICES: Service[] = [
     headline: 'Online stores where the product <em>does the selling.</em>',
     intro:
       'Good e-commerce is good merchandising. MBK designs stores where product pages, photography, packaging and copy work together, and where buyers trust you enough to check out.',
+    answer:
+      'MBK plans and builds online stores for product, FMCG and fashion brands: catalogue structure, product pages, payments, shipping and tracking. Packaging, photography and the store are planned together, so the product looks the same online as it does in the hand.',
+    facts: [
+      { k: 'Typical timeline', v: '3–12 weeks, depending on catalogue size' },
+      { k: 'Pricing', v: 'Fixed quote for an agreed scope' },
+      { k: 'Platforms', v: 'Shopify, WooCommerce or custom' },
+      { k: 'You receive', v: 'A working store, tracking and team training' },
+    ],
     icon: 'ShoppingBag',
     whoFor: [
       'Product brands moving from marketplaces to their own store',
@@ -294,6 +344,7 @@ export const SERVICES: Service[] = [
     relatedWork: ['bioxy'],
     related: ['packaging-design', 'video-production', 'seo'],
     faqs: [
+      { q: 'How long does it take to launch an online store?', a: 'Most projects run 3–12 weeks. The catalogue decides the pace: product photos, descriptions, sizes and prices usually take longer to prepare than the store itself.' },
       { q: 'Which platform do you recommend?', a: 'Shopify suits most product brands; WooCommerce or custom builds suit specific needs. We recommend based on your catalogue, payments and team.' },
       { q: 'Can you integrate local payment gateways?', a: 'Where the platform supports them, yes. Gateway availability and fees depend on your business registration and provider.' },
     ],
@@ -303,12 +354,20 @@ export const SERVICES: Service[] = [
     division: 'digital',
     name: 'SEO — Technical, Local & International',
     navName: 'SEO',
-    title: 'SEO Services for Manufacturers & B2B Companies | Made By Khizar',
+    title: 'SEO Services for Manufacturers & B2B | Made By Khizar',
     metaDescription:
       'Technical, on-page, local and international SEO for manufacturers, exporters and service firms. Foundations first, no ranking guarantees.',
     headline: 'Be findable by the buyers <em>already searching for you.</em>',
     intro:
       'Most B2B websites lose search visibility to basic, fixable problems: slow pages, missing structure, thin product content and no local signals. MBK fixes the foundations first, then builds useful content around what your buyers search for.',
+    answer:
+      'MBK’s SEO service fixes what stops a site from being found, then builds pages around what buyers actually search for. It covers technical, on-page, local and international SEO, plus clear, factual content that AI search tools can quote.',
+    facts: [
+      { k: 'Typical commitment', v: 'Rolling monthly, minimum 3 months' },
+      { k: 'Pricing', v: 'Fixed quote for an audit, or a monthly retainer' },
+      { k: 'Reporting', v: 'Monthly, from Search Console and analytics' },
+      { k: 'You receive', v: 'An audit, a prioritised plan and the fixes themselves' },
+    ],
     icon: 'ScanSearch',
     whoFor: [
       'Manufacturers and exporters targeting buyers in specific countries',
@@ -344,6 +403,7 @@ export const SERVICES: Service[] = [
     relatedWork: [],
     related: ['website-design-development', 'content-social-media', 'ecommerce-development'],
     faqs: [
+      { q: 'Does SEO also help with ChatGPT and Google AI answers?', a: 'Partly. AI search tools rely on pages they can crawl, understand and trust, so clear structure, factual answers and consistent business details help in both. No one can guarantee a mention in an AI answer.' },
       { q: 'Can you guarantee first-page rankings?', a: 'No, and you should be wary of anyone who does. We improve the factors you control and report honestly on progress.' },
       { q: 'How long until SEO shows results?', a: 'Technical fixes can show impact within weeks; competitive content usually takes several months. It depends on your market and starting point.' },
     ],
@@ -353,12 +413,20 @@ export const SERVICES: Service[] = [
     division: 'growth',
     name: 'Video & Product Photography',
     navName: 'Video & photo',
-    title: 'Corporate, Factory & Product Video Production, Pakistan | Made By Khizar',
+    title: 'Factory & Product Video Production Pakistan | Made By Khizar',
     metaDescription:
       'Corporate films, factory and product videos, product photography and reels for manufacturers and product brands, planned for web, sales and social.',
     headline: 'Let buyers see the factory, the product <em>and the people.</em>',
     intro:
       'Video and photography are the fastest way to prove capability to someone who cannot visit. MBK plans, directs and edits corporate, factory and product content, working with trusted specialist crews where a project needs them.',
+    answer:
+      'MBK plans, directs and edits corporate films, factory videos, product photography and short reels. It is for manufacturers and product brands that need to show their quality and capacity to buyers who cannot visit.',
+    facts: [
+      { k: 'Typical timeline', v: 'Agreed per shoot, as a project' },
+      { k: 'Pricing', v: 'Fixed quote per production' },
+      { k: 'Crew', v: 'Specialist crew joins when a project needs it' },
+      { k: 'You receive', v: 'Main film, cut-downs, stills and a media library' },
+    ],
     icon: 'Clapperboard',
     whoFor: [
       'Manufacturers showing capacity and quality to buyers and importers',
@@ -393,6 +461,7 @@ export const SERVICES: Service[] = [
     relatedWork: ['hyundai-gujranwala'],
     related: ['content-social-media', 'website-design-development', 'packaging-design'],
     faqs: [
+      { q: 'What can one factory shoot be used for?', a: 'With a shot list planned for reuse, one shoot can supply a company film, website headers, product clips, short reels and stills for catalogues and marketplaces.' },
       { q: 'Do you have your own crew?', a: 'MBK leads creative direction, planning and editing, and collaborates with trusted specialist camera crews and photographers when a production needs them. You get one point of contact throughout.' },
       { q: 'Can you shoot inside a working factory?', a: 'Yes, with planning. We schedule around production, follow your safety rules and agree what can and cannot be filmed.' },
     ],
@@ -402,12 +471,20 @@ export const SERVICES: Service[] = [
     division: 'growth',
     name: 'Content & Social Media',
     navName: 'Content & social',
-    title: 'Content Strategy & Social Media Creative for B2B Brands | Made By Khizar',
+    title: 'Social Media Design & Content for Brands | Made By Khizar',
     metaDescription:
       'Content strategy, social media creative, SEO content and lead-generation creative for manufacturers, FMCG and product brands.',
     headline: 'Content that sounds like a company <em>worth buying from.</em>',
     intro:
       'Posting more is not a strategy. MBK plans content around what your buyers need to believe before they contact you, then produces consistent, on-brand creative every month.',
+    answer:
+      'MBK plans and produces monthly social media and content for FMCG, manufacturing and product brands: posts, short videos, campaign creative and articles. One plan and one visual system keep every channel looking like the same company.',
+    facts: [
+      { k: 'Typical commitment', v: 'Rolling monthly, minimum 3 months' },
+      { k: 'Pricing', v: 'Fixed monthly retainer' },
+      { k: 'Rhythm', v: 'Monthly plan, fortnightly check-ins' },
+      { k: 'You receive', v: 'A calendar, finished creative and a monthly summary' },
+    ],
     icon: 'Megaphone',
     whoFor: [
       'Businesses with inconsistent or irregular social presence',
@@ -443,6 +520,7 @@ export const SERVICES: Service[] = [
     relatedWork: ['hyundai-gujranwala'],
     related: ['video-production', 'seo', 'brand-identity'],
     faqs: [
+      { q: 'What do you need from us each month?', a: 'One contact who can approve work, news about products and offers, and access to real photos or footage where possible. We plan the calendar around that and send creative for approval before it goes out.' },
       { q: 'Do you manage paid ads?', a: 'We produce ad creative and landing pages. Paid media buying is handled with specialist partners where needed and quoted separately.' },
       { q: 'How many posts are included per month?', a: 'Volumes depend on the package. We recommend fewer, better pieces over a high quota that dilutes quality.' },
     ],

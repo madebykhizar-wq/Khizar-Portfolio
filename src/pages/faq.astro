@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Faq from '../components/ui/Faq.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import { FAQ_GROUPS } from '../data/faq';
+import { SERVICES } from '../data/services';
+import { breadcrumbs, faqPage, webPage } from '../lib/schema';
+
+const title = 'Branding & Packaging Design FAQ | Made By Khizar';
+const description = 'Short answers on services, process, timelines, pricing and file ownership at Made By Khizar, plus advice on packaging, startup identity and choosing an agency.';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }];
+const all = FAQ_GROUPS.flatMap((g) => g.items);
+---
+<BaseLayout title={title} description={description} schema={[webPage('/faq', title, description), faqPage('/faq', all), breadcrumbs(crumbs)]}>
+  <PageHero eyebrow="FAQ" title="Questions, <em>answered plainly.</em>" intro="What clients ask before a project starts. If yours is not here, ask Khizar directly." crumbs={crumbs}>
+    <nav aria-label="Question groups" class="fq__jump">
+      {FAQ_GROUPS.map((g) => <a class="link" href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  </PageHero>
+
+  {FAQ_GROUPS.map((g, i) => (
+    <section class:list={['section', i > 0 && 'section--flush-top']} id={g.id} aria-labelledby={`${g.id}-h`}>
+      <div class="container fq">
+        <h2 class="h3 fq__h" id={`${g.id}-h`}>{g.title}</h2>
+        <div class="fq__items"><Faq items={g.items} /></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--flush-top" aria-labelledby="svc-q">
+    <div class="container">
+      <div class="rowhead label"><h2 id="svc-q" class="label">Questions about one service</h2></div>
+      <ul role="list" class="fq__svc">
+        {SERVICES.map((s) => <li><a class="link" href={`/services/${s.slug}#faq`}>{s.name} <span class="arr" aria-hidden="true">→</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .fq__jump { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .fq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--col-gap); scroll-margin-top: var(--header-h); }
+  .fq__h { grid-column: 1 / span 4; }
+  .fq__items { grid-column: 5 / -1; }
+  section[id] { scroll-margin-top: var(--header-h); }
+  .fq__svc { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+  @media (max-width: 960px) { .fq__h, .fq__items { grid-column: 1 / -1; } }
+</style>

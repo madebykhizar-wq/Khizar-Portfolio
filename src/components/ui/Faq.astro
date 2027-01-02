@@ -1,12 +1,13 @@
 ---
-interface Props { items: { q: string; a: string }[]; }
+import type { FaqItem } from '../../data/services';
+interface Props { items: readonly FaqItem[]; }
 const { items } = Astro.props;
 ---
 <div class="faq">
   {items.map((f) => (
     <details class="faq__item">
       <summary><span>{f.q}</span><span class="faq__x" aria-hidden="true"></span></summary>
-      <p>{f.a}</p>
+      <p>{f.a}{f.link && <> <a class="faq__link" href={f.link.href}>{f.link.label}</a></>}</p>
     </details>
   ))}
 </div>
@@ -25,5 +26,7 @@ const { items } = Astro.props;
   .faq__x::after { transform: rotate(90deg); }
   .faq__item[open] .faq__x::after { transform: rotate(0); }
   .faq p { padding-bottom: var(--s-5); max-width: 60ch; color: var(--muted); }
+  .faq__link { color: var(--fg); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .faq__link:hover { color: var(--blue); }
   .faq__item[open] p { animation: intro-rise 0.6s var(--ease-out); }
 </style>

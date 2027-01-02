@@ -4,8 +4,8 @@ import PageHero from '../../components/ui/PageHero.astro';
 import { breadcrumbs, webPage, ORG_ID } from '../../lib/schema';
 import { SITE } from '../../data/site';
 
-const title = 'Packaging Brief Generator — Free AI-Assisted Tool | Made By Khizar';
-const description = 'Free packaging brief for FMCG brands: shelf standout, front-of-pack hierarchy, production risks and a pre-print checklist. AI-assisted, human-reviewed.';
+const title = 'Free Packaging Design Brief Generator | Made By Khizar';
+const description = 'Free packaging brief for FMCG brands: shelf standout, front-of-pack hierarchy, production risks and a pre-print checklist. AI-assisted, free and without sign-up.';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools/packaging-brief' }, { name: 'Packaging brief', path: '/tools/packaging-brief' }];
 const app = {
   '@type': 'WebApplication',
@@ -144,7 +144,8 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
           <div class="btn-row pb__actions">
             <button type="button" class="btn btn--ghost" data-pb-copy><span>Copy brief</span></button>
             <button type="button" class="btn btn--ghost" data-pb-download>Download .txt</button>
-            <a class="btn" href="/contact?service=packaging-design" data-cta="pb_book">Turn this into packaging <span class="arr arr--ne" aria-hidden="true">↗</span></a>
+            <a class="btn" href="/contact?service=packaging-design" data-cta="pb_book" data-pb-book>Turn this into packaging <span class="arr arr--ne" aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href={SITE.whatsapp} target="_blank" rel="noopener" data-cta="pb_whatsapp" data-pb-wa>Send on WhatsApp</a>
             <button type="button" class="link" data-pb-again>Start a new brief</button>
           </div>
         </article>
@@ -210,6 +211,8 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
   const result = $('[data-pb-result]');
   const submit = $<HTMLButtonElement>('[data-pb-submit]');
   let brief: Brief | null = null;
+  /** What the visitor typed, in a few lines: goes into the contact form and the WhatsApp message. */
+  let answers = '';
 
   const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
   const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() ?? '';
@@ -228,6 +231,16 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
       ...[...form.querySelectorAll<HTMLInputElement>('input[name="claim"]:checked')].map((c) => c.value),
       ...val('pCustomClaims').split(',').map((s) => s.trim()).filter(Boolean),
     ];
+    answers = [
+      'Packaging brief from your website tool',
+      `Product: ${productName} (${category})`,
+      `Format: ${packFormat}`,
+      `Market: ${val('pRegion')}`,
+      `Price tier: ${val('pTier')}`,
+      `Audience: ${audience}`,
+      claims.length && `Claims: ${[...new Set(claims)].join(', ')}`,
+      val('pCompetitors') && `References: ${val('pCompetitors')}`,
+    ].filter(Boolean).join('\n');
     submit.disabled = true;
     form.hidden = true;
     loading.hidden = false;
@@ -252,6 +265,7 @@ const claims = ['Certified Organic', 'Zero Added Sugar', '100% Plant-Based', 'Gl
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.error || `Server error (${res.status})`);
       brief = data.brief;
+      $<HTMLAnchorElement>('[data-pb-wa]').href = `https://wa.me/923420255825?text=${encodeURIComponent(`Hello Khizar, I would like to discuss this packaging project.\n\n${answers}`)}`;
       render(data.brief);
       track('packaging_brief_generated', { event_category: 'Tool', event_label: category });
       result.hidden = false;
@@ -309,6 +323,9 @@ ${b.studio_creative_angle}
 ${b.disclaimer}
 Generated with Made By Khizar: https://www.madebykhizar.com/tools/packaging-brief`;
 
+  $('[data-pb-book]').addEventListener('click', () => {
+    try { sessionStorage.setItem('mbk-brief', answers); } catch { /* storage blocked: the form opens empty */ }
+  });
   $('[data-pb-copy]').addEventListener('click', async (e) => {
     if (!brief) return;
     const label = (e.currentTarget as HTMLElement).querySelector('span')!;

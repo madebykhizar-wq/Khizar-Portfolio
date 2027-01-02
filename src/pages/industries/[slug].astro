@@ -5,6 +5,7 @@ import StockPhoto from '../../components/ui/StockPhoto.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
+import RelatedReading from '../../components/ui/RelatedReading.astro';
 import { INDUSTRIES, type Industry } from '../../data/industries';
 import { SERVICES, getDivision } from '../../data/services';
 import { getProjects } from '../../lib/projects';
@@ -23,7 +24,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0');
 let sec = 0;
 const next = () => n(sec++);
 ---
-<BaseLayout title={industry.title} description={industry.metaDescription} schema={[webPage(path, industry.title, industry.metaDescription), breadcrumbs(crumbs)]}>
+<BaseLayout image={industry.slug === 'fmcg-food' ? '/og/work/solviva-essentials.jpg' : undefined} title={industry.title} description={industry.metaDescription} schema={[webPage(path, industry.title, industry.metaDescription), breadcrumbs(crumbs)]}>
   <PageHero eyebrow={industry.name} index={`I.${n(pos)}`} title={industry.headline} intro={industry.intro} crumbs={crumbs}>
     <div class="btn-row" data-reveal>
       <a class="btn" href="/contact" data-cta={`industry_${industry.slug}_enquire`}>Start a project <span class="arr arr--ne" aria-hidden="true">↗</span></a>
@@ -93,6 +94,8 @@ const next = () => n(sec++);
       </div>
     </section>
   )}
+
+  <RelatedReading for={path} limit={3} />
 
   <section class="section section--flush-top" aria-labelledby="other-ind">
     <div class="container">
